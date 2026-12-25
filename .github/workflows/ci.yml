@@ -26,9 +26,10 @@ jobs:
       - run: npm run typecheck
       # Les scripts de tools/ sont des fixtures de test : typées, mais sans strictesse intégrale.
       - run: npm run typecheck:tools
-      # 92 tests de logique, sans navigateur — la suite qui doit rester verte.
+      # 93 tests de logique, sans navigateur — la suite qui doit rester verte.
       - run: npm test
       - run: npm run build
       - name: Rappel des tests d’interface
         if: always()
-        run: echo "Les scripts tools/*.mjs pilotent Chromium : ils se lancent en local (TEST_URL), pas ici."
+        # Les scripts tools/*.mjs pilotent Chromium — ils se lancent en local (TEST_URL), pas ici.
+        run: echo "Tests d'interface non exécutés en CI, voir tools/README local"
