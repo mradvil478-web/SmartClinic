@@ -6,9 +6,9 @@ export function patientFollowUps(patient: Pick<Patient, 'condition' | 'followUps
   const legacy = patient.condition?.trim();
   return legacy && legacy !== 'Non renseigné' ? [legacy] : [];
 }
-/** Suivi explicitement choisi, ou statut actif par défaut pour les anciens dossiers. */
+/** Pathologies actives du dossier : le suivi découle du statut clinique, sans réglage séparé. */
 export function activePatientPathologies(patient: Patient) {
-  return (fileOf(patient).pathologies ?? []).filter(pathology => pathology.careFollowUp ?? statusOf(pathology) === 'active');
+  return (fileOf(patient).pathologies ?? []).filter(pathology => statusOf(pathology) === 'active');
 }
 export function patientFollowUpLabel(patient: Patient, compact = false): string {
   const items = activePatientPathologies(patient).map(pathology => pathology.name);

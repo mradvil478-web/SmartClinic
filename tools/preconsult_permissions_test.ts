@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { initialState, reducer } from "../lib/dashboard-context";
 import { permissionsOf } from "../lib/mock-data";
 import { NO_VITALS } from "../lib/vitals";
+import type { PermissionId } from '../lib/mock-data';
 
 const principal = initialState.members.find(member => member.principal)!;
 const doctor = initialState.members.find(member => member.role === "doctor" && !member.principal)!;
@@ -10,7 +11,7 @@ const patient = initialState.patients.find(member => !member.archived)!;
 const recordedAt = "2026-12-17T09:00:00.000Z";
 const sheet = { patient: patient.name, patientId: patient.id, byId: nurse.id, at: "09:00", recordedAt, vitals: NO_VITALS, note: "Note clinique privée" };
 const base = { ...initialState, preconsults: { [patient.id]: sheet }, signedInId: doctor.id };
-const withPermissions = (permissions: string[]) => ({ ...base, members: base.members.map(member => member.id === doctor.id ? { ...member, permissions } : member) });
+const withPermissions = (permissions: PermissionId[]) => ({ ...base, members: base.members.map(member => member.id === doctor.id ? { ...member, permissions } : member) });
 
 assert(permissionsOf(doctor).includes("preconsult.view"));
 assert(permissionsOf(doctor).includes("preconsult.take"));
@@ -36,7 +37,7 @@ const takeOpen = reducer(take, { type: "preconsult", patient: patient.id });
 const saved = reducer(takeOpen, save);
 assert.equal(saved.preconsults[patient.id].note, "Tentative non autorisée");
 
-const deniedNurse = { ...base, signedInId: nurse.id, members: base.members.map(member => member.id === nurse.id ? { ...member, permissions: ["preconsult.view", "preconsult.take"] } : member) };
+const deniedNurse = { ...base, signedInId: nurse.id, members: base.members.map(member => member.id === nurse.id ? { ...member, permissions: ["preconsult.view", "preconsult.take"] as PermissionId[] } : member) };
 assert.strictEqual(reducer(deniedNurse, save), deniedNurse, "a nurse cannot save against a sheet that is not open for the current actor");
 const assignedByPrincipal = reducer(initialState, { type: "setPermissions", id: doctor.id, permissions: ["preconsult.take"], at: recordedAt });
 assert.deepEqual(assignedByPrincipal.members.find(member => member.id === doctor.id)?.permissions, [] , "take without view is invalid");

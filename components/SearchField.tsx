@@ -39,9 +39,9 @@ export function SearchField({
   return (
     <div className="flex flex-wrap items-center gap-[10px]">
       <div
-        className={`relative flex h-[32px] ${touchFriendly ? "min-h-[42px] clinical-touch" : ""} ${width} max-w-full items-center rounded-[10px] border border-[#75808f] bg-white transition-[border-color,box-shadow] focus-within:border-[#232c44] focus-within:ring-2 focus-within:ring-[#232c44]`}
+        className={`relative flex h-[32px] ${touchFriendly ? "min-h-[42px] clinical-touch" : ""} ${width} max-w-full items-center rounded-card border border-[#75808f] bg-white transition-[border-color,box-shadow] focus-within:border-navy focus-within:ring-2 focus-within:ring-navy`}
       >
-        <Search aria-hidden="true" strokeWidth={1.75} className="ml-[10px] size-[12px] shrink-0 text-[#5c6571]" />
+        <Search aria-hidden="true" strokeWidth={1.75} className="ml-[10px] size-[12px] shrink-0 text-muted-foreground" />
         <Input
           ref={input}
           id={id}
@@ -58,7 +58,7 @@ export function SearchField({
             input.current?.blur();
           }}
           placeholder={placeholder}
-          className={`h-full w-full rounded-none border-0 bg-transparent px-[8px] py-0 shadow-none focus-visible:ring-0 font-text text-[13px] leading-none tracking-[-0.01em] text-[#0b1020] outline-none [&::-webkit-search-cancel-button]:appearance-none placeholder:text-[#687484] ${touchFriendly ? "min-h-[40px] text-[16px] sm:text-[13px]" : ""}`}
+          className={`h-full w-full rounded-none border-0 bg-transparent px-[8px] py-0 shadow-none focus-visible:ring-0 font-text text-label leading-none tracking-[-0.01em] text-[#0b1020] outline-none [&::-webkit-search-cancel-button]:appearance-none placeholder:text-[#687484] ${touchFriendly ? "min-h-[40px] text-[16px] sm:text-label" : ""}`}
         />
         {value && (
           <Button
@@ -70,7 +70,7 @@ export function SearchField({
               onChange("");
               input.current?.focus();
             }}
-            className={`${touchFriendly ? "clinical-touch header-icon-action !size-[36px] min-w-[36px]" : "size-[16px]"} mr-[7px] flex shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#e6ebf2] font-text text-[13px] leading-none text-[#5c626b] transition-colors hover:bg-[#d9e0ea] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]`}
+            className={`${touchFriendly ? "clinical-touch header-icon-action !size-[36px] min-w-[36px]" : "size-[16px]"} mr-[7px] flex shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#e6ebf2] font-text text-label leading-none text-[#5c626b] transition-colors hover:bg-[#d9e0ea] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy`}
           >
             <X aria-hidden="true" className="size-[10px]" strokeWidth={1.75} />
           </Button>
@@ -80,7 +80,7 @@ export function SearchField({
       {summary && (
         <p
           aria-live="polite"
-          className="font-text text-[12px] leading-none tracking-[-0.01em] text-[#5c6571]"
+          className="font-text text-meta leading-none tracking-[-0.01em] text-muted-foreground"
         >
           {summary}
         </p>

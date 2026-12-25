@@ -50,7 +50,7 @@ export function Screen() {
   return (
     <section aria-label="Aucune section disponible" className="mx-[15px] mb-[15px] flex min-h-0 flex-1 flex-col items-center justify-center rounded-[12px] bg-white px-5 py-8 text-center">
       <h1 className="font-display text-[17px] font-semibold text-[#10192b]">Aucune section disponible</h1>
-      <p className="mt-2 max-w-md text-[13px] leading-[1.5] text-[#59626e]">Votre profil n’a accès à aucune section. Contactez le médecin responsable pour vérifier vos autorisations.</p>
+      <p className="mt-2 max-w-md text-label leading-[1.5] text-ink-soft">Votre profil n’a accès à aucune section. Contactez le médecin responsable pour vérifier vos autorisations.</p>
     </section>
   );
 }

@@ -1,7 +1,6 @@
 "use client";
 import { SearchSelect } from "./SearchSelect";
 import { clinicalClock } from "@/lib/clinical-clock";
-import { activePatientPathologies } from "@/lib/patient-followups";
 import { medicineDisplayName, medicineFormDisplay } from "@/lib/medicine-display";
 import { useDoctorProtocols, protocolSupply } from "@/lib/use-doctor-protocols";
 import { prescriptionSupply } from "./PrescriptionHistoryLines";
@@ -10,8 +9,6 @@ import { isActiveFileMedicine } from "@/lib/active-medicine-policy";
 import { useMedicineFile } from "@/lib/use-medicine-file";
 import { medicineSearchScore } from "@/lib/search-normalization";
 import { frequentActiveMedicines, frequentPosologies } from "@/lib/frequent-medicines";
-import { rankedPrescribedMedicines } from "@/lib/prescribing-management";
-import { DEMO_STAT_VISITS } from "@/lib/demo-statistics";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { memberDisplayName } from "@/lib/member-display";
 import { ArrowLeft, Check, ChevronsUpDown } from "lucide-react";
@@ -49,19 +46,19 @@ import {
 import { ALLERGEN_KIND, CHRONIC_KIND, useDashboard } from "@/lib/dashboard-context";
 import { casesFromExpressResults, consultBook } from "@/lib/learning";
 
-const CONFIRM_BODY = "space-y-3 px-5 py-4 font-text text-[13px] leading-[1.45] text-[#232c44]";
-const CONFIRM_SECONDARY = "clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-4 py-2 text-[13px] font-semibold text-[#232c44] hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]";
-const CONFIRM_PRIMARY = "clinical-touch min-h-[40px] rounded-full px-4 py-2 text-[13px] font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]";
-const CONFIRM_TEXTAREA = "min-h-[64px] w-full rounded-lg border border-[#75808f] bg-white px-3 py-2 font-text text-[16px] leading-[1.4] text-[#232c44] shadow-none focus-visible:border-[#232c44] focus-visible:ring-2 focus-visible:ring-[#232c44] sm:text-[13px]";
+const CONFIRM_BODY = "space-y-3 px-5 py-4 font-text text-label leading-[1.45] text-navy";
+const CONFIRM_SECONDARY = "clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-4 py-2 text-label font-semibold text-navy hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
+const CONFIRM_PRIMARY = "clinical-touch min-h-[40px] rounded-full px-4 py-2 text-label font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
+const CONFIRM_TEXTAREA = "min-h-[64px] w-full rounded-lg border border-[#75808f] bg-white px-3 py-2 font-text text-[16px] leading-[1.4] text-navy shadow-none focus-visible:border-navy focus-visible:ring-2 focus-visible:ring-navy sm:text-label";
 
 const CARD =
-  "rounded-[10px] bg-[#f7f9fb] px-[14px] py-[12px] ring-inset ring-1 ring-[#eef2f7]";
+  "rounded-card bg-[#f7f9fb] px-[14px] py-[12px] ring-inset ring-1 ring-[#eef2f7]";
 const FIELD =
-  "clinical-touch h-[40px] w-full rounded-[8px] border border-[#75808f] bg-white px-[9px] font-text text-[13px] leading-none text-[#0b1020] outline-none transition-colors focus:border-[#232c44] focus:ring-1 focus:ring-[#232c44]";
+  "clinical-touch h-[40px] w-full rounded-field border border-[#75808f] bg-white px-[9px] font-text text-label leading-none text-[#0b1020] outline-none transition-colors focus:border-navy focus:ring-1 focus:ring-navy";
 const HEADING =
-  "font-text text-[12px] font-semibold uppercase leading-none tracking-[0.06em] text-[#5c6571]";
+  "font-text text-meta font-semibold uppercase leading-none tracking-[0.06em] text-muted-foreground";
 const LABEL =
-  "font-text text-[12px] font-semibold uppercase leading-none tracking-[0.05em] text-[#5c6571]";
+  "font-text text-meta font-semibold uppercase leading-none tracking-[0.05em] text-muted-foreground";
 
 /** "2026-02-18" -> "18 Feb 2026" */
 function dayLong(iso: string) {
@@ -126,7 +123,7 @@ function SupplyInput({ value, supply, onChange, label }: {
     <div role="group" aria-label={`${label} : durée ou quantité`} className="flex min-w-0 flex-wrap items-end gap-x-3 gap-y-2">
       <label className="flex w-[150px] max-w-full flex-col gap-[4px]">
         <span className={LABEL}>Durée ou quantité</span>
-        <input aria-label={`${label} durée ou quantité`} type="number" min="1" step="1" inputMode="numeric" value={amount} onChange={event => update(event.target.value, unit)} className={`${FIELD} clinical-touch !h-[40px] min-h-[40px] min-w-0 text-[16px] sm:text-[14px] w-[100px]`} />
+        <input aria-label={`${label} durée ou quantité`} type="number" min="1" step="1" inputMode="numeric" value={amount} onChange={event => update(event.target.value, unit)} className={`${FIELD} clinical-touch !h-[40px] min-h-[40px] min-w-0 text-[16px] sm:text-body w-[100px]`} />
       </label>
       <label className="flex w-[150px] max-w-full flex-col gap-[4px]">
         <span className={LABEL}>Unité</span>
@@ -135,7 +132,7 @@ function SupplyInput({ value, supply, onChange, label }: {
           <optgroup label="Conditionnement">{Object.entries(CONTAINERS).map(([key, item]) => <option key={key} value={key}>{item.label}</option>)}</optgroup>
         </SearchSelect>
       </label>
-      {untouchedLegacy && <p className="w-full text-[12px] leading-[1.4] text-[#5c6571]">Valeur enregistrée : {value}</p>}
+      {untouchedLegacy && <p className="w-full text-meta leading-[1.4] text-muted-foreground">Valeur enregistrée : {value}</p>}
     </div>
   );
 }
@@ -173,7 +170,6 @@ export function ChronicTreatmentWindow() {
   const [autoPosology, setAutoPosology] = useState(false);
   const [posologyChecked, setPosologyChecked] = useState(false);
   const posologyInput = useRef<HTMLInputElement>(null);
-  const [followUp, setFollowUp] = useState("");
   const [duration, setDuration] = useState("");
   const [supply, setSupply] = useState<TreatmentSupply | undefined>();
   const [durationKey, setDurationKey] = useState(0);
@@ -221,7 +217,6 @@ export function ChronicTreatmentWindow() {
     setProtocolNotice("");
     setPosology("");
     setAutoPosology(false); setPosologyChecked(false);
-    setFollowUp("");
     setDuration("");
     setSupply(undefined);
     setDurationKey((key) => key + 1);
@@ -286,26 +281,6 @@ export function ChronicTreatmentWindow() {
     return [...consultBook(finished, person, false, true), ...casesFromExpressResults(state.results.filter(result => !seedIds.has(result.id)), person, true)];
   }, [doctor, state.consults, state.patients, state.results]);
   const frequentMedicines = useMemo(() => doctor ? frequentActiveMedicines(sessionPrescriptionCases, doctor.id, medicineCatalog) : [], [doctor, sessionPrescriptionCases, medicineCatalog]);
-  const selectedDiagnosisId = patient ? activePatientPathologies(patient).find(item => item.id === followUp)?.diagnosisId : undefined;
-  const diagnosisMedicines = useMemo(() => {
-    if (!doctor || !selectedDiagnosisId) return [];
-    const products = new Map(medicineCatalog.map(product => [product.id, product]));
-    return rankedPrescribedMedicines(sessionPrescriptionCases, doctor.id, selectedDiagnosisId).flatMap(row => {
-      const product = products.get(row.id);
-      return product ? [{ product, count: row.count }] : [];
-    }).slice(0, 10);
-  }, [doctor, selectedDiagnosisId, medicineCatalog, sessionPrescriptionCases]);
-  const demoDiagnosisMedicines = useMemo(() => {
-    if (!doctor || !selectedDiagnosisId) return [];
-    const products = new Map(medicineCatalog.map(product => [product.id, product]));
-    const visits = DEMO_STAT_VISITS.filter(visit => visit.doctorId === doctor.id);
-    const cases = consultBook(visits, () => ({ age: 0, sex: "" }), false, true);
-    return rankedPrescribedMedicines(cases, doctor.id, selectedDiagnosisId).flatMap(row => {
-      const product = products.get(row.id);
-      return product ? [{ product, count: row.count }] : [];
-    }).slice(0, 10);
-  }, [doctor, selectedDiagnosisId, medicineCatalog]);
-  const generalMedicines = frequentMedicines.filter(({product}) => !diagnosisMedicines.some(item => item.product.id === product.id));
   const posologySuggestions = useMemo(() => doctor && medicineCatalog.some(item => item.id === name) ? frequentPosologies(sessionPrescriptionCases, doctor.id, name) : [], [doctor, medicineCatalog, name, sessionPrescriptionCases]);
   const selectManualMedicine = (id: string) => {
     if (id !== name) {
@@ -324,17 +299,15 @@ export function ChronicTreatmentWindow() {
     const protocol = doctorProtocols[index];
     const seed = medicineCatalog.find(item => item.id === id);
     const parsed = protocol && protocolSupply(protocol.supply);
-    const selectedPathology = patient && activePatientPathologies(patient).find(item => item.id === followUp);
     if (!mayEdit || !doctor || !patient || !seed || !availableMedicine(id) || !protocol || protocol.medicineId !== id || !parsed) return;
     if (active.some(line => line.medicineId === id)) {setError("Ce médicament figure déjà dans le traitement."); setProtocolMedicine(null); return;}
-    if (followUp && !selectedPathology) {setError("La pathologie choisie n’est plus suivie. Choisissez-en une autre ou laissez ce champ vide."); setProtocolMedicine(null); return;}
-    const line: ChronicEvent = {id:`ce-new-${++draftSeq}`,lineId:`line-${crypto.randomUUID()}`,date:clinicalClock().date,time:clinicalClock().time,kind:"started",name:seed.name,medicineId:id,...(selectedPathology ? {followUp:selectedPathology.name,pathologyId:selectedPathology.id} : {}),posology:protocol.posology,duration:protocol.supply,supply:parsed,doctorId:doctor.id};
+    const line: ChronicEvent = {id:`ce-new-${++draftSeq}`,lineId:`line-${crypto.randomUUID()}`,date:clinicalClock().date,time:clinicalClock().time,kind:"started",name:seed.name,medicineId:id,posology:protocol.posology,duration:protocol.supply,supply:parsed,doctorId:doctor.id};
     if (filed) dispatch({type:"treatmentEvent",id:filed.id,event:line}); else setDraft(prev => [...prev,line]);
     setError(""); setProtocolMedicine(null); setMedicineQuery("");
     dispatch({type:"toast",text:`Protocole ajouté · ${protocol.source === "demo" ? "exemple fictif" : "session"} · vérifiez et adaptez au patient.`});
   };
   const adjustedLine = adjust && running.find(item => chronicLineKey(item) === adjust.lineId);
-  const dirty = (building && draft.length > 0) || !!(name || medicineQuery.trim() || posology.trim() || duration.trim() || supply || followUp) ||
+  const dirty = (building && draft.length > 0) || !!(name || medicineQuery.trim() || posology.trim() || duration.trim() || supply) ||
     !!(adjust && adjustedLine && (adjust.posology !== adjustedLine.posology || adjust.duration !== adjustedLine.duration || JSON.stringify(adjust.supply) !== JSON.stringify(adjustedLine.supply))) ||
     !!(stopLine && stopReason.trim()) || !!(errorLine && errorReason.trim()) || !!pendingChange ||
     !!(reactivateLine && (reactivatePosology !== reactivateLine.posology || reactivateDuration !== reactivateLine.duration || JSON.stringify(reactivateSupply) !== JSON.stringify(reactivateLine.supply)));
@@ -391,8 +364,6 @@ export function ChronicTreatmentWindow() {
       ...(reason?.trim() ? { reason: reason.trim() } : {}),
       name: medicine.name,
       medicineId: medicine.medicineId,
-      followUp: medicine.followUp,
-      pathologyId: medicine.pathologyId,
       posology,
       directions: directions ?? undefined,
       quantity: quantity ?? undefined,
@@ -454,11 +425,6 @@ export function ChronicTreatmentWindow() {
       setError(`${medicineDisplayName(seed.name, seed.id)} figure déjà dans ce traitement.`);
       return;
     }
-    const selectedPathology = activePatientPathologies(patient).find(item => item.id === followUp);
-    if (followUp && !selectedPathology) {
-      setError("La pathologie choisie n’est plus incluse dans les suivis de ce dossier. Choisissez-en une autre ou laissez ce champ vide.");
-      return;
-    }
     if (!posology.trim()) {
       setError("Saisissez la posologie.");
       return;
@@ -487,7 +453,6 @@ export function ChronicTreatmentWindow() {
       kind: "started",
       name: seed.name,
       medicineId: seed.id,
-      ...(selectedPathology ? { followUp: selectedPathology.name, pathologyId: selectedPathology.id } : {}),
       posology: posology.trim(),
       supply,
       duration: duration.trim(),
@@ -502,7 +467,6 @@ export function ChronicTreatmentWindow() {
     setProtocolNotice("");
     setPosology("");
     setAutoPosology(false); setPosologyChecked(false);
-    setFollowUp("");
     setDuration("");
     setSupply(undefined);
     setDurationKey((key) => key + 1);
@@ -537,25 +501,25 @@ export function ChronicTreatmentWindow() {
             type="button"
             aria-label="Retour au dossier patient"
             onClick={() => dispatch({ type: "record", id: patient.id })}
-            className="clinical-touch flex size-[40px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#f1f4f8] text-[#232c44] transition-colors hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]"
+            className="clinical-touch flex size-[40px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#f1f4f8] text-navy transition-colors hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
           >
             <ArrowLeft aria-hidden="true" className="size-[18px]" />
           </button>
           <span className="flex min-w-0 flex-wrap items-center gap-[7px] rounded-full bg-[#f7f9fb] px-[9px] py-[5px] ring-inset ring-1 ring-[#eef2f7]">
             <PatientAvatar patient={patient} size={20} />
-            <span className="min-w-0 break-words font-text text-[13px] font-semibold leading-[1.3] tracking-[-0.02em] text-[#050515]">
+            <span className="min-w-0 break-words font-text text-label font-semibold leading-[1.3] tracking-[-0.02em] text-[#050515]">
               {patientName}
             </span>
-            <span className="shrink-0 font-text text-[12px] leading-none tracking-[0.02em] text-[#5c6571]">
+            <span className="shrink-0 font-text text-meta leading-none tracking-[0.02em] text-muted-foreground">
               {patient.mrn}
             </span>
           </span>
 
           <span className="ml-auto flex flex-wrap items-center gap-[6px]">
-            <h1 className="rounded-full bg-[#eef1f5] px-[10px] py-[5px] font-text text-[12px] font-semibold uppercase leading-none tracking-[0.04em] text-[#59626e]">
+            <h2 className="rounded-full bg-[#eef1f5] px-[10px] py-[5px] font-text text-meta font-semibold uppercase leading-none tracking-[0.04em] text-ink-soft">
               Traitement chronique
-            </h1>
-            <span className="font-text text-[12px] leading-none tracking-[-0.01em] text-[#5c6571]">
+            </h2>
+            <span className="font-text text-meta leading-none tracking-[-0.01em] text-muted-foreground">
               {active.length} en cours · {inactive.length} arrêtés
               {opened ? ` · depuis le ${dayLong(opened.date)}` : ""}
             </span>
@@ -564,7 +528,7 @@ export function ChronicTreatmentWindow() {
                 type="button"
                 onClick={file}
                 disabled={!mayEdit}
-                className="clinical-touch flex min-h-[40px] cursor-pointer disabled:opacity-50 items-center gap-[5px] rounded-full bg-navy px-[13px] py-[7px] font-text text-[13px] font-semibold leading-none text-[#f5fdff] transition-[filter,transform] hover:brightness-125 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1020]"
+                className="clinical-touch flex min-h-[40px] cursor-pointer disabled:opacity-50 items-center gap-[5px] rounded-full bg-navy px-[13px] py-[7px] font-text text-label font-semibold leading-none text-[#f5fdff] transition-[filter,transform] hover:brightness-125 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1020]"
               >
                 <Check aria-hidden="true" className="size-[12px] shrink-0" strokeWidth={1.8} />
                 Enregistrer dans le dossier
@@ -576,12 +540,12 @@ export function ChronicTreatmentWindow() {
         {/* Treatment and its editor stay together on the left; history remains a separate panel.
             On narrow screens they stack in reading order without clipping the timeline. */}
         <div role="region" aria-label="Contenu du traitement chronique" tabIndex={0} className="scroll-thin mt-[14px] grid min-h-0 flex-1 content-start grid-cols-1 items-start gap-[10px] overflow-y-auto pb-24 [scroll-padding-bottom:100px] md:grid-cols-[minmax(0,1.5fr)_minmax(250px,1fr)] xl:grid-cols-[minmax(0,1fr)_340px] xl:grid-rows-[minmax(0,1fr)] xl:items-stretch xl:overflow-hidden xl:pb-0">
-          <div role="region" aria-label="Traitement et ajout de médicament" tabIndex={0} className="scroll-thin flex min-w-0 flex-col gap-[10px] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#232c44] xl:min-h-0 xl:overflow-y-auto xl:overscroll-contain xl:pr-[6px] xl:pb-4">
+          <div role="region" aria-label="Traitement et ajout de médicament" tabIndex={0} className="scroll-thin flex min-w-0 flex-col gap-[10px] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-navy xl:min-h-0 xl:overflow-y-auto xl:overscroll-contain xl:pr-[6px] xl:pb-4">
             {/* Current treatment and the form to add another medicine. */}
             <div className={`${CARD} min-w-0 flex flex-col`}>
               <div className="flex items-baseline gap-[6px]">
                 <p className={HEADING}>Traitement</p>
-                <span className="font-text text-[12px] leading-none tracking-[-0.01em] text-[#5c6571]">
+                <span className="font-text text-meta leading-none tracking-[-0.01em] text-muted-foreground">
                   {last
                     ? `Dernière modification : ${dayShort(last.date)} à ${clock(last.time)} · ${nameOfDoctor(last.doctorId, last.doctorNameSnapshot)}`
                     : "Aucun traitement enregistré"}
@@ -589,11 +553,11 @@ export function ChronicTreatmentWindow() {
               </div>
 
               {sorted.length === 0 ? (
-                <p className="mt-[10px] rounded-[8px] bg-white px-[10px] py-[9px] font-text text-[12px] leading-[1.45] tracking-[-0.01em] text-[#5c6571] ring-inset ring-1 ring-[#eef2f7]">
+                <p className="mt-[10px] rounded-field bg-white px-[10px] py-[9px] font-text text-meta leading-[1.45] tracking-[-0.01em] text-muted-foreground ring-inset ring-1 ring-[#eef2f7]">
                   Aucun médicament enregistré pour le moment. Ajoutez un médicament ci-dessous pour commencer le suivi.
                 </p>
               ) : active.length + inactive.length === 0 ? (
-                <p className="mt-[10px] rounded-[8px] bg-white px-[10px] py-[9px] text-[12px] leading-[1.45] text-[#5c6571]">Aucun médicament en cours, arrêté ou suspendu. Les saisies erronées restent visibles dans l’historique.</p>
+                <p className="mt-[10px] rounded-field bg-white px-[10px] py-[9px] text-meta leading-[1.45] text-muted-foreground">Aucun médicament en cours, arrêté ou suspendu. Les saisies erronées restent visibles dans l’historique.</p>
               ) : (
                 <ul className="mt-[9px] flex flex-col gap-[5px]">
                   {[...active, ...inactive].map((line, index) => {
@@ -602,26 +566,25 @@ export function ChronicTreatmentWindow() {
                     return (
                       <Fragment key={chronicLineKey(line)}>
                         {(index === 0 || index === active.length) && (
-                          <li className="mt-2 font-text text-[12px] font-semibold uppercase tracking-[0.05em] text-[#5c6571]">
+                          <li className="mt-2 font-text text-meta font-semibold uppercase tracking-[0.05em] text-muted-foreground">
                             {index < active.length
                               ? `En cours · ${active.length}`
                               : `Arrêtés ou suspendus · ${inactive.length}`}
                           </li>
                         )}
-                        <li className="flex flex-wrap items-center gap-[8px] rounded-[8px] bg-white px-[10px] py-[8px] ring-inset ring-1 ring-[#eef2f7]">
+                        <li className="flex flex-wrap items-center gap-[8px] rounded-field bg-white px-[10px] py-[8px] ring-inset ring-1 ring-[#eef2f7]">
                           <span className="min-w-0 flex-1">
-                            <span className="block break-words font-text text-[13px] font-semibold leading-[1.4] tracking-[-0.02em] text-[#050515]">
+                            <span className="block break-words font-text text-label font-semibold leading-[1.4] tracking-[-0.02em] text-[#050515]">
                               {medicineDisplayName(line.name, line.medicineId)}
                             </span>
-                            <span className="mt-[4px] block break-words font-text text-[12px] leading-[1.4] tracking-[-0.01em] text-[#5c6571]">
+                            <span className="mt-[4px] block break-words font-text text-meta leading-[1.4] tracking-[-0.01em] text-muted-foreground">
                               {!availableMedicine(line.medicineId) && <span className="mb-1 block font-semibold text-[#925914]">Médicament historique non actif ou non reconnu dans le fichier actuel.</span>}
                               {line.posology} · {displaySupply(line.duration, line.supply)}
                               {line.quantity !== undefined &&
                                 ` · Quantité : ${line.quantity} (unité non précisée)`}
                             </span>
-                            {line.followUp && <span className="mt-1 block break-words text-[12px] leading-[1.4] text-[#46566a]">{line.pathologyId ? "Pathologie associée" : "Suivi associé (ancien)"} : {line.followUp}</span>}
                             {stopped && (
-                              <span className="mt-1 block text-[12px] text-[#5c6571]">
+                              <span className="mt-1 block text-meta text-muted-foreground">
                                 {line.kind === "paused" ? "Suspendu" : "Arrêté"}{" "}
                                 {dayLong(line.date)} {line.time} ·{" "}
                                 {nameOfDoctor(line.doctorId, line.doctorNameSnapshot)}
@@ -630,7 +593,7 @@ export function ChronicTreatmentWindow() {
                             )}
                           </span>
                           <span
-                            className={`shrink-0 rounded-full px-[7px] py-[3px] font-text text-[12px] font-semibold leading-none tracking-[-0.02em] ${
+                            className={`shrink-0 rounded-full px-[7px] py-[3px] font-text text-meta font-semibold leading-none tracking-[-0.02em] ${
                               stopped
                                 ? "bg-[#e6eaf0] text-[#3f4652]"
                                 : "bg-lime text-[#315610]"
@@ -655,7 +618,7 @@ export function ChronicTreatmentWindow() {
                                 setReactivateChecked(false);
                                 setReactivateError("");
                               }}
-                              className="clinical-touch min-h-[40px] cursor-pointer rounded-full bg-white px-[8px] py-[4px] font-text text-[12px] font-semibold leading-none text-[#1e3d8f] ring-1 ring-inset ring-[#cbd9ed] hover:bg-[#eef4fb] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                              className="clinical-touch min-h-[40px] cursor-pointer rounded-full bg-white px-[8px] py-[4px] font-text text-meta font-semibold leading-none text-[#1e3d8f] ring-1 ring-inset ring-[#cbd9ed] hover:bg-[#eef4fb] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                             >
                               Reprendre
                             </button>
@@ -679,10 +642,10 @@ export function ChronicTreatmentWindow() {
                                   });
                                 }}
                                 aria-label={`Modifier la posologie, la durée ou la quantité de ${medicineDisplayName(line.name, line.medicineId)}`}
-                                className={`clinical-touch min-h-[40px] cursor-pointer rounded-full px-[8px] py-[4px] font-text text-[12px] font-semibold leading-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44] ${
+                                className={`clinical-touch min-h-[40px] cursor-pointer rounded-full px-[8px] py-[4px] font-text text-meta font-semibold leading-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${
                                   adjust?.lineId === chronicLineKey(line)
                                     ? "bg-navy text-[#f5fdff]"
-                                    : "bg-white text-[#232c44] ring-inset ring-1 ring-[#e4e9f0] hover:bg-[#eef2f7]"
+                                    : "bg-white text-navy ring-inset ring-1 ring-[#e4e9f0] hover:bg-[#eef2f7]"
                                 }`}
                               >
                                 Modifier
@@ -695,7 +658,7 @@ export function ChronicTreatmentWindow() {
                                   setStopLine(line);
                                 }}
                                 aria-label={`Arrêter ${medicineDisplayName(line.name, line.medicineId)}`}
-                                className="clinical-touch min-h-[40px] cursor-pointer rounded-full bg-white px-[8px] py-[4px] font-text text-[12px] font-semibold leading-none text-[#9b1c1c] ring-inset ring-1 ring-[#f0d6d4] transition-colors hover:bg-[#fdf2f1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9b1c1c]"
+                                className="clinical-touch min-h-[40px] cursor-pointer rounded-full bg-white px-[8px] py-[4px] font-text text-meta font-semibold leading-none text-[#9b1c1c] ring-inset ring-1 ring-[#f0d6d4] transition-colors hover:bg-[#fdf2f1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9b1c1c]"
                               >
                                 Arrêter
                               </button>
@@ -707,7 +670,7 @@ export function ChronicTreatmentWindow() {
                               type="button"
                               aria-label={`Retirer une saisie erronée : ${medicineDisplayName(line.name, line.medicineId)}`}
                               onClick={() => {  setErrorReason(""); setErrorLine(line); }}
-                              className="clinical-touch min-h-[40px] rounded-full bg-white px-[10px] font-text text-[12px] font-semibold text-[#77480a] ring-1 ring-inset ring-[#ddc7a1] hover:bg-[#fff7ec] focus-visible:outline-2 focus-visible:outline-offset-2"
+                              className="clinical-touch min-h-[40px] rounded-full bg-white px-[10px] font-text text-meta font-semibold text-[#77480a] ring-1 ring-inset ring-[#ddc7a1] hover:bg-[#fff7ec] focus-visible:outline-2 focus-visible:outline-offset-2"
                             >Retirer une saisie erronée</button>
                           )}
 
@@ -745,7 +708,7 @@ export function ChronicTreatmentWindow() {
                               </div>
 
                               <div className="mt-[7px] flex flex-wrap items-center gap-[6px]">
-                                <p className="mr-auto font-text text-[12px] leading-[1.4] tracking-[-0.01em] text-[#5c6571]">
+                                <p className="mr-auto font-text text-meta leading-[1.4] tracking-[-0.01em] text-muted-foreground">
                                   Modifié par{" "}
                                   {doctor
                                     ? memberDisplayName(doctor, state.signedInId)
@@ -758,13 +721,13 @@ export function ChronicTreatmentWindow() {
                                     setAdjust(null);
                                     setAdjustError("");
                                   }}
-                                  className="clinical-touch min-h-[40px] cursor-pointer rounded-full px-[9px] py-[5px] font-text text-[12px] font-semibold leading-none text-[#59626e] transition-colors hover:bg-[#eef2f7] hover:text-[#232c44] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]"
+                                  className="clinical-touch min-h-[40px] cursor-pointer rounded-full px-[9px] py-[5px] font-text text-meta font-semibold leading-none text-ink-soft transition-colors hover:bg-[#eef2f7] hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
                                 >
                                   Annuler
                                 </button>
                                 <button
                                   type="submit"
-                                  className="clinical-touch min-h-[40px] cursor-pointer rounded-full bg-navy px-[11px] py-[5px] font-text text-[12px] font-semibold leading-none text-[#f5fdff] transition-[filter,transform] hover:brightness-125 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1020]"
+                                  className="clinical-touch min-h-[40px] cursor-pointer rounded-full bg-navy px-[11px] py-[5px] font-text text-meta font-semibold leading-none text-[#f5fdff] transition-[filter,transform] hover:brightness-125 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1020]"
                                 >
                                   Vérifier la modification
                                 </button>
@@ -773,7 +736,7 @@ export function ChronicTreatmentWindow() {
                               {adjustError && (
                                 <p
                                   role="alert"
-                                  className="mt-[6px] font-text text-[12px] font-semibold leading-none tracking-[-0.01em] text-[#9b1c1c]"
+                                  className="mt-[6px] font-text text-meta font-semibold leading-none tracking-[-0.01em] text-[#9b1c1c]"
                                 >
                                   {adjustError}
                                 </p>
@@ -793,48 +756,35 @@ export function ChronicTreatmentWindow() {
               <form onSubmit={add} className={`${CARD} min-w-0`}>
                 <div className="flex flex-wrap items-baseline gap-[6px]">
                   <p className={HEADING}>Ajouter un médicament</p>
-                  <span className="ml-auto font-text text-[12px] leading-none text-[#5c6571]">
+                  <span className="ml-auto font-text text-meta leading-none text-muted-foreground">
                     {medicineFile.loading ? "Chargement du fichier…" : medicineFile.error ? "Fichier indisponible" : `${medicineFile.products.length} produits marqués actifs dans le fichier` }
                   </span>
                 </div>
-                <section aria-label="Allergies et sécurité du médicament" className="mt-3 rounded-[8px] border border-[#eed6cb] bg-[#fff9f5] px-3 py-2 text-[12px] leading-[1.45] text-[#593c30]">
+                <section aria-label="Allergies et sécurité du médicament" className="mt-3 rounded-field border border-[#eed6cb] bg-[#fff9f5] px-3 py-2 text-meta leading-[1.45] text-[#593c30]">
                   <p className="font-semibold">Allergies et intolérances du dossier</p>
                   {!can("records.view") ? <p className="mt-1">Accès au dossier non autorisé : informations indisponibles.</p> : allergiesOf(fileOf(patient).allergies).length > 0 ? <ul className="mt-1 flex flex-wrap gap-x-3 gap-y-1">{allergiesOf(fileOf(patient).allergies).map(allergy => <li key={allergy.id} className="break-words"><strong>{allergy.name}</strong> · {ALLERGEN_KIND[allergy.kind].label}{allergy.reaction?.trim() ? ` · ${allergy.reaction}` : ""}</li>)}</ul> : <p className="mt-1">{patient.allergyAssessment?.status === "none-known" ? "Aucune allergie ni intolérance connue déclarée." : patient.allergyAssessment?.status === "unable" ? "Allergies impossibles à déterminer." : "Allergies non renseignées."}</p>}
                 </section>
-                <label className="mt-3 flex w-full min-w-0 flex-col gap-[4px]">
-                  <span className={LABEL}>Pathologie suivie associée · facultatif</span>
-                  <SearchSelect aria-label="Pathologie suivie associée au médicament" value={followUp} onChange={event => setFollowUp(event.target.value)}>
-                    <option value="">Aucune pathologie associée</option>
-                    {activePatientPathologies(patient).map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
-                  </SearchSelect>
-                </label>
-                {activePatientPathologies(patient).length === 0 && <p className="mt-1 text-[12px] text-[#59626e]">Aucune pathologie incluse dans les suivis de ce patient.</p>}
-                {followUp && !selectedDiagnosisId && <p className="mt-1 text-[12px] text-[#59626e]">Cette pathologie ne possède pas d’identifiant de diagnostic ; seuls vos médicaments les plus prescrits sont proposés.</p>}
                 <div className="mt-[8px] grid gap-[6px]">
                   <div className="flex min-w-0 flex-col gap-[4px]">
                     <span id="chronic-medicine-label" className={LABEL}>Médicament</span>
                     <Popover open={medicineOpen} onOpenChange={(open) => { setMedicineOpen(open); if (!open) { setMedicineQuery(""); setProtocolMedicine(null); } }}>
                       <PopoverTrigger asChild>
-                        <Button id="chronic-medicine" disabled={medicineFile.loading || medicineFile.error} type="button" variant="outline" role="combobox" aria-labelledby="chronic-medicine-label chronic-medicine-value" aria-expanded={medicineOpen} className="clinical-touch !h-auto min-h-[40px] w-full justify-between border-[#75808f] bg-white px-[9px] text-left text-[13px] font-normal text-[#0b1020] shadow-none hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]">
+                        <Button id="chronic-medicine" disabled={medicineFile.loading || medicineFile.error} type="button" variant="outline" role="combobox" aria-labelledby="chronic-medicine-label chronic-medicine-value" aria-expanded={medicineOpen} className="clinical-touch !h-auto min-h-[40px] w-full justify-between border-[#75808f] bg-white px-[9px] text-left text-label font-normal text-[#0b1020] shadow-none hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
                           <span id="chronic-medicine-value" className="min-w-0 whitespace-normal break-words">{name ? medicineDisplayName(medicineCatalog.find((item) => item.id === name)?.name ?? name, name) : "Choisir un médicament…"}</span>
-                          <ChevronsUpDown aria-hidden="true" className="size-4 shrink-0 text-[#59626e]" />
+                          <ChevronsUpDown aria-hidden="true" className="size-4 shrink-0 text-ink-soft" />
                         </Button>
                       </PopoverTrigger>
                       <PopoverContent aria-label="Rechercher un médicament" align="start" collisionPadding={8} className="w-[var(--radix-popover-trigger-width)] p-0" onEscapeKeyDown={(event) => event.stopPropagation()} onOpenAutoFocus={(event) => event.preventDefault()}>
                         <Command shouldFilter={false}>
                           {!protocolMedicine && <CommandInput aria-label="Rechercher un médicament" placeholder="Rechercher un médicament…" value={medicineQuery} onValueChange={setMedicineQuery} autoFocus />}
                           <CommandList>
-                            {protocolMedicine ? <><div className="px-3 py-2 text-[12px] font-semibold text-[#40536e]">Protocoles disponibles · vérifiez et adaptez au patient</div>{doctorProtocols.map((protocol,index) => ({protocol,index})).filter(({protocol}) => protocol.medicineId === protocolMedicine && !!protocolSupply(protocol.supply)).map(({protocol,index}) => <CommandItem key={`${protocol.source}-${index}`} value={`selected-protocol-${index}`} onSelect={() => addProtocol(protocolMedicine,index)}><span className="min-w-0 whitespace-normal break-words"><strong className="block">{protocol.posology} · {prescriptionSupply(protocol.supply)}</strong><span className="block text-[12px] text-[#59626e]">{protocol.source === "demo" ? "Exemple fictif" : "Session"} · {protocol.support} prescription{protocol.support === 1 ? "" : "s"}</span></span></CommandItem>)}<CommandItem value="manual-entry" onSelect={() => {selectManualMedicine(protocolMedicine); setProtocolMedicine(null);}}>Saisie manuelle…</CommandItem><CommandItem value="back-to-medicines" onSelect={() => setProtocolMedicine(null)}>Retour à la recherche</CommandItem></> : <>
+                            {protocolMedicine ? <><div className="px-3 py-2 text-meta font-semibold text-[#40536e]">Protocoles disponibles · vérifiez et adaptez au patient</div>{doctorProtocols.map((protocol,index) => ({protocol,index})).filter(({protocol}) => protocol.medicineId === protocolMedicine && !!protocolSupply(protocol.supply)).map(({protocol,index}) => <CommandItem key={`${protocol.source}-${index}`} value={`selected-protocol-${index}`} onSelect={() => addProtocol(protocolMedicine,index)}><span className="min-w-0 whitespace-normal break-words"><strong className="block">{protocol.posology} · {prescriptionSupply(protocol.supply)}</strong><span className="block text-meta text-ink-soft">{protocol.source === "demo" ? "Exemple fictif" : "Session"} · {protocol.support} prescription{protocol.support === 1 ? "" : "s"}</span></span></CommandItem>)}<CommandItem value="manual-entry" onSelect={() => {selectManualMedicine(protocolMedicine); setProtocolMedicine(null);}}>Saisie manuelle…</CommandItem><CommandItem value="back-to-medicines" onSelect={() => setProtocolMedicine(null)}>Retour à la recherche</CommandItem></> : <>
                             <CommandEmpty>{medicineQuery.trim().length < 2 ? "Aucun médicament fréquent dans cette session. Saisissez au moins deux caractères pour rechercher." : "Aucun médicament trouvé."}</CommandEmpty>
-                            {!medicineQuery.trim() && diagnosisMedicines.length > 0 && <div className="px-3 pb-1 pt-2 text-[12px] font-semibold text-[#59626e]">Vos médicaments associés à ce diagnostic · session en cours</div>}
-                            {!medicineQuery.trim() && diagnosisMedicines.map(({product, count}) => <CommandItem key={`diagnosis:${product.id}`} value={`diagnosis:${product.id}`} data-kind="diagnosis-medicine" onSelect={() => selectMedicine(product.id)}><span className="min-w-0 flex-1 whitespace-normal break-words"><strong className="block text-[13px] text-[#172b4d]">{medicineDisplayName(product.name, product.id)}</strong><span className="mt-1 block text-[12px] text-[#59626e]">{count} ligne{count === 1 ? "" : "s"} de prescription · cette session</span></span>{name === product.id && <Check aria-label="Sélectionné" className="size-4 shrink-0" />}</CommandItem>)}
-                            {!medicineQuery.trim() && demoDiagnosisMedicines.length > 0 && <div className="px-3 pb-1 pt-2 text-[12px] font-semibold text-[#59626e]">Exemples fictifs associés à ce diagnostic · démonstration</div>}
-                            {!medicineQuery.trim() && demoDiagnosisMedicines.map(({product, count}) => <CommandItem key={`demo-diagnosis:${product.id}`} value={`demo-diagnosis:${product.id}`} data-kind="demo-diagnosis-medicine" onSelect={() => selectMedicine(product.id)}><span className="min-w-0 flex-1 whitespace-normal break-words"><strong className="block text-[13px] text-[#172b4d]">{medicineDisplayName(product.name, product.id)}</strong><span className="mt-1 block text-[12px] text-[#59626e]">{count} ligne{count === 1 ? "" : "s"} fictive{count === 1 ? "" : "s"} · ne constitue pas une indication</span></span>{name === product.id && <Check aria-label="Sélectionné" className="size-4 shrink-0" />}</CommandItem>)}
-                            {!medicineQuery.trim() && generalMedicines.length > 0 && <div className="px-3 pb-1 pt-2 text-[12px] font-semibold text-[#59626e]">Mes médicaments les plus prescrits · session en cours</div>}
-                            {!medicineQuery.trim() && generalMedicines.map(({product, count}) => <CommandItem key={`frequent:${product.id}`} value={`frequent:${product.id}`} data-kind="frequent-medicine" onSelect={() => selectMedicine(product.id)}><span className="min-w-0 flex-1 whitespace-normal break-words"><strong className="block text-[13px] text-[#172b4d]">{medicineDisplayName(product.name, product.id)}</strong><span className="mt-1 block text-[12px] text-[#59626e]">{count} ligne{count === 1 ? "" : "s"} de prescription · cette session</span></span>{name === product.id && <Check aria-label="Sélectionné" className="size-4 shrink-0" />}</CommandItem>)}
+                            {!medicineQuery.trim() && frequentMedicines.length > 0 && <div className="px-3 pb-1 pt-2 text-meta font-semibold text-ink-soft">Mes médicaments les plus prescrits · session en cours</div>}
+                            {!medicineQuery.trim() && frequentMedicines.map(({product, count}) => <CommandItem key={`frequent:${product.id}`} value={`frequent:${product.id}`} data-kind="frequent-medicine" onSelect={() => selectMedicine(product.id)}><span className="min-w-0 flex-1 whitespace-normal break-words"><strong className="block text-label text-[#172b4d]">{medicineDisplayName(product.name, product.id)}</strong><span className="mt-1 block text-meta text-ink-soft">{count} ligne{count === 1 ? "" : "s"} de prescription · cette session</span></span>{name === product.id && <Check aria-label="Sélectionné" className="size-4 shrink-0" />}</CommandItem>)}
                             {(medicineQuery.trim().length < 2 ? [] : medicineCatalog.map(item => ({ item, score: medicineSearchScore(medicineQuery, item.brand, item.searchFields) })).filter((result): result is typeof result & { score: number } => result.score !== null).sort((a, b) => a.score - b.score || a.item.brand.localeCompare(b.item.brand, "fr", { sensitivity: "base" })).slice(0, 50)).map(({item}) => (
                               <CommandItem key={item.id} value={item.id} data-kind="medicine" onSelect={() => selectMedicine(item.id)}>
-                                <span className="min-w-0 flex-1 whitespace-normal break-words"><strong className="block text-[13px] text-[#172b4d]">{medicineDisplayName(item.name, item.id)}</strong><span className="mt-1 block text-[12px] leading-[1.4] text-[#59626e]">{item.id.startsWith("personal:") ? "Ajout personnel · non vérifié" : item.searchFields.map((field, index) => index === 3 ? medicineFormDisplay(field) : field).filter((field, index) => index !== 1 && Boolean(field)).slice(0, 4).join(" · ")}</span></span>
+                                <span className="min-w-0 flex-1 whitespace-normal break-words"><strong className="block text-label text-[#172b4d]">{medicineDisplayName(item.name, item.id)}</strong><span className="mt-1 block text-meta leading-[1.4] text-ink-soft">{item.id.startsWith("personal:") ? "Ajout personnel · non vérifié" : item.searchFields.map((field, index) => index === 3 ? medicineFormDisplay(field) : field).filter((field, index) => index !== 1 && Boolean(field)).slice(0, 4).join(" · ")}</span></span>
                                 {name === item.id && <Check aria-label="Sélectionné" className="size-4 shrink-0" />}
                               </CommandItem>
                             ))}
@@ -845,8 +795,7 @@ export function ChronicTreatmentWindow() {
                     </Popover>
                   </div>
                 </div>
-                {selectedDiagnosisId && <p className="mt-1 text-[12px] text-[#59626e]">Les médicaments associés au diagnostic sont des prescriptions antérieures, pas une preuve d’indication.</p>}
-                {protocolNotice && <p role="status" className="mt-2 text-[12px] leading-[1.4] text-[#40536e]">{protocolNotice}</p>}
+                {protocolNotice && <p role="status" className="mt-2 text-meta leading-[1.4] text-[#40536e]">{protocolNotice}</p>}
                 <label className="mt-3 flex flex-col gap-[4px]">
                   <span className={LABEL}>Posologie</span>
                   <input
@@ -859,9 +808,9 @@ export function ChronicTreatmentWindow() {
                   />
                 </label>
                 {name && <div className="mt-2" aria-label="Suggestions de posologie">
-                  {posologySuggestions.length > 0 ? <><p className="text-[12px] font-semibold text-[#40536e]">Vos posologies précédentes · session en cours</p><p className="mt-1 text-[12px] leading-[1.4] text-[#59626e]">La plus fréquente est préremplie à la sélection du médicament. Vérifiez et adaptez au patient.</p><ul className="mt-1.5 flex flex-wrap gap-1.5">{posologySuggestions.map(suggestion => <li key={suggestion.text}><button type="button" onClick={() => { setPosology(suggestion.text); setAutoPosology(true); setPosologyChecked(false); posologyInput.current?.focus(); }} className="clinical-touch min-h-[40px] max-w-full rounded-[8px] bg-white px-3 py-2 text-left text-[12px] leading-[1.4] text-[#232c44] ring-1 ring-inset ring-[#cbd7e4] hover:bg-[#eef4fb] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]"><span className="break-words font-semibold">{suggestion.text}</span><span className="ml-2 whitespace-nowrap text-[#59626e]">{suggestion.count} fois</span></button></li>)}</ul></> : <p className="text-[12px] leading-[1.4] text-[#59626e]">Aucune posologie précédente pour ce produit dans cette session. Saisie libre.</p>}
+                  {posologySuggestions.length > 0 ? <><p className="text-meta font-semibold text-[#40536e]">Vos posologies précédentes · session en cours</p><p className="mt-1 text-meta leading-[1.4] text-ink-soft">La plus fréquente est préremplie à la sélection du médicament. Vérifiez et adaptez au patient.</p><ul className="mt-1.5 flex flex-wrap gap-1.5">{posologySuggestions.map(suggestion => <li key={suggestion.text}><button type="button" onClick={() => { setPosology(suggestion.text); setAutoPosology(true); setPosologyChecked(false); posologyInput.current?.focus(); }} className="clinical-touch min-h-[40px] max-w-full rounded-field bg-white px-3 py-2 text-left text-meta leading-[1.4] text-navy ring-1 ring-inset ring-[#cbd7e4] hover:bg-[#eef4fb] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"><span className="break-words font-semibold">{suggestion.text}</span><span className="ml-2 whitespace-nowrap text-ink-soft">{suggestion.count} fois</span></button></li>)}</ul></> : <p className="text-meta leading-[1.4] text-ink-soft">Aucune posologie précédente pour ce produit dans cette session. Saisie libre.</p>}
                 </div>}
-                {autoPosology && <label className="mt-3 flex items-start gap-2 text-[12px] leading-[1.45] text-[#593c30]"><input type="checkbox" checked={posologyChecked} onChange={event => setPosologyChecked(event.target.checked)} className="mt-0.5 size-4 shrink-0" /><span>J’ai vérifié et adapté la posologie proposée à ce patient.</span></label>}
+                {autoPosology && <label className="mt-3 flex items-start gap-2 text-meta leading-[1.45] text-[#593c30]"><input type="checkbox" checked={posologyChecked} onChange={event => setPosologyChecked(event.target.checked)} className="mt-0.5 size-4 shrink-0" /><span>J’ai vérifié et adapté la posologie proposée à ce patient.</span></label>}
                 <div className="mt-[8px] flex flex-wrap items-end gap-[6px]">
                   <SupplyInput
                     key={durationKey}
@@ -875,14 +824,14 @@ export function ChronicTreatmentWindow() {
                   />
                   <button
                     type="submit"
-                    className="clinical-touch flex min-h-[40px] w-full cursor-pointer items-center justify-center gap-[5px] rounded-full bg-navy px-[13px] font-text text-[13px] font-semibold leading-none text-[#f5fdff] transition-[filter,transform] hover:brightness-125 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1020] sm:w-auto"
+                    className="clinical-touch flex min-h-[40px] w-full cursor-pointer items-center justify-center gap-[5px] rounded-full bg-navy px-[13px] font-text text-label font-semibold leading-none text-[#f5fdff] transition-[filter,transform] hover:brightness-125 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1020] sm:w-auto"
                   >
                     Ajouter au traitement
                   </button>
                   {error && (
                     <p
                       role="alert"
-                      className="font-text text-[12px] font-semibold leading-none tracking-[-0.01em] text-[#9b1c1c]"
+                      className="font-text text-meta font-semibold leading-none tracking-[-0.01em] text-[#9b1c1c]"
                     >
                       {error}
                     </p>
@@ -890,17 +839,17 @@ export function ChronicTreatmentWindow() {
                 </div>
               </form>
             ) : (
-              <p className={`${CARD} text-[13px] text-[#59626e]`}>
+              <p className={`${CARD} text-label text-ink-soft`}>
                 Lecture seule : l’autorisation de prescrire et la connexion d’un médecin sont nécessaires pour modifier le traitement.
               </p>
             )}
           </div>
 
           {/* L’historique reste intact ; les actions récentes sont présentées en premier. */}
-          <div role="region" aria-label="Historique du traitement" tabIndex={0} className={`${CARD} scroll-thin flex min-w-0 flex-col focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#232c44] xl:min-h-0 xl:overflow-y-auto xl:overscroll-contain`}>
+          <div role="region" aria-label="Historique du traitement" tabIndex={0} className={`${CARD} scroll-thin flex min-w-0 flex-col focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-navy xl:min-h-0 xl:overflow-y-auto xl:overscroll-contain`}>
             <div className="flex items-baseline gap-[6px]">
               <p className={HEADING}>Historique</p>
-              <span className="ml-auto font-text text-[12px] leading-none tabular-nums tracking-[-0.01em] text-[#5c6571]">
+              <span className="ml-auto font-text text-meta leading-none tabular-nums tracking-[-0.01em] text-muted-foreground">
                 {sorted.length} {sorted.length === 1 ? "action" : "actions"}
                 {signers > 0
                   ? ` · ${signers} ${signers === 1 ? "médecin" : "médecins"}`
@@ -908,9 +857,9 @@ export function ChronicTreatmentWindow() {
               </span>
             </div>
 
-            <p className="mt-1 text-[12px] text-[#5c6571]">Plus récent en premier</p>
+            <p className="mt-1 text-meta text-muted-foreground">Plus récent en premier</p>
             {sorted.length === 0 ? (
-              <p className="mt-[10px] font-text text-[12px] leading-[1.45] tracking-[-0.01em] text-[#5c6571]">
+              <p className="mt-[10px] font-text text-meta leading-[1.45] tracking-[-0.01em] text-muted-foreground">
                 Aucun historique pour le moment. Ajoutez un médicament pour enregistrer la première ligne du traitement.
               </p>
             ) : (
@@ -948,20 +897,20 @@ export function ChronicTreatmentWindow() {
                       </span>
                       <div className="min-w-0 flex-1 pb-[10px]">
                         <div className="flex flex-wrap items-baseline gap-[6px]">
-                          <span className="font-text text-[12px] font-semibold leading-none tabular-nums tracking-[-0.01em] text-[#3f4652]">
+                          <span className="font-text text-meta font-semibold leading-none tabular-nums tracking-[-0.01em] text-[#3f4652]">
                             {dayLong(entry.date)} {clock(entry.time)}
                           </span>
                           <span
-                            className={`rounded-full px-[6px] py-[2px] font-text text-[12px] font-semibold leading-none tracking-[-0.02em] ${kind.className}`}
+                            className={`rounded-full px-[6px] py-[2px] font-text text-meta font-semibold leading-none tracking-[-0.02em] ${kind.className}`}
                           >
                             {kind.label}
                           </span>
                         </div>
-                        <p className="mt-[4px] break-words font-text text-[13px] font-semibold leading-[1.4] tracking-[-0.02em] text-[#050515]">
+                        <p className="mt-[4px] break-words font-text text-label font-semibold leading-[1.4] tracking-[-0.02em] text-[#050515]">
                           {medicineDisplayName(entry.name, entry.medicineId)}
                         </p>
-                        {invalidLineKeys.has(chronicLineKey(entry)) && entry.kind !== "entered-in-error" && <p className="mt-1 text-[12px] font-semibold text-[#77480a]">Ligne signalée comme saisie erronée</p>}
-                        <p className="mt-[3px] font-text text-[12px] leading-[1.4] tracking-[-0.01em] text-[#5c6571]">
+                        {invalidLineKeys.has(chronicLineKey(entry)) && entry.kind !== "entered-in-error" && <p className="mt-1 text-meta font-semibold text-[#77480a]">Ligne signalée comme saisie erronée</p>}
+                        <p className="mt-[3px] font-text text-meta leading-[1.4] tracking-[-0.01em] text-muted-foreground">
                           {entry.kind === "changed" &&
                           previous &&
                           previous.posology !== entry.posology
@@ -971,13 +920,12 @@ export function ChronicTreatmentWindow() {
                           {entry.quantity !== undefined &&
                             ` · Quantité : ${entry.quantity} (unité non précisée)`}
                         </p>
-                        {entry.followUp && <p className="mt-1 break-words text-[12px] text-[#46566a]">{entry.pathologyId ? "Pathologie associée" : "Suivi associé (ancien)"} : {entry.followUp}</p>}
                         {entry.reason && (
-                          <p className="mt-1 break-words text-[12px] text-[#59626e]">
+                          <p className="mt-1 break-words text-meta text-ink-soft">
                             Motif : {entry.reason}
                           </p>
                         )}
-                        <p className="mt-[2px] font-text text-[12px] leading-none tracking-[-0.01em] text-[#5c6571]">
+                        <p className="mt-[2px] font-text text-meta leading-none tracking-[-0.01em] text-muted-foreground">
                           {nameOfDoctor(entry.doctorId, entry.doctorNameSnapshot)}
                         </p>
                       </div>
@@ -1060,7 +1008,7 @@ export function ChronicTreatmentWindow() {
               <p className="font-semibold">{medicineDisplayName(pendingChange.before.name, pendingChange.before.medicineId)}</p>
               <div className="grid gap-2 sm:grid-cols-2">
                 <div className="rounded-lg bg-[#f7f9fb] p-3">
-                  <p className="mb-1 text-[13px] font-semibold uppercase text-[#5c6571]">
+                  <p className="mb-1 text-label font-semibold uppercase text-muted-foreground">
                     Avant
                   </p>
                   <p>{pendingChange.before.posology}</p>
@@ -1069,7 +1017,7 @@ export function ChronicTreatmentWindow() {
                   </p>
                 </div>
                 <div className="rounded-lg bg-[#eef4fb] p-3">
-                  <p className="mb-1 text-[13px] font-semibold uppercase text-[#526b88]">
+                  <p className="mb-1 text-label font-semibold uppercase text-[#526b88]">
                     Après
                   </p>
                   <p>{pendingChange.posology}</p>
@@ -1082,7 +1030,7 @@ export function ChronicTreatmentWindow() {
                 Médecin responsable de la modification :{" "}
                 {doctor ? memberDisplayName(doctor, state.signedInId) : "Non disponible"} · Modification effectuée le {dayLong(clinicalClock().date)} à {clinicalClock().time}
               </p>
-              <p className="text-[#5c6571]">
+              <p className="text-muted-foreground">
                 Vérifiez le patient, le médicament et les consignes avant de confirmer. Les consignes précédentes resteront dans l’historique.
               </p>
             </div>
@@ -1100,7 +1048,7 @@ export function ChronicTreatmentWindow() {
               <button
                 type="button"
                 onClick={() => setReactivateLine(null)}
-                className="clinical-touch min-h-[40px] rounded-full px-4 py-2 text-[13px] font-semibold text-[#5c626b] hover:bg-[#f1f4f8]"
+                className="clinical-touch min-h-[40px] rounded-full px-4 py-2 text-label font-semibold text-[#5c626b] hover:bg-[#f1f4f8]"
               >
                 Annuler
               </button>
@@ -1153,7 +1101,7 @@ export function ChronicTreatmentWindow() {
                   );
                   setReactivateLine(null);
                 }}
-                className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 py-2 text-[13px] font-semibold text-white hover:brightness-125 disabled:cursor-not-allowed disabled:opacity-50"
+                className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 py-2 text-label font-semibold text-white hover:brightness-125 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Confirmer la reprise
               </button>
@@ -1161,10 +1109,10 @@ export function ChronicTreatmentWindow() {
           }
         >
           {reactivateLine && (
-            <div className="space-y-4 px-5 py-4 text-[12px] text-[#232c44]">
+            <div className="space-y-4 px-5 py-4 text-meta text-navy">
               <div className="rounded-lg bg-[#f7f9fb] p-3">
                 <p className="font-semibold">{medicineDisplayName(reactivateLine.name, reactivateLine.medicineId)}</p>
-                <p className="mt-1 text-[#59626e]">
+                <p className="mt-1 text-ink-soft">
                   Arrêté le {dayLong(reactivateLine.date)} à {reactivateLine.time} ·{" "}
                   {nameOfDoctor(reactivateLine.doctorId, reactivateLine.doctorNameSnapshot)}
                 </p>
@@ -1199,11 +1147,11 @@ export function ChronicTreatmentWindow() {
                 }}
               />
               {reactivateLine.quantity !== undefined && (
-                <p className="text-[#59626e]">
+                <p className="text-ink-soft">
                   Quantité précédente : {reactivateLine.quantity} (unité non précisée). Elle ne sera pas reprise automatiquement.
                 </p>
               )}
-              <p className="text-[#59626e]">
+              <p className="text-ink-soft">
                 Applicable le {dayLong(clinicalClock().date)} à {clinicalClock().time} ·{" "}
                 {doctor ? memberDisplayName(doctor, state.signedInId) : "Aucun médecin connecté"}
               </p>
@@ -1225,7 +1173,7 @@ export function ChronicTreatmentWindow() {
                   {reactivateError}
                 </p>
               )}
-              <p className="text-[13px] text-[#5c6571]">
+              <p className="text-label text-muted-foreground">
                 Aucune vérification automatique des interactions, allergies ou contre-indications n’est effectuée.
               </p>
             </div>
@@ -1319,7 +1267,7 @@ export function ChronicTreatmentWindow() {
                   rows={2}
                 />
               </label>
-              <p className="text-[#5c6571]">
+              <p className="text-muted-foreground">
                 Cette action arrête le traitement et l’ajoute à l’historique ; elle ne supprime pas le médicament du dossier.
               </p>
             </div>

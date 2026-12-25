@@ -96,7 +96,9 @@ const idsForSource = (value: string): Specialty[] => {
     const unambiguous = fromList?.catalogIds?.length === 1 ? fromList.catalogIds : [];
     return (direct ? [direct] : unambiguous).filter((id): id is Specialty => CLINICAL_SPECIALTIES.some(item => item.id === id));
   });
-  return [...new Set(ids)];
+  /* Un item sans spécialité indicative n’appartient à personne en particulier : il relève de la
+     médecine générale, faute de quoi le praticien généraliste n’aurait aucun catalogue. */
+  return ids.length ? [...new Set(ids)] : ["general"];
 };
 const convert = (row: typeof source.rows[number]): CatalogEntry => ({
   id: row.identifiant, label: row.libellé, group: row.groupe, specialties: idsForSource(row.spécialités_indicatives),
@@ -104,8 +106,6 @@ const convert = (row: typeof source.rows[number]): CatalogEntry => ({
 });
 export const REASON_CATALOG: CatalogEntry[] = source.rows.filter(row => row.type === "Motif").map(convert);
 export const DIAGNOSIS_CATALOG: DiagnosisEntry[] = source.rows.filter(row => row.type === "Diagnostic").map(row => ({ ...convert(row), code: row.identifiant }));
-/** Ancienne note historique, utilisée uniquement pour les données historiques déjà enregistrées. */
-export const diagnosisNotes: Record<string, string> = { "K21.0": "Association historique à vérifier : le libellé ne précise pas la présence d’une œsophagite." };
 export function patientFollowUpOptions() {
   const seen = new Set<string>();
   return DIAGNOSIS_CATALOG.flatMap(item => {

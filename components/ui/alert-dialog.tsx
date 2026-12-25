@@ -25,6 +25,6 @@ function AlertDialogTitle({ className, ...props }: React.ComponentProps<typeof A
   return <AlertDialogPrimitive.Title className={cn("font-display text-[16px] font-medium leading-[1.3] text-[#050616]", className)} {...props} />;
 }
 function AlertDialogDescription({ className, ...props }: React.ComponentProps<typeof AlertDialogPrimitive.Description>) {
-  return <AlertDialogPrimitive.Description className={cn("font-text text-[13px] leading-[1.5] text-[#59626e]", className)} {...props} />;
+  return <AlertDialogPrimitive.Description className={cn("font-text text-label leading-[1.5] text-ink-soft", className)} {...props} />;
 }
 export { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogTitle, AlertDialogDescription };

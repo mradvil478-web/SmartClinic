@@ -389,7 +389,7 @@ Les listes longues ou évolutives, y compris les filtres de catalogue, utilisent
 
 ### Profil : sous-onglets des modèles
 
-Les modèles d’examen clinique, d’ordonnance et d’analyses sont séparés en sous-onglets arrondis, sur le même principe que les référentiels. Sur petit écran, la rangée défile horizontalement et l’onglet actif reste visible. Un brouillon d’ordonnance reste monté lors du passage d’un sous-onglet à l’autre ; cela ne constitue pas une sauvegarde durable.
+Les modèles d’ordonnance et d’analyses sont séparés en sous-onglets arrondis, sur le même principe que les référentiels. Le sous-onglet des modèles d’examen clinique n’existe plus : l’examen clinique se saisit librement dans la consultation. Sur petit écran, la rangée défile horizontalement et l’onglet actif reste visible. Un brouillon d’ordonnance reste monté lors du passage d’un sous-onglet à l’autre ; cela ne constitue pas une sauvegarde durable.
 
 ### Archivage depuis les détails patient
 

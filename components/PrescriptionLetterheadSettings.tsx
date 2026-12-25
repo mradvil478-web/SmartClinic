@@ -61,19 +61,19 @@ export function PrescriptionLetterheadSettings() {
   }
 
   return (
-    <section aria-labelledby={`${id}-title`} className="mt-[12px] rounded-[10px] bg-[#f7f9fb] p-[12px]">
-      <h3 id={`${id}-title`} className="font-text text-[14px] font-semibold text-[#050515]">Présentation de l’ordonnance</h3>
-      <p id={`${id}-help`} className="mt-[4px] font-text text-[12px] leading-[1.5] text-[#5c6571]">Images fixes avec coordonnées de démonstration du Dr Alexander Vance : vérifiez-les avant impression · PNG transparent conseillé, JPEG ou WebP · 2 Mo max. · Imports en session uniquement.</p>
+    <section aria-labelledby={`${id}-title`} className="mt-[12px] rounded-card bg-[#f7f9fb] p-[12px]">
+      <h3 id={`${id}-title`} className="font-text text-body font-semibold text-[#050515]">Présentation de l’ordonnance</h3>
+      <p id={`${id}-help`} className="mt-[4px] font-text text-meta leading-[1.5] text-muted-foreground">Images fixes avec coordonnées de démonstration du Dr Alexander Vance : vérifiez-les avant impression · PNG transparent conseillé, JPEG ou WebP · 2 Mo max. · Imports en session uniquement.</p>
       <div className="mt-[12px] space-y-[10px]"><div className="grid gap-[10px] lg:grid-cols-2">
-        {PARTS.map(([part, label, dimensions]) => <div key={part} className="min-w-0 rounded-[8px] border border-[#e4e9f0] bg-white p-[10px]" aria-busy={!!busy[part]}>
-          <div className="flex flex-wrap items-baseline justify-between gap-[4px]"><h4 className="font-text text-[13px] font-semibold text-[#232c44]">{label}</h4><span className="font-text text-[12px] text-[#5c6571]">Conseillé : {dimensions.recommendedWidth} × {dimensions.recommendedHeight} px (largeur × hauteur)</span></div>
+        {PARTS.map(([part, label, dimensions]) => <div key={part} className="min-w-0 rounded-field border border-[#e4e9f0] bg-white p-[10px]" aria-busy={!!busy[part]}>
+          <div className="flex flex-wrap items-baseline justify-between gap-[4px]"><h4 className="font-text text-label font-semibold text-navy">{label}</h4><span className="font-text text-meta text-muted-foreground">Conseillé : {dimensions.recommendedWidth} × {dimensions.recommendedHeight} px (largeur × hauteur)</span></div>
           <div className="mt-[8px] flex h-[90px] items-center justify-center overflow-hidden rounded-[6px] border border-[#e4e9f0] bg-[#f7f9fb] p-[8px]"><img src={setup[part]} alt={`Aperçu ${part === "headerImage" ? "de l’en-tête" : "du pied de page"}`} className="max-h-full max-w-full object-contain" /></div>
           <div className="mt-[8px] flex flex-wrap items-center gap-[8px]">
-            <label htmlFor={`${id}-${part}`} className={`clinical-touch inline-flex min-h-[40px] items-center gap-[6px] rounded-[7px] border border-[#d7dde6] bg-white px-[10px] font-text text-[13px] font-semibold text-[#232c44] ${mayManage ? "cursor-pointer hover:bg-[#f1f4f8] focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#232c44]" : "cursor-not-allowed opacity-50"}`}><ImagePlus aria-hidden="true" className="size-[16px]" />Importer {label.toLowerCase()}<input id={`${id}-${part}`} type="file" accept="image/png,image/jpeg,image/webp" disabled={!mayManage} aria-invalid={!!errors[part] || undefined} aria-describedby={`${id}-help${errors[part] ? ` ${id}-${part}-error` : ""}`} className="sr-only" onChange={event => { const file = event.currentTarget.files?.[0]; event.currentTarget.value = ""; void importImage(part, file); }} /></label>
+            <label htmlFor={`${id}-${part}`} className={`clinical-touch inline-flex min-h-[40px] items-center gap-[6px] rounded-tile border border-[#d7dde6] bg-white px-[10px] font-text text-label font-semibold text-navy ${mayManage ? "cursor-pointer hover:bg-[#f1f4f8] focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-navy" : "cursor-not-allowed opacity-50"}`}><ImagePlus aria-hidden="true" className="size-[16px]" />Importer {label.toLowerCase()}<input id={`${id}-${part}`} type="file" accept="image/png,image/jpeg,image/webp" disabled={!mayManage} aria-invalid={!!errors[part] || undefined} aria-describedby={`${id}-help${errors[part] ? ` ${id}-${part}-error` : ""}`} className="sr-only" onChange={event => { const file = event.currentTarget.files?.[0]; event.currentTarget.value = ""; void importImage(part, file); }} /></label>
             <Button type="button" variant="ghost" aria-label={`Rétablir ${label.toLowerCase()}`} disabled={!mayManage} className="clinical-touch min-h-[40px]" onClick={() => { requests.current[part]++; setBusy(current => ({ ...current, [part]: false })); setErrors(current => ({ ...current, [part]: undefined })); dispatch({ type: "prescriptionSetup", patch: { [part]: PRESCRIPTION_IMAGE_DEFAULTS[part] } }); }}><RotateCcw aria-hidden="true" className="size-[15px]" />Rétablir</Button>
           </div>
-          {busy[part] && <p role="status" className="mt-2 text-[12px] text-[#59626e]">Vérification de l’image…</p>}
-          {errors[part] && <p id={`${id}-${part}-error`} role="alert" className="mt-2 font-text text-[13px] leading-[1.5] text-[#a12622]">{errors[part]}</p>}
+          {busy[part] && <p role="status" className="mt-2 text-meta text-ink-soft">Vérification de l’image…</p>}
+          {errors[part] && <p id={`${id}-${part}-error`} role="alert" className="mt-2 font-text text-label leading-[1.5] text-[#a12622]">{errors[part]}</p>}
         </div>)}
       </div></div>
     </section>

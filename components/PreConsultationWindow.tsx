@@ -38,14 +38,14 @@ import {
 } from "@/lib/vitals";
 
 const CARD =
-  "rounded-[10px] bg-[#f7f9fb] px-[14px] py-[12px] ring-inset ring-1 ring-[#eef2f7]";
+  "rounded-card bg-[#f7f9fb] px-[14px] py-[12px] ring-inset ring-1 ring-[#eef2f7]";
 const HEADING =
-  "font-text text-[12px] font-semibold uppercase leading-none tracking-[0.06em] text-[#5c6571]";
+  "font-text text-meta font-semibold uppercase leading-none tracking-[0.06em] text-muted-foreground";
 const LABEL =
-  "font-text text-[12px] font-semibold uppercase leading-none tracking-[0.05em] text-[#5c6571]";
+  "font-text text-meta font-semibold uppercase leading-none tracking-[0.05em] text-muted-foreground";
 
 const FIELD =
-  "h-[40px] w-full rounded-[7px] bg-white px-[9px] font-text text-[14px] font-medium leading-none tabular-nums tracking-[-0.01em] border border-[#75808f] transition-[border-color,box-shadow] placeholder:text-[#5c6571] focus:outline-none focus:border-[#232c44] focus:ring-2 focus:ring-[#232c44]";
+  "h-[40px] w-full rounded-tile bg-white px-[9px] font-text text-body font-medium leading-none tabular-nums tracking-[-0.01em] border border-[#75808f] transition-[border-color,box-shadow] placeholder:text-muted-foreground focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy";
 
 export function PreConsultationWindow() {
   const {
@@ -209,19 +209,19 @@ export function PreConsultationWindow() {
             <button
               type="button"
               onClick={leave}
-              className="flex cursor-pointer items-center gap-[5px] rounded-full bg-[#f1f4f8] px-[12px] py-[7px] font-text text-[13px] font-semibold leading-none text-[#232c44] transition-colors hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]"
+              className="flex cursor-pointer items-center gap-[5px] rounded-full bg-[#f1f4f8] px-[12px] py-[7px] font-text text-label font-semibold leading-none text-navy transition-colors hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
             >
               <ArrowLeft aria-hidden="true" className="size-[12px] shrink-0" strokeWidth={1.8} />
               {state.recordId ? "Dossier patient" : "Salle d’attente"}
             </button>
-            <span className="rounded-full bg-[#eef1f5] px-[8px] py-[4px] font-text text-[12px] font-semibold uppercase leading-none tracking-[0.04em] text-[#59626e]">
+            <span className="rounded-full bg-[#eef1f5] px-[8px] py-[4px] font-text text-meta font-semibold uppercase leading-none tracking-[0.04em] text-ink-soft">
               Préconsultation
             </span>
-            <span className="font-text text-[12px] leading-none tracking-[-0.01em] text-[#5c6571]">
+            <span className="font-text text-meta leading-none tracking-[-0.01em] text-muted-foreground">
               Constantes vitales · salle d’attente
             </span>
             <span
-              className={`ml-auto rounded-full px-[9px] py-[4px] font-text text-[12px] font-semibold leading-none ${
+              className={`ml-auto rounded-full px-[9px] py-[4px] font-text text-meta font-semibold leading-none ${
                 existing
                   ? "bg-lime text-[#315610]"
                   : "bg-[#fff4e5] text-[#77480a]"
@@ -240,24 +240,24 @@ export function PreConsultationWindow() {
               <h1 className="font-display text-[17px] font-medium leading-none tracking-[-0.004em] text-[#050616]">
                 {patient.name}
               </h1>
-              <p className="mt-[5px] font-text text-[13px] leading-none tracking-[-0.01em] text-[#5c6571]">
+              <p className="mt-[5px] font-text text-label leading-none tracking-[-0.01em] text-muted-foreground">
                 {patient.mrn}
               </p>
             </span>
             <span className="ml-auto flex flex-wrap items-center gap-[6px]">
-              <span className="rounded-full bg-white px-[9px] py-[5px] font-text text-[12px] font-semibold leading-none text-[#5c626b] ring-inset ring-1 ring-[#e4e9f0]">
+              <span className="rounded-full bg-white px-[9px] py-[5px] font-text text-meta font-semibold leading-none text-[#5c626b] ring-inset ring-1 ring-[#e4e9f0]">
                 pour {doctorTag}
                 {visit ? ` · ${visit.time}` : ""}
               </span>
-              {walkIn && <span className="rounded-full bg-white px-[9px] py-[5px] font-text text-[12px] text-[#77480a] ring-inset ring-1 ring-[#e4e9f0]">Sans rendez-vous{walkIn.reason ? ` · ${walkIn.reason}` : ""}</span>}
+              {walkIn && <span className="rounded-full bg-white px-[9px] py-[5px] font-text text-meta text-[#77480a] ring-inset ring-1 ring-[#e4e9f0]">Sans rendez-vous{walkIn.reason ? ` · ${walkIn.reason}` : ""}</span>}
               {visit?.reason && (
-                <span className="rounded-full bg-white px-[9px] py-[5px] font-text text-[12px] leading-none tracking-[-0.01em] text-[#59626e] ring-inset ring-1 ring-[#e4e9f0]">
+                <span className="rounded-full bg-white px-[9px] py-[5px] font-text text-meta leading-none tracking-[-0.01em] text-ink-soft ring-inset ring-1 ring-[#e4e9f0]">
                   {visit.reason}
                 </span>
               )}
               {!mayTake && (
                 <span
-                  className="rounded-full bg-[#f1f4f8] px-[9px] py-[5px] font-text text-[12px] font-semibold leading-none text-[#5c6571]"
+                  className="rounded-full bg-[#f1f4f8] px-[9px] py-[5px] font-text text-meta font-semibold leading-none text-muted-foreground"
                 >
                   Consultation seule
                 </span>
@@ -280,12 +280,12 @@ export function PreConsultationWindow() {
               </div>
               <div className="flex flex-wrap items-baseline gap-[6px]">
                 <h2 className={HEADING}>Constantes</h2>
-                <span className="font-text text-[12px] leading-none tabular-nums tracking-[-0.01em] text-[#5c6571]">
+                <span className="font-text text-meta leading-none tabular-nums tracking-[-0.01em] text-muted-foreground">
                   {visibleFilled} sur {visibleVitals.length} mesure(s) saisie(s)
                 </span>
                 <span
-                  className={`ml-auto flex items-center gap-[5px] font-text text-[12px] leading-none ${
-                    !referenceAvailable ? "text-[#59626e]" : tallyNow.out.length ? "text-[#8f1d18]" : "text-[#315610]"
+                  className={`ml-auto flex items-center gap-[5px] font-text text-meta leading-none ${
+                    !referenceAvailable ? "text-ink-soft" : tallyNow.out.length ? "text-[#8f1d18]" : "text-[#315610]"
                   }`}
                 >
                   <span
@@ -304,7 +304,7 @@ export function PreConsultationWindow() {
                 </span>
               </div>
 
-              {!selectedDoctor && <p className="mt-1 text-[12px] text-[#805827]">Médecin non identifié sans ambiguïté : constantes par défaut affichées.</p>}
+              {!selectedDoctor && <p className="mt-1 text-meta text-[#805827]">Médecin non identifié sans ambiguïté : constantes par défaut affichées.</p>}
               <div className="mt-[10px] grid grid-cols-2 gap-[8px] xl:grid-cols-4">
                 {visibleVitals.map((vital) => {
                   const read = taken[vital.key];
@@ -315,9 +315,9 @@ export function PreConsultationWindow() {
                     <label key={vital.key}
                       className="flex flex-col gap-[4px]"
                     >
-                      <span aria-hidden="true" className="min-h-[30px] font-text text-[12px] font-semibold uppercase leading-[15px] tracking-[0.05em] text-[#5c6571]">
+                      <span aria-hidden="true" className="min-h-[30px] font-text text-meta font-semibold uppercase leading-[15px] tracking-[0.05em] text-muted-foreground">
                         {vital.key === "resp" ? "Fréq. respiratoire" : vital.label}{" "}
-                        <span className="whitespace-nowrap text-[12px] font-normal normal-case tracking-normal text-[#5c6571]">{vital.unit}</span>
+                        <span className="whitespace-nowrap text-meta font-normal normal-case tracking-normal text-muted-foreground">{vital.unit}</span>
                       </span>
                       <input
                         aria-label={vital.label}
@@ -331,11 +331,11 @@ export function PreConsultationWindow() {
                           set(vital.key, event.target.value);
                           setError("");
                         }}
-                        className={`${FIELD} ${ink.field} clinical-touch min-w-0 text-[16px] sm:text-[14px] disabled:cursor-not-allowed disabled:bg-[#f2f4f7] disabled:text-[#5c6571]`}
+                        className={`${FIELD} ${ink.field} clinical-touch min-w-0 text-[16px] sm:text-body disabled:cursor-not-allowed disabled:bg-[#f2f4f7] disabled:text-muted-foreground`}
                       />
                       <span
-                        className={`font-text text-[12px] leading-none tracking-[-0.01em] ${
-                          out ? ink.word : "text-[#5c6571]"
+                        className={`font-text text-meta leading-none tracking-[-0.01em] ${
+                          out ? ink.word : "text-muted-foreground"
                         }`}
                       >
                         {read.range || "—"}
@@ -350,7 +350,7 @@ export function PreConsultationWindow() {
               <div className="mt-[12px] flex flex-col">
                 <div className="flex items-baseline gap-[6px]">
                   <span className={LABEL}>Note pour le médecin</span>
-                  <span className="font-text text-[12px] leading-none tracking-[-0.01em] text-[#5c6571]">
+                  <span className="font-text text-meta leading-none tracking-[-0.01em] text-muted-foreground">
                     facultatif — apparence et propos du patient
                   </span>
                 </div>
@@ -360,7 +360,7 @@ export function PreConsultationWindow() {
                   disabled={!mayTake}
                   onChange={(event) => setNote(event.target.value)}
                   placeholder="Oppression thoracique, phrases courtes, légère amélioration après nébulisation…"
-                  className="mt-[6px] h-[132px] resize-none rounded-[8px] border border-[#75808f] bg-white px-[10px] py-[8px] font-text text-[13px] leading-[1.5] tracking-[-0.01em] text-[#232c44] transition-[border-color,box-shadow] placeholder:text-[#5c6571] focus:outline-none focus:border-[#232c44] focus:ring-2 focus:ring-[#232c44] disabled:cursor-not-allowed disabled:bg-[#f2f4f7] disabled:text-[#5c6571]"
+                  className="mt-[6px] h-[132px] resize-none rounded-field border border-[#75808f] bg-white px-[10px] py-[8px] font-text text-label leading-[1.5] tracking-[-0.01em] text-navy transition-[border-color,box-shadow] placeholder:text-muted-foreground focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy disabled:cursor-not-allowed disabled:bg-[#f2f4f7] disabled:text-muted-foreground"
                 />
               </div>
 
@@ -372,31 +372,31 @@ export function PreConsultationWindow() {
               <div className={CARD}>
                 <h2 className={HEADING}>Informations du dossier</h2>
                 <ul className="mt-[8px] flex flex-col gap-[6px]">
-                  <li className="grid grid-cols-[max-content_minmax(0,1fr)] items-baseline gap-x-[10px] font-text text-[13px] leading-[1.4] tracking-[-0.01em] text-[#5c626b]">
-                    <span className="w-[146px] whitespace-nowrap text-[12px] font-semibold uppercase tracking-[0.05em] text-[#5c6571]">
+                  <li className="grid grid-cols-[max-content_minmax(0,1fr)] items-baseline gap-x-[10px] font-text text-label leading-[1.4] tracking-[-0.01em] text-[#5c626b]">
+                    <span className="w-[146px] whitespace-nowrap text-meta font-semibold uppercase tracking-[0.05em] text-muted-foreground">
                       Allergies
                     </span>
-                    <span className="min-w-0 break-words text-[#232c44]">
+                    <span className="min-w-0 break-words text-navy">
                       {allergies.length
                         ? allergies.map((item) => item.name).join(" · ")
                         : "Aucune donnée enregistrée"}
                     </span>
                   </li>
-                  <li className="grid grid-cols-[max-content_minmax(0,1fr)] items-baseline gap-x-[10px] font-text text-[13px] leading-[1.4] tracking-[-0.01em] text-[#5c626b]">
-                    <span className="w-[146px] whitespace-nowrap text-[12px] font-semibold uppercase tracking-[0.05em] text-[#5c6571]">
+                  <li className="grid grid-cols-[max-content_minmax(0,1fr)] items-baseline gap-x-[10px] font-text text-label leading-[1.4] tracking-[-0.01em] text-[#5c626b]">
+                    <span className="w-[146px] whitespace-nowrap text-meta font-semibold uppercase tracking-[0.05em] text-muted-foreground">
                       Médecin référent
                     </span>
-                    <span className="min-w-0 break-words text-[#232c44]">
+                    <span className="min-w-0 break-words text-navy">
                       {pointee
                         ? memberDisplayName(pointee, state.signedInId)
                         : "Aucun médecin désigné"}
                     </span>
                   </li>
-                  <li className="grid grid-cols-[max-content_minmax(0,1fr)] items-baseline gap-x-[10px] font-text text-[13px] leading-[1.4] tracking-[-0.01em] text-[#5c626b]">
-                    <span className="w-[146px] whitespace-nowrap text-[12px] font-semibold uppercase tracking-[0.05em] text-[#5c6571]">
+                  <li className="grid grid-cols-[max-content_minmax(0,1fr)] items-baseline gap-x-[10px] font-text text-label leading-[1.4] tracking-[-0.01em] text-[#5c626b]">
+                    <span className="w-[146px] whitespace-nowrap text-meta font-semibold uppercase tracking-[0.05em] text-muted-foreground">
                       Rendez-vous
                     </span>
-                    <span className="min-w-0 break-words text-[#232c44]">
+                    <span className="min-w-0 break-words text-navy">
                       {walkIn ? "Sans rendez-vous" : visit
                         ? `Rendez-vous · ${visit.time}`
                         : "Absent de la liste du jour"}
@@ -406,18 +406,18 @@ export function PreConsultationWindow() {
               </div>
 
               {existing && (
-                <div className="rounded-[10px] bg-white px-[14px] py-[12px] ring-inset ring-1 ring-[#e4e9f0]">
+                <div className="rounded-card bg-white px-[14px] py-[12px] ring-inset ring-1 ring-[#e4e9f0]">
                   <div className="flex items-baseline gap-[6px]">
                     <h2 className={HEADING}>Déjà enregistré</h2>
-                    <span className="ml-auto font-text text-[12px] leading-none tabular-nums tracking-[-0.01em] text-[#5c6571]">
+                    <span className="ml-auto font-text text-meta leading-none tabular-nums tracking-[-0.01em] text-muted-foreground">
                       {existing.at}
                     </span>
                   </div>
-                  <p className="mt-[7px] font-text text-[12px] leading-[1.45] tracking-[-0.01em] text-[#5c626b]">
+                  <p className="mt-[7px] font-text text-meta leading-[1.45] tracking-[-0.01em] text-[#5c626b]">
                     {takerTag} a enregistré ces informations à {existing.at}. L’enregistrement crée une nouvelle version de la séance ; la vérification par le médecin n’est pas suivie.
                   </p>
                   {(state.preconsultHistory[patient.id]?.length ?? 0) > 0 && (
-                    <details className="mt-[8px] font-text text-[12px] text-[#5c626b]">
+                    <details className="mt-[8px] font-text text-meta text-[#5c626b]">
                       <summary className="cursor-pointer font-semibold">
                         Versions précédentes de la séance (
                         {state.preconsultHistory[patient.id].length})
@@ -458,7 +458,7 @@ export function PreConsultationWindow() {
                     </details>
                   )}
                   {existing.note && (
-                    <p className="mt-[6px] border-t border-[#eef2f7] pt-[6px] font-text text-[12px] leading-[1.45] tracking-[-0.01em] text-[#5c6571]">
+                    <p className="mt-[6px] border-t border-[#eef2f7] pt-[6px] font-text text-meta leading-[1.45] tracking-[-0.01em] text-muted-foreground">
                       “{existing.note}”
                     </p>
                   )}
@@ -470,8 +470,8 @@ export function PreConsultationWindow() {
           {/* what the sheet is saying, and the way out of it */}
         </div>
 
-        <div className="mt-[12px] flex shrink-0 flex-wrap items-center gap-[10px] rounded-[10px] bg-navy px-[14px] py-[11px] text-[#f5fdff]">
-          <span className="font-text text-[12px] font-medium uppercase leading-none tracking-[0.06em] text-[#a8b2c6]">
+        <div className="mt-[12px] flex shrink-0 flex-wrap items-center gap-[10px] rounded-card bg-navy px-[14px] py-[11px] text-[#f5fdff]">
+          <span className="font-text text-meta font-medium uppercase leading-none tracking-[0.06em] text-[#a8b2c6]">
             Préconsultation
           </span>
           <span className="font-text text-[11px] font-semibold leading-none tracking-[-0.02em]">
@@ -489,12 +489,12 @@ export function PreConsultationWindow() {
           {error ? (
             <span
               role="alert"
-              className="font-text text-[12px] leading-none tracking-[-0.01em] text-[#ffd0a8]"
+              className="font-text text-meta leading-none tracking-[-0.01em] text-[#ffd0a8]"
             >
               {error}
             </span>
           ) : (
-            <span className="font-text text-[12px] leading-none tracking-[-0.01em] text-[#a8b2c6]">
+            <span className="font-text text-meta leading-none tracking-[-0.01em] text-[#a8b2c6]">
               {mayTake
                 ? existing
                   ? `Saisie par ${takerTag || memberDisplayName(me, state.signedInId)} · ${existing.at} · vérification non enregistrée`
@@ -508,7 +508,7 @@ export function PreConsultationWindow() {
                 type="button"
                 ref={clearButton}
                 onClick={() => setConfirmClear(true)}
-                className="cursor-pointer rounded-full bg-white/10 px-[11px] py-[6px] font-text text-[12px] font-semibold leading-none text-[#e6eff9] transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="cursor-pointer rounded-full bg-white/10 px-[11px] py-[6px] font-text text-meta font-semibold leading-none text-[#e6eff9] transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 Effacer les champs
               </button>
@@ -517,7 +517,7 @@ export function PreConsultationWindow() {
               type="button"
               disabled={!mayTake}
               onClick={save}
-              className="cursor-pointer rounded-full bg-white px-[14px] py-[6px] font-text text-[12px] font-semibold leading-none text-[#0a1024] transition-[filter,transform] hover:bg-[#eef2f7] active:scale-[0.99] disabled:cursor-default disabled:bg-white/20 disabled:text-[#a8b2c6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="cursor-pointer rounded-full bg-white px-[14px] py-[6px] font-text text-meta font-semibold leading-none text-[#0a1024] transition-[filter,transform] hover:bg-[#eef2f7] active:scale-[0.99] disabled:cursor-default disabled:bg-white/20 disabled:text-[#a8b2c6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               {existing ? "Enregistrer une nouvelle version" : "Enregistrer les constantes"}
             </button>
@@ -535,8 +535,8 @@ export function PreConsultationWindow() {
           <AlertDialogDescription>Les modifications non enregistrées du motif, des constantes et de la note seront perdues. Les informations déjà enregistrées restent inchangées.</AlertDialogDescription>
         </div>
         <div className="flex shrink-0 flex-col items-end gap-2 border-t border-[#eef1f5] px-5 py-[13px] sm:flex-row sm:justify-end">
-          <AlertDialogCancel className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-4 text-[13px] font-semibold text-[#232c44] hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]">Continuer la saisie</AlertDialogCancel>
-          <AlertDialogAction onClick={() => { const proceed = pendingLeave.current; pendingLeave.current = null; proceed?.(); }} className="clinical-touch min-h-[40px] rounded-full bg-[#9b1c1c] px-4 text-[13px] font-semibold text-white hover:bg-[#7f1d1d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9b1c1c]">Abandonner les modifications</AlertDialogAction>
+          <AlertDialogCancel className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-4 text-label font-semibold text-navy hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Continuer la saisie</AlertDialogCancel>
+          <AlertDialogAction onClick={() => { const proceed = pendingLeave.current; pendingLeave.current = null; proceed?.(); }} className="clinical-touch min-h-[40px] rounded-full bg-[#9b1c1c] px-4 text-label font-semibold text-white hover:bg-[#7f1d1d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9b1c1c]">Abandonner les modifications</AlertDialogAction>
         </div>
       </AlertDialogContent>
     </AlertDialog>
@@ -549,8 +549,8 @@ export function PreConsultationWindow() {
           <AlertDialogDescription>Le motif, les constantes et la note de ce brouillon seront effacés. Les informations déjà enregistrées restent inchangées.</AlertDialogDescription>
         </div>
         <div className="flex shrink-0 flex-col items-end gap-2 border-t border-[#eef1f5] px-5 py-[13px] sm:flex-row sm:justify-end">
-          <AlertDialogCancel className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-4 text-[13px] font-semibold text-[#232c44] hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]">Conserver les champs</AlertDialogCancel>
-          <AlertDialogAction onClick={clear} className="clinical-touch min-h-[40px] rounded-full bg-[#9b1c1c] px-4 text-[13px] font-semibold text-white hover:bg-[#7f1d1d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9b1c1c]">Effacer les champs</AlertDialogAction>
+          <AlertDialogCancel className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-4 text-label font-semibold text-navy hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Conserver les champs</AlertDialogCancel>
+          <AlertDialogAction onClick={clear} className="clinical-touch min-h-[40px] rounded-full bg-[#9b1c1c] px-4 text-label font-semibold text-white hover:bg-[#7f1d1d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9b1c1c]">Effacer les champs</AlertDialogAction>
         </div>
       </AlertDialogContent>
     </AlertDialog>

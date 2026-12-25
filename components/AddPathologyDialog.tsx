@@ -119,13 +119,13 @@ export function AddPathologyDialog({
             <Button variant="ghost" size={null}
               type="button"
               onClick={requestClose}
-              className="clinical-touch min-h-[40px] cursor-pointer rounded-full px-[14px] font-text text-[13px] font-semibold leading-none text-[#5c626b] transition-colors hover:bg-[#f1f4f8] hover:text-[#232c44] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]"
+              className="clinical-touch min-h-[40px] cursor-pointer rounded-full px-[14px] font-text text-label font-semibold leading-none text-[#5c626b] transition-colors hover:bg-[#f1f4f8] hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
             >
               Annuler
             </Button>
             <Button size={null}
               type="submit"
-              className="clinical-touch min-h-[40px] cursor-pointer rounded-full bg-navy px-[16px] font-text text-[13px] font-semibold leading-none text-[#f5fdff] transition-[filter,transform] hover:brightness-125 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1020]"
+              className="clinical-touch min-h-[40px] cursor-pointer rounded-full bg-navy px-[16px] font-text text-label font-semibold leading-none text-[#f5fdff] transition-[filter,transform] hover:brightness-125 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1020]"
             >
               Enregistrer le diagnostic
             </Button>
@@ -137,9 +137,9 @@ export function AddPathologyDialog({
         <div className="sm:col-span-2">
           <Combobox id="pathology-name" label="Pathologie" required autoFocus searchOnly initialOptionIds={frequent.map(row => row.id)} initialOptionsLabel="" value={diagnosisId} options={options} placeholder="Rechercher un diagnostic…" onInputEdit={setQuery} onChange={value => { setDiagnosisId(value); setQuery(""); setProblem(""); }} invalid={Boolean(problem)} hint={problem || undefined} />
           {taken.length > 0 && (
-            <p className="mt-[7px] font-text text-[12px] leading-[1.4] tracking-[-0.01em] text-[#5c6571]">
+            <p className="mt-[7px] font-text text-meta leading-[1.4] tracking-[-0.01em] text-muted-foreground">
               Déjà dans l’historique :{" "}
-              <span className="font-semibold text-[#59626e]">
+              <span className="font-semibold text-ink-soft">
                 {taken.map(item => item.name).join(", ")}
               </span>
               .
@@ -158,7 +158,7 @@ export function AddPathologyDialog({
             value={note}
             onChange={(event) => setNote(event.target.value)}
             placeholder="Préciser les éléments constatés"
-            className="h-[40px] min-h-[40px] w-full resize-y rounded-[8px] border-[#75808f] bg-white px-[10px] py-2 font-text text-[16px] leading-[1.45] text-[#0b1020] focus-visible:border-[#232c44] focus-visible:ring-1 focus-visible:ring-[#232c44] sm:text-[14px]"
+            className="h-[40px] min-h-[40px] w-full resize-y rounded-field border-[#75808f] bg-white px-[10px] py-2 font-text text-[16px] leading-[1.45] text-[#0b1020] focus-visible:border-navy focus-visible:ring-1 focus-visible:ring-navy sm:text-body"
           />
         </Field>
 

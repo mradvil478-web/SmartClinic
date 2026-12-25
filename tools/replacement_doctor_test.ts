@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { initialState, reducer } from "../lib/dashboard-context";
 import { permissionsOf } from "../lib/mock-data";
+import type { PermissionId } from '../lib/mock-data';
 
 const principal = initialState.members.find(member => member.principal)!;
 const holder = initialState.members.find(member => member.role === "doctor" && member.id !== principal.id && !member.archived)!;
@@ -15,7 +16,7 @@ const candidate = {
   since: "2026",
   replacementForDoctorId: ` ${holder.id} `,
   principal: true,
-  permissions: ["team.manage", "settings.manage"] as const,
+  permissions: ["team.manage", "settings.manage"] as PermissionId[],
 };
 const createdState = reducer(initialState, { type: "addMember", member: candidate });
 const replacement = createdState.members.find(member => member.email === candidate.email)!;

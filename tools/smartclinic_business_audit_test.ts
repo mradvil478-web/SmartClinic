@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { initialState, reducer, type State } from '../lib/dashboard-context';
 import { availableNavIndex, dashboard, isExpressLabOrder, labResultsAwaited, navItemAllowed, navLabel, permissionsOf, type Result } from '../lib/mock-data';
 import { memberDisplayName } from '../lib/member-display';
+import type { PermissionId } from '../lib/mock-data';
 
 const principal = initialState.members.find(member => member.principal)!;
 const doctor = initialState.members.find(member => member.role === 'doctor' && !member.principal)!;
@@ -19,7 +20,7 @@ assert(!navItemAllowed({ label: 'Documents', href: '#' }, principal));
 assert.equal(navLabel('Dashboard'), ''); assert.equal(navLabel('Documents'), '');
 assert.equal(availableNavIndex(-1, principal), initialState.navIndex);
 assert.equal(availableNavIndex(initialState.navIndex, nurse), initialState.navIndex);
-const waitingOnly = { ...nurse, permissions: ['waiting.call'] as const };
+const waitingOnly = { ...nurse, permissions: ['waiting.call'] as PermissionId[] };
 assert.equal(dashboard.nav[availableNavIndex(initialState.navIndex, waitingOnly)]?.label, 'Waiting');
 assert.equal(availableNavIndex(initialState.navIndex, { ...nurse, permissions: [] }), -1);
 assert.equal(reducer(initialState, { type: 'switchDemoUser', id: nurse.id }).navIndex, initialState.navIndex);
@@ -39,36 +40,18 @@ assert(!initialState.notifications.some(item => item.id === 'lab'));
 assert(!('resultRange' in initialState) && !('resultKind' in initialState) && !('resultQuery' in initialState) && !('resultPage' in initialState));
 assert(!('uploadDialogOpen' in initialState) && !('uploadTargetId' in initialState) && !('uploadPatientId' in initialState));
 
-const denied = { ...memberState(nurse.id), results: [lab] };
-assert.strictEqual(reducer(denied, { type: 'resultReview', id: lab.id, analytes: [{ label: 'HbA1c', value: '6' }] }), denied);
-assert.strictEqual(reducer(base, { type: 'resultReview', id: lab.id, analytes: [{ label: 'HbA1c', value: '' }] }), base);
-const validated = reducer(base, { type: 'resultReview', id: lab.id, analytes: [{ label: ' HbA1c ', value: ' 6 ' }] });
-assert.equal(validated.results.find(result => result.id === lab.id)?.reviewedBy, principal.id);
-assert(validated.results.find(result => result.id === lab.id)?.reviewedAt);
-assert.deepEqual(validated.results.find(result => result.id === lab.id)?.values, [{ label: 'HbA1c', value: '6' }]);
-
 const order: Result = { ...lab, id: 'audit-order', title: 'Demande de bilan', values: [], labOrder: { tests: [{ name: 'HbA1c' }], doctorId: doctor.id, urgency: 'routine', fasting: false, indication: '', status: 'prescribed' } };
 const orderState = { ...initialState, results: [order] };
 assert(isExpressLabOrder(order)); assert(labResultsAwaited(order));
+/* une demande en attente et un dossier non consulté ne se marquent pas consultés */
 assert.strictEqual(reducer(orderState, { type: 'reviewResult', id: order.id }), orderState);
-assert.equal(reducer(orderState, { type: 'resultReview', id: order.id, analytes: [{ label: 'HbA1c', value: '6' }] }).results[0].status, 'reviewed');
-
-const recordState = { ...initialState, recordId: patient.id };
-const entry = { type: 'labResultRecord' as const, id: 'clinical-audit-lab', patientId: patient.id, analytes: [{ label: ' HbA1c ', value: ' 6 ' }] };
-assert.strictEqual(reducer(initialState, entry), initialState);
-assert.strictEqual(reducer({ ...recordState, signedInId: nurse.id }, entry).results, recordState.results);
-assert.strictEqual(reducer({ ...recordState, signedInId: doctor.id, members: recordState.members.map(member => member.id === doctor.id ? { ...member, permissions: ['results.view'] } : member) }, entry).results, recordState.results);
-assert.strictEqual(reducer(recordState, { ...entry, analytes: [] }), recordState);
-assert.strictEqual(reducer(recordState, { ...entry, analytes: [{ label: 'HbA1c', value: '' }] }), recordState);
-const foreign = initialState.patients.find(item => item.id !== patient.id)!;
-assert.strictEqual(reducer(recordState, { ...entry, patientId: foreign.id }), recordState);
-const recorded = reducer(recordState, entry);
-assert.equal(recorded.results.length, 1);
-const created = recorded.results[0];
-assert.equal(created.id, entry.id); assert.equal(created.patientId, patient.id); assert.equal(created.kind, 'lab'); assert.equal(created.status, 'reviewed'); assert.equal(created.author, memberDisplayName(principal, principal.id)); assert.equal(created.reviewedBy, principal.id); assert(created.reviewedAt); assert.deepEqual(created.values, [{ label: 'HbA1c', value: '6' }]); assert(!('attachments' in recorded));
-assert.strictEqual(reducer(recorded, entry), recorded);
-assert.strictEqual(reducer({ ...recorded, signedInId: nurse.id }, { type: 'resultReview', id: created.id, analytes: [{ label: 'HbA1c', value: '5' }] }).results, recorded.results);
-const corrected = reducer(recorded, { type: 'resultReview', id: created.id, analytes: [{ label: 'HbA1c', value: '5' }] });
-assert.deepEqual(corrected.results[0].values, [{ label: 'HbA1c', value: '5' }]); assert.equal(corrected.results[0].patientId, patient.id);
-assert.equal(reducer(base, { type: 'reviewResult', id: lab.id }).results[0].status, 'reviewed');
-console.log('OK audit métier : navigation sans Documents, suppression du dépôt et validation biologique clinique');
+assert.strictEqual(reducer({ ...initialState, signedInId: nurse.id, results: [lab] }, { type: 'reviewResult', id: lab.id }).results[0].status, 'ready');
+assert.strictEqual(reducer(base, { type: 'reviewResult', id: 'audit-inconnu' }), base);
+const reviewed = reducer(base, { type: 'reviewResult', id: lab.id });
+assert.equal(reviewed.results[0].status, 'reviewed');
+assert.equal(reviewed.results[0].reviewedBy, principal.id);
+assert(reviewed.results[0].reviewedAt);
+assert.deepEqual(reviewed.results[0].values, [{ label: 'HbA1c', value: '7' }]);
+/* la saisie de résultats biologiques n’existe plus : aucun enregistrement, aucune correction */
+assert(!('resultReview' in reviewed.results[0]));
+console.log('OK audit métier : navigation sans Documents, dépôt retiré, marquage consulté');

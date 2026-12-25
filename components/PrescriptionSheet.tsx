@@ -157,8 +157,10 @@ export function PrescriptionSheet({
   const serial =
     consult.serial !== undefined ? prescriptionNumber(consult.serial) : "";
   const age = padAge(file?.born, consult.date);
-  const {sex, address} = prescriptionPatientFields(file, patientFields);
-  const weight = prescriptionConsultWeight(consult.vitals.weight, patientFields?.weight ?? false);
+  /* Préférences du médecin ; à défaut, les trois informations sont imprimées. */
+  const enabled = patientFields ?? { sex: true, address: true, weight: true };
+  const {sex, address} = prescriptionPatientFields(file, enabled);
+  const weight = prescriptionConsultWeight(consult.vitals.weight, enabled.weight);
   /* the portal has no server half: the sheet exists once the window is in the browser */
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);

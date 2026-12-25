@@ -123,6 +123,16 @@
 
   /* palette taken from the reference */
   --color-navy: #232c44;
+  /* Texte secondaire des libellés et métadonnées. */
+  --color-ink-soft: #59626e;
+
+  /* Échelle typographique et rayons réellement utilisés par les écrans. */
+  --text-meta: 12px;
+  --text-label: 13px;
+  --text-body: 14px;
+  --radius-tile: 7px;
+  --radius-field: 8px;
+  --radius-card: 10px;
   --color-lime: #aae009;
   --color-lime-ink: #042900;
   --color-window: #edeff3;

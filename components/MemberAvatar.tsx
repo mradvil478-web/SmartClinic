@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 /* The portrait of a member of staff. A member carries a photo once the clinic has uploaded one from
    its own machine; until then the circle holds their initials, the way the app has always drawn it. */
 import { initials } from "@/lib/format";
@@ -16,13 +18,11 @@ export function MemberAvatar({
 }) {
   if (member.photo) {
     return (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img
+      <Image
         src={member.photo}
         alt={`Photo de ${member.name}`}
         width={size}
         height={size}
-        style={{ width: size, height: size }}
         className={`shrink-0 rounded-full object-cover ring-inset ring-1 ring-[#e4e9f0] ${className}`}
       />
     );
@@ -31,7 +31,7 @@ export function MemberAvatar({
     <span
       aria-hidden="true"
       style={{ width: size, height: size, fontSize: Math.round(size * 0.36) }}
-      className={`flex shrink-0 items-center justify-center rounded-full bg-white font-text font-semibold leading-none text-[#232c44] ring-inset ring-1 ring-[#e4e9f0] ${className}`}
+      className={`flex shrink-0 items-center justify-center rounded-full bg-white font-text font-semibold leading-none text-navy ring-inset ring-1 ring-[#e4e9f0] ${className}`}
     >
       {initials(member.name)}
     </span>

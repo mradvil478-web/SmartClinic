@@ -5,7 +5,7 @@ import { patientAgeLabel } from "@/lib/patient-age";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Plus } from "lucide-react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { useSafeReducedMotion } from "@/lib/use-safe-reduced-motion";
 
 
@@ -49,7 +49,7 @@ export function PatientsSection() {
       cell: ({ row }) => {
         const patient = row.original;
         return (
-          <button type="button" onClick={() => dispatch({ type: "record", id: patient.id })} className="clinical-touch flex min-h-[44px] items-center gap-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]">
+          <button type="button" onClick={() => dispatch({ type: "record", id: patient.id })} className="clinical-touch flex min-h-[44px] items-center gap-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
             <PatientAvatar patient={patient} size={34} />
             <span className="font-semibold text-[#172b4d]">{patient.name}</span>
           </button>
@@ -64,13 +64,13 @@ export function PatientsSection() {
       header: "Action",
       enableSorting: false,
       size: 125,
-      cell: ({ row }) => <button type="button" onClick={() => dispatch({ type: "record", id: row.original.id })} aria-label={`Ouvrir le dossier de ${row.original.name}`} className="clinical-touch min-h-[40px] rounded-full bg-[#eef2f7] px-3 text-[12px] font-semibold text-[#232c44] hover:bg-[#e3eaf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]">Ouvrir le dossier</button>,
+      cell: ({ row }) => <button type="button" onClick={() => dispatch({ type: "record", id: row.original.id })} aria-label={`Ouvrir le dossier de ${row.original.name}`} className="clinical-touch min-h-[40px] rounded-full bg-[#eef2f7] px-3 text-meta font-semibold text-navy hover:bg-[#e3eaf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Ouvrir le dossier</button>,
     },
   ];
 
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col px-[15px] pb-[15px]">
-      <section role="region" aria-label="Contenu des patients" tabIndex={0} className="scroll-thin flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#232c44] rounded-[12px] bg-white px-[22px] py-[20px]">
+      <section role="region" aria-label="Contenu des patients" tabIndex={0} className="scroll-thin flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-navy rounded-[12px] bg-white px-[22px] py-[20px]">
         <div className="flex flex-wrap items-center gap-[8px]">
           <h1 className="font-display text-[17px] font-medium leading-none tracking-[-0.004em] text-[#050616]">
             Mes patients
@@ -94,10 +94,10 @@ export function PatientsSection() {
                       text: "Vous ne disposez pas de l’autorisation de créer un dossier patient.",
                     })
               }
-              className={`clinical-touch flex min-h-[40px] items-center gap-[5px] rounded-full px-[14px] py-[7px] font-text text-[13px] font-semibold leading-none transition-[filter,transform] focus-visible:outline-2 focus-visible:outline-offset-2 ${
+              className={`clinical-touch flex min-h-[40px] items-center gap-[5px] rounded-full px-[14px] py-[7px] font-text text-label font-semibold leading-none transition-[filter,transform] focus-visible:outline-2 focus-visible:outline-offset-2 ${
                 mayRegister
                   ? "cursor-pointer bg-navy text-[#f5fdff] hover:brightness-125 active:scale-[0.99] focus-visible:outline-[#0b1020]"
-                  : "cursor-default bg-[#eef1f5] text-[#5c6571] focus-visible:outline-[#232c44]"
+                  : "cursor-default bg-[#eef1f5] text-muted-foreground focus-visible:outline-navy"
               }`}
             >
               <Plus aria-hidden="true" className="size-[14px] shrink-0" strokeWidth={1.75} />
@@ -106,10 +106,10 @@ export function PatientsSection() {
           </div>
         </div>
 
-        {!mayRegister && <p className="mt-1 text-[12px] leading-[1.4] text-[#5c6571]">Votre profil ne permet pas de créer un dossier patient.</p>}
+        {!mayRegister && <p className="mt-1 text-meta leading-[1.4] text-muted-foreground">Votre profil ne permet pas de créer un dossier patient.</p>}
 
         <div className="mt-3 flex min-w-0 flex-col gap-[8px] sm:flex-row sm:flex-wrap sm:items-center" aria-label="Recherche et statut des dossiers">
-          <div className="flex w-fit max-w-full flex-wrap gap-2" role="group" aria-label="Statut des dossiers"><Button type="button" variant="outline" size={null} aria-pressed={!showArchived} onClick={() => { setShowArchived(false); dispatch({ type: "patientPage", page: 1 }); }} className={`clinical-touch min-h-[40px] rounded-full px-4 ${!showArchived ? "bg-navy text-white" : "bg-white text-[#232c44]"}`}>Actifs</Button><Button type="button" variant="outline" size={null} aria-pressed={showArchived} onClick={() => { setShowArchived(true); dispatch({ type: "patientPage", page: 1 }); }} className={`clinical-touch min-h-[40px] rounded-full px-4 ${showArchived ? "bg-navy text-white" : "bg-white text-[#232c44]"}`}>Archivés</Button></div>
+          <div className="flex w-fit max-w-full flex-wrap gap-2" role="group" aria-label="Statut des dossiers"><Button type="button" variant="outline" size={null} aria-pressed={!showArchived} onClick={() => { setShowArchived(false); dispatch({ type: "patientPage", page: 1 }); }} className={`clinical-touch min-h-[40px] rounded-full px-4 ${!showArchived ? "bg-navy text-white" : "bg-white text-navy"}`}>Actifs</Button><Button type="button" variant="outline" size={null} aria-pressed={showArchived} onClick={() => { setShowArchived(true); dispatch({ type: "patientPage", page: 1 }); }} className={`clinical-touch min-h-[40px] rounded-full px-4 ${showArchived ? "bg-navy text-white" : "bg-white text-navy"}`}>Archivés</Button></div>
           <div className="min-w-0 sm:ml-auto sm:max-w-full">
             <SearchField
               value={query}
@@ -136,26 +136,26 @@ export function PatientsSection() {
             <ul className="grid grid-cols-1 gap-[8px] md:hidden">
               {shown.map((patient) => {
                 return (
-                  <motion.li key={patient.id} initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: reduceMotion ? 0 : 0.14, ease: "easeOut" }}>
+                  <m.li key={patient.id} initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: reduceMotion ? 0 : 0.14, ease: "easeOut" }}>
                     <button
                       type="button"
                       onClick={() =>
                         dispatch({ type: "record", id: patient.id })
                       }
-                      className="clinical-touch flex min-h-[44px] w-full min-w-0 cursor-pointer items-center gap-[10px] rounded-[9px] bg-[#f7f9fb] px-[12px] py-[11px] text-left transition-colors hover:bg-[#eef2f7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44] active:scale-[0.997]"
+                      className="clinical-touch flex min-h-[44px] w-full min-w-0 cursor-pointer items-center gap-[10px] rounded-[9px] bg-[#f7f9fb] px-[12px] py-[11px] text-left transition-colors hover:bg-[#eef2f7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy active:scale-[0.997]"
                     >
                       <span className="sr-only">Ouvrir le dossier patient de </span>
                       <PatientAvatar patient={patient} size={36} />
                       <span className="min-w-0 flex-1">
-                        <span className="block break-words font-text text-[13px] font-semibold leading-[1.35] tracking-[-0.02em] text-[#050515]">{patient.name}</span>
-                        <span className="mt-[4px] block break-words font-text text-[12px] leading-[1.4] tracking-[-0.02em] text-[#5c6571]">{patient.mrn}</span>
-                        <span className="mt-[4px] block break-words font-text text-[12px] leading-[1.4] tracking-[-0.02em] text-[#5c6571]">
+                        <span className="block break-words font-text text-label font-semibold leading-[1.35] tracking-[-0.02em] text-[#050515]">{patient.name}</span>
+                        <span className="mt-[4px] block break-words font-text text-meta leading-[1.4] tracking-[-0.02em] text-muted-foreground">{patient.mrn}</span>
+                        <span className="mt-[4px] block break-words font-text text-meta leading-[1.4] tracking-[-0.02em] text-muted-foreground">
                           {patientAgeLabel(patient)}{can("schedule.view") && <> · prochain rendez-vous {nextAppointmentLabel(patient.id, state.scheduleBookings)}</>}
                         </span>
-                        {patient.archived ? <Badge variant="outline" className="mt-[6px] inline-flex rounded-full border-0 bg-[#eef1f5] px-[8px] py-[4px] text-[12px] text-[#3f4652]">Archivé</Badge> : patient.practiceRelationship && <Badge variant="outline" className="mt-[6px] inline-flex rounded-full border-0 bg-[#e6eff9] px-[8px] py-[4px] text-[12px] text-[#232c44]">{patient.practiceRelationship === "new" ? "Nouveau" : "Déjà suivi"}</Badge>}
+                        {patient.archived ? <Badge variant="outline" className="mt-[6px] inline-flex rounded-full border-0 bg-[#eef1f5] px-[8px] py-[4px] text-meta text-[#3f4652]">Archivé</Badge> : patient.practiceRelationship && <Badge variant="outline" className="mt-[6px] inline-flex rounded-full border-0 bg-[#e6eff9] px-[8px] py-[4px] text-meta text-navy">{patient.practiceRelationship === "new" ? "Nouveau" : "Déjà suivi"}</Badge>}
                       </span>
                     </button>
-                  </motion.li>
+                  </m.li>
                 );
               })}
             </ul>

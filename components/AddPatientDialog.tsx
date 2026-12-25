@@ -210,13 +210,13 @@ export function AddPatientDialog() {
             <button
               type="button"
               onClick={close}
-              className="clinical-touch min-h-[40px] cursor-pointer rounded-full px-[14px] font-text text-[13px] font-semibold text-[#5c626b] hover:bg-[#f1f4f8]"
+              className="clinical-touch min-h-[40px] cursor-pointer rounded-full px-[14px] font-text text-label font-semibold text-[#5c626b] hover:bg-[#f1f4f8]"
             >
               Annuler
             </button>
             <button
               type="submit"
-              className="disabled:cursor-not-allowed disabled:opacity-50 clinical-touch min-h-[40px] cursor-pointer rounded-full bg-navy px-[16px] font-text text-[13px] font-semibold text-white hover:brightness-125"
+              className="disabled:cursor-not-allowed disabled:opacity-50 clinical-touch min-h-[40px] cursor-pointer rounded-full bg-navy px-[16px] font-text text-label font-semibold text-white hover:brightness-125"
             >
               {reviewing ? "Créer quand même" : "Ajouter le patient"}
             </button>
@@ -236,7 +236,7 @@ export function AddPatientDialog() {
             onChange={(e) => set("firstName", e.target.value)}
             aria-invalid={!!errors.firstName}
             aria-describedby={errors.firstName ? "err-firstName" : undefined}
-            className={`${FIELD} clinical-touch text-[16px] sm:text-[14px]`}
+            className={`${FIELD} clinical-touch text-[16px] sm:text-body`}
             placeholder="Prénom"
           />
         </Field>
@@ -250,7 +250,7 @@ export function AddPatientDialog() {
             onChange={(e) => set("lastName", e.target.value)}
             aria-invalid={!!errors.lastName}
             aria-describedby={errors.lastName ? "err-lastName" : undefined}
-            className={`${FIELD} clinical-touch text-[16px] sm:text-[14px]`}
+            className={`${FIELD} clinical-touch text-[16px] sm:text-body`}
             placeholder="Nom"
           />
         </Field>
@@ -270,7 +270,7 @@ export function AddPatientDialog() {
             onChange={(e) => set("phone", e.target.value)}
             aria-invalid={!!errors.phone}
             aria-describedby={errors.phone ? "err-phone" : undefined}
-            className={`${FIELD} clinical-touch text-[16px] sm:text-[14px]`}
+            className={`${FIELD} clinical-touch text-[16px] sm:text-body`}
             placeholder="+213 660 00 00 00"
           />
         </Field>
@@ -284,7 +284,7 @@ export function AddPatientDialog() {
             onChange={(e) => set("email", e.target.value)}
             aria-invalid={!!errors.email}
             aria-describedby={errors.email ? "err-email" : undefined}
-            className={`${FIELD} clinical-touch text-[16px] sm:text-[14px]`}
+            className={`${FIELD} clinical-touch text-[16px] sm:text-body`}
             placeholder="exemple@cabinet.dz"
           />
         </Field>
@@ -311,7 +311,7 @@ export function AddPatientDialog() {
               </button>
             ))}
           </div>
-          <p className="mt-[5px] font-text text-[12px] leading-[1.4] text-[#5c6571]">
+          <p className="mt-[5px] font-text text-meta leading-[1.4] text-muted-foreground">
             {RELATIONSHIPS.find((item) => item.id === fields.practiceRelationship)?.description}
           </p>
         </div>
@@ -320,7 +320,7 @@ export function AddPatientDialog() {
             ref={duplicateNotice}
             role="alert"
             tabIndex={-1}
-            className="sm:col-span-2 rounded-[8px] bg-[#fff8e9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#775b25] px-[10px] py-[9px] font-text text-[13px] leading-[1.5] text-[#775b25]"
+            className="sm:col-span-2 rounded-field bg-[#fff8e9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#775b25] px-[10px] py-[9px] font-text text-label leading-[1.5] text-[#775b25]"
           >
             <strong>Des patients similaires ont été trouvés</strong>
             <p>
@@ -353,8 +353,8 @@ export function AddPatientDialog() {
           <AlertDialogDescription>Les informations saisies seront perdues. Aucun dossier patient ne sera créé.</AlertDialogDescription>
         </div>
         <div className="flex flex-col items-end gap-2 border-t border-[#eef1f5] px-5 py-[13px] sm:flex-row sm:justify-end">
-          <AlertDialogCancel ref={keepEditing} className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-4 text-[13px] font-semibold text-[#232c44] hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]">Continuer la saisie</AlertDialogCancel>
-          <AlertDialogAction onClick={() => { setConfirmDiscard(false); dispatch({ type: "patientDialog", open: false }); }} className="clinical-touch min-h-[40px] rounded-full bg-[#9b1c1c] px-4 text-[13px] font-semibold text-white hover:bg-[#7f1d1d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9b1c1c]">Abandonner la création</AlertDialogAction>
+          <AlertDialogCancel ref={keepEditing} className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-4 text-label font-semibold text-navy hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Continuer la saisie</AlertDialogCancel>
+          <AlertDialogAction onClick={() => { setConfirmDiscard(false); dispatch({ type: "patientDialog", open: false }); }} className="clinical-touch min-h-[40px] rounded-full bg-[#9b1c1c] px-4 text-label font-semibold text-white hover:bg-[#7f1d1d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9b1c1c]">Abandonner la création</AlertDialogAction>
         </div>
       </AlertDialogContent>
     </AlertDialog>

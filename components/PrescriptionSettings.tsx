@@ -43,33 +43,33 @@ export function PrescriptionSettings({ reportDraft }: { reportDraft: (draft: Set
   };
   return (
     <>
-    <div className="rounded-[10px] bg-[#f7f9fb] px-[12px] py-[11px]">
+    <div className="rounded-card bg-[#f7f9fb] px-[12px] py-[11px]">
       <div className="flex flex-wrap items-center gap-[10px]">
-        <span className="flex size-[28px] shrink-0 items-center justify-center rounded-full bg-white font-text text-[13px] font-semibold text-[#232c44] ring-inset ring-1 ring-[#e4e9f0]">
+        <span className="flex size-[28px] shrink-0 items-center justify-center rounded-full bg-white font-text text-label font-semibold text-navy ring-inset ring-1 ring-[#e4e9f0]">
           <FileText aria-hidden="true" className="size-[16px]" strokeWidth={1.75} />
         </span>
         <span className="min-w-[150px] flex-1">
-          <span className="block font-text text-[14px] font-semibold leading-[1.3] tracking-[-0.02em] text-[#050515]">
+          <span className="block font-text text-body font-semibold leading-[1.3] tracking-[-0.02em] text-[#050515]">
             Ordonnances
           </span>
-          <span className="mt-[4px] block font-text text-[13px] leading-[1.4] tracking-[-0.01em] text-[#5c6571]">
+          <span className="mt-[4px] block font-text text-label leading-[1.4] tracking-[-0.01em] text-muted-foreground">
             Numérotation et en-tête des ordonnances
           </span>
         </span>
 
         <div className="w-full min-w-0 sm:ml-auto sm:w-auto">
-          <label htmlFor="prescription-next" className="block font-text text-[12px] font-semibold uppercase leading-[1.3] tracking-[0.05em] text-[#5c6571]">Prochain numéro d’ordonnance</label>
+          <label htmlFor="prescription-next" className="block font-text text-meta font-semibold uppercase leading-[1.3] tracking-[0.05em] text-muted-foreground">Prochain numéro d’ordonnance</label>
           <div className="mt-2 flex flex-wrap items-center gap-2">
-            <input id="prescription-next" type="number" min={Math.min(PRESCRIPTION_SERIAL_MAX, Math.max(1, handedOut + 1))} max={PRESCRIPTION_SERIAL_MAX} step="1" autoComplete="off" value={draft} disabled={!mayEdit || exhausted} placeholder={exhausted ? "Épuisé" : undefined} onChange={event => { setEditing(true); setDraft(event.target.value); setError(""); }} onBlur={() => { if (editing) applyNumber(); }} onKeyDown={event => { if (event.key === "Enter") { event.preventDefault(); applyNumber(); } if (event.key === "Escape" && editing) { event.preventDefault(); discard(); } }} aria-invalid={!!error} aria-describedby={`prescription-next-help${error ? " prescription-next-error" : ""}`} className="clinical-touch h-[40px] w-[190px] max-w-full rounded-[10px] border border-[#75808f] bg-white px-2 text-center text-[16px] font-semibold tabular-nums shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44] sm:text-[14px]" />
+            <input id="prescription-next" type="number" min={Math.min(PRESCRIPTION_SERIAL_MAX, Math.max(1, handedOut + 1))} max={PRESCRIPTION_SERIAL_MAX} step="1" autoComplete="off" value={draft} disabled={!mayEdit || exhausted} placeholder={exhausted ? "Épuisé" : undefined} onChange={event => { setEditing(true); setDraft(event.target.value); setError(""); }} onBlur={() => { if (editing) applyNumber(); }} onKeyDown={event => { if (event.key === "Enter") { event.preventDefault(); applyNumber(); } if (event.key === "Escape" && editing) { event.preventDefault(); discard(); } }} aria-invalid={!!error} aria-describedby={`prescription-next-help${error ? " prescription-next-error" : ""}`} className="clinical-touch h-[40px] w-[190px] max-w-full rounded-card border border-[#75808f] bg-white px-2 text-center text-[16px] font-semibold tabular-nums shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy sm:text-body" />
           </div>
-          <p id="prescription-next-help" className="mt-1 text-[12px] leading-[1.4] text-[#59626e]">{exhausted ? "Aucun numéro sûr supplémentaire n’est disponible dans cette session." : "Entier positif. Enregistré en quittant le champ ou avec Entrée."}</p>
-          {error && <p id="prescription-next-error" role="alert" className="mt-1 text-[12px] leading-[1.4] text-[#b42318]">{error}</p>}
+          <p id="prescription-next-help" className="mt-1 text-meta leading-[1.4] text-ink-soft">{exhausted ? "Aucun numéro sûr supplémentaire n’est disponible dans cette session." : "Entier positif. Enregistré en quittant le champ ou avec Entrée."}</p>
+          {error && <p id="prescription-next-error" role="alert" className="mt-1 text-meta leading-[1.4] text-[#b42318]">{error}</p>}
         </div>
       </div>
 
       <p
         aria-live="polite"
-        className="mt-[8px] font-text text-[12px] leading-[1.45] tracking-[-0.01em] text-[#5c6571]"
+        className="mt-[8px] font-text text-meta leading-[1.45] tracking-[-0.01em] text-muted-foreground"
       >
         {exhausted ? "Numérotation épuisée" : `Prochaine ordonnance : ${prescriptionNumber(setup.next)}`}
         {handedOut > 0

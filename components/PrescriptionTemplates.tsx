@@ -10,9 +10,9 @@ import {
   type PrescriptionTemplate,
 } from "@/lib/mock-data";
 
-const CARD = "rounded-[10px] bg-[#f7f9fb] px-[14px] py-[12px]";
+const CARD = "rounded-card bg-[#f7f9fb] px-[14px] py-[12px]";
 const HEADING =
-  "font-text text-[12px] font-semibold uppercase leading-none tracking-[0.06em] text-[#5c6571]";
+  "font-text text-meta font-semibold uppercase leading-none tracking-[0.06em] text-muted-foreground";
 
 const medicineOf = (id: string) =>
   SEED_MEDICINES.find((item) => item.id === id);
@@ -69,15 +69,15 @@ export function PrescriptionTemplates({
     <div className={`${CARD} flex min-h-0 shrink-0 flex-col`}>
       <div className="flex flex-wrap items-baseline gap-[6px]">
         <p className={HEADING}>Modèles d’ordonnance</p>
-        <span className="ml-auto font-text text-[12px] leading-none tabular-nums text-[#5c6571]">
+        <span className="ml-auto font-text text-meta leading-none tabular-nums text-muted-foreground">
           {models.length}{" "}
           {models.length === 1 ? "prêt à utiliser" : "prêts à utiliser"}
         </span>
       </div>
 
       {models.length === 0 ? (
-        <div className="mt-[8px] rounded-[8px] bg-white px-[10px] py-[10px] ring-inset ring-1 ring-[#e4e9f0]">
-          <p className="font-text text-[12px] leading-[1.45] tracking-[-0.01em] text-[#5c6571]">
+        <div className="mt-[8px] rounded-field bg-white px-[10px] py-[10px] ring-inset ring-1 ring-[#e4e9f0]">
+          <p className="font-text text-meta leading-[1.45] tracking-[-0.01em] text-muted-foreground">
             {expanded
               ? "Ce médecin n’a pas encore créé de modèle."
               : "Aucun modèle n’a encore été créé pour ce médecin. Les modèles apparaîtront ici et pourront être ajoutés à ses ordonnances."}
@@ -87,7 +87,7 @@ export function PrescriptionTemplates({
             onClick={() =>
               dispatch({ type: "profile", id: doctorId, tab: "models" })
             }
-            className="mt-[7px] cursor-pointer rounded-full bg-navy px-[10px] py-[5px] font-text text-[12px] font-semibold leading-none text-[#f5fdff] transition-[filter] hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1020]"
+            className="mt-[7px] cursor-pointer rounded-full bg-navy px-[10px] py-[5px] font-text text-meta font-semibold leading-none text-[#f5fdff] transition-[filter] hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1020]"
           >
             {expanded ? "Créer un modèle" : "Créer le premier modèle"}
           </button>
@@ -106,19 +106,19 @@ export function PrescriptionTemplates({
                     ? `Utiliser le modèle ${template.name} — ${template.lines.length} ${template.lines.length === 1 ? "médicament" : "médicaments"}`
                     : `Utiliser le modèle ${template.name} — ${template.lines.length} médicament${template.lines.length === 1 ? "" : "s"}`
                 }
-                className="flex w-full cursor-pointer items-center gap-[8px] rounded-[7px] bg-white px-[9px] py-[7px] text-left ring-inset ring-1 ring-[#e4e9f0] transition-colors hover:bg-[#fbfcfe] hover:ring-[#c7d3e6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]"
+                className="flex w-full cursor-pointer items-center gap-[8px] rounded-tile bg-white px-[9px] py-[7px] text-left ring-inset ring-1 ring-[#e4e9f0] transition-colors hover:bg-[#fbfcfe] hover:ring-[#c7d3e6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
               >
-                <span className="flex size-[16px] shrink-0 items-center justify-center rounded-[4px] bg-[#eef1f5] font-text text-[12px] font-bold uppercase leading-none tracking-[0.02em] text-[#5c626b]">
+                <span className="flex size-[16px] shrink-0 items-center justify-center rounded-[4px] bg-[#eef1f5] font-text text-meta font-bold uppercase leading-none tracking-[0.02em] text-[#5c626b]">
                   <span aria-hidden="true">℞</span>
                 </span>
                 <span className="min-w-0 flex-1">
                   <span
-                    className={`block font-text text-[13px] font-semibold leading-[1.3] tracking-[-0.01em] text-[#232c44] ${expanded ? "break-words" : "truncate"}`}
+                    className={`block font-text text-label font-semibold leading-[1.3] tracking-[-0.01em] text-navy ${expanded ? "break-words" : "truncate"}`}
                   >
                     {template.name}
                   </span>
                   <span
-                    className={`mt-[4px] block font-text text-[12px] leading-[1.35] tracking-[-0.01em] text-[#5c6571] ${expanded ? "break-words" : "truncate"}`}
+                    className={`mt-[4px] block font-text text-meta leading-[1.35] tracking-[-0.01em] text-muted-foreground ${expanded ? "break-words" : "truncate"}`}
                   >
                     {expanded
                       ? ((
@@ -134,7 +134,7 @@ export function PrescriptionTemplates({
                     · {template.note}
                   </span>
                 </span>
-                <span className="shrink-0 rounded-full bg-[#f1f4f8] px-[6px] py-[2px] font-text text-[12px] font-semibold leading-none tabular-nums text-[#5c626b]">
+                <span className="shrink-0 rounded-full bg-[#f1f4f8] px-[6px] py-[2px] font-text text-meta font-semibold leading-none tabular-nums text-[#5c626b]">
                   {template.lines.length}
                 </span>
               </button>
@@ -144,7 +144,7 @@ export function PrescriptionTemplates({
       )}
 
       {!expanded && (
-        <p className="mt-[7px] font-text text-[12px] leading-[1.4] tracking-[-0.01em] text-[#5c6571]">
+        <p className="mt-[7px] font-text text-meta leading-[1.4] tracking-[-0.01em] text-muted-foreground">
           La sélection ajoute les médicaments au formulaire, où chaque ligne reste modifiable. Les modèles sont propres à chaque médecin : Profil → Modèles.
         </p>
       )}
