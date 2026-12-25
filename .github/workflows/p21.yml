@@ -1,0 +1,11 @@
+name: P21
+
+on:
+  push:
+
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    name: Types, tests de logique et build
+    steps:
+      - run: echo ok

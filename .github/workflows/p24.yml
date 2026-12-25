@@ -1,0 +1,13 @@
+name: P24
+
+on:
+  push:
+
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm

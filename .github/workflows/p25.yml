@@ -1,0 +1,12 @@
+name: P25
+
+on:
+  push:
+
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Rappel des tests d’interface
+        if: always()
+        run: echo "Les scripts tools/*.mjs pilotent Chromium : ils se lancent en local (TEST_URL), pas ici."

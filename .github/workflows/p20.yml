@@ -1,0 +1,11 @@
+name: P20
+
+on:
+  push:
+
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - run: echo ok
