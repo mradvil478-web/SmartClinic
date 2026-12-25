@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import { initialState, reducer, type Consult } from '../lib/dashboard-context';
+import { previousLabDocuments, previousConsultLabSelections, isLabDocumentBeforeVisit, renewalCheck } from '../lib/previous-lab-history';
+import type { Result } from '../lib/mock-data';
+const p = initialState.patients[0], doctor = initialState.members.find(member => member.id === initialState.signedInId)!;
+const s = reducer({ ...initialState, recordId: p.id }, { type: 'startConsult', patientId: p.id, doctorId: doctor.id, reason: 'Consultation', startedAtMs: Date.now() });
+const current = { ...s.consults.at(-1)!, date: '2026-10-19', time: '10:00' };
+const r: Result = { id: 'audit-lab', patientId: p.id, patient: p.name, kind: 'lab', title: 'Bilan de test', date: '2026-10-19', time: '09:00', status: 'ready', author: doctor.name };
+assert(isLabDocumentBeforeVisit(r, current)); assert(!isLabDocumentBeforeVisit({ ...r, time: '10:00' }, current)); assert(!isLabDocumentBeforeVisit({ ...r, time: '99:00' }, current)); assert(!isLabDocumentBeforeVisit({ ...r, date: '2026-02-30' }, current)); assert(!isLabDocumentBeforeVisit({ ...r, date: '2026-10-20' }, current));
+const order: Result = { ...r, id: 'order', labOrder: { tests: [{ name: 'HbA1c' }], doctorId: doctor.id, urgency: 'routine', fasting: false, indication: '', status: 'prescribed' } };
+const docs: Result[] = [r, order, { ...order, id: 'secret', access: 'confidential' }, { ...order, id: 'other', patientId: 'other' }, { ...order, id: 'notlab', kind: 'imaging' }];
+assert.deepEqual(previousLabDocuments(docs, current, false, true), []); assert.deepEqual(previousLabDocuments(docs, current, true, false).map(item => item.id), [order.id]); assert.equal(previousLabDocuments(docs, current, true, true).length, 2); assert(!previousLabDocuments(docs, current, true, true).some(item => item.id === r.id));
+const legacy = { ...r, id: 'legacy', title: 'Bilan express · ancien', excerpt: 'HbA1c, Créatinine' }; assert(previousLabDocuments([legacy], current, true, false).some(item => item.id === 'legacy')); assert.equal(previousLabDocuments([{ ...order, date: '2026-10-20' }], current, true, true).length, 0);
+const prior: Consult = { ...current, id: 'old', finishedAt: '09:30', tests: ['HbA1c'] }; const incomplete = { ...prior, id: 'open', finishedAt: undefined }; const other = { ...prior, id: 'other', patientId: 'other' }; assert.deepEqual(previousConsultLabSelections([prior, incomplete, other, current], current).map(item => item.id), ['old']); assert.deepEqual(previousConsultLabSelections([prior], current), []);
+const onlyResult: Consult = { ...prior, id: 'only-result', tests: [], labComparisons: [{ id: 'r1', testId: 'AN0045', testName: 'HbA1c', value: '6,5', unit: '%', kind: 'numeric', performedOn: '2026-10-18', enteredBy: doctor.id, enteredAt: '2026-10-18T10:00:00.000Z' }] }; assert.equal(previousConsultLabSelections([onlyResult, current], current).length, 0);
+assert.deepEqual(renewalCheck(['HbA1c', 'inconnue', 'inconnue'], true, new Set(['HbA1c'])), { missing: ['inconnue'], allowed: false }); assert.equal(renewalCheck(['HbA1c'], false, new Set(['HbA1c'])).allowed, false); assert.equal(renewalCheck([], true, new Set()).allowed, false); assert.equal(renewalCheck(['HbA1c'], true, new Set(['HbA1c'])).allowed, true);
+console.log('OK antériorité, confidentialité, isolation patient et sélection enregistrée');

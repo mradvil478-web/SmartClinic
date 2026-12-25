@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {timelineVitalReference,timelineVitalDay} from '../lib/timeline-vital-reference';
+import {dashboard} from '../lib/mock-data';
+const patient=dashboard.patients.find(p=>p.id==='p-1')!;
+assert.equal(timelineVitalReference(patient,'2026-01-01','temp','40'),'au-dessus du repère adulte');
+assert.equal(timelineVitalReference(patient,'2026-01-01','temp','36,8'),null);
+assert.equal(timelineVitalReference(patient,undefined,'temp','40'),null);
+assert.equal(timelineVitalReference(patient,'2026-01-01','glucose','2'),null);
+assert.equal(timelineVitalReference(patient,'2026-01-01','temp','invalid'),null);
+assert.equal(timelineVitalReference({...patient,born:'2020-01-01'},'2026-01-01','temp','40'),null);
+assert.equal(timelineVitalDay({date:'2026-01-01',vitalsFromPreconsult:true}),undefined);
+assert.equal(timelineVitalDay({date:'2026-01-01'}),'2026-01-01');
+console.log('OK références chronologie : âge, date, limites et contexte inconnu');

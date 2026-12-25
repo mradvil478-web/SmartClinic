@@ -1,0 +1,2 @@
+import assert from 'node:assert/strict';import {initialState,reducer} from '../lib/dashboard-context';
+const entry={patientId:'historique',authorId:'a',recordedAt:'2026-01-01',revision:1,gestations:'2',deliveries:'1',gynecology:'note préexistante',obstetrics:''};const state={...initialState,gynecoObstetricEntries:[entry]};const result=reducer(state,{type:'history',patientId:null});assert.deepEqual(result.gynecoObstetricEntries,[entry]);console.log('OK données de session existantes non supprimées');

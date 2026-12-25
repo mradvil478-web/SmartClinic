@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import {initialState,reducer} from '../lib/dashboard-context';
+const doctor=initialState.members.find(m=>m.id===initialState.signedInId)!;
+const other=initialState.members.find(m=>m.role==='doctor'&&m.id!==doctor.id)!;
+const nurse=initialState.members.find(m=>m.role==='nurse')!;
+const act={id:'act-test',doctorId:doctor.id,name:'Consultation test',price:4000};
+const save={type:'medicalActSave' as const,act};
+for(const actor of [other,nurse]){const s={...initialState,signedInId:actor.id};assert.strictEqual(reducer(s,save),s)}
+let s=reducer(initialState,save);assert.equal(s.medicalActs.length,initialState.medicalActs.length+1);
+for(const price of [-1, 1.5, 100000001, NaN]) assert.strictEqual(reducer(s,{...save,act:{...act,id:'other',price}}),s);
+assert.strictEqual(reducer(s,{...save,act:{...act,id:'other',name:'CONSULTATION TEST'}}),s);
+assert.strictEqual(reducer({...s,signedInId:other.id},{type:'medicalActRemove',id:act.id,doctorId:doctor.id}).medicalActs,s.medicalActs);
+const patient=s.patients[0];s={...s,recordId:patient.id};s=reducer(s,{type:'startConsult',patientId:patient.id,doctorId:doctor.id,reason:'Consultation',startedAtMs:Date.now()});const consultId=s.consultId!;assert(consultId);
+const bill={type:'billConsult' as const,consultId,total:8000,lines:[{actId:act.id,name:act.name,unitPrice:4000,quantity:2}]};
+assert.strictEqual(reducer(s,{...bill,total:1}),s);
+assert.strictEqual(reducer(s,{...bill,lines:[{...bill.lines[0],quantity:100}]}).invoices,s.invoices);
+assert.strictEqual(reducer(s,{...bill,lines:[...bill.lines,...bill.lines]}).invoices,s.invoices);
+const otherAct={...act,id:'foreign',doctorId:other.id};const foreign={...s,medicalActs:[...s.medicalActs,otherAct]};assert.strictEqual(reducer(foreign,{...bill,lines:[{...bill.lines[0],actId:'foreign'}]}).invoices,foreign.invoices);
+const noPerm={...s,signedInId:other.id,members:s.members.map(m=>m.id===other.id?{...m,permissions:[]}:m)};assert.strictEqual(reducer(noPerm,bill),noPerm);
+let done=reducer(s,bill);const invoice=done.invoices.find(i=>i.consultId===consultId)!;assert.deepEqual(invoice.lines,[{actId:act.id,name:act.name,unitPrice:4000,quantity:2}]);assert.strictEqual(reducer(done,bill),done);
+done=reducer(done,{type:'medicalActSave',act:{...act,name:'Nouveau nom',price:9000}});done=reducer(done,{type:'medicalActRemove',id:act.id,doctorId:doctor.id});assert.deepEqual(done.invoices.find(i=>i.consultId===consultId)?.lines,invoice.lines);
+const changed=reducer(s,{type:'medicalActSave',act:{...act,price:5000}});assert.strictEqual(reducer(changed,bill).invoices,changed.invoices);console.log('OK isolation médecins, permissions, validation tarif/quantité et instantané facture');

@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import { initialState, reducer } from '../lib/dashboard-context';
+import { owedOf } from '../lib/mock-data';
+const patient = initialState.patients[0], doctor=initialState.members.find(m=>m.id===initialState.signedInId)!;
+let state = reducer({...initialState,recordId:patient.id},{type:'startConsult',patientId:patient.id,doctorId:doctor.id,reason:'Consultation',startedAtMs:Date.now()});
+const consultId=state.consultId!;assert(consultId);
+const bill={type:'billConsult' as const,consultId,total:4000};
+const payment={amount:2000,method:'cash' as const,paidOn:'2026-12-10'};
+for(const invalid of [0,-1,4001,1.5,NaN]) assert.strictEqual(reducer(state,{...bill,payment:{...payment,amount:invalid}}),state);
+assert.strictEqual(reducer(state,{...bill,payment:{...payment,method:'unknown' as never}}),state);
+const other=state.members.find(m=>m.role==='nurse')!;const denied={...state,signedInId:other.id,members:state.members.map(m=>m.id===other.id?{...m,permissions:[]}:m)};assert.strictEqual(reducer(denied,{...bill,payment}),denied);
+let paid=reducer(state,{...bill,payment});let inv=paid.invoices.find(x=>x.consultId===consultId)!;assert.equal("insurance" in inv,false,"invoices no longer track an insurer amount");assert.equal(inv.paid,2000);assert.equal(owedOf(inv),2000);assert.equal(inv.method,'cash');assert.strictEqual(reducer(paid,{...bill,payment}),paid);
+assert.strictEqual(reducer(paid,{type:'payInvoice',id:inv.id,amount:2001,method:'cash',paidOn:'2026-12-10'}),paid);
+paid=reducer(paid,{type:'payInvoice',id:inv.id,amount:2000,method:'card',paidOn:'2026-12-10'});inv=paid.invoices.find(x=>x.id===inv.id)!;assert.equal(inv.paid,4000);assert.equal(owedOf(inv),0);assert.strictEqual(reducer(paid,{type:'payInvoice',id:inv.id,amount:1,method:'cash',paidOn:'2026-12-10'}),paid);
+const unpaid=reducer(state,bill);assert.equal(owedOf(unpaid.invoices.find(x=>x.consultId===consultId)!),4000);
+const full=reducer(state,{...bill,payment:{...payment,amount:4000}});assert.equal(owedOf(full.invoices.find(x=>x.consultId===consultId)!),0);
+console.log('OK facture atomique, permissions, validations, partielle, solde, doublons');

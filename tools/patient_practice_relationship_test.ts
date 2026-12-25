@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {initialState,reducer} from '../lib/dashboard-context';
+import {fileOf} from '../lib/mock-data';
+assert(initialState.patients.length > 0);
+assert.deepEqual(new Set(initialState.patients.map(p => p.practiceRelationship)), new Set(['known','new']));
+assert(initialState.patients.every(p => !('status' in p)));
+const state={...initialState,patientDialogOpen:true};
+const patient={name:'Patient Exemple',firstName:'Patient',lastName:'Exemple',condition:'Non renseigné',age:36,nextVisit:'Non planifié',born:'1990-06-15',sex:'Femme',practiceRelationship:'known' as const};
+const created=reducer(state,{type:'addPatient',patient});assert.equal(created.patients[0].practiceRelationship,'known');assert(!('status' in created.patients[0]));assert.strictEqual(reducer(state,{type:'addPatient',patient:{...patient,practiceRelationship:'wrong' as 'known'}}),state);
+const existing=initialState.patients.find(p=>p.practiceRelationship==='known')!,file=fileOf(existing);
+const edit={type:'updatePatientDetails' as const,patientId:existing.id,firstName:'Patient',lastName:'Exemple',born:file.born!,sex:file.sex!,phone:file.phone??'',email:file.email??'',blood:file.blood??'',doctorId:file.doctorId??'',practiceRelationship:'new'};
+const start={...initialState,recordId:existing.id};const changed=reducer(start,edit);assert.equal(changed.patients.find(p=>p.id===existing.id)!.practiceRelationship,'new');assert.strictEqual(reducer(start,{...edit,practiceRelationship:'invalid'}),start);console.log('OK nouvelles données et relation au cabinet');

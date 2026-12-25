@@ -1,0 +1,33 @@
+import chromium from '@sparticuz/chromium';
+import puppeteer from 'puppeteer-core';
+import assert from 'node:assert/strict';
+import { enterApp } from './session.mjs';
+const browser = await puppeteer.launch({args:chromium.args,executablePath:await chromium.executablePath(),headless:true});
+const page = await browser.newPage();
+page.on('pageerror',e=>console.error('PAGEERROR',e));
+try {
+ await page.setViewport({width:1440,height:900}); await page.goto(process.argv[2] || 'http://127.0.0.1:3000/',{waitUntil:'networkidle0'}); await enterApp(page); await page.click('nav button::-p-text(Équipe)');
+ await page.type('[aria-label="Rechercher un membre"]','Olivia');
+ assert.equal(await page.$$eval('li button[title^="Afficher la fiche"]',els=>els.length),1);
+ await page.click('li button[title^="Afficher la fiche de Dr. Olivia"]');
+ assert(await page.$('aside::-p-text(Disponibilités)')); assert(await page.$('aside::-p-text(Salle)'));
+ await page.click('aside button::-p-text(Modifier la fiche)'); await page.$eval('#edit-phone',e=>{e.value='';e.dispatchEvent(new Event('input',{bubbles:true}));});
+ await page.click('#edit-phone',{clickCount:3}); await page.keyboard.press('Backspace'); await page.type('#edit-phone','+213 555 999 888');
+ await page.click('[role="dialog"] button[type="submit"]'); await page.waitForFunction(()=>!document.querySelector('[role="dialog"]'));
+ assert(await page.$('aside::-p-text(+213 555 999 888)'));
+ await page.click('aside button::-p-text(Gérer les autorisations)');
+ await page.click('[role="dialog"] label::-p-text(Consulter la facturation)');
+ await page.click('[role="dialog"] button::-p-text(Enregistrer les autorisations)');
+ await page.click('aside summary::-p-text(Historique des autorisations)');
+ assert(await page.$('aside::-p-text(Retirées : Consulter la facturation)'));
+ await page.click('aside button::-p-text(Archiver le membre)'); await page.click('aside button::-p-text(Confirmer l’archivage)');
+ assert.equal(await page.$('li button[title^="Afficher la fiche de Dr. Olivia"]'),null);
+ await page.click('button::-p-text(Archives)'); await page.click('li button[title^="Afficher la fiche de Dr. Olivia"]');
+ assert(await page.$('aside::-p-text(Retirées : Consulter la facturation)'));
+ await page.click('aside button::-p-text(Réactiver le membre)'); await page.click('button::-p-text(Voir les membres actifs)');
+ assert(await page.$('li button[title^="Afficher la fiche de Dr. Olivia"]'));
+ console.log('OK recherche, modification, disponibilités, journal, archivage et réactivation');
+ await page.evaluate(() => { window.print = () => { window.__printCalled = true; }; window.open = () => { throw new Error('Une fenêtre contextuelle ne doit pas être ouverte'); }; });
+ await page.click('button::-p-text(Imprimer l’équipe)'); assert(await page.evaluate(() => window.__printCalled));
+ assert((await page.$eval('.team-print-sheet',e=>e.textContent)).includes('Olivia Bennett')); console.log('OK impression');
+} finally {await browser.close()}

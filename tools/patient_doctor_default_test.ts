@@ -1,0 +1,3 @@
+import assert from 'node:assert/strict';import {initialReferringDoctor} from '../lib/patient-referring-doctor';import {dashboard} from '../lib/mock-data';
+const doctor=dashboard.members.find(m=>m.role==='doctor')!;const nurse=dashboard.members.find(m=>m.role==='nurse')!;
+assert.equal(initialReferringDoctor(dashboard.members,doctor.id),doctor.id);assert.equal(initialReferringDoctor(dashboard.members,nurse.id),'');assert.equal(initialReferringDoctor(dashboard.members,null),'');assert.equal(initialReferringDoctor(dashboard.members,'inconnu'),'');assert.equal(initialReferringDoctor(dashboard.members.map(m=>m.id===doctor.id?{...m,archived:true}:m),doctor.id),'');console.log('OK médecin connecté, non-médecin et profil archivé');

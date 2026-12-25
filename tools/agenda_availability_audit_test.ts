@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import { dashboard, CLINIC_HOURS } from '../lib/mock-data';
+import { nextAppointmentLabel, recordSlotAvailable } from '../lib/record-appointment';
+const a=dashboard.schedule.slots.find(s=>s.id==='sl-01')!;
+const b=dashboard.schedule.slots.find(s=>s.id==='sl-02')!;
+const reservations=[{slotId:a.id,doctorId:'m-1',patientId:'p-1',durationMinutes:60}];
+assert.equal(recordSlotAvailable(b,'p-2',reservations,CLINIC_HOURS,15,'m-1',undefined,'2026-10-19 09:12'),false,'doctor overlap');
+assert.equal(recordSlotAvailable(b,'p-1',reservations,CLINIC_HOURS,15,'m-2',undefined,'2026-10-19 09:12'),false,'patient overlap');
+assert.equal(recordSlotAvailable(b,'p-2',reservations,CLINIC_HOURS,15,'m-2',undefined,'2026-10-19 09:12'),true,'different patient and doctor');
+assert.equal(recordSlotAvailable(a,'p-1',reservations,CLINIC_HOURS,15,'m-1',a.id,'2026-10-19 09:12'),true,'exclude current booking');
+const shortHours={...CLINIC_HOURS,days:CLINIC_HOURS.days.map(d=>({...d,close:'15:20'}))};
+assert.equal(recordSlotAvailable(b,'p-2',[],shortHours,15,'m-2',undefined,'2026-10-19 09:12'),false,'end after closing');
+assert.equal(nextAppointmentLabel('p-1',reservations,'2026-12-10 00:00'),'Non planifié');
+console.log('OK disponibilité, durée et prochain rendez-vous');
+const old=dashboard.schedule.slots.find(s=>s.id==='sl-14')!;
+assert.equal(recordSlotAvailable(old,'p-2',[],CLINIC_HOURS,15,'m-1',undefined,'2026-10-19 09:12'),false,'past relative to reference clock');
+import {initialState,reducer} from '../lib/dashboard-context';
+const first={slotId:a.id,doctorId:'m-1',patientId:'p-1',durationMinutes:60};
+const second={slotId:b.id,doctorId:'m-1',patientId:'p-2',durationMinutes:15};
+const RealDate=globalThis.Date;
+class DemoClock extends RealDate { constructor(...args: ConstructorParameters<typeof Date>) { super(...(args.length ? args : ['2026-10-19T09:12:00'] as [string])); } static now(){return new RealDate('2026-10-19T09:12:00').getTime()} }
+globalThis.Date=DemoClock as DateConstructor;
+const base={...initialState,scheduleBookings:[first]};
+const denied=reducer(base,{type:'scheduleBookings',bookings:[first,second]});
+assert.equal(denied.scheduleBookings.length,1,'reducer blocks double booking');
+const durationEdit=reducer(base,{type:'scheduleBookings',bookings:[{...first,durationMinutes:15}]});
+assert.equal(durationEdit.scheduleBookings[0].durationMinutes,60,'existing duration cannot be changed silently');
+const past=reducer(base,{type:'scheduleBookings',bookings:[first,{slotId:old.id,doctorId:'m-1',patientId:'p-2',durationMinutes:15}]});
+assert.equal(past.scheduleBookings.length,1,'reducer blocks past demo slot');
+console.log('OK contrôles au niveau du contexte et horloge de démonstration');
+
+globalThis.Date=RealDate;

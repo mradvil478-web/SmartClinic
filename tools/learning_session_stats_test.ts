@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import { consultBook, learningSummary } from '../lib/learning';
+const person = () => ({age: 41, sex: 'Female'});
+assert.equal(consultBook([], person, false).length, 0);
+assert(consultBook([], person).length > 0);
+const visit = {id:'test-1', doctorId:'m-1', patientId:'p1', date:'2026-12-10', reason:'Suivi du diabète', diagnoses:['E11','I10'], vitals:{weight:'70'}, meds:[{medicineId:'2',name:'Exemple',posology:'1 comprimé',quantity:'7 jours'}]};
+const cases = consultBook([visit],person,false);
+assert.equal(cases.length,2);
+assert.equal(new Set(cases.map(item => item.prescriptionId)).size,1);
+assert(cases.every(item => item.reason === 'Suivi du diabète'));
+assert.equal(learningSummary(cases, 'm-2').cases,0);
+console.log('OK statistiques sans historique fictif et identification des lignes');

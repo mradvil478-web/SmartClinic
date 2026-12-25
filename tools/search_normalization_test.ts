@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import { matchesSearchFields, normalizeSearchTerm } from '../lib/search-normalization';
+import { diagnosisOptions } from '../lib/clinical-catalog';
+assert.equal(normalizeSearchTerm('Œsophagite'), 'oesophagite');
+assert.equal(normalizeSearchTerm('Æther'), 'aether');
+assert(matchesSearchFields('reflux oesophag', ['Reflux gastro-œsophagien']));
+assert(matchesSearchFields('k21 0', ['K21.0']));
+assert(matchesSearchFields('gastro reflux', ['Reflux gastro-œsophagien']));
+assert(!matchesSearchFields('reflux asthme', ['Reflux gastro-œsophagien']));
+assert(matchesSearchFields('reflux digestif', ['Reflux', 'Digestif']));
+const k = diagnosisOptions('Médecine générale', ['K21.0']).find(x => x.id === 'K21.0');
+assert(k?.note?.includes('vérifier'));
+console.log('OK recherche normalisée, champs, codes et avertissement historique');

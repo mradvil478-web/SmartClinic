@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {initialState,reducer} from '../lib/dashboard-context';
+const doctor=initialState.members.find(m=>m.id==='m-1')!;
+const base={...initialState,signedInId:doctor.id};
+const favorite='Palpitations';
+assert.deepEqual(base.doctorLists[doctor.id].reasons, []);
+assert.deepEqual(base.doctorLists[doctor.id].diagnoses, []);
+const without=base;
+assert(!without.doctorLists[doctor.id].reasons.includes(favorite));
+const restored=reducer(without,{type:'listAdd',doctorId:doctor.id,kind:'reasons',value:favorite});
+assert(restored.doctorLists[doctor.id].reasons.includes(favorite));
+assert.strictEqual(reducer(restored,{type:'listAdd',doctorId:doctor.id,kind:'reasons',value:favorite}),restored);
+assert.strictEqual(reducer(without,{type:'listAdd',doctorId:doctor.id,kind:'reasons',value:'Suivi de l’asthme'}),without);
+assert.strictEqual(reducer(base,{type:'listRemove',doctorId:'m-2',kind:'reasons',value:'Acné'}),base);
+const empty={...base,doctorLists:{}};
+assert(reducer(empty,{type:'listAdd',doctorId:doctor.id,kind:'reasons',value:favorite}).doctorLists[doctor.id].reasons.includes(favorite));
+console.log('OK favoris, spécialité, doublons, médecin et initialisation');

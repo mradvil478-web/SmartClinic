@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import { prescriptionSupply } from '../components/PrescriptionHistoryLines';
+import { medicineDisplayName } from '../lib/medicine-display';
+import { DEMO_PRODUCTS } from '../lib/demo-medicine-products';
+assert.equal(medicineDisplayName(DEMO_PRODUCTS.perindopril5.name, DEMO_PRODUCTS.perindopril5.id), 'COVERSYL 5 mg, comprime pellicule secable');
+assert.equal(prescriptionSupply('30 jours'), 'Qsp 30 jours');
+assert.equal(prescriptionSupply('Qsp 30 jours'), 'Qsp 30 jours');
+assert.equal(prescriptionSupply('3 boîtes'), '3 boîtes');
+assert.equal(prescriptionSupply(''), '');
+assert.equal(medicineDisplayName('Nom historique libre', undefined), 'Nom historique libre');
+console.log('OK format ordonnance, durées et quantités préservées');

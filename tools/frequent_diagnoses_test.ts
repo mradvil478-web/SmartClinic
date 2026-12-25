@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {frequentDiagnoses} from '../lib/frequent-diagnoses';
+import {DEMO_STAT_VISITS} from '../lib/demo-statistics';
+const session=[{doctorId:'m-1',finishedAt:'now',diagnoses:['DIA-0005','DIA-0005']},{doctorId:'m-1',diagnoses:['DIA-0005']},{doctorId:'m-2',finishedAt:'now',diagnoses:['DIA-0005']}];
+const stats=frequentDiagnoses('m-1',session,DEMO_STAT_VISITS);
+assert.deepEqual(stats.find(x=>x.id==='DIA-0005'),{id:'DIA-0005',session:1,demo:3});
+assert.deepEqual(stats.find(x=>x.id==='DIA-0001'),{id:'DIA-0001',session:0,demo:5});
+assert.equal(stats[0].id,'DIA-0001');
+assert.deepEqual(frequentDiagnoses('no-doctor',session,DEMO_STAT_VISITS),[]);
+console.log('OK diagnostics fréquents : médecin, consultations terminées, déduplication et provenance');

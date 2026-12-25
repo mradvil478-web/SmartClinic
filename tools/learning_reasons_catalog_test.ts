@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import { LEARNING_CASES, reasonCounts } from '../lib/learning';
+import { CONSULT_REASONS } from '../lib/mock-data';
+const catalogue = new Set(CONSULT_REASONS.map(item => item.reason));
+assert(LEARNING_CASES.length > 0);
+for (const item of LEARNING_CASES) assert(catalogue.has(item.reason), `Motif absent du catalogue : ${item.reason}`);
+const stats = reasonCounts(LEARNING_CASES, 'm-1');
+assert(stats.some(item => item.reason === 'Contrôle de la tension artérielle' && item.count === 35));
+assert(stats.some(item => item.reason === 'Suivi du diabète' && item.count === 29));
+assert(stats.some(item => item.reason === 'Mal de gorge' && item.count === 15));
+console.log('OK motifs de démonstration liés au catalogue et comptages conservés');
