@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {initialState,reducer,roomOccupantOf,sharedRoomOccupantOf} from '../lib/dashboard-context';
+const p=initialState.patients[0], q=initialState.patients.find(x=>x.id!==p.id)!;
+let base={...initialState,scheduleBookings:[],rooms:{...initialState.rooms,'m-1':' Salle   1 ', 'm-2':'salle 1'},members:initialState.members.map(m=>m.id==='m-2'?{...m,status:'on-shift' as const}:m)};
+let s=reducer(base,{type:'walkIn',patientId:p.id,doctorId:'m-1',reason:'',at:Date.now()});s=reducer(s,{type:'walkIn',patientId:q.id,doctorId:'m-2',reason:'',at:Date.now()+1});
+assert.equal(s.queueChecked.length,2);assert.equal(s.queueChecked[0].number,1);assert.equal(s.queueChecked[1].number,2);
+const [one,two]=s.queueChecked;const nurse=s.members.find(m=>m.role==='nurse')!;s={...s,signedInId:nurse.id};let called=reducer(s,{type:'queueCall',passageId:one.id});assert.equal(sharedRoomOccupantOf(called,'m-2')?.patientId,p.id);assert.strictEqual(reducer(called,{type:'queueCall',passageId:two.id}),called);
+let resetRoom=reducer(called,{type:'room',doctorId:'m-1',room:'Salle 3'});assert.equal(resetRoom.rooms['m-1'],' Salle   1 ');
+const waiting=reducer(called,{type:'queueReturn',passageId:one.id});assert.equal(waiting.queueCalled.length,0);assert.equal(waiting.queueChecked[0].number,one.number);assert.equal(sharedRoomOccupantOf(waiting,'m-2'),null);
+let call2=reducer(waiting,{type:'queueCall',passageId:two.id});assert.equal(roomOccupantOf(call2,'m-2')?.patientId,q.id);assert.equal(sharedRoomOccupantOf(call2,'m-1')?.patientId,q.id);
+const unauthorized={...called,signedInId:'m-2'};assert.strictEqual(reducer(unauthorized,{type:'queueReturn',passageId:one.id}),unauthorized);
+const withRecord={...called,recordId:p.id,signedInId:'m-1'};const confirmed=reducer(withRecord,{type:'queueConfirmRoomArrival',passageId:one.id});const started=reducer(confirmed,{type:'startConsult',patientId:p.id,doctorId:'m-1',reason:'Consultation',startedAtMs:Date.now()});assert(started.consultId);assert.strictEqual(reducer(started,{type:'queueReturn',passageId:one.id}),started);
+const finish=reducer(started,{type:'consultFinish',id:started.consultId!,time:'12:00'});assert.equal(sharedRoomOccupantOf(finish,'m-2'),null);
+const blank={...base,rooms:{...base.rooms,'m-1':'','m-2':''}};assert.equal(sharedRoomOccupantOf(blank,'m-2'),null);
+console.log('OK salles partagées, numéros uniques, retour en attente, permissions et consultation');

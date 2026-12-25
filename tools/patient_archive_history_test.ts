@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {initialState,reducer,agendaCheckInError} from '../lib/dashboard-context';
+import {fileOf,type PermissionId} from '../lib/mock-data';
+import {resolveAgendaSlot} from '../lib/agenda-slots';
+const patient=initialState.patients[0], doctor=initialState.members.find(m=>m.role==='doctor'&&!m.principal)!, other=initialState.patients[1];
+const setup=(permissions:PermissionId[])=>({...initialState,recordId:patient.id,signedInId:doctor.id,members:initialState.members.map(m=>m.id===doctor.id?{...m,permissions}:m)});
+const archive={type:'patientArchive' as const,patientId:patient.id,archived:true,at:'2026-12-10T10:00:00Z'};
+const denied=setup(['records.view']);assert.strictEqual(reducer(denied,archive),denied);const allowed=setup(['records.view','records.edit','schedule.view','schedule.book']);assert.strictEqual(reducer({...allowed,recordId:other.id},archive).patients,allowed.patients);
+const before=allowed.scheduleBookings;const archived=reducer(allowed,archive);assert(archived.patients.find(p=>p.id===patient.id)?.archived);assert.strictEqual(archived.scheduleBookings,before);assert.strictEqual(reducer(archived,archive),archived);
+const blocked=reducer(archived,{type:'bookRecordAppointment',patientId:patient.id,slotId:initialState.scheduleBookings[0].slotId});assert.strictEqual(blocked.scheduleBookings,before);assert.strictEqual(reducer(archived,{type:'startPatientAppointment',patientId:patient.id}),archived);
+assert.strictEqual(reducer(archived,{type:'startConsult',patientId:patient.id,doctorId:doctor.id,reason:'Suivi',startedAtMs:Date.now()}),archived);
+const restored=reducer(archived,{...archive,archived:false});assert.equal(restored.patients.find(p=>p.id===patient.id)?.archived,false);
+const file=fileOf(patient);const edit={type:'updatePatientDetails' as const,patientId:patient.id,firstName:'Amira',lastName:'Nouvelle',born:file.born!,sex:file.sex!,phone:file.phone??'',email:file.email??'',blood:file.blood??'',doctorId:file.doctorId??'',at:'2026-12-10T10:10:00Z'};assert.strictEqual(reducer(denied,edit),denied);const changed=reducer(restored,edit);assert.equal(changed.patients.find(p=>p.id===patient.id)?.lastName,'Nouvelle');assert(!('patientDetailHistory' in changed));
+const busy={...allowed,queueChecked:[{id:'busy',number:1,patientId:patient.id,patient:patient.name,doctorId:doctor.id,arrived:'10:00',arrivedAt:0}]};assert(!reducer(busy,archive).patients.find(p=>p.id===patient.id)?.archived);const booking=before.find(b=>b.patientId===patient.id)!;const slotDate=resolveAgendaSlot(booking.slotId)!.date; assert(agendaCheckInError(archived,booking.slotId,patient.id,`${slotDate} 07:00`)?.includes('archivé'));
+console.log('OK archivage, permissions, réservation et passages');

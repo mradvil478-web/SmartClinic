@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import {initialState,reducer} from '../lib/dashboard-context';
+import {clinicalStatusOf,isActiveClinicalStatus} from '../lib/pathology-status';
+import {fileOf, type PathologyEvent} from '../lib/mock-data';
+import {activePatientPathologies} from '../lib/patient-followups';
+const patient=initialState.patients[0], actor=initialState.members.find(m=>m.id===initialState.signedInId)!;
+const target=fileOf(patient).pathologies!.find(p=>p.name==='Diabète de type 2')!;
+const ev=(id:string,status:PathologyEvent['clinicalStatus']):PathologyEvent=>({id,date:'2026-12-10',time:'10:00',kind:'status-changed',clinicalStatus:status,note:'Évaluation',doctorId:actor.id});
+const action=(event:PathologyEvent)=>({type:'pathologyEvent' as const,patientId:patient.id,id:target.id,event});
+assert.equal(clinicalStatusOf(target),'active');
+assert.strictEqual(reducer(initialState,action(ev('bad',undefined))),initialState);
+assert.strictEqual(reducer(initialState,action(ev('same','active'))),initialState);
+let s=reducer(initialState,action(ev('remission','remission'))); let p=s.patients.find(p=>p.id===patient.id)!;
+assert.equal(clinicalStatusOf(fileOf(p).pathologies!.find(x=>x.id===target.id)!),'remission'); assert(!activePatientPathologies(p).some(x=>x.id===target.id));
+assert.strictEqual(reducer(s,action(ev('remission','relapse'))),s);
+s=reducer(s,action(ev('relapse','relapse')));p=s.patients.find(p=>p.id===patient.id)!;assert(activePatientPathologies(p).some(x=>x.id===target.id));
+assert.equal(isActiveClinicalStatus('recurrence'),true);assert.equal(isActiveClinicalStatus('unknown'),false);
+const seeded=fileOf(patient).pathologies!.find(p=>p.name==='Appendicite aiguë')!; assert.equal(clinicalStatusOf(seeded),'resolved');
+const legacy={...seeded,events:[{...seeded.events[seeded.events.length-1],kind:'cured' as const,clinicalStatus:undefined}]}; assert.equal(clinicalStatusOf(legacy),'legacy-cured');
+for(const p of initialState.patients) for(const pathology of fileOf(p).pathologies ?? []) { assert(pathology.events.some(e=>e.kind==='status-changed' && e.clinicalStatus)); assert(!pathology.events.some(e=>e.kind==='cured'||e.kind==='reactivated')); }
+const history={...target,events:[...target.events,ev('r','remission'),{...ev('t',undefined),kind:'treated' as const}]};assert.equal(clinicalStatusOf(history),'remission');
+console.log('OK statuts, historiques, validation et suivis');

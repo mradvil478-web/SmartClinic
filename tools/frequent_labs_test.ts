@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {rankedLabOrders} from '../lib/lab-frequency';
+import {DEMO_STAT_VISITS} from '../lib/demo-statistics';
+import type {Consult} from '../lib/dashboard-context';
+const consults = [{doctorId:'m-1',finishedAt:'now',tests:['TSH','TSH']},{doctorId:'m-1',tests:['TSH']},{doctorId:'m-2',finishedAt:'now',tests:['TSH']}] as Consult[];
+const rows=rankedLabOrders('m-1',consults,[],DEMO_STAT_VISITS);
+assert.deepEqual(rows,[{name:'Glycémie à jeun',count:2,demo:2,session:0},{name:'TSH',count:2,demo:1,session:1}]);
+assert.deepEqual(rankedLabOrders('m-3',consults,[],DEMO_STAT_VISITS),[]);
+assert.deepEqual(rankedLabOrders('',consults,[],DEMO_STAT_VISITS),[]);
+console.log('OK classement analyses, médecin, consultations terminées et déduplication');

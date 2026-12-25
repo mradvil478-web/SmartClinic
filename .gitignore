@@ -1,0 +1,8 @@
+node_modules/
+.venv/
+.work/
+__pycache__/
+.next/
+.next-dev/
+out/
+*.tsbuildinfo

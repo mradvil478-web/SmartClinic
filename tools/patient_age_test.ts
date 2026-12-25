@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import { ageAt, patientAgeLabel, patientAgeYears } from '../lib/patient-age';
+import { dashboard } from '../lib/mock-data';
+const p = {...dashboard.patients[0], id:'new-age-test', born:'2026-11-30', age:0};
+assert.equal(patientAgeLabel(p,'2026-12-10'),'10 jours');
+assert.equal(patientAgeLabel(p,'2026-11-30'),'0 jours');
+assert.equal(patientAgeLabel(p,'2026-12-01'),'1 jour');
+assert.equal(patientAgeLabel(p,'2026-12-30'),'1 mois');
+assert.equal(patientAgeLabel(p,'2028-11-29'),'23 mois');
+assert.equal(patientAgeLabel(p,'2028-11-30'),'2 ans');
+assert.equal(patientAgeYears(p,'2026-12-10'),0);
+assert.equal(patientAgeLabel(p,'2026-10-19'),'Âge non disponible');
+assert.equal(patientAgeYears(p,'2026-10-19'),null);
+assert.equal(ageAt('2024-02-29','2024-03-01')?.days,1);
+assert.equal(ageAt('2024-02-30','2024-03-01'),null);
+assert.equal(patientAgeLabel({...p,born:undefined,age:1},'2026-12-10'),'1 an');
+assert.equal(patientAgeLabel({...p,born:'bad',age:12},'2026-12-10'),'Âge non disponible');
+console.log('OK âge calendrier : jours, mois, années, dates invalides et futures');

@@ -1,0 +1,62 @@
+/** Liste indicative partagée avec le catalogue clinique, complétée des anciens libellés.
+ * Les identifiants historiques (les libellés) restent utilisables, ainsi que la saisie libre. */
+import { CLINICAL_SPECIALTIES, specialtyOf } from "./clinical-catalog";
+const previousNames = [
+  "Médecine générale",
+  "Allergologie",
+  "Anatomie et cytologie pathologiques",
+  "Anesthésie-réanimation",
+  "Angiologie",
+  "Biologie médicale",
+  "Cardiologie",
+  "Chirurgie cardiaque",
+  "Chirurgie générale",
+  "Chirurgie infantile",
+  "Chirurgie maxillo-faciale",
+  "Chirurgie orthopédique et traumatologie",
+  "Chirurgie plastique, reconstructrice et esthétique",
+  "Chirurgie thoracique",
+  "Chirurgie vasculaire",
+  "Chirurgie viscérale et digestive",
+  "Dermatologie et vénéréologie",
+  "Endocrinologie, diabétologie et nutrition",
+  "Gastro-entérologie et hépatologie",
+  "Génétique médicale",
+  "Gériatrie",
+  "Gynécologie médicale",
+  "Gynécologie-obstétrique",
+  "Hématologie",
+  "Immunologie clinique",
+  "Infectiologie",
+  "Médecine du travail",
+  "Médecine d’urgence",
+  "Médecine interne",
+  "Médecine légale",
+  "Médecine nucléaire",
+  "Médecine physique et réadaptation",
+  "Médecine préventive et santé publique",
+  "Néphrologie",
+  "Neurochirurgie",
+  "Neurologie",
+  "Oncologie médicale",
+  "Oncologie radiothérapie",
+  "Ophtalmologie",
+  "Oto-rhino-laryngologie (ORL)",
+  "Pédiatrie",
+  "Pédopsychiatrie",
+  "Pneumologie",
+  "Psychiatrie",
+  "Radiologie et imagerie médicale",
+  "Réanimation médicale",
+  "Rhumatologie",
+  "Stomatologie",
+  "Urologie",
+];
+const represented = new Set(previousNames.map(specialtyOf).filter(Boolean));
+export const SPECIALTIES = [
+  ...previousNames.map(name => {
+    const canonical = CLINICAL_SPECIALTIES.find(item => item.id === specialtyOf(name));
+    return { id: name, label: name, keywords: canonical?.label };
+  }),
+  ...CLINICAL_SPECIALTIES.filter(item => !represented.has(item.id)).map(item => ({ id: item.label, label: item.label, keywords: "" })),
+].sort((a, b) => a.label.localeCompare(b.label, "fr"));

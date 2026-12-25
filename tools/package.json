@@ -1,0 +1,15 @@
+{
+  "name": "med-tools",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Headless-Chromium helpers used to align the page to the reference screenshot.",
+  "type": "module",
+  "scripts": {
+    "shot": "node shot.mjs",
+    "fit": "node fit-text.mjs"
+  },
+  "dependencies": {
+    "@sparticuz/chromium": "^158.0.0",
+    "puppeteer-core": "^26.0.0"
+  }
+}

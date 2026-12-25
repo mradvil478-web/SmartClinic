@@ -1,0 +1,7 @@
+import chromium from '@sparticuz/chromium';import puppeteer from 'puppeteer-core';import assert from 'node:assert/strict';
+const browser=await puppeteer.launch({args:chromium.args,executablePath:await chromium.executablePath(),headless:true});
+try {for(const width of [320,1440]) {const p=await browser.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));await p.setViewport({width,height:700,hasTouch:width===320});await p.goto(process.env.TEST_URL||'http://127.0.0.1:3007/',{waitUntil:'networkidle0'});await p.click('button[aria-label*="Alexander Vance"]');await p.click('[role=menuitem]::-p-text(Mon profil)');await p.click('#profile-tab-referentials');await p.click('#profile-tab-catalog');
+const sel='[aria-label="Spécialité du catalogue"]';const groups=await p.$$eval(`${sel} optgroup`,gs=>gs.map(g=>[g.label,g.querySelectorAll('option').length]));assert.deepEqual(groups.map(x=>x[1]),[28,10]);
+await p.select(sel,'dems:cardiology');assert((await p.$eval('#profile-panel-catalog',e=>e.innerText)).includes('Rapprochement indicatif'));assert((await p.$$('[aria-label="Résultats du catalogue"] li')).length>0);
+await p.select(sel,'dems:pediatric-anesthesia');assert((await p.$eval('#profile-panel-catalog',e=>e.innerText)).includes('Aucun résultat'));
+await p.select(sel,'dems:urology');assert((await p.$$('[aria-label="Résultats du catalogue"] li')).length>0);assert(!(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth)));assert.deepEqual(errors,[]);await p.close();console.log('OK filtres DEMS',width)}}finally{await browser.close()}

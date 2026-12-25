@@ -1,0 +1,94 @@
+import assert from "node:assert/strict";
+import { initialState, reducer, roomKey, type State } from "../lib/dashboard-context";
+import { DOCTOR_ROOMS, ROLE_PERMISSIONS, type Member, type Practice } from "../lib/mock-data";
+import { CABINET_FIELD_LIMITS, cabinetFieldError, cabinetPatch, cabinetSpecialityError, cabinetSpecialityKey, roomNameError } from "../lib/cabinet-settings";
+import { PRESCRIPTION_IMAGE_DEFAULTS, PRESCRIPTION_IMAGE_MAX_BYTES, prescriptionImageMime, prescriptionImageSourceValid } from "../lib/prescription-images";
+import { PRESCRIPTION_SERIAL_MAX, nextPrescriptionSerial, prescriptionSequenceExhausted } from "../lib/prescription-sequence";
+import { DEMO_PRODUCTS } from "../lib/demo-medicine-products";
+
+const principal = initialState.members.find(member => member.principal)!;
+const doctor = initialState.members.find(member => member.role === "doctor" && !member.principal)!;
+const nurse = initialState.members.find(member => member.role === "nurse")!;
+const as = (state: State, member: Member, permissions?: Member["permissions"]): State => ({ ...state, signedInId: member.id, members: state.members.map(item => item.id === member.id ? { ...item, ...(permissions === undefined ? {} : { permissions }) } : item) });
+const base = { ...initialState, cabinet: { ...initialState.cabinet, specialities: [...initialState.cabinet.specialities] }, rooms: { ...initialState.rooms } };
+
+for (const field of ["name", "city", "address", "mobile", "email"] as const) {
+  assert.equal(cabinetFieldError(field, "x".repeat(CABINET_FIELD_LIMITS[field])), field === "mobile" ? "Saisissez un numéro de 7 à 15 chiffres ou laissez le champ vide." : field === "email" ? "Saisissez une adresse e-mail valide ou laissez le champ vide." : undefined);
+  assert(cabinetFieldError(field, "x".repeat(CABINET_FIELD_LIMITS[field] + 1)));
+  assert.equal(cabinetFieldError(field, ""), undefined);
+}
+for (const email of ["no-at", "a@b", "a b@example.org", "a@example.c", "a@@example.org"]) assert(cabinetFieldError("email", email));
+for (const email of ["contact@example.dz", "a.b+cabinet@example.org", "  a@example.dz  "]) assert.equal(cabinetFieldError("email", email), undefined);
+for (const phone of ["123", "1234567890123456", "+213 abc 1234567", "12/3456789", "123+4567890"]) assert(cabinetFieldError("mobile", phone));
+for (const phone of ["+213 550 12 34 56", "0550-123-456", "(0550) 123 456"]) assert.equal(cabinetFieldError("mobile", phone), undefined);
+assert.deepEqual(cabinetPatch({ name: "  Cabinet test  ", city: "  Sétif  " }), { name: "Cabinet test", city: "Sétif" });
+assert.equal(cabinetPatch({ email: "invalid", city: "Oran" }), null);
+assert.equal(cabinetPatch({ unknown: "test" } as Partial<Practice>), null);
+assert.equal(cabinetPatch({ specialities: ["Neurologie", "  NEUROLOGIE  ", "!!!"] }), null);
+assert.deepEqual(cabinetPatch({ specialities: ["  Neurologie ", "NEUROLOGIE", "Médecine   interne"] }), { specialities: ["Neurologie", "Médecine interne"] });
+assert.equal(cabinetSpecialityKey(" Médecine  générale "), cabinetSpecialityKey("medecine-generale"));
+assert(cabinetSpecialityError("!")); assert(cabinetSpecialityError("a".repeat(81))); assert.equal(cabinetSpecialityError("Neurologie"), undefined);
+const changed = reducer(base, { type: "cabinet", patch: { name: "  Nouveau cabinet  ", city: "Sétif", specialities: ["Cardiologie", "  cardiologie  ", "Neurologie"] } });
+assert.deepEqual(changed.cabinet, { ...base.cabinet, name: "Nouveau cabinet", city: "Sétif", specialities: ["Cardiologie", "Neurologie"] });
+assert.strictEqual(reducer(base, { type: "cabinet", patch: { email: "invalid", city: "Oran" } }), base);
+assert.strictEqual(reducer(as(base, doctor, ["records.view"]), { type: "cabinet", patch: { name: "Interdit" } }).cabinet, base.cabinet);
+assert.equal(reducer(as(base, doctor, ["settings.manage"]), { type: "cabinet", patch: { name: "Autorisé" } }).cabinet.name, "Autorisé");
+assert.strictEqual(reducer(as(base, nurse), { type: "cabinet", patch: { city: "Interdit" } }).cabinet, base.cabinet);
+assert.strictEqual(reducer({ ...base, members: base.members.map(member => member.id === principal.id ? { ...member, archived: true } : member) }, { type: "cabinet", patch: { name: "Interdit" } }).cabinet, base.cabinet);
+
+assert.equal(roomKey("  SALLE   2 "), roomKey("Salle 2"));
+assert.equal(roomNameError("Salle 1"), undefined); assert.equal(roomNameError(""), undefined); assert(roomNameError("x".repeat(61))); assert(roomNameError("Salle\n2"));
+const roomState = reducer(base, { type: "room", doctorId: doctor.id, room: "  Salle   1  " });
+assert.equal(roomState.rooms[doctor.id], "  Salle   1  ");
+assert.strictEqual(reducer(base, { type: "room", doctorId: nurse.id, room: "Interdit" }), base);
+assert.strictEqual(reducer(base, { type: "room", doctorId: doctor.id, room: "x".repeat(61) }), base);
+assert.strictEqual(reducer(as(base, doctor, ["records.view"]), { type: "room", doctorId: doctor.id, room: "Interdit" }).rooms, base.rooms);
+assert.deepEqual(reducer(roomState, { type: "roomsReset" }).rooms, DOCTOR_ROOMS);
+const occupied = { ...base, consults: [{ id: "consult-settings", doctorId: doctor.id, patientId: initialState.patients[0].id } as State["consults"][number]] };
+assert.equal(reducer(occupied, { type: "room", doctorId: doctor.id, room: "Autre salle" }).rooms[doctor.id], base.rooms[doctor.id]);
+assert.match(reducer(occupied, { type: "room", doctorId: doctor.id, room: "Autre salle" }).toast?.text ?? "", /pris en charge/);
+assert.equal(reducer(occupied, { type: "room", doctorId: doctor.id, room: "  SALLE   2  " }).rooms[doctor.id], "  SALLE   2  ");
+assert.match(reducer({ ...occupied, rooms: { ...occupied.rooms, [doctor.id]: "Autre" } }, { type: "roomsReset" }).toast?.text ?? "", /prise en charge/);
+
+assert.equal(reducer(base, { type: "networkMode", mode: "server" }).networkMode, "server");
+assert.strictEqual(reducer(as(base, doctor, ["settings.manage"]), { type: "networkMode", mode: "server" }).networkMode, "solo");
+assert.strictEqual(reducer(base, { type: "networkMode", mode: "invalid" as "solo" }), base);
+assert.equal(reducer(base, { type: "waitingAnnouncementLanguage", language: "ar" }).waitingAnnouncementLanguage, "ar");
+assert.strictEqual(reducer(as(base, doctor, ["settings.manage"]), { type: "waitingAnnouncementLanguage", language: "ar" }).waitingAnnouncementLanguage, "fr");
+assert.strictEqual(reducer(base, { type: "waitingAnnouncementLanguage", language: "en" as "fr" }), base);
+assert.equal(reducer(base, { type: "pageSize", size: 15 }).pageSize, 15);
+const noPermission = as(base, doctor, ROLE_PERMISSIONS.doctor);
+assert.strictEqual(reducer(noPermission, { type: "pageSize", size: 15 }), noPermission);
+assert.equal(reducer(as(base, doctor, ["settings.manage"]), { type: "pageSize", size: 20 }).pageSize, 20);
+
+const png = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jN1sAAAAASUVORK5CYII=";
+assert.equal(prescriptionImageMime(new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])), "image/png");
+assert.equal(prescriptionImageMime(new Uint8Array([0xff, 0xd8, 0xff])), "image/jpeg");
+assert.equal(prescriptionImageMime(new Uint8Array([82, 73, 70, 70, 0, 0, 0, 0, 87, 69, 66, 80])), "image/webp");
+assert.equal(prescriptionImageMime(new Uint8Array([1, 2, 3])), undefined);
+assert.equal(PRESCRIPTION_IMAGE_MAX_BYTES, 2 * 1024 * 1024);
+for (const source of Object.values(PRESCRIPTION_IMAGE_DEFAULTS)) assert(prescriptionImageSourceValid(source));
+assert(prescriptionImageSourceValid(png));
+for (const source of ["javascript:alert(1)", "https://example.org/a.png", "/assets/other.png", "data:image/svg+xml;base64,AAAA", "data:image/png;base64,AAAA", "data:image/png;base64,iVBORw0KGgo=", "data:image/jpeg;base64,iVBORw0KGgo=", "data:image/png;base64,abc", "data:image/png;base64,iVBORw0KGgo=xxx"]) assert.equal(prescriptionImageSourceValid(source), false, source);
+assert.equal(reducer(base, { type: "prescriptionSetup", patch: { headerImage: png } }).prescription.headerImage, png);
+assert.strictEqual(reducer(base, { type: "prescriptionSetup", patch: { footerImage: "https://example.org/image.png" } }), base);
+assert.strictEqual(reducer(base, { type: "prescriptionSetup", patch: { paper: "A3" as "A4", ink: "gray" } }), base);
+assert.strictEqual(reducer(base, { type: "prescriptionSetup", patch: { ink: "invalid" as "gray" } }), base);
+assert.strictEqual(reducer(base, { type: "prescriptionSetup", patch: { unknown: true } as Record<string, unknown> as { next: number } }), base);
+assert.strictEqual(reducer(as(base, doctor, ["records.view"]), { type: "prescriptionSetup", patch: { headerImage: png } }).prescription, base.prescription);
+assert.equal(reducer(as(base, doctor, ["settings.manage"]), { type: "prescriptionSetup", patch: { paper: "A4", ink: "gray" } }).prescription.paper, "A4");
+assert.equal(nextPrescriptionSerial(1, 42), 43); assert.equal(nextPrescriptionSerial(PRESCRIPTION_SERIAL_MAX, 0), PRESCRIPTION_SERIAL_MAX); assert.equal(nextPrescriptionSerial(Number.MAX_SAFE_INTEGER, 0), null); assert.equal(nextPrescriptionSerial(1, PRESCRIPTION_SERIAL_MAX), null); assert(prescriptionSequenceExhausted(Number.MAX_SAFE_INTEGER, 0));
+const patient = base.patients[0];
+const consultState = reducer({ ...base, recordId: patient.id }, { type: "startConsult", patientId: patient.id, doctorId: principal.id, reason: "Test", startedAtMs: Date.now() });
+assert(consultState.consultId);
+const atCap = { ...consultState, prescription: { ...consultState.prescription, next: PRESCRIPTION_SERIAL_MAX } };
+const medicine = { medicineId: DEMO_PRODUCTS.amlodipine.id, name: DEMO_PRODUCTS.amlodipine.name, posology: "1 le soir", quantity: "1 boîte" };
+const issued = reducer(atCap, { type: "medAdd", id: consultState.consultId!, med: medicine });
+assert.equal(issued.consults[0].serial, PRESCRIPTION_SERIAL_MAX); assert.equal(issued.prescription.next, Number.MAX_SAFE_INTEGER);
+const second = { ...issued, consultId: "second", consults: [...issued.consults, { ...issued.consults[0], id: "second", patientId: base.patients[1].id, serial: undefined, meds: [] }] };
+const blocked = reducer(second, { type: "medAdd", id: "second", med: medicine });
+assert.equal(blocked.consults[1].meds.length, 0); assert.match(blocked.toast?.text ?? "", /Aucun numéro/);
+const setBlocked = reducer(second, { type: "consultPrescriptionSet", id: "second", lines: [{ id: "line-test", ...medicine }] });
+assert.equal(setBlocked.consults[1].meds.length, 0); assert.match(setBlocked.toast?.text ?? "", /Aucun numéro/);
+
+console.log("OK audit profond paramètres : coordonnées, spécialités, salles, permissions, réseau, images et pagination");

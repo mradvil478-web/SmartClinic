@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import { medicineDisplayName } from '../lib/medicine-display';
+import { DEMO_PRODUCTS } from '../lib/demo-medicine-products';
+assert.equal(medicineDisplayName(DEMO_PRODUCTS.metformin.name, DEMO_PRODUCTS.metformin.id), 'GLUCOPHAGE 1000 mg, comprime pellicule secable');
+assert.equal(medicineDisplayName(DEMO_PRODUCTS.metformin.name, 'custom:1'), DEMO_PRODUCTS.metformin.name);
+assert.equal(medicineDisplayName('Nom historique · présentation inconnue', 'csv:1'), 'Nom historique · présentation inconnue');
+assert.equal(medicineDisplayName(DEMO_PRODUCTS.salbutamol.name, DEMO_PRODUCTS.salbutamol.id), 'VENTOLINE 100 µg/DOSE, aerosol');
+assert.equal(medicineDisplayName('Marque 10 mg comprime pellicule'), 'Marque 10 mg, comprime pellicule');
+assert.equal(medicineDisplayName('Marque · DCI DCI · 10 mg · COMPRIME PELLICULE · B/10', 'personal:12345678'), 'Marque 10 mg, comprime pellicule');
+console.log('OK affichage médicament : format court et données originales conservées');
+const personal = 'Marque · DCI DCI · 10 mg · FORME · Conditionnement';
+assert.equal(medicineDisplayName(personal,'personal:12345678'),'Marque 10 mg, forme');
+assert.equal(medicineDisplayName('Marque · 10 mg · FORME · Conditionnement','personal:12345678'),'Marque 10 mg, forme');
+assert.equal(medicineDisplayName('Marque · DCI DCI · 10 mg · FORME','personal:12345678'),'Marque 10 mg, forme');
+assert.equal(medicineDisplayName('DCI Substance · 10 mg · FORME · Conditionnement','personal:12345678'),'Substance 10 mg, forme');
+assert.equal(personal,'Marque · DCI DCI · 10 mg · FORME · Conditionnement');

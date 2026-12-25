@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';import {medicineDisplayName,prescriptionMedicineDisplayName} from '../lib/medicine-display';
+const snapshot='AMLOR · DCI AMLODIPINE · 5MG · GELULE · B/28';
+assert.equal(prescriptionMedicineDisplayName(snapshot,'csv:1024'),'AMLOR 5 mg, gelule');
+assert.equal(medicineDisplayName(snapshot,'csv:1024'),'AMLOR 5 mg, gelule');
+assert.equal(prescriptionMedicineDisplayName('Marque LIBRE GELULE','personal:example123'),'Marque LIBRE GELULE');
+assert.equal(prescriptionMedicineDisplayName('Ancien libellé GELULE','csv:1024'),'Ancien libellé GELULE');
+assert.equal(prescriptionMedicineDisplayName('TEST · DCI X · 5MG · COMPRIME PELLICULE · BOITE','csv:123'),'TEST 5 mg, comprime pellicule');
+import { DEMO_PRODUCTS } from '../lib/demo-medicine-products';
+for (const [product, expected] of [[DEMO_PRODUCTS.amlodipine,'AMLOR 5 mg, gelule'],[DEMO_PRODUCTS.metformin,'GLUCOPHAGE 1000 mg, comprime pellicule secable'],[DEMO_PRODUCTS.aspirin,'KARDEGIC 75 mg, poudre pour solution buvable'],[DEMO_PRODUCTS.glargine,'ABASAGLAR 100UI/ML (3,64 mg/ML), solution injectable en stylo prerempli kwikpen'],[DEMO_PRODUCTS.levothyroxine,'LEVOTHYROX 75 µg, comprime secable']] as const) assert.equal(prescriptionMedicineDisplayName(product.name,product.id),expected);
+assert.equal(medicineDisplayName('XMAEK · DCI DFF · 50 · CP · BOITE','personal:example123'),'XMAEK 50, cp');
+assert.equal(medicineDisplayName('XMAEK · DCI DFF · 50 · CP','personal:example123'),'XMAEK 50, cp');
+assert.equal(medicineDisplayName('XMAEK · 50 · CP · BOITE','personal:example123'),'XMAEK 50, cp');
+assert.equal(medicineDisplayName('DCI DFF · 50 · CP','personal:example123'),'DFF 50, cp');
+console.log('OK forme en minuscules à l’impression, sans modifier le reste');

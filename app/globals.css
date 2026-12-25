@@ -1,0 +1,398 @@
+/* The app, components and shared UI tokens are scanned; tooling is intentionally excluded. */
+@import "tailwindcss" source(none);
+@source "../app";
+@source "../components";
+@source "../lib";
+/* Ces classes sont déclarées dans le registre partagé des types de réaction. */
+@source inline("bg-[#e8dcff] text-[#4c267a]");
+
+/* ---------------------------------------------------------------------------
+   Typeface
+   The reference UI is set in SF Pro Display (optical size 28). The four static
+   instances below were cut from the SF Pro variable font at opsz=28 and
+   subset to Latin, so the page renders identically on every platform.
+   Inter is only a fallback (see README for the font-licensing note).
+--------------------------------------------------------------------------- */
+@font-face {
+  font-family: "SF Pro Display";
+  src: url("/assets/fonts/sf-pro-display-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "SF Pro Display";
+  src: url("/assets/fonts/sf-pro-display-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "SF Pro Display";
+  src: url("/assets/fonts/sf-pro-display-semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "SF Pro Display";
+  src: url("/assets/fonts/sf-pro-display-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "SF Pro Text";
+  src: url("/assets/fonts/sf-pro-text-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "SF Pro Text";
+  src: url("/assets/fonts/sf-pro-text-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "SF Pro Text";
+  src: url("/assets/fonts/sf-pro-text-semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "SF Pro Text";
+  src: url("/assets/fonts/sf-pro-text-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+/* The ordonnance pad is set in Arial; Arimo is its metric twin (same advances, SIL Open Font
+   License), so a printed sheet measures the same on every machine that lacks Arial. */
+@font-face {
+  font-family: "Arimo";
+  src: url("/assets/fonts/arimo-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Arimo";
+  src: url("/assets/fonts/arimo-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Inter Variable";
+  src: url("/assets/fonts/inter-latin-opsz-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans:
+    "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont,
+    "Inter Variable", "Inter", "Helvetica Neue", Arial, sans-serif;
+  /* 14 px and larger: SF Pro Display (opsz 28). 10.4 px and smaller: SF Pro Text (opsz 17). */
+  --font-display:
+    "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont,
+    "Inter Variable", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-text:
+    "SF Pro Text", "SF Pro Display", -apple-system, BlinkMacSystemFont,
+    "Inter Variable", "Inter", "Helvetica Neue", Arial, sans-serif;
+
+  /* Semantic tokens for shadcn/ui, aligned with the existing clinic palette. */
+  --color-background: #ffffff;
+  --color-foreground: #232c44;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #232c44;
+  --color-muted-foreground: #5c6571;
+  --color-primary: #232c44;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #f1f4f8;
+  --color-secondary-foreground: #232c44;
+  --color-accent: #eef2f7;
+  --color-accent-foreground: #232c44;
+  --color-destructive: #9b1c1c;
+  --color-input: #75808f;
+  --color-ring: #232c44;
+
+  /* palette taken from the reference */
+  --color-navy: #232c44;
+  --color-lime: #aae009;
+  --color-lime-ink: #042900;
+  --color-window: #edeff3;
+  --color-ink: #000000;
+  --color-ink-2: #676a6c;
+  --color-ink-3: #7a7c7e;
+  --color-ink-4: #868a8f;
+  --color-track: #edeff1;
+  --color-hairline: #dedede;
+  --color-avatar: #e6e8ea;
+
+  /* Shared domain-status tokens. Always pair colour with a written label. */
+  --color-status-neutral: #e6eaf0;
+  --color-status-neutral-ink: #3f4652;
+  --color-status-info: #e3ecff;
+  --color-status-info-ink: #1e3d8f;
+  --color-status-warning: #ffe3b0;
+  --color-status-warning-ink: #77480a;
+  --color-status-danger: #fde2e1;
+  --color-status-danger-ink: #9b1c1c;
+  --color-status-success: #aae009;
+  --color-status-success-ink: #315610;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* keep glyph positions on the sub-pixel grid so fractional layout values land exactly */
+    text-rendering: geometricPrecision;
+  }
+
+  /* Tailwind's reset leaves buttons with the default cursor. Interactive controls should
+     communicate clickability, while disabled controls retain a distinct cursor. */
+  button:not(:disabled):not([aria-disabled="true"]),
+  a[href] {
+    cursor: pointer;
+  }
+  button:disabled,
+  button[aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+}
+
+/* Full-viewport application surface; cards keep their own internal gutters. */
+.app-window {
+  background: var(--color-window);
+}
+
+/* Promo card fill: the vertical gradient baked one colour per row, so the rasteriser's gradient
+   dithering does not add noise. */
+.promo-fill {
+  background: url("/assets/promo.png") 0 0 / 100% 100% no-repeat;
+  image-rendering: pixelated;
+}
+
+/* Promo card: soft cyan halo around the gradient panel. */
+.promo-card {
+  box-shadow: 0 2px 2px rgba(205, 245, 255, 0.9);
+}
+
+/* Toast entrance */
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Scrollable panels that must not grow chrome: the appointment rail and the section screens can
+   overflow on short viewports, so they scroll by wheel/touch but never paint a scrollbar. */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* A patient row that just landed in the panel */
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Tooltip bubble entrance: it is mounted on hover/focus, so this is the whole transition. */
+@keyframes tip-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Printing: printable sheets live in portals on
+   <body>, so the rest of the page can be taken off the paper outright. */
+.print-sheet {
+  display: none;
+}
+
+/* A scroll area that says it scrolls: everywhere else the app hides the bar, but a window whose
+   content can run past the screen has to admit it, or the rest of the page may as well not exist. */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #c9d2e0 transparent;
+}
+
+.scroll-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scroll-thin::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: #c9d2e0;
+}
+
+.scroll-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media print {
+  html,
+  body {
+    display: block;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    background: #fff;
+  }
+
+  body > *:not(.print-sheet) {
+    display: none !important;
+  }
+
+  .print-sheet {
+    display: block;
+  }
+
+  /* the paper that was asked for: the pad, or the three souches. Only one of them is ever on the
+     page — a keyboard Ctrl+P, which asks for no choice, gets the pad */
+  .print-sheet[data-print-mode="souches"] {
+    display: none;
+  }
+
+  body[data-print="souches"] .print-sheet[data-print-mode="souches"] {
+    display: block;
+  }
+
+  body[data-print="souches"] .print-sheet[data-print-mode="plain"] {
+    display: none;
+  }
+}
+
+/* Subtle desktop scrollbars remain discoverable on hover or keyboard focus. */
+.subtle-scroll { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+.subtle-scroll:hover, .subtle-scroll:focus, .subtle-scroll:focus-within { scrollbar-color: #c9d2e0 transparent; }
+.subtle-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+.subtle-scroll::-webkit-scrollbar-thumb { border-radius: 3px; background: transparent; }
+.subtle-scroll:hover::-webkit-scrollbar-thumb, .subtle-scroll:focus::-webkit-scrollbar-thumb, .subtle-scroll:focus-within::-webkit-scrollbar-thumb { background: #c9d2e0; }
+
+@media print {
+  .team-print-sheet { color: #111; font: 10pt Arial, sans-serif; }
+  .team-print-sheet h1 { font-size: 18pt; margin: 0 0 8pt; }
+  .team-print-sheet p { margin: 0 0 14pt; }
+  .team-print-sheet table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+  .team-print-sheet th, .team-print-sheet td { border: 1px solid #aaa; padding: 6pt; text-align: left; overflow-wrap: anywhere; }
+  .team-print-sheet thead { display: table-header-group; }
+  .team-print-sheet tr { break-inside: avoid; }
+}
+
+/* Touch targets on clinical actions, without inflating desktop pointer layouts. */
+@media (pointer: coarse) {
+  .clinical-touch, .touch-navigation button { min-height: 44px; }
+  .header-icon-action { min-width: 44px; }
+  .touch-combobox-clear { width: 36px; height: 36px; }
+  .touch-combobox-input { padding-right: 64px; }
+}
+
+/* Un message en cours de disparition ne doit pas bloquer les commandes en dessous. */
+.toast-container[data-active="false"] * { pointer-events: none !important; }
+
+/* Les infobulles d’arrière-plan ne doivent pas recouvrir un dialogue ouvert. */
+body:has([role="dialog"]) [role="tooltip"][data-dialog-owner="false"] { z-index: 40; pointer-events: none; }
+
+/* Mon profil : cibles utilisables au clavier et au toucher, sans réduire les cases à cocher. */
+.profile-content button:not([role="checkbox"]),
+.profile-content input:not([type="checkbox"]),
+.profile-content select {
+  min-height: 40px;
+}
+.profile-content button:not([role="checkbox"]) { min-width: 40px; }
+@media (pointer: coarse) {
+  .profile-content button:not([role="checkbox"]),
+  .profile-content input:not([type="checkbox"]),
+  .profile-content select { min-height: 44px; }
+  .profile-content button:not([role="checkbox"]) { min-width: 44px; }
+}
+@media (max-width: 639px) {
+  .profile-content input:not([type="checkbox"]),
+  .profile-content select,
+  .profile-content textarea { font-size: 16px; }
+}
+
+/* Repère de focus partagé : visible au clavier sans masquer le contour d’erreur. */
+:is(.app-window, [role="dialog"]) :where(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), textarea, select, button[role="combobox"]):focus {
+  outline: 1px solid #233b63;
+  outline-offset: -1px;
+  box-shadow: none;
+}
+:is(.app-window, [role="dialog"]) :where(input, textarea, select, button[role="combobox"])[aria-invalid="true"]:focus {
+  outline-color: #b42318;
+}
+
+/* La recherche composite affiche son focus sur son conteneur arrondi, pas sur la zone de texte interne. */
+:is(.app-window, [role="dialog"]) input[data-composite-search]:focus,
+:is(.app-window, [role="dialog"]) input[data-slot="command-input"]:focus,
+input[data-slot="command-input"]:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+/* Unified form-field surface. Composite searches and the prescription stepper are styled on
+   their outer wrapper; clinical warning colors, checkboxes, radios and file inputs stay intact. */
+@media screen {
+  :is(.app-window, [role="dialog"], [role="alertdialog"]) :is(
+    input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="button"]):not([type="submit"]):not([data-composite-search]):not([data-slot="command-input"]):not(#prescription-next),
+    textarea,
+    select,
+    button[role="combobox"],
+    [data-slot="select-trigger"]
+  ):not([class*="bg-[#fff2d4]"]):not([class*="bg-[#fdf0ee]"]) {
+    background-color: #ffffff;
+    border: 1px solid #75808f;
+    border-radius: 10px;
+    box-shadow: none;
+  }
+  :is(.app-window, [role="dialog"], [role="alertdialog"]) :is(
+    input:not([data-composite-search]):not([data-slot="command-input"]), textarea
+  )::placeholder { color: #687484; opacity: 1; }
+  :is(.app-window, [role="dialog"], [role="alertdialog"]) :is(input, textarea, select, button[role="combobox"])[aria-invalid="true"] {
+    border-color: #c0392b;
+  }
+  :is(.app-window, [role="dialog"], [role="alertdialog"]) :is(button[role="combobox"], [data-slot="select-trigger"]):not(:disabled):hover {
+    background-color: #ffffff;
+  }
+  :is(.app-window, [role="dialog"], [role="alertdialog"]) :has(> input[data-composite-search]),
+  [role="search"] > div:has(> input[data-composite-search]),
+  [data-slot="command-search"] {
+    background-color: #ffffff;
+    border: 1px solid #75808f;
+    border-radius: 10px;
+    box-shadow: none;
+  }
+  :is(.app-window, [role="dialog"], [role="alertdialog"]) :has(> input[data-composite-search]):focus-within,
+  [role="search"] > div:has(> input[data-composite-search]):focus-within,
+  [data-slot="command-search"]:focus-within { outline: 1px solid #233b63; outline-offset: -1px; }
+  [data-slot="command-search"]:focus-within { background-color: #ffffff; border-color: #233b63; }
+}

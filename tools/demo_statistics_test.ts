@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {DEMO_STAT_VISITS} from '../lib/demo-statistics';
+import {consultBook, learningSummary} from '../lib/learning';
+import {DEMO_PRODUCTS} from '../lib/demo-medicine-products';
+const visits=DEMO_STAT_VISITS.filter(v=>v.doctorId==='m-1');
+const cases=consultBook(visits,()=>({age:0,sex:''}),false);
+const lines=[...new Map(cases.map(c=>[c.prescriptionId,c])).values()];
+assert.equal(visits.length,8);assert.equal(lines.length,8);
+const stats=learningSummary(lines,'m-1');
+assert.equal(stats.topMedicines.find(m=>m.medicineId===DEMO_PRODUCTS.amlodipine.id)?.count,3);
+assert.equal(stats.topMedicines.find(m=>m.medicineId===DEMO_PRODUCTS.metformin.id)?.count,3);
+assert.equal(learningSummary(cases,'m-1').topProtocols.find(p=>p.medicineId===DEMO_PRODUCTS.metformin.id&&p.posology==='1 comprimé matin et soir')?.support,2);
+assert.equal(learningSummary(cases,'m-2').medicines,0);
+assert.equal(learningSummary(consultBook(DEMO_STAT_VISITS,()=>({age:0,sex:''}),false),'m-2').medicines,1);
+assert.equal(visits.filter(v=>v.diagnoses.includes('DIA-0001')).length,5);
+console.log('OK statistiques fictives calculées, isolation médecin et déduplication');

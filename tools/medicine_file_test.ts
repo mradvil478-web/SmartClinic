@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { fileStatus, type MedicineFile } from '../lib/medicine-file';
+import { matchesSearchFields } from '../lib/search-normalization';
+const data: MedicineFile = JSON.parse(readFileSync('public/data/medicaments-product.json', 'utf8'));
+assert.equal(data.source, 'product.csv');
+assert.equal(data.sha256, 'd1685a68821613f720c3698eb7ac7fc3429b350dc2daa49025a4ad69e9b03827');
+assert.equal(data.products.length, 5425);
+assert.equal(new Set(data.products.map(p => p.id)).size, data.products.length);
+assert(data.products.every(p=>p.availability==='active'));
+assert(data.products.some(p=>p.availability==='active' && !!p.date_end && p.date_end<'2026-12-10'));
+const artiz=data.products.find(p=>p.id==='1');
+assert.equal(artiz?.brand,'ARTIZ');assert.equal(artiz?.dci,'CETIRIZINE DICHLORHYDRATE');
+assert(artiz && matchesSearchFields('artiz cetirizine 10mg',[artiz.brand,artiz.dci,artiz.dosage]));
+assert(fileStatus('withdrawn').includes('selon le fichier'));
+console.log('OK structure, provenance, doublons conservés et statuts du fichier médicaments');

@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {initialState,reducer} from '../lib/dashboard-context';
+import {personalMedicineName,type PersonalMedicine} from '../lib/personal-medicine';
+const actor=initialState.members.find(m=>m.id===initialState.signedInId)!;const other=initialState.members.find(m=>m.role==='doctor'&&m.id!==actor.id)!;
+const patient=initialState.patients.find(p=>!initialState.treatments.some(t=>t.patientId===p.id))!;
+const medicine:PersonalMedicine={id:'personal:12345678',doctorId:actor.id,brand:'Marque',dci:'DCI',dosage:'10 mg',form:'FORME',packaging:'Conditionnement',archived:false};
+const event={id:'event',lineId:'line',kind:'started' as const,date:'2026-12-10',time:'09:00',name:personalMedicineName(medicine),medicineId:medicine.id,posology:'1 par jour',duration:'1 mois',doctorId:actor.id};
+const state={...initialState,recordId:patient.id,personalMedicines:[medicine]};const action={type:'treatmentFile' as const,treatment:{id:'test',patientId:patient.id,date:event.date,time:event.time,events:[event]}};
+const saved=reducer(state,action);assert.equal(saved.treatments[0].events[0].name,personalMedicineName(medicine));
+assert.strictEqual(reducer({...state,personalMedicines:[{...medicine,archived:true}]},action).treatments,state.treatments);
+assert.strictEqual(reducer({...state,personalMedicines:[{...medicine,doctorId:other.id}]},action).treatments,state.treatments);
+assert.strictEqual(reducer(state,{...action,treatment:{...action.treatment,events:[{...event,name:'Falsifié'}]}}),state);
+console.log('OK médicament personnel en traitement : provenance, droits, archivage et snapshot');

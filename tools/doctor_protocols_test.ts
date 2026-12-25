@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {protocolSupply} from '../lib/use-doctor-protocols';
+import {protocolsForDoctor,type LearningCase} from '../lib/learning';
+assert.deepEqual(protocolSupply('Qsp 3 mois'),{mode:'duration',amount:3,unit:'months'});
+assert.deepEqual(protocolSupply('2 boîtes'),{mode:'quantity',amount:2,unit:'BOX'});
+for(const bad of ['0 mois','3','une boîte','2 semaines','3 seringues','999999999999999999 mois'])assert.equal(protocolSupply(bad),undefined);
+const base={id:'a',prescriptionId:'one',doctorId:'m-1',date:'2026-12-10',diagnosis:'d1',reason:'test',medicineId:'csv:1024',medicineName:'AMLOR',posology:'1 gélule le matin',supplyText:'3 mois',mode:'duration',amount:'3',unit:'months',sex:'',age:0,weight:0} as LearningCase;
+const cases=[base,{...base,id:'b',diagnosis:'d2'},{...base,id:'c',prescriptionId:'two'},{...base,id:'d',doctorId:'m-2',prescriptionId:'three'},{...base,id:'e',medicineId:'csv:3503',prescriptionId:'four'}];
+const rows=protocolsForDoctor(cases,'m-1',100);assert.equal(rows.find(row=>row.medicineId==='csv:1024')?.support,2);assert.equal(rows.find(row=>row.medicineId==='csv:1024')?.supply,'3 mois');assert.equal(protocolsForDoctor(cases,'m-2',100)[0].support,1);
+console.log('OK protocoles : identifiant exact, médecin, doublons et unités reconnues');

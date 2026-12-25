@@ -1,0 +1,5 @@
+import assert from 'node:assert/strict';import {groupPrescriptionDurations as group} from '../lib/prescription-duration-groups';
+const rows=[{id:'a',quantity:'3 mois'},{id:'b',quantity:'2 boîtes'},{id:'c',quantity:'3 months'},{id:'d',quantity:'1 jour'},{id:'e',quantity:'1 days'},{id:'f',quantity:'3 boîtes'},{id:'g',quantity:'3 jours'},{id:'h',quantity:'0 mois'},{id:'i',quantity:'2 mois'},{id:'j',quantity:'2 mois'},{id:'k',quantity:'90 jours'},{id:'l',quantity:'90 jours'}];
+assert.deepEqual(group(rows,false).map(g=>g.lines.map(x=>x.id)),rows.map(r=>[r.id]));
+assert.deepEqual(group(rows,true).map(g=>[g.lines.map(x=>x.id),g.sharedQsp]),[[['a','c'],'Qsp 3 mois'],[['b'],undefined],[['d'],undefined],[['e'],undefined],[['f'],undefined],[['g'],undefined],[['h'],undefined],[['i'],undefined],[['j'],undefined],[['k'],undefined],[['l'],undefined]]);
+assert.equal(rows[2].quantity,'3 months');assert.deepEqual(group([],true),[]);console.log('OK regroupement exclusif Qsp 3 mois ; autres durées et quantités non regroupées');

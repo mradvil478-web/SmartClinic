@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {initialState,reducer} from '../lib/dashboard-context';
+import {fileOf} from '../lib/mock-data';
+const doctor=initialState.members.find(m=>m.principal)!;
+const nurse=initialState.members.find(m=>m.role==='nurse')!;
+const patient=initialState.patients.find(p=>fileOf(p).allergies.length && fileOf(p).pathologies.length)!;
+const allergy=fileOf(patient).allergies[0],pathology=fileOf(patient).pathologies[0];
+const state={...initialState,signedInId:doctor.id};
+const a=reducer(state,{type:'allergyCorrect',patientId:patient.id,id:allergy.id,name:'Correction test',kind:allergy.kind,reaction:'Réaction test'});
+const corrected=fileOf(a.patients.find(p=>p.id===patient.id)!).allergies.find(x=>x.id===allergy.id)!;
+assert.equal(corrected.name,'Correction test');assert.equal(corrected.since,allergy.since);assert.equal(corrected.doctorId,allergy.doctorId);
+const p=reducer(state,{type:'pathologyCorrect',patientId:patient.id,id:pathology.id,name:'Pathologie corrigée'});
+assert.deepEqual(fileOf(p.patients.find(item=>item.id===patient.id)!).pathologies.find(item=>item.id===pathology.id)!.events,pathology.events);
+const denied={...state,signedInId:nurse.id};assert.strictEqual(reducer(denied,{type:'allergyCorrect',patientId:patient.id,id:allergy.id,name:'Refus',kind:'allergy',reaction:''}),denied);assert.strictEqual(reducer(denied,{type:'pathologyCorrect',patientId:patient.id,id:pathology.id,name:'Refus'}),denied);
+console.log('OK corrections : auteur/date, événements et permissions');

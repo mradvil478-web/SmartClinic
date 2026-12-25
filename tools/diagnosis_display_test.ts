@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import { diagnosisDisplayLabel } from '../lib/diagnosis-display';
+import { DIAGNOSIS_CATALOG } from '../lib/clinical-catalog';
+import { PAST_CONSULTS } from '../lib/mock-data';
+assert.equal(diagnosisDisplayLabel('E11'), 'Diabète de type 2');
+assert.equal(diagnosisDisplayLabel('I10'), 'Hypertension essentielle');
+assert.equal(diagnosisDisplayLabel('DIA-0005'), 'Diabète de type 2');
+assert.equal(diagnosisDisplayLabel('DIA-0001'), 'Hypertension essentielle');
+assert.equal(diagnosisDisplayLabel('unknown-123'), 'Diagnostic non reconnu — libellé indisponible');
+for (const row of DIAGNOSIS_CATALOG) assert.equal(diagnosisDisplayLabel(row.id), row.label);
+assert.deepEqual(PAST_CONSULTS['p-1'][0].diagnoses, ['E11', 'I10']);
+console.log('OK libellés du catalogue, anciens identifiants conservés et inconnus');

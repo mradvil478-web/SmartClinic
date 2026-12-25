@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import {initialState,reducer} from '../lib/dashboard-context';
+import {fileOf, permissionsOf} from '../lib/mock-data';
+import {patientFollowUpOptions} from '../lib/clinical-catalog';
+const p=initialState.patients[0], file=fileOf(p);const actor=initialState.members.find(m=>m.id===initialState.signedInId)!;
+assert(patientFollowUpOptions().some(item=>item.id==='Hypertension essentielle'));assert(!patientFollowUpOptions().some(item=>item.id==='Palpitations'));
+const state={...initialState,recordId:p.id};
+const base={type:'updatePatientDetails' as const,patientId:p.id,firstName:p.firstName??'Amira',lastName:p.lastName??'Haddad',born:file.born!,sex:file.sex!,phone:file.phone??'',email:file.email??'',blood:file.blood??'',doctorId:file.doctorId??''};
+const next=reducer(state,{...base,condition:'Hypertension essentielle'});assert.equal(next.patients.find(x=>x.id===p.id)?.condition,'Hypertension essentielle');
+assert.equal(next.patients.find(x=>x.id===p.id)?.pathologies,p.pathologies);
+const multi=reducer(state,{...base,followUps:[p.condition,'Hypertension essentielle']});assert.deepEqual(multi.patients.find(x=>x.id===p.id)?.followUps,[p.condition,'Hypertension essentielle']);assert.equal(multi.patients.find(x=>x.id===p.id)?.condition,p.condition);assert.strictEqual(reducer(state,{...base,followUps:['Hypertension essentielle','Hypertension essentielle']}),state);assert.strictEqual(reducer(state,{...base,followUps:['inventé']}),state);assert.deepEqual(reducer(multi,{...base,followUps:['Hypertension essentielle']}).patients.find(x=>x.id===p.id)?.followUps,['Hypertension essentielle']);
+const old={...state,patients:state.patients.map(item=>item.id===p.id?{...item,condition:'Ancien libellé hors catalogue'}:item)};assert.deepEqual(reducer(old,{...base,followUps:['Ancien libellé hors catalogue','Hypertension essentielle']}).patients.find(x=>x.id===p.id)?.followUps,['Ancien libellé hors catalogue','Hypertension essentielle']);
+assert.strictEqual(reducer(state,{...base,condition:'Terme inexistant hors référentiel'}),state);
+assert.equal(reducer(next,{...base,condition:''}).patients.find(x=>x.id===p.id)?.condition,'Non renseigné');
+const registration={...initialState,patientDialogOpen:true};const newPatient={name:'Exemple Patient',firstName:'Exemple',lastName:'Patient',condition:'Hypertension essentielle',age:30,nextVisit:'Non planifié',status:'new' as const,born:'1990-01-01',sex:'Femme'};
+assert.equal(reducer(registration,{type:'addPatient',patient:newPatient}).patients[0].condition,'Hypertension essentielle');
+const created=reducer(registration,{type:'addPatient',patient:{...newPatient,followUps:['Hypertension essentielle','Asthme inventé','Hypertension essentielle']}});assert.deepEqual(created.patients[0].followUps,['Hypertension essentielle']);
+const nurse=initialState.members.find(m=>m.role==='nurse')!;
+const nurseState={...registration,signedInId:nurse.id};if(permissionsOf(nurse).includes('patients.register') && !permissionsOf(nurse).includes('records.edit')) assert.equal(reducer(nurseState,{type:'addPatient',patient:newPatient}).patients[0].condition,'Non renseigné');
+assert(actor);console.log('OK suivi catalogue, modification, création et permissions');
+
+const legacyMotif={...state,patients:state.patients.map(item=>item.id===p.id?{...item,condition:'Palpitations'}:item)};assert.deepEqual(reducer(legacyMotif,{...base,followUps:['Palpitations','Hypertension essentielle']}).patients.find(x=>x.id===p.id)?.followUps,['Palpitations','Hypertension essentielle']);assert.strictEqual(reducer(state,{...base,followUps:['Palpitations']}),state);

@@ -1,0 +1,50 @@
+import chromium from '@sparticuz/chromium';
+import puppeteer from 'puppeteer-core';
+import assert from 'node:assert/strict';
+import { enterApp } from './session.mjs';
+const browser = await puppeteer.launch({args: chromium.args, executablePath: await chromium.executablePath(), headless:true});
+const page = await browser.newPage();
+page.on('pageerror', e => console.error('PAGEERROR', e));
+try {
+ await page.setViewport({width:1440,height:900});
+ await page.goto(process.argv[2] || 'http://127.0.0.1:3000/',{waitUntil:'networkidle0'});
+ await enterApp(page);
+ assert.equal(await page.$('nav button::-p-text(Téléconsultation)'),null);
+ await page.click('button::-p-text(Équipe)');
+ await page.click('button[aria-label$="autorisations de Dr. Olivia Bennett"]');
+ assert.equal(await page.$('[role="dialog"] label::-p-text(Consulter les documents)'),null);
+ assert.equal(await page.$('[role="dialog"] label::-p-text(Ajouter des documents)'),null);
+ await page.keyboard.press('Escape');
+ async function add(first,unit,custom) {
+  await page.click('section button::-p-text(Ajouter membre)');
+  await page.type('#memberFirstName',first); await page.type('#memberLastName','Testeur');
+  await page.click('#memberRole');
+  await page.type('[aria-label="Rechercher : Spécialité"]',unit);
+  await page.waitForSelector('[cmdk-item]');
+  await page.keyboard.press('Enter');
+  assert((await page.$eval('#memberRole',e=>e.textContent)).includes(unit));
+  await page.type('#memberOrdre','16/12345');
+  await page.type('#memberEmail',`${first.toLowerCase()}@example.org`); await page.type('#memberPhone','+213 555 123 456');
+  await page.type('#memberDemoPassword','fictif12345');
+  await page.click('[role="dialog"] button[type="submit"]');
+  await page.waitForFunction((n)=>[...document.querySelectorAll('li')].some(el=>el.textContent.includes(n)),{},`Dr. ${first[0]}. Testeur`);
+  assert(await page.evaluate((u)=>document.body.textContent.includes(u),unit));
+ }
+ await add('Alice','Cardiologie');
+ await add('Nadia','Médecine spatiale');
+ console.log('OK navigation, permissions, spécialité existante et personnalisée');
+ await page.click('nav button::-p-text(Mes patients)');
+ await page.click('main section ul li button');
+ await page.waitForSelector('button::-p-text(Nouvelle consultation)');
+ await page.click('button::-p-text(Nouvelle consultation)');
+ await page.click('#consultation-reason');
+ await page.waitForSelector('[role="listbox"] [role="option"]');
+ await page.keyboard.press('Enter'); await new Promise(r=>setTimeout(r,500));
+ await page.$eval('[role="dialog"] button[type="submit"]', e=>e.click());
+ await page.waitForSelector('[role="tab"]');
+ const tabs=await page.$$eval('[role="tab"]', els=>els.map(e=>e.textContent.trim()));
+ assert(!tabs.includes('Imagerie')); assert(tabs.includes('Consultation')); assert(tabs.includes('Biologie')); console.log('OK consultation tabs:',tabs);
+ await page.click('nav button::-p-text(Équipe)');
+ assert(await page.$('section h1::-p-text(Équipe)'));
+ console.log('OK navigation depuis une consultation');
+} finally { await browser.close(); }

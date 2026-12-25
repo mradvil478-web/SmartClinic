@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {dashboard} from '../lib/mock-data';
+import {DIAGNOSIS_CATALOG,REASON_CATALOG} from '../lib/clinical-catalog';
+import {patientFollowUps} from '../lib/patient-followups';
+const diagnosis=new Set(DIAGNOSIS_CATALOG.map(d=>d.label));
+for (const patient of dashboard.patients) for (const followUp of patientFollowUps(patient)) assert(diagnosis.has(followUp),`${patient.name}: ${followUp}`);
+const knee=dashboard.patients.find(p=>p.id==='p-5')!;assert.deepEqual(patientFollowUps(knee),[]);
+assert(!patientFollowUps(knee).includes('Suivi postopératoire du genou'));
+assert(REASON_CATALOG.some(d=>d.label==='Palpitations'));
+console.log('OK suivis initiaux limités aux diagnostics, aucun diagnostic inventé pour les cas non précis');

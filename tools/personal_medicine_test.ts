@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {initialState, reducer, type Consult} from '../lib/dashboard-context';
+import {personalMedicineName, type PersonalMedicine} from '../lib/personal-medicine';
+const med:PersonalMedicine={id:'personal:12345678',doctorId:'m-1',brand:'Exemple',dci:'',dosage:'10 mg',form:'comprimé',packaging:'',archived:false};
+const state=reducer(initialState,{type:'personalMedicineAdd',medicine:med});assert.equal(state.personalMedicines.length,1);
+const forged=reducer(initialState,{type:'personalMedicineAdd',medicine:{...med,doctorId:'m-2'}});assert.strictEqual(forged,initialState);
+const consult={id:'test',patientId:'p-1',doctorId:'m-1',meds:[],date:'2026-12-14',time:'09:00',reason:'Test',exam:'',diagnoses:[],vitals:{},tests:[],imaging:[]} as unknown as Consult;
+const ready={...state,consults:[consult],consultId:'test'};const line={id:'line',medicineId:med.id,name:personalMedicineName(med),posology:'1 par jour',quantity:'5 jours'};
+const prescribed=reducer(ready,{type:'consultPrescriptionSet',id:'test',lines:[line]});assert.equal(prescribed.consults[0].meds.length,1);
+const other={...ready,signedInId:'m-2',consults:[{...consult,doctorId:'m-2'}]};assert.strictEqual(reducer(other,{type:'consultPrescriptionSet',id:'test',lines:[line]}),other);
+const archived=reducer(prescribed,{type:'personalMedicineArchive',id:med.id});assert.equal(archived.personalMedicines[0].archived,true);assert.deepEqual(archived.consults[0].meds,[line]);
+const another={...archived,consults:[{...consult,id:'other'}],consultId:'other'};assert.strictEqual(reducer(another,{type:'consultPrescriptionSet',id:'other',lines:[line]}),another);
+const replacement={...med,id:'personal:87654321',dosage:'20 mg'};const changed=reducer(state,{type:'personalMedicineAdd',medicine:replacement,replaces:med.id});assert(changed.personalMedicines[0].archived);assert.equal(changed.personalMedicines[1].dosage,'20 mg');
+console.log('OK ajout personnel, isolation médecin, retrait et snapshots');

@@ -1,0 +1,2 @@
+import assert from 'node:assert/strict';import {prescriptionConsultWeight} from '../lib/prescription-patient-fields';
+assert.equal(prescriptionConsultWeight('70',true),'70');assert.equal(prescriptionConsultWeight(' 70,5 ',true),'70,5');assert.equal(prescriptionConsultWeight('70',false),'');for(const v of ['', '0', '-3','abc','70 kg','Infinity'])assert.equal(prescriptionConsultWeight(v,true),'');assert.equal(prescriptionConsultWeight(undefined,true),'');console.log('OK poids consultation valide et optionnel');
