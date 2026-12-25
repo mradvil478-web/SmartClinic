@@ -1,0 +1,14 @@
+name: P3
+
+on:
+  push:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok

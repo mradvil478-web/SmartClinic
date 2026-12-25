@@ -1,0 +1,11 @@
+name: P2
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
