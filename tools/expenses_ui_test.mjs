@@ -48,7 +48,7 @@ try {
     await page.setViewport({ width, height: 900, hasTouch: width <= 768 });
     await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: scheme }, { name: 'prefers-reduced-motion', value: 'reduce' }]);
     await page.goto(base, { waitUntil: 'networkidle0', timeout: 90000 }); await page.addScriptTag({ content: axe.source });
-    await click(page, 'nav button::-p-text(Finances)'); await page.waitForSelector('[aria-label="Répartition des revenus"]');
+    await click(page, 'nav button::-p-text(Finances)'); await page.waitForSelector('button::-p-text(Répartition comptable des paiements)');
     assert.equal(await page.$eval('#finance-tab-billing', element => element.getAttribute('aria-selected')), 'true');
     await click(page, '#finance-tab-expenses'); await page.waitForSelector('#expense-add');
     assert.equal(await page.$eval('#finance-tab-expenses', element => element.getAttribute('aria-selected')), 'true');

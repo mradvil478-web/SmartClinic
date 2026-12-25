@@ -26,7 +26,7 @@ function pageList(page: number, pages: number): (number | "gap")[] {
 }
 
 const CONTROL =
-  "flex size-[24px] cursor-pointer items-center justify-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]";
+  "flex size-[24px] cursor-pointer items-center justify-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
 
 /**
  * Page browser: a summary on the left, a segmented control on the right. Numbered pages carry
@@ -58,7 +58,7 @@ export function Pagination({
   return (
     <nav aria-label={label} className="flex flex-wrap items-center gap-[8px]">
       {summary && (
-        <p className="font-text text-[12px] leading-none tracking-[-0.01em] text-[#5c6571]">
+        <p className="font-text text-meta leading-none tracking-[-0.01em] text-muted-foreground">
           {summary}
         </p>
       )}
@@ -71,18 +71,18 @@ export function Pagination({
               aria-label="Page précédente"
               disabled={page === 1}
               onClick={() => onChange(page - 1)}
-              className={`${control} text-[#5c626b] hover:bg-white hover:text-[#232c44] disabled:cursor-default disabled:text-[#c9cfd8] disabled:hover:bg-transparent`}
+              className={`${control} text-[#5c626b] hover:bg-white hover:text-navy disabled:cursor-default disabled:text-[#c9cfd8] disabled:hover:bg-transparent`}
             >
               <ChevronLeft aria-hidden="true" className="size-[11px]" strokeWidth={1.75} />
             </button>
-          </Tooltip> : <button type="button" aria-label="Page précédente" disabled={page === 1} onClick={() => onChange(page - 1)} className={`${control} text-[#5c626b] hover:bg-white hover:text-[#232c44] disabled:cursor-default disabled:text-[#c9cfd8] disabled:hover:bg-transparent`}><ChevronLeft aria-hidden="true" className="size-[11px]" strokeWidth={1.75} /></button>}
+          </Tooltip> : <button type="button" aria-label="Page précédente" disabled={page === 1} onClick={() => onChange(page - 1)} className={`${control} text-[#5c626b] hover:bg-white hover:text-navy disabled:cursor-default disabled:text-[#c9cfd8] disabled:hover:bg-transparent`}><ChevronLeft aria-hidden="true" className="size-[11px]" strokeWidth={1.75} /></button>}
 
           {pageList(page, pages).map((item, index) =>
             item === "gap" ? (
               <span
                 key={`gap-${index}`}
                 aria-hidden="true"
-                className="flex size-[24px] items-center justify-center font-text text-[12px] leading-none text-[#5c6571]"
+                className="flex size-[24px] items-center justify-center font-text text-meta leading-none text-muted-foreground"
               >
                 …
               </span>
@@ -93,10 +93,10 @@ export function Pagination({
                 aria-label={`Page ${item}`}
                 aria-current={item === page ? "page" : undefined}
                 onClick={() => onChange(item)}
-                className={`${control} font-text text-[12px] font-semibold leading-none ${
+                className={`${control} font-text text-meta font-semibold leading-none ${
                   item === page
                     ? "bg-navy text-[#e6eff9] shadow-[0_1px_2px_rgba(11,16,32,0.25)]"
-                    : "text-[#5c626b] hover:bg-white hover:text-[#232c44]"
+                    : "text-[#5c626b] hover:bg-white hover:text-navy"
                 }`}
               >
                 {item}
@@ -110,11 +110,11 @@ export function Pagination({
               aria-label="Page suivante"
               disabled={page === pages}
               onClick={() => onChange(page + 1)}
-              className={`${control} text-[#5c626b] hover:bg-white hover:text-[#232c44] disabled:cursor-default disabled:text-[#c9cfd8] disabled:hover:bg-transparent`}
+              className={`${control} text-[#5c626b] hover:bg-white hover:text-navy disabled:cursor-default disabled:text-[#c9cfd8] disabled:hover:bg-transparent`}
             >
               <ChevronRight aria-hidden="true" className="size-[11px]" strokeWidth={1.75} />
             </button>
-          </Tooltip> : <button type="button" aria-label="Page suivante" disabled={page === pages} onClick={() => onChange(page + 1)} className={`${control} text-[#5c626b] hover:bg-white hover:text-[#232c44] disabled:cursor-default disabled:text-[#c9cfd8] disabled:hover:bg-transparent`}><ChevronRight aria-hidden="true" className="size-[11px]" strokeWidth={1.75} /></button>}
+          </Tooltip> : <button type="button" aria-label="Page suivante" disabled={page === pages} onClick={() => onChange(page + 1)} className={`${control} text-[#5c626b] hover:bg-white hover:text-navy disabled:cursor-default disabled:text-[#c9cfd8] disabled:hover:bg-transparent`}><ChevronRight aria-hidden="true" className="size-[11px]" strokeWidth={1.75} /></button>}
         </div>
       )}
     </nav>

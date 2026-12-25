@@ -30,16 +30,16 @@ import {
   type PrescriptionTemplate,
 } from "@/lib/mock-data";
 
-const CARD = "rounded-[10px] bg-[#f7f9fb] px-[13px] py-[11px]";
+const CARD = "rounded-card bg-[#f7f9fb] px-[13px] py-[11px]";
 const INPUT =
-  "h-[40px] rounded-[7px] border border-[#e1e6ee] bg-white px-[8px] font-text text-[16px] sm:text-[13px] leading-none text-[#0b1020] outline-none transition-colors focus:border-[#232c44] focus:ring-1 focus:ring-[#232c44]";
+  "h-[40px] rounded-tile border border-[#e1e6ee] bg-white px-[8px] font-text text-[16px] sm:text-label leading-none text-[#0b1020] outline-none transition-colors focus:border-navy focus:ring-1 focus:ring-navy";
 const FIELD = `${INPUT} w-full`;
 const LABEL =
-  "font-text text-[12px] font-semibold uppercase leading-none tracking-[0.05em] text-[#5c6571]";
+  "font-text text-meta font-semibold uppercase leading-none tracking-[0.05em] text-muted-foreground";
 const PILL =
-  "rounded-full bg-white px-[7px] py-[3px] font-text text-[12px] font-semibold leading-none tabular-nums text-[#5c626b] ring-inset ring-1 ring-[#e4e9f0]";
+  "rounded-full bg-white px-[7px] py-[3px] font-text text-meta font-semibold leading-none tabular-nums text-[#5c626b] ring-inset ring-1 ring-[#e4e9f0]";
 const SMALL_BUTTON =
-  "cursor-pointer rounded-full bg-[#f1f4f8] px-[8px] py-[4px] font-text text-[12px] font-semibold leading-none text-[#232c44] transition-colors hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]";
+  "cursor-pointer rounded-full bg-[#f1f4f8] px-[8px] py-[4px] font-text text-meta font-semibold leading-none text-navy transition-colors hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
 
 const nameOf = (id: string) =>
   SEED_MEDICINES.find((item) => item.id === id)?.name ?? "—";
@@ -172,11 +172,11 @@ export function PrescriptionModels({ doctorId }: { doctorId: string }) {
   return (
     <div className={`${CARD} md:col-span-2`}>
       <div className="flex flex-wrap items-center gap-[6px]">
-        <h3 className="font-text text-[12px] font-semibold leading-none tracking-[-0.02em] text-[#050515]">
+        <h3 className="font-text text-meta font-semibold leading-none tracking-[-0.02em] text-[#050515]">
           Modèles d’ordonnance
         </h3>
         <span className={PILL}>{models.length}</span>
-        <span className="font-text text-[12px] leading-none tracking-[-0.01em] text-[#5c6571]">
+        <span className="font-text text-meta leading-none tracking-[-0.01em] text-muted-foreground">
           Modèles personnels proposés sur l’ordonnance de chaque consultation
         </span>
         <button
@@ -189,13 +189,13 @@ export function PrescriptionModels({ doctorId }: { doctorId: string }) {
               text: "Les modèles d’ordonnance par défaut ont été rétablis.",
             });
           }}
-          className="ml-auto cursor-pointer rounded-full px-[9px] py-[4px] font-text text-[12px] font-semibold leading-none text-[#59626e] transition-colors hover:bg-white hover:text-[#232c44] disabled:cursor-default disabled:text-[#c3cad4] disabled:hover:bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]"
+          className="ml-auto cursor-pointer rounded-full px-[9px] py-[4px] font-text text-meta font-semibold leading-none text-ink-soft transition-colors hover:bg-white hover:text-navy disabled:cursor-default disabled:text-[#c3cad4] disabled:hover:bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
         >
           Rétablir les modèles par défaut
         </button>
       </div>
 
-      <p className="mt-[5px] font-text text-[12px] leading-[1.4] tracking-[-0.01em] text-[#5c6571]">
+      <p className="mt-[5px] font-text text-meta leading-[1.4] tracking-[-0.01em] text-muted-foreground">
         Les produits du fichier et les anciens modèles ne sont pas validés. Vérifiez le médicament, le statut, la disponibilité et la posologie lors de chaque utilisation. Une copie est modifiable sans changer l’original ; supprimer un modèle ne modifie pas les consultations déjà saisies.
       </p>
 
@@ -208,24 +208,24 @@ export function PrescriptionModels({ doctorId }: { doctorId: string }) {
             return (
               <li
                 key={model.id}
-                className="flex flex-wrap items-start gap-[8px] rounded-[8px] bg-white px-[10px] py-[8px] ring-inset ring-1 ring-[#e4e9f0]"
+                className="flex flex-wrap items-start gap-[8px] rounded-field bg-white px-[10px] py-[8px] ring-inset ring-1 ring-[#e4e9f0]"
               >
                 <span className="min-w-0 flex-1">
                   <span className="flex flex-wrap items-baseline gap-[6px]">
-                    <span className="break-words font-text text-[13px] font-semibold leading-none tracking-[-0.01em] text-[#232c44]">
+                    <span className="break-words font-text text-label font-semibold leading-none tracking-[-0.01em] text-navy">
                       {model.name}
                     </span>
-                    <span className="shrink-0 rounded-full bg-[#e3ecff] px-[6px] py-[2px] font-text text-[12px] font-semibold leading-none tabular-nums text-[#1e3d8f]">
+                    <span className="shrink-0 rounded-full bg-[#e3ecff] px-[6px] py-[2px] font-text text-meta font-semibold leading-none tabular-nums text-[#1e3d8f]">
                       {isLocalDiagnosis(model.diagnosis) ? "Sans code médical" : model.diagnosis}
                     </span>
                     {diagnosis && (
-                      <span className="break-words font-text text-[12px] leading-none tracking-[-0.01em] text-[#5c6571]">
+                      <span className="break-words font-text text-meta leading-none tracking-[-0.01em] text-muted-foreground">
                         {diagnosis.label}
                       </span>
                     )}
                   </span>
                   {model.note && (
-                    <span className="mt-[4px] block break-words font-text text-[12px] leading-none tracking-[-0.01em] text-[#5c6571]">
+                    <span className="mt-[4px] block break-words font-text text-meta leading-none tracking-[-0.01em] text-muted-foreground">
                       {model.note}
                     </span>
                   )}
@@ -233,9 +233,9 @@ export function PrescriptionModels({ doctorId }: { doctorId: string }) {
                     {model.lines.map((line, index) => (
                       <span
                         key={`${model.id}-${index}`}
-                        className="flex items-baseline gap-[5px] break-words font-text text-[12px] leading-none tracking-[-0.01em] text-[#5c626b]"
+                        className="flex items-baseline gap-[5px] break-words font-text text-meta leading-none tracking-[-0.01em] text-[#5c626b]"
                       >
-                        <span className="text-[#5c6571]" aria-hidden="true">
+                        <span className="text-muted-foreground" aria-hidden="true">
                           ·
                         </span>
                         <span className="break-words">
@@ -273,7 +273,7 @@ export function PrescriptionModels({ doctorId }: { doctorId: string }) {
                       dispatch({ type: "templateRemove", id: model.id })
                     }
                     aria-label={`Supprimer le modèle ${model.name}`}
-                    className="grid size-[40px] cursor-pointer place-items-center rounded-full text-[#5c6571] transition-colors hover:bg-[#fde2e1] hover:text-[#9b1c1c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]"
+                    className="grid size-[40px] cursor-pointer place-items-center rounded-full text-muted-foreground transition-colors hover:bg-[#fde2e1] hover:text-[#9b1c1c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
                   >
                     <X aria-hidden="true" className="size-[12px] shrink-0" strokeWidth={1.8} />
                   </button>
@@ -288,7 +288,7 @@ export function PrescriptionModels({ doctorId }: { doctorId: string }) {
         <button
           type="button"
           onClick={() => start(blank(doctorId))}
-          className="mt-[10px] flex h-[40px] cursor-pointer items-center gap-[5px] rounded-full bg-navy px-[12px] font-text text-[12px] font-semibold leading-none text-[#f5fdff] transition-[filter] hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1020]"
+          className="mt-[10px] flex h-[40px] cursor-pointer items-center gap-[5px] rounded-full bg-navy px-[12px] font-text text-meta font-semibold leading-none text-[#f5fdff] transition-[filter] hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1020]"
         >
           <Plus aria-hidden="true" className="size-[12px] shrink-0" strokeWidth={1.8} />
           Nouveau modèle
@@ -296,6 +296,7 @@ export function PrescriptionModels({ doctorId }: { doctorId: string }) {
       )}
 
       <Modal
+        draft
         open={!!draft}
         onClose={() => { setDraft(null); setProblem(""); }}
         labelledBy="prescription-model-editor-title"
@@ -305,7 +306,7 @@ export function PrescriptionModels({ doctorId }: { doctorId: string }) {
         fullScreenMobile
         allowPopovers
         onSubmit={save}
-        footer={<div className="flex w-full flex-wrap justify-end gap-2"><button type="button" onClick={() => { setDraft(null); setProblem(""); }} className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-4 text-[13px] font-semibold text-[#232c44]">Annuler</button><button type="submit" disabled={readiness.some(Boolean)} className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 text-[13px] font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40">Enregistrer le modèle</button></div>}
+        footer={<div className="flex w-full flex-wrap justify-end gap-2"><button type="button" onClick={() => { setDraft(null); setProblem(""); }} className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-4 text-label font-semibold text-navy">Annuler</button><button type="submit" disabled={readiness.some(Boolean)} className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 text-label font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40">Enregistrer le modèle</button></div>}
       >
         {draft && <div aria-label={`Modèle ${draft.name || "sans nom"}`} className="space-y-3 px-5 py-4">
           <div className="flex flex-wrap items-end gap-[6px]">
@@ -352,7 +353,7 @@ export function PrescriptionModels({ doctorId }: { doctorId: string }) {
           <div className="mt-[9px]">
             <div className="flex flex-wrap items-center gap-[6px]">
               <span className={LABEL}>Lignes de l’ordonnance</span>
-              <span className="font-text text-[12px] leading-none text-[#5c6571]">
+              <span className="font-text text-meta leading-none text-muted-foreground">
                 Médicament, posologie et quantité
               </span>
               <button
@@ -374,7 +375,7 @@ export function PrescriptionModels({ doctorId }: { doctorId: string }) {
                       : held,
                   )
                 }
-                className="ml-auto cursor-pointer rounded-full bg-white px-[8px] py-[4px] font-text text-[12px] font-semibold leading-none text-[#232c44] ring-inset ring-1 ring-[#e4e9f0] transition-colors hover:bg-[#eef2f7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]"
+                className="ml-auto cursor-pointer rounded-full bg-white px-[8px] py-[4px] font-text text-meta font-semibold leading-none text-navy ring-inset ring-1 ring-[#e4e9f0] transition-colors hover:bg-[#eef2f7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
               >
                 + Ajouter une ligne
               </button>
@@ -384,7 +385,7 @@ export function PrescriptionModels({ doctorId }: { doctorId: string }) {
               {draft.lines.map((line, index) => (
                 <div
                   key={index}
-                  className="flex flex-wrap items-center gap-[4px] rounded-[8px] bg-white px-[7px] py-[6px] ring-inset ring-1 ring-[#e4e9f0]"
+                  className="flex flex-wrap items-center gap-[4px] rounded-field bg-white px-[7px] py-[6px] ring-inset ring-1 ring-[#e4e9f0]"
                 >
                   <div className="w-full min-w-0 sm:w-[250px]">
                     <SearchableSelect id={`model-medicine-${index}`} label={`Médicament de la ligne ${index + 1}`} placeholder={medicineFile.loading ? "Chargement du fichier…" : medicineFile.error ? "Fichier indisponible" : "Rechercher un médicament…"} options={medicineFile.products.map(item => ({ id: item.id, label: medicineDisplayName(item.name, item.id), meta: `${medicineFullDisplayName(item.name, item.id)} · ${item.meta}`, searchBrand: item.brand, searchFields: item.searchFields }))} selected={line.medicineId ? [line.medicineId] : []} valueLabel={line.medicineId ? medicineDisplayName(line.medicineName ?? nameOf(line.medicineId), line.medicineId) : undefined} searchOnly maxResults={50} disabled={medicineFile.loading || medicineFile.error} onSelect={id => { const medicine = medicineFile.products.find(item => item.id === id); if (medicine) patchLine(index, { medicineId: id, medicineName: medicine.name }); }} />
@@ -421,7 +422,7 @@ export function PrescriptionModels({ doctorId }: { doctorId: string }) {
                           : held,
                       )
                     }
-                    className="grid size-[40px] shrink-0 cursor-pointer place-items-center rounded-full text-[#5c6571] transition-colors hover:bg-[#fde2e1] hover:text-[#9b1c1c] disabled:cursor-default disabled:text-[#d5dae2] disabled:hover:bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]"
+                    className="grid size-[40px] shrink-0 cursor-pointer place-items-center rounded-full text-muted-foreground transition-colors hover:bg-[#fde2e1] hover:text-[#9b1c1c] disabled:cursor-default disabled:text-[#d5dae2] disabled:hover:bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
                   >
                     <X aria-hidden="true" className="size-[12px] shrink-0" strokeWidth={1.8} />
                   </button>
@@ -430,7 +431,7 @@ export function PrescriptionModels({ doctorId }: { doctorId: string }) {
             </div>
           </div>
 
-          {problem && <p role="alert" className="font-text text-[12px] font-semibold leading-[1.4] text-[#9b1c1c]">{problem}</p>}
+          {problem && <p role="alert" className="font-text text-meta font-semibold leading-[1.4] text-[#9b1c1c]">{problem}</p>}
           <FormReadiness messages={readiness} />
         </div>}
       </Modal>

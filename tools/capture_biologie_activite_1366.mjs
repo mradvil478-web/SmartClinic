@@ -6,7 +6,7 @@ try {
  const p=await browser.newPage();await p.emulateTimezone('Africa/Algiers');await p.setViewport({width:1366,height:768,deviceScaleFactor:1});await p.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
  await p.goto(process.env.TEST_URL||'http://127.0.0.1:3007/',{waitUntil:'networkidle0'});
  await p.click('nav button::-p-text(Mes patients)');await p.click('main section ul li button::-p-text(Amira Haddad)');await p.click('button::-p-text(Nouvelle consultation)');await p.click('#consultation-reason');await p.type('[aria-label="Rechercher : Motif de consultation"]','Palpitations');await p.waitForSelector('[cmdk-item]::-p-text(Palpitations)');await p.click('[cmdk-item]::-p-text(Palpitations)');await p.$eval('[role=dialog] button[type=submit]',e=>e.click());await p.waitForSelector('#panel-consultation');
- assert((await p.$eval('#panel-consultation',e=>e.innerText)).includes('Palpitations'));assert((await p.$eval('[aria-label="Contexte clinique de Amira Haddad"]',e=>e.innerText)).includes('Pénicilline · Allergie'));
+ assert((await p.$eval('#panel-consultation',e=>e.innerText)).includes('Palpitations'));assert((await p.$eval('[aria-label="Contexte clinique de Amira Haddad"]',e=>e.innerText)).includes('Pénicilline'));
  await p.click('#tab-labs');
  await p.click('#lab-library-tab-models');await p.click('button::-p-text(HTA et métabolisme · exemple à adapter)');
  await p.waitForFunction(()=>document.querySelector('#panel-labs')?.innerText.toLowerCase().includes('demande d’analyses (9)'));

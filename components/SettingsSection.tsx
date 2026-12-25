@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Building2, DoorOpen, FileText, Info, Wifi } from "lucide-react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { useSafeReducedMotion } from "@/lib/use-safe-reduced-motion";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CabinetSettings } from "./CabinetSettings";
@@ -58,9 +58,9 @@ export function SettingsSection() {
 
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col px-[15px] pb-[15px]">
-      <section role="region" aria-label="Contenu des paramètres" tabIndex={0} className="scroll-thin flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain rounded-[12px] bg-white px-[22px] py-[20px] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#232c44]">
+      <section role="region" aria-label="Contenu des paramètres" tabIndex={0} className="scroll-thin flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain rounded-[12px] bg-white px-[22px] py-[20px] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-navy">
         <div className="flex flex-wrap items-center gap-[8px]"><h1 className="font-display text-[17px] font-medium leading-none tracking-[-0.004em] text-[#050616]">Paramètres</h1></div>
-        <p className="mt-[8px] font-text text-[13px] leading-[1.5] tracking-[-0.01em] text-[#59626e]">Gérez les informations du cabinet, les salles de consultation et les ordonnances.</p>
+        <p className="mt-[8px] font-text text-label leading-[1.5] tracking-[-0.01em] text-ink-soft">Gérez les informations du cabinet, les salles de consultation et les ordonnances.</p>
         <Tabs value={active.id} onValueChange={(value) => {
           if (value === active.id || !tabs.some(item => item.id === value)) return;
           if (guard(() => setTab(value as TabId))) setTab(value as TabId);
@@ -69,18 +69,18 @@ export function SettingsSection() {
             {tabs.map(item => {
               const on = item.id === active.id;
               const Icon = { practice: Building2, hours: DoorOpen, prescriptions: FileText, about: Info, network: Wifi }[item.id];
-              return <TabsTrigger unstyled key={item.id} value={item.id} id={`settings-tab-${item.id}`} aria-controls={`settings-panel-${item.id}`} className={`clinical-touch flex min-h-[40px] cursor-pointer items-center gap-[5px] rounded-full px-[13px] font-text text-[13px] font-semibold leading-none tracking-[-0.02em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44] ${on ? "bg-navy text-[#e6eff9]" : "text-[#59626e] hover:bg-white/70 hover:text-[#2c3037]"}`}><Icon aria-hidden="true" className="size-[13px] shrink-0" strokeWidth={1.75} />{item.label}</TabsTrigger>;
+              return <TabsTrigger unstyled key={item.id} value={item.id} id={`settings-tab-${item.id}`} aria-controls={`settings-panel-${item.id}`} className={`clinical-touch flex min-h-[40px] cursor-pointer items-center gap-[5px] rounded-full px-[13px] font-text text-label font-semibold leading-none tracking-[-0.02em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${on ? "bg-navy text-[#e6eff9]" : "text-ink-soft hover:bg-white/70 hover:text-[#2c3037]"}`}><Icon aria-hidden="true" className="size-[13px] shrink-0" strokeWidth={1.75} />{item.label}</TabsTrigger>;
             })}
           </TabsList>
-          {tabs.map(item => <motion.div key={item.id} initial={false} animate={{ opacity: item.id === active.id ? 1 : 0 }} transition={{ duration: reduceMotion ? 0 : 0.12 }} role="tabpanel" id={`settings-panel-${item.id}`} aria-labelledby={`settings-tab-${item.id}`} aria-describedby={`settings-note-${item.id}`} tabIndex={0} hidden={item.id !== active.id} className={`${item.id === active.id ? "flex" : "hidden"} mt-[12px] shrink-0 flex-col gap-[8px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]`}>
+          {tabs.map(item => <m.div key={item.id} initial={false} animate={{ opacity: item.id === active.id ? 1 : 0 }} transition={{ duration: reduceMotion ? 0 : 0.12 }} role="tabpanel" id={`settings-panel-${item.id}`} aria-labelledby={`settings-tab-${item.id}`} aria-describedby={`settings-note-${item.id}`} tabIndex={0} hidden={item.id !== active.id} className={`${item.id === active.id ? "flex" : "hidden"} mt-[12px] shrink-0 flex-col gap-[8px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy`}>
             <h2 className="sr-only">{item.label}</h2>
-            <p id={`settings-note-${item.id}`} className="font-text text-[13px] leading-[1.45] tracking-[-0.01em] text-[#5c6571]">{item.note}</p>
+            <p id={`settings-note-${item.id}`} className="font-text text-label leading-[1.45] tracking-[-0.01em] text-muted-foreground">{item.note}</p>
             {item.id === active.id && item.id === "practice" && <CabinetSettings reportDraft={reportDraft} />}
             {item.id === active.id && item.id === "hours" && <RoomsSetting />}
             {item.id === active.id && item.id === "prescriptions" && <PrescriptionSettings reportDraft={reportDraft} />}
             {item.id === active.id && item.id === "about" && <SettingsAbout />}
             {item.id === active.id && item.id === "network" && principal && <NetworkModeSetting />}
-          </motion.div>)}
+          </m.div>)}
         </Tabs>
         {dialog}
       </section>

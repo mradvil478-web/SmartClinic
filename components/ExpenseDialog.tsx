@@ -15,8 +15,8 @@ import { memberFullName } from "@/lib/member-display";
 import type { Member } from "@/lib/mock-data";
 import { equalExpenseShares, expenseAmount, expenseErrors, expenseValid, EXPENSE_NOTE_MAX, EXPENSE_TITLE_MAX, type ExpenseInput } from "@/lib/expenses";
 
-const ACTION = "clinical-touch min-h-[40px] rounded-full px-[14px] font-text text-[13px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]";
-const ERROR = "mt-1 text-[12px] leading-[1.4] text-[#9b1c1c]";
+const ACTION = "clinical-touch min-h-[40px] rounded-full px-[14px] font-text text-label font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
+const ERROR = "mt-1 text-meta leading-[1.4] text-[#9b1c1c]";
 
 type Row = { key: number; doctorId: string; amount: string };
 
@@ -75,12 +75,12 @@ export function ExpenseDialog({ doctors, onClose, onSave }: { doctors: Member[];
   return <>
     <Modal open touchClose fullScreenMobile onClose={requestClose} onSubmit={submit} labelledBy="expense-title-heading" title="Nouvelle dépense" subtitle="Enregistrez une dépense du cabinet et répartissez son montant entre les médecins concernés." footer={
       <div className="flex w-full flex-col gap-2 sm:flex-row sm:justify-end">
-        <Button type="button" variant="secondary" size={null} onClick={requestClose} className={`${ACTION} bg-[#f1f4f8] text-[#232c44] hover:bg-[#e6ebf2]`}>Annuler</Button>
+        <Button type="button" variant="secondary" size={null} onClick={requestClose} className={`${ACTION} bg-[#f1f4f8] text-navy hover:bg-[#e6ebf2]`}>Annuler</Button>
         <Button type="submit" size={null} disabled={!valid} aria-describedby={!valid && dirty ? "expense-readiness" : undefined} className={`${ACTION} bg-navy text-white hover:bg-[#344260] disabled:opacity-60`}>Enregistrer la dépense</Button>
       </div>
     }>
       <div className="space-y-[14px] px-[20px] py-[16px]">
-        <p className="text-[12px] leading-[1.45] text-[#5c6571]">Les champs marqués d’un astérisque sont obligatoires. Montants en dinars entiers (DA). N’inscrivez aucune donnée nominative ou médicale de patient dans le libellé ou la note.</p>
+        <p className="text-meta leading-[1.45] text-muted-foreground">Les champs marqués d’un astérisque sont obligatoires. Montants en dinars entiers (DA). N’inscrivez aucune donnée nominative ou médicale de patient dans le libellé ou la note.</p>
         <div className="grid grid-cols-1 gap-[12px] sm:grid-cols-2">
           <div className="sm:col-span-2">
             <label htmlFor="expense-title" className={LABEL}>Libellé <span aria-hidden="true">*</span></label>
@@ -99,9 +99,9 @@ export function ExpenseDialog({ doctors, onClose, onSave }: { doctors: Member[];
           </div>
         </div>
 
-        <fieldset className="min-w-0 rounded-[10px] border border-[#e4e9f0] p-[12px]" aria-describedby="expense-allocation-help">
-          <legend className="px-1 text-[13px] font-semibold text-[#152238]">Répartition par médecin <span aria-hidden="true">*</span></legend>
-          <p id="expense-allocation-help" className="mb-3 text-[12px] leading-[1.45] text-[#5c6571]">Choisissez les médecins concernés et indiquez le montant de chacun. La somme des parts doit être égale au total.</p>
+        <fieldset className="min-w-0 rounded-card border border-[#e4e9f0] p-[12px]" aria-describedby="expense-allocation-help">
+          <legend className="px-1 text-label font-semibold text-[#152238]">Répartition par médecin <span aria-hidden="true">*</span></legend>
+          <p id="expense-allocation-help" className="mb-3 text-meta leading-[1.45] text-muted-foreground">Choisissez les médecins concernés et indiquez le montant de chacun. La somme des parts doit être égale au total.</p>
           <div className="space-y-3">
             {rows.map((row, index) => {
               const rowErrors = errors.rows[index];
@@ -117,17 +117,17 @@ export function ExpenseDialog({ doctors, onClose, onSave }: { doctors: Member[];
                   <Input id={`expense-allocation-${row.key}`} aria-label={`Montant du médecin ${index + 1} (DA)`} inputMode="numeric" value={row.amount} onChange={event => setRow(row.key, { amount: event.target.value })} onBlur={() => mark(`allocation-${row.key}`)} required aria-invalid={!!amountError || undefined} aria-describedby={amountError ? `expense-allocation-error-${row.key}` : undefined} placeholder="2 000" className={`${FIELD} tabular-nums`} />
                   {amountError && <p id={`expense-allocation-error-${row.key}`} className={ERROR}>{amountError}</p>}
                 </div>
-                <Button type="button" variant="secondary" size={null} aria-label={`Retirer le médecin ${index + 1}`} disabled={rows.length === 1} onClick={() => remove(row.key)} className="clinical-touch mt-[17px] min-h-[40px] min-w-[40px] rounded-[10px] bg-[#f1f4f8] px-2 text-[#59626e] hover:bg-[#e6ebf2] hover:text-[#9b1c1c] disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]"><Trash2 aria-hidden="true" className="size-4" /></Button>
+                <Button type="button" variant="secondary" size={null} aria-label={`Retirer le médecin ${index + 1}`} disabled={rows.length === 1} onClick={() => remove(row.key)} className="clinical-touch mt-[17px] min-h-[40px] min-w-[40px] rounded-card bg-[#f1f4f8] px-2 text-ink-soft hover:bg-[#e6ebf2] hover:text-[#9b1c1c] disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"><Trash2 aria-hidden="true" className="size-4" /></Button>
               </div>;
             })}
           </div>
           <div className="mt-3 flex flex-wrap gap-2">
-            <Button type="button" variant="secondary" size={null} onClick={add} disabled={rows.length >= active.length} className={`${ACTION} bg-[#eef2f8] text-[#232c44] hover:bg-[#e1e8f3] disabled:opacity-50`}><Plus aria-hidden="true" className="size-4" />Ajouter un médecin</Button>
-            <Button type="button" variant="secondary" size={null} onClick={() => { if (split) setRows(previous => previous.map((row, index) => ({ ...row, amount: String(split[index]) }))); }} disabled={!split} className={`${ACTION} bg-[#eef2f8] text-[#232c44] hover:bg-[#e1e8f3] disabled:opacity-50`}><Split aria-hidden="true" className="size-4" />Répartir également</Button>
+            <Button type="button" variant="secondary" size={null} onClick={add} disabled={rows.length >= active.length} className={`${ACTION} bg-[#eef2f8] text-navy hover:bg-[#e1e8f3] disabled:opacity-50`}><Plus aria-hidden="true" className="size-4" />Ajouter un médecin</Button>
+            <Button type="button" variant="secondary" size={null} onClick={() => { if (split) setRows(previous => previous.map((row, index) => ({ ...row, amount: String(split[index]) }))); }} disabled={!split} className={`${ACTION} bg-[#eef2f8] text-navy hover:bg-[#e1e8f3] disabled:opacity-50`}><Split aria-hidden="true" className="size-4" />Répartir également</Button>
           </div>
-          {selectedValid && total !== null && total > 0 && total < rows.length && <p className="mt-2 text-[12px] leading-[1.4] text-[#5c6571]">Le montant total doit permettre au moins 1 DA par médecin sélectionné.</p>}
-          {remainder > 0 && <p className="mt-2 text-[12px] leading-[1.4] text-[#5c6571]">Le montant n’est pas divisible : {remainder} DA supplémentaire{remainder === 1 ? "" : "s"} sera attribué aux premières lignes.</p>}
-          <div id="expense-allocation-status" tabIndex={-1} aria-live="polite" className="mt-3 rounded-[8px] bg-[#f1f4f8] px-3 py-2 text-[13px] text-[#344054]">
+          {selectedValid && total !== null && total > 0 && total < rows.length && <p className="mt-2 text-meta leading-[1.4] text-muted-foreground">Le montant total doit permettre au moins 1 DA par médecin sélectionné.</p>}
+          {remainder > 0 && <p className="mt-2 text-meta leading-[1.4] text-muted-foreground">Le montant n’est pas divisible : {remainder} DA supplémentaire{remainder === 1 ? "" : "s"} sera attribué aux premières lignes.</p>}
+          <div id="expense-allocation-status" tabIndex={-1} aria-live="polite" className="mt-3 rounded-field bg-[#f1f4f8] px-3 py-2 text-label text-[#344054]">
             <p className="flex flex-wrap justify-between gap-2"><span>Montant réparti</span><strong className="tabular-nums">{money(sum)}</strong></p>
             {total !== null && total > 0 && <p className={`mt-1 flex flex-wrap justify-between gap-2 ${sum === total ? "text-[#315610]" : sum > total ? "text-[#9b1c1c]" : "text-[#6b4b08]"}`}><span>{sum > total ? "Dépassement" : sum === total ? "Répartition équilibrée" : "Reste à répartir"}</span><strong className="tabular-nums">{money(Math.abs(total - sum))}</strong></p>}
             {allocationStarted && errors.allocations && <p className="sr-only">{errors.allocations}</p>}

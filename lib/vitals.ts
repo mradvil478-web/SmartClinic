@@ -210,12 +210,12 @@ export const LEVEL_CLASS: Record<
   { field: string; word: string; dot: string }
 > = {
   none: {
-    field: "bg-white border-[#75808f] text-[#232c44]",
-    word: "text-[#5c6571]",
+    field: "bg-white border-[#75808f] text-navy",
+    word: "text-muted-foreground",
     dot: "bg-[#c9ced6]",
   },
   normal: {
-    field: "bg-white border-[#75808f] text-[#232c44]",
+    field: "bg-white border-[#75808f] text-navy",
     word: "text-[#4f7c1f]",
     dot: "bg-lime",
   },

@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
 import { dashboard, permissionsOf } from "../lib/mock-data";
 import { initialState, reducer } from "../lib/dashboard-context";
+import type { PermissionId } from '../lib/mock-data';
 
 const principal = initialState.members.find(member => member.principal)!;
 const staff = initialState.members.find(member => member.id !== principal.id)!;
-const staffWithDelegatedTeamRights = {...staff, permissions:["team.view","team.manage"] as const};
+const staffWithDelegatedTeamRights = {...staff, permissions: ["team.view","team.manage"] as PermissionId[]};
 assert.deepEqual(permissionsOf(staffWithDelegatedTeamRights).filter(id=>id.startsWith("team.")),[]);
 assert(permissionsOf(principal).includes("team.view"));
 const teamIndex=dashboard.nav.findIndex(item=>item.label==="Team");

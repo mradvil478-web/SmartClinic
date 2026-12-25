@@ -89,14 +89,14 @@ export function ConsultationDialog({
           <button
             type="button"
             onClick={requestClose}
-            className="clinical-touch min-h-[40px] cursor-pointer rounded-full bg-[#f1f4f8] px-[12px] py-[7px] font-text text-[13px] font-semibold leading-none text-[#232c44] transition-colors hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]"
+            className="clinical-touch min-h-[40px] cursor-pointer rounded-full bg-[#f1f4f8] px-[12px] py-[7px] font-text text-label font-semibold leading-none text-navy transition-colors hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
           >
             Annuler
           </button>
           <button
             type="submit"
             disabled={!reason.trim() || !doctorId}
-            className="disabled:cursor-not-allowed disabled:opacity-50 clinical-touch min-h-[40px] cursor-pointer rounded-full bg-navy px-[14px] py-[7px] font-text text-[13px] font-semibold leading-none text-[#f5fdff] transition-[filter,transform] hover:brightness-125 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1020]"
+            className="disabled:cursor-not-allowed disabled:opacity-50 clinical-touch min-h-[40px] cursor-pointer rounded-full bg-navy px-[14px] py-[7px] font-text text-label font-semibold leading-none text-[#f5fdff] transition-[filter,transform] hover:brightness-125 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1020]"
           >
             Démarrer la consultation
           </button>
@@ -112,19 +112,19 @@ export function ConsultationDialog({
             className="rounded-[9px] bg-[#f7f9fb] px-[12px] py-[10px] ring-inset ring-1 ring-[#eef2f7]"
           >
             <div className="flex flex-wrap items-center gap-x-[6px] gap-y-[4px]">
-              <span className="rounded-full bg-white px-[7px] py-[3px] font-text text-[12px] font-semibold uppercase leading-none tracking-[0.05em] text-[#5c626b] ring-inset ring-1 ring-[#e4e9f0]">
+              <span className="rounded-full bg-white px-[7px] py-[3px] font-text text-meta font-semibold uppercase leading-none tracking-[0.05em] text-[#5c626b] ring-inset ring-1 ring-[#e4e9f0]">
                 Préconsultation
               </span>
-              <span className="font-text text-[12px] leading-none tabular-nums tracking-[-0.01em] text-[#5c6571]">
+              <span className="font-text text-meta leading-none tabular-nums tracking-[-0.01em] text-muted-foreground">
                 {preconsult.at} · {taker ? memberDisplayName(taker, state.signedInId) : "Membre non identifié"}
               </span>
               {taken.out.length > 0 && (
-                <span className="rounded-full bg-[#fdf0ee] px-[7px] py-[3px] font-text text-[12px] font-semibold leading-none text-[#9b1c1c]">
+                <span className="rounded-full bg-[#fdf0ee] px-[7px] py-[3px] font-text text-meta font-semibold leading-none text-[#9b1c1c]">
                   {taken.out.length} hors des plages de référence
                 </span>
               )}
             </div>
-            <p className="mt-[7px] flex flex-wrap items-center gap-x-[7px] gap-y-[3px] font-text text-[12px] leading-none tabular-nums tracking-[-0.01em]">
+            <p className="mt-[7px] flex flex-wrap items-center gap-x-[7px] gap-y-[3px] font-text text-meta leading-none tabular-nums tracking-[-0.01em]">
               {VITAL_FIELDS.filter((vital) =>
                 (preconsult.vitals[vital.key] ?? "").trim(),
               ).map((vital) => {
@@ -137,15 +137,15 @@ export function ConsultationDialog({
                 );
               })}
             </p>
-            {!taken.referenceAvailable && <p className="mt-2 text-[12px] text-[#59626e]">Références indisponibles pour cette mesure.</p>}
+            {!taken.referenceAvailable && <p className="mt-2 text-meta text-ink-soft">Références indisponibles pour cette mesure.</p>}
             {preconsult.note && (
-              <p className="mt-[6px] border-t border-[#e9edf3] pt-[6px] font-text text-[12px] leading-[1.45] tracking-[-0.01em] text-[#5c6571]">
+              <p className="mt-[6px] border-t border-[#e9edf3] pt-[6px] font-text text-meta leading-[1.45] tracking-[-0.01em] text-muted-foreground">
                 “{preconsult.note}”
               </p>
             )}
           </div>
         ) : (
-          <p className="rounded-[9px] bg-[#f7f9fb] px-[12px] py-[9px] font-text text-[12px] leading-[1.45] tracking-[-0.01em] text-[#5c6571]">
+          <p className="rounded-[9px] bg-[#f7f9fb] px-[12px] py-[9px] font-text text-meta leading-[1.45] tracking-[-0.01em] text-muted-foreground">
             Aucune constante n’a encore été saisie. La consultation s’ouvrira avec des champs vides ; l’équipe soignante peut renseigner les constantes depuis le tableau de la salle d’attente.
           </p>
         )}

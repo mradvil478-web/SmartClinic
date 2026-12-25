@@ -8,7 +8,7 @@ import { memberDisplayName } from "@/lib/member-display";
    state, so the three panels are always describing the same morning. */
 import { useEffect, useRef, useState } from "react";
 import { Volume2, VolumeX, LogOut, Users } from "lucide-react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { useSafeReducedMotion } from "@/lib/use-safe-reduced-motion";
 
 import { useDashboard, agendaCheckInError, sharedRoomOccupantOf } from "@/lib/dashboard-context";
@@ -70,11 +70,11 @@ function Panel({
       className="flex min-w-0 flex-col rounded-[14px] bg-[#f5f7fa] px-[12px] py-[14px] ring-1 ring-inset ring-[#e7ebf1] md:min-h-0"
     >
       <div className="flex shrink-0 flex-wrap items-center gap-[6px]">
-        <h2 className="font-text text-[12px] font-bold uppercase leading-[1.3] tracking-[0.06em] text-[#46566a]">
+        <h2 className="font-text text-meta font-bold uppercase leading-[1.3] tracking-[0.06em] text-[#46566a]">
           {title}
         </h2>
         {count && (
-          <span className="rounded-full bg-white px-[8px] py-[4px] font-text text-[12px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#46566a] ring-1 ring-inset ring-[#e4e9f0]">
+          <span className="rounded-full bg-white px-[8px] py-[4px] font-text text-meta font-semibold leading-[1.2] tracking-[-0.02em] text-[#46566a] ring-1 ring-inset ring-[#e4e9f0]">
             {count}
           </span>
         )}
@@ -95,9 +95,9 @@ function Panel({
           />
         )}
       </div>
-      {overflows && <p className="mt-1 text-[11px] text-[#59626e]">Faites défiler la liste pour tout voir.</p>}
+      {overflows && <p className="mt-1 text-[11px] text-ink-soft">Faites défiler la liste pour tout voir.</p>}
       {footer && (
-        <div className="mt-[10px] shrink-0 border-t border-[#e6eaf0] pt-[10px] font-text text-[12px] leading-[1.4] tracking-[-0.01em] text-[#5c6571]">
+        <div className="mt-[10px] shrink-0 border-t border-[#e6eaf0] pt-[10px] font-text text-meta leading-[1.4] tracking-[-0.01em] text-muted-foreground">
           {footer}
         </div>
       )}
@@ -250,7 +250,7 @@ export function WaitingSection() {
               {[{ id: "all", label: "Tous les médecins" }, ...members.filter((member) => member.role === "doctor" && !member.archived).map((member) => ({ id: member.id, label: memberDisplayName(member, state.signedInId) }))].map((option) => {
                 const doctor = members.find((member) => member.id === option.id);
                 return (
-                  <button key={option.id} type="button" aria-pressed={doctorFilter === option.id} onClick={() => setDoctorFilter(option.id)} className={`flex min-h-[40px] shrink-0 cursor-pointer items-center gap-[6px] whitespace-nowrap rounded-full px-[14px] font-text text-[13px] font-semibold leading-none tracking-[-0.02em] transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#62718a] ${doctorFilter === option.id ? "bg-navy text-white shadow-[0_2px_5px_rgba(16,24,40,0.16)]" : "text-[#59626e] hover:bg-white/70 hover:text-[#2c3037]"}`}>
+                  <button key={option.id} type="button" aria-pressed={doctorFilter === option.id} onClick={() => setDoctorFilter(option.id)} className={`flex min-h-[40px] shrink-0 cursor-pointer items-center gap-[6px] whitespace-nowrap rounded-full px-[14px] font-text text-label font-semibold leading-none tracking-[-0.02em] transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#62718a] ${doctorFilter === option.id ? "bg-navy text-white shadow-[0_2px_5px_rgba(16,24,40,0.16)]" : "text-ink-soft hover:bg-white/70 hover:text-[#2c3037]"}`}>
                     {doctor ? <MemberAvatar member={doctor} size={20} /> : <Users aria-hidden="true" className="size-[13px]" strokeWidth={1.75} />}
                     {option.label}
                   </button>
@@ -259,7 +259,7 @@ export function WaitingSection() {
             </div>
           </div>
           <div className="ml-auto flex shrink-0 flex-wrap items-center gap-[8px]">
-            <button type="button" data-sound-toggle aria-label={sound ? "Son activé — annonces vocales" : "Son coupé — annonces vocales"} aria-pressed={sound} onClick={() => setSound(on => { if (on) window.speechSynthesis?.cancel(); return !on; })} className="clinical-touch flex min-h-[40px] cursor-pointer items-center gap-[6px] rounded-full bg-[#f1f4f8] px-[13px] font-text text-[13px] font-semibold text-[#232c44] hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]">
+            <button type="button" data-sound-toggle aria-label={sound ? "Son activé — annonces vocales" : "Son coupé — annonces vocales"} aria-pressed={sound} onClick={() => setSound(on => { if (on) window.speechSynthesis?.cancel(); return !on; })} className="clinical-touch flex min-h-[40px] cursor-pointer items-center gap-[6px] rounded-full bg-[#f1f4f8] px-[13px] font-text text-label font-semibold text-navy hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
               {sound ? <Volume2 aria-hidden="true" className="size-[15px] shrink-0" strokeWidth={1.75} /> : <VolumeX aria-hidden="true" className="size-[15px] shrink-0" strokeWidth={1.75} />}
               {sound ? "Son activé" : "Son coupé"}
             </button>
@@ -267,11 +267,11 @@ export function WaitingSection() {
               type="button"
               aria-haspopup="dialog"
               onClick={() => setOutOpen(true)}
-              className="clinical-touch flex min-h-[40px] cursor-pointer items-center gap-[5px] rounded-full bg-[#f1f4f8] px-[13px] py-[7px] font-text text-[13px] font-semibold leading-none text-[#232c44] transition-colors hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]"
+              className="clinical-touch flex min-h-[40px] cursor-pointer items-center gap-[5px] rounded-full bg-[#f1f4f8] px-[13px] py-[7px] font-text text-label font-semibold leading-none text-navy transition-colors hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
             >
               <LogOut aria-hidden="true" className="size-[11px] shrink-0" strokeWidth={1.75} />
               Récemment sortis
-              <span className="rounded-full bg-white px-[6px] py-[2px] font-text text-[12px] font-semibold leading-none tabular-nums text-[#5c626b] ring-inset ring-1 ring-[#e4e9f0]">
+              <span className="rounded-full bg-white px-[6px] py-[2px] font-text text-meta font-semibold leading-none tabular-nums text-[#5c626b] ring-inset ring-1 ring-[#e4e9f0]">
                 {seen.length}
               </span>
             </button>
@@ -295,27 +295,27 @@ export function WaitingSection() {
                 {shownUpcoming.map((visit) => {
                   return (
                     <li key={visit.id}>
-                      <div className="group flex w-full flex-wrap motion-safe:animate-[row-in_450ms_ease-out] items-center gap-[9px] rounded-[10px] bg-white px-[10px] py-[10px] shadow-[0_1px_2px_rgba(16,24,40,0.04)] ring-1 ring-inset ring-[#e7ebf1] transition-colors hover:bg-[#fdfefe]">
+                      <div className="group flex w-full flex-wrap motion-safe:animate-[row-in_450ms_ease-out] items-center gap-[9px] rounded-card bg-white px-[10px] py-[10px] shadow-[0_1px_2px_rgba(16,24,40,0.04)] ring-1 ring-inset ring-[#e7ebf1] transition-colors hover:bg-[#fdfefe]">
                         {/* Les actions d’arrivée restent indépendantes de l’ouverture des détails. */}
                         <button
                           type="button"
                           aria-haspopup="dialog"
                           onClick={() => {  setSelectedPatient({ kind: "upcoming", visit }); }}
-                          className="flex min-w-0 flex-1 basis-[180px] cursor-pointer items-center gap-[9px] text-left disabled:cursor-default focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]"
+                          className="flex min-w-0 flex-1 basis-[180px] cursor-pointer items-center gap-[9px] text-left disabled:cursor-default focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
                         >
                           <span className="sr-only">Voir les détails du rendez-vous · </span>
-                          <span className="w-[32px] shrink-0 font-text text-[13px] font-semibold leading-none tracking-[-0.02em] tabular-nums text-[#232c44]">
+                          <span className="w-[32px] shrink-0 font-text text-label font-semibold leading-none tracking-[-0.02em] tabular-nums text-navy">
                             {visit.time}
                           </span>
                           <PatientReferenceAvatar patientId={visit.patientId} name={visit.patient} size={28} />
                           <span className="min-w-0 flex-1">
-                            <span className="block break-words font-text text-[13px] font-semibold leading-[1.35] tracking-[-0.02em] text-[#050515] underline decoration-[#c4cad2] underline-offset-2">
+                            <span className="block break-words font-text text-label font-semibold leading-[1.35] tracking-[-0.02em] text-[#050515] underline decoration-[#c4cad2] underline-offset-2">
                               {visit.patient}
                             </span>
-                            <span className="mt-[4px] block break-words font-text text-[12px] leading-[1.4] tracking-[-0.02em] text-[#5c6571]">
+                            <span className="mt-[4px] block break-words font-text text-meta leading-[1.4] tracking-[-0.02em] text-muted-foreground">
                               {doctorName(visit.doctorId)}{appointmentUnavailable(visit.slotId) ? " · Médecin indisponible, à vérifier" : ""}
                             </span>
-                            {agendaCheckInError(state, visit.slotId, visit.patientId, now ? localAgendaStamp(new Date(now)) : undefined) && <span className="mt-1 block break-words text-[12px] leading-[1.4] text-[#805827]">{agendaCheckInError(state, visit.slotId, visit.patientId, now ? localAgendaStamp(new Date(now)) : undefined)}</span>}
+                            {agendaCheckInError(state, visit.slotId, visit.patientId, now ? localAgendaStamp(new Date(now)) : undefined) && <span className="mt-1 block break-words text-meta leading-[1.4] text-[#805827]">{agendaCheckInError(state, visit.slotId, visit.patientId, now ? localAgendaStamp(new Date(now)) : undefined)}</span>}
                             {appointmentTimeElapsed(visit) && <span className="mt-1 block break-words text-[11px] leading-[1.4] text-[#6b7280]">Horaire passé · arrivée non confirmée</span>}
                           </span>
                         </button>
@@ -337,7 +337,7 @@ export function WaitingSection() {
                                   "Vous n’avez pas l’autorisation d’enregistrer l’arrivée d’un patient.",
                                 )
                           }
-                          className="clinical-touch min-h-[40px] shrink-0 cursor-pointer rounded-full bg-white px-[10px] py-[6px] font-text text-[12px] font-semibold leading-[1.3] text-[#232c44] ring-inset ring-1 ring-[#e4e9f0] transition-colors hover:bg-navy hover:text-[#f5fdff] hover:ring-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]"
+                          className="clinical-touch min-h-[40px] shrink-0 cursor-pointer rounded-full bg-white px-[10px] py-[6px] font-text text-meta font-semibold leading-[1.3] text-navy ring-inset ring-1 ring-[#e4e9f0] transition-colors hover:bg-navy hover:text-[#f5fdff] hover:ring-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
                         >
                           Arrivée
                         </button>
@@ -354,25 +354,25 @@ export function WaitingSection() {
             title="Salle d’attente"
             count={shownQueue.length === queue.length ? `${queue.length} en attente` : `${shownQueue.length} sur ${queue.length} en attente`}
           >
-            {pausedConsults.length > 0 && <div className="mb-3 rounded-[10px] bg-[#fff9ec] p-3 ring-1 ring-inset ring-[#ead9b5]"><p className="text-[12px] font-semibold text-[#704a0a]">Consultations en attente · {pausedConsults.length}</p><p className="mt-1 text-[12px] text-[#704a0a]">Patient sorti de la salle de consultation ; présence en salle d’attente non précisée.</p><ul className="mt-2 space-y-1">{pausedConsults.map(({visit, patient}) => <li key={visit.id} className="break-words text-[12px] text-[#344054]"><strong>{patient.name}</strong> · {doctorName(visit.doctorId)} · En attente</li>)}</ul></div>}
+            {pausedConsults.length > 0 && <div className="mb-3 rounded-card bg-[#fff9ec] p-3 ring-1 ring-inset ring-[#ead9b5]"><p className="text-meta font-semibold text-[#704a0a]">Consultations en attente · {pausedConsults.length}</p><p className="mt-1 text-meta text-[#704a0a]">Patient sorti de la salle de consultation ; présence en salle d’attente non précisée.</p><ul className="mt-2 space-y-1">{pausedConsults.map(({visit, patient}) => <li key={visit.id} className="break-words text-meta text-[#344054]"><strong>{patient.name}</strong> · {doctorName(visit.doctorId)} · En attente</li>)}</ul></div>}
             {shownQueue.length === 0 ? (
               queue.length ? <EmptyState compact kind="search" title="Aucun patient ne correspond aux filtres" description="Modifiez votre recherche ou le filtre médecin." /> : <div className="flex h-full items-center justify-center py-4"><EmptyState compact className="w-full" kind="empty" title="Aucun patient en attente" description="Les arrivées enregistrées s’afficheront ici jusqu’à leur appel." /></div>
             ) : (
               <ul className="flex flex-col gap-[6px]">
                 {shownQueue.map((entry) => (
-                  <motion.li key={entry.id} initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: reduceMotion ? 0 : 0.14 }}>
-                    <div className="flex w-full flex-wrap items-center gap-[9px] rounded-[10px] bg-white px-[10px] py-[10px] shadow-[0_1px_2px_rgba(16,24,40,0.04)] ring-1 ring-inset ring-[#e7ebf1]">
-                      <span className="flex size-[20px] shrink-0 items-center justify-center rounded-full bg-white font-text text-[12px] font-semibold leading-none text-[#232c44] ring-inset ring-1 ring-[#e4e9f0]">
+                  <m.li key={entry.id} initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: reduceMotion ? 0 : 0.14 }}>
+                    <div className="flex w-full flex-wrap items-center gap-[9px] rounded-card bg-white px-[10px] py-[10px] shadow-[0_1px_2px_rgba(16,24,40,0.04)] ring-1 ring-inset ring-[#e7ebf1]">
+                      <span className="flex size-[20px] shrink-0 items-center justify-center rounded-full bg-white font-text text-meta font-semibold leading-none text-navy ring-inset ring-1 ring-[#e4e9f0]">
                         <span aria-label={`Passage numéro ${entry.number}`}>{entry.number}</span>
                       </span>
                       <PatientReferenceAvatar patientId={entry.patientId} name={entry.patient} size={28} />
                       <div className="min-w-0 flex-1">
                         <div className="flex min-w-0 items-center gap-[4px]">
-                          <button type="button" aria-label={`Voir les détails de ${entry.patient}`} aria-haspopup="dialog" onClick={() => {  setSelectedPatient({ kind: "waiting", entry }); }} className="block max-w-full break-words text-left font-text text-[13px] font-semibold leading-[1.35] tracking-[-0.02em] text-[#050515] underline decoration-[#c4cad2] underline-offset-2 hover:text-[#345477] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]">{entry.patient}</button>
+                          <button type="button" aria-label={`Voir les détails de ${entry.patient}`} aria-haspopup="dialog" onClick={() => {  setSelectedPatient({ kind: "waiting", entry }); }} className="block max-w-full break-words text-left font-text text-label font-semibold leading-[1.35] tracking-[-0.02em] text-[#050515] underline decoration-[#c4cad2] underline-offset-2 hover:text-[#345477] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">{entry.patient}</button>
                         </div>
-                        {(appointmentUnavailable(entry.appointmentSlotId) || unavailableNow(entry.doctorId)) && <p className="mt-1 break-words text-[12px] font-semibold leading-[1.4] text-[#805827]">Médecin indisponible · prise en charge à vérifier</p>}
-                        {entry.walkIn && <p className="mt-[5px] break-words font-text text-[12px] leading-[1.4] text-[#59626e]"><span className="font-semibold text-[#77480a]">Sans rendez-vous</span>{entry.reason ? ` · ${entry.reason}` : ""}</p>}
-                        <div className="mt-[4px] flex flex-wrap items-center gap-[4px] font-text text-[12px] leading-[1.4] tracking-[-0.02em] text-[#5c6571]">
+                        {(appointmentUnavailable(entry.appointmentSlotId) || unavailableNow(entry.doctorId)) && <p className="mt-1 break-words text-meta font-semibold leading-[1.4] text-[#805827]">Médecin indisponible · prise en charge à vérifier</p>}
+                        {entry.walkIn && <p className="mt-[5px] break-words font-text text-meta leading-[1.4] text-ink-soft"><span className="font-semibold text-[#77480a]">Sans rendez-vous</span>{entry.reason ? ` · ${entry.reason}` : ""}</p>}
+                        <div className="mt-[4px] flex flex-wrap items-center gap-[4px] font-text text-meta leading-[1.4] tracking-[-0.02em] text-muted-foreground">
                             <span
                               className={
                                 entry.waited >= LONG_WAIT
@@ -388,7 +388,7 @@ export function WaitingSection() {
                             </span>
                         </div>
                       </div>
-                      {mayCall && !state.consults.some(consult => consult.patientId === entry.patientId && !consult.finishedAt) && (actor?.role !== "doctor" || actor.id === entry.doctorId) && <button type="button" aria-label={`Retirer l’arrivée de ${entry.patient}`} onClick={() => setRemoveEntry(entry)} className="clinical-touch min-h-[40px] rounded-full px-2 text-[12px] font-semibold text-[#6b3440] hover:bg-[#fbeef0] focus-visible:outline-2 focus-visible:outline-[#232c44]">Retirer</button>}
+                      {mayCall && !state.consults.some(consult => consult.patientId === entry.patientId && !consult.finishedAt) && (actor?.role !== "doctor" || actor.id === entry.doctorId) && <button type="button" aria-label={`Retirer l’arrivée de ${entry.patient}`} onClick={() => setRemoveEntry(entry)} className="clinical-touch min-h-[40px] rounded-full px-2 text-meta font-semibold text-[#6b3440] hover:bg-[#fbeef0] focus-visible:outline-2 focus-visible:outline-navy">Retirer</button>}
                       <button
                         type="button"
                         data-call="true"
@@ -399,12 +399,12 @@ export function WaitingSection() {
                             : `Appeler — indisponible : vérifiez les autorisations, le médecin affecté et la disponibilité de la salle de consultation pour ${entry.patient}`
                         }
                         onClick={() => call(entry)}
-                        className="clinical-touch min-h-[40px] shrink-0 rounded-full bg-white px-[10px] py-[5px] font-text text-[12px] font-semibold leading-none text-[#232c44] ring-inset ring-1 ring-[#cbd4df] hover:bg-navy hover:text-[#f5fdff] disabled:cursor-not-allowed disabled:bg-[#f1f4f8] disabled:text-[#697586] disabled:hover:bg-[#f1f4f8] disabled:hover:text-[#697586] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]"
+                        className="clinical-touch min-h-[40px] shrink-0 rounded-full bg-white px-[10px] py-[5px] font-text text-meta font-semibold leading-none text-navy ring-inset ring-1 ring-[#cbd4df] hover:bg-navy hover:text-[#f5fdff] disabled:cursor-not-allowed disabled:bg-[#f1f4f8] disabled:text-[#697586] disabled:hover:bg-[#f1f4f8] disabled:hover:text-[#697586] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
                       >
                         Appeler
                       </button>
                     </div>
-                  </motion.li>
+                  </m.li>
                 ))}
               </ul>
             )}
@@ -421,7 +421,7 @@ export function WaitingSection() {
                 const occupant = roomWith(slot.doctorId);
                 const sharedBusy = !occupant && !!sharedRoomOccupantOf(state, slot.doctorId);
                 const status = occupant
-                  ? occupant.source === "consultation" ? { label: "En consultation", className: STATUS_TONE_CLASS[STATE["in-consult"].tone] } : occupant.passageId && state.queueRoomArrived.includes(occupant.passageId) ? { label: "Arrivée en salle de consultation confirmée", className: STATUS_TONE_CLASS.success } : { label: "Appelé · arrivée à confirmer", className: STATUS_TONE_CLASS.warning }
+                  ? occupant.source === "consultation" ? { label: "En consultation", className: STATUS_TONE_CLASS[STATE["in-consult"].tone] } : occupant.passageId && state.queueRoomArrived.includes(occupant.passageId) ? { label: "en salle de consultation", className: STATUS_TONE_CLASS.success } : { label: "Appelé · arrivée à confirmer", className: STATUS_TONE_CLASS.warning }
                   : sharedBusy ? { label: "Salle de consultation partagée occupée", className: STATUS_TONE_CLASS[STATE.done.tone] }
                   : unavailableNow(slot.doctorId)
                     ? { label: "Indisponible maintenant", className: STATUS_TONE_CLASS[STATE.done.tone] }
@@ -433,7 +433,7 @@ export function WaitingSection() {
                 const canReturn = Boolean(occupant?.source === "waiting" && occupant.passageId && !state.consults.some(consult => consult.waitingPassageId === occupant.passageId || (consult.patientId === occupant.patientId && !consult.finishedAt)) && mayCall && (actor?.role !== "doctor" || actor.id === slot.doctorId));
                 return (
                   <li key={slot.doctorId}>
-                    <article className="motion-safe:animate-[row-in_450ms_ease-out] rounded-[10px] bg-white p-[12px] shadow-[0_1px_2px_rgba(16,24,40,0.04)] ring-1 ring-inset ring-[#e7ebf1]">
+                    <article className="motion-safe:animate-[row-in_450ms_ease-out] rounded-card bg-white p-[12px] shadow-[0_1px_2px_rgba(16,24,40,0.04)] ring-1 ring-inset ring-[#e7ebf1]">
                       <div className="flex flex-wrap items-start gap-[9px]">
                         {member ? (
                           <MemberAvatar
@@ -444,31 +444,31 @@ export function WaitingSection() {
                         ) : (
                           <span
                             aria-hidden="true"
-                            className="flex size-[30px] shrink-0 items-center justify-center rounded-full bg-[#f7f9fb] font-text text-[13px] font-semibold text-[#232c44] ring-inset ring-1 ring-[#e4e9f0]"
+                            className="flex size-[30px] shrink-0 items-center justify-center rounded-full bg-[#f7f9fb] font-text text-label font-semibold text-navy ring-inset ring-1 ring-[#e4e9f0]"
                           >
                             ?
                           </span>
                         )}
                         <span className="min-w-[120px] flex-1">
-                          <span className="block break-words font-text text-[12px] font-semibold leading-[1.35] tracking-[-0.02em] text-[#050515]">
+                          <span className="block break-words font-text text-meta font-semibold leading-[1.35] tracking-[-0.02em] text-[#050515]">
                             {doctorName(slot.doctorId)}
                           </span>
-                          <span className="mt-[4px] block break-words font-text text-[12px] leading-[1.4] tracking-[-0.02em] text-[#5c6571]">
+                          <span className="mt-[4px] block break-words font-text text-meta leading-[1.4] tracking-[-0.02em] text-muted-foreground">
                             {member?.unit ?? "Service non renseigné"} · {slot.room}
                           </span>
                         </span>
                           <span
-                            className={`max-w-full rounded-full px-[8px] py-[4px] font-text text-[12px] font-semibold leading-[1.35] tracking-[-0.02em] ${status.className}`}
+                            className={`max-w-full rounded-full px-[8px] py-[4px] font-text text-meta font-semibold leading-[1.35] tracking-[-0.02em] ${status.className}`}
                           >
                             {status.label}
                           </span>
                       </div>
 
-                      {occupant && unavailableNow(slot.doctorId) && <p className="mt-2 text-[12px] font-semibold text-[#805827]">Médecin indisponible maintenant · patient conservé en salle de consultation.</p>}
+                      {occupant && unavailableNow(slot.doctorId) && <p className="mt-2 text-meta font-semibold text-[#805827]">Médecin indisponible maintenant · patient conservé en salle de consultation.</p>}
                       <div className="mt-[9px] flex flex-wrap items-center gap-[8px] border-t border-[#eef1f5] pt-[8px]">
-                        {canReturn && occupant && <button type="button" onClick={() => setReturnPassageId(occupant.passageId!)} className="clinical-touch min-h-[40px] max-w-full rounded-full bg-[#eef1f5] px-3 text-left text-[12px] font-semibold leading-[1.4] text-[#232c44] hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-[#232c44]">Remettre en attente {occupant.name}</button>}
-                        {occupant && !canReturn && <span className="min-w-0 flex-1 break-words font-text text-[12px] leading-[1.4] text-[#5c6571]">{occupant.name}</span>}
-                        {!occupant && !nextInLine && <span className="min-w-0 flex-1 text-[12px] text-[#5c6571]">Aucun patient en attente</span>}
+                        {canReturn && occupant && <button type="button" onClick={() => setReturnPassageId(occupant.passageId!)} className="clinical-touch min-h-[40px] max-w-full rounded-full bg-[#eef1f5] px-3 text-left text-meta font-semibold leading-[1.4] text-navy hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-navy">Remettre en attente {occupant.name}</button>}
+                        {occupant && !canReturn && <span className="min-w-0 flex-1 break-words font-text text-meta leading-[1.4] text-muted-foreground">{occupant.name}</span>}
+                        {!occupant && !nextInLine && <span className="min-w-0 flex-1 text-meta text-muted-foreground">Aucun patient en attente</span>}
                         {occupant?.source === "consultation" ? (
                             <button
                               type="button"
@@ -483,7 +483,7 @@ export function WaitingSection() {
                                       "Vous n’avez pas l’autorisation de libérer cette salle de consultation.",
                                     )
                               }
-                              className="shrink-0 cursor-pointer rounded-full bg-white px-[9px] py-[5px] font-text text-[12px] font-semibold leading-none text-[#232c44] ring-inset ring-1 ring-[#e4e9f0] transition-colors hover:bg-[#e6ebf2] disabled:cursor-default disabled:bg-transparent disabled:text-[#c2c8d1] disabled:ring-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]"
+                              className="shrink-0 cursor-pointer rounded-full bg-white px-[9px] py-[5px] font-text text-meta font-semibold leading-none text-navy ring-inset ring-1 ring-[#e4e9f0] transition-colors hover:bg-[#e6ebf2] disabled:cursor-default disabled:bg-transparent disabled:text-[#c2c8d1] disabled:ring-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
                             >
                               Libérer la salle de consultation
                             </button>
@@ -496,9 +496,9 @@ export function WaitingSection() {
                               !canCallEntry(nextInLine)
                             }
                             onClick={() => nextInLine && call(nextInLine)}
-                            className="clinical-touch min-h-[40px] max-w-full cursor-pointer rounded-full bg-[#f1f4f8] px-[12px] py-[5px] text-left font-text text-[12px] font-semibold leading-[1.35] text-[#232c44] transition-colors hover:bg-[#e6ebf2] disabled:cursor-not-allowed disabled:bg-[#f1f4f8] disabled:text-[#59626e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]"
+                            className="clinical-touch min-h-[40px] max-w-full cursor-pointer rounded-full bg-[#f1f4f8] px-[12px] py-[5px] text-left font-text text-meta font-semibold leading-[1.35] text-navy transition-colors hover:bg-[#e6ebf2] disabled:cursor-not-allowed disabled:bg-[#f1f4f8] disabled:text-ink-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
                           >
-                            Appeler le suivant : {nextInLine.patient}
+                            Appeler {nextInLine.patient}
                           </button>
                         ) : null}
                       </div>
@@ -516,25 +516,25 @@ export function WaitingSection() {
       </section>
 
       {selectedPatient && <Modal open onClose={() => setSelectedPatient(null)} labelledBy="waiting-patient-detail-title" title="Détails du patient" subtitle={selectedPatient.kind === "waiting" ? "Salle d’attente" : "Patient attendu"} footer={<div className="flex w-full flex-col gap-2 sm:flex-row sm:justify-end">
-        <button type="button" data-autofocus onClick={() => setSelectedPatient(null)} className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-4 text-[13px] font-semibold text-[#232c44] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]">Fermer</button>
-        {detailPatient && can("records.view") && <button type="button" onClick={() => { setSelectedPatient(null); dispatch({ type: "record", id: detailPatient.id }); }} className="clinical-touch min-h-[40px] rounded-full bg-[#eef1f5] px-4 text-[13px] font-semibold text-[#232c44] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]">Voir le dossier</button>}
-        {mayOpenPreconsult && detailPatient && <button type="button" onClick={() => { setSelectedPatient(null); dispatch({ type: "preconsult", patient: detailPatient.id }); }} className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 text-[13px] font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]">{detailPreconsult ? "Voir la préconsultation" : "Démarrer la préconsultation"}</button>}
+        <button type="button" data-autofocus onClick={() => setSelectedPatient(null)} className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-4 text-label font-semibold text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Fermer</button>
+        {detailPatient && can("records.view") && <button type="button" onClick={() => { setSelectedPatient(null); dispatch({ type: "record", id: detailPatient.id }); }} className="clinical-touch min-h-[40px] rounded-full bg-[#eef1f5] px-4 text-label font-semibold text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Voir le dossier</button>}
+        {mayOpenPreconsult && detailPatient && <button type="button" onClick={() => { setSelectedPatient(null); dispatch({ type: "preconsult", patient: detailPatient.id }); }} className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 text-label font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">{detailPreconsult ? "Voir la préconsultation" : "Démarrer la préconsultation"}</button>}
       </div>}>
-        <div className="space-y-4 px-5 py-4 font-text text-[13px] leading-[1.5] text-[#232c44]">
-          <div><p className="break-words text-[16px] font-semibold text-[#050616]">{detailName}</p>{selectedPatient.kind === "waiting" && <p className="text-[#59626e]">Passage n° {selectedPatient.entry.number}</p>}{detailPatient && can("records.view") && <p className="text-[#59626e]">{detailPatient.mrn}</p>}</div>
-          <dl className="grid grid-cols-1 gap-3 rounded-[10px] bg-[#f7f9fb] p-4 sm:grid-cols-2">
-            <div><dt className="text-[12px] font-semibold text-[#59626e]">Statut</dt><dd>{selectedPatient.kind === "waiting" ? (selectedPatient.entry.walkIn ? "En salle d’attente · Sans rendez-vous" : "En salle d’attente") : "Attendu"}</dd></div>
-            <div><dt className="text-[12px] font-semibold text-[#59626e]">Médecin destinataire</dt><dd className="break-words">{doctorName(detailDoctorId)}</dd></div>
-            <div><dt className="text-[12px] font-semibold text-[#59626e]">Salle de consultation attribuée</dt><dd>{roomOf(detailDoctorId)}</dd></div>
-            {detailVisit && !(selectedPatient.kind === "waiting" && selectedPatient.entry.walkIn) && <div><dt className="text-[12px] font-semibold text-[#59626e]">Rendez-vous prévu</dt><dd>{detailVisit.time}</dd></div>}
-            {selectedPatient.kind === "waiting" && selectedPatient.entry.arrived && <div><dt className="text-[12px] font-semibold text-[#59626e]">Arrivée enregistrée</dt><dd>{selectedPatient.entry.arrived}</dd></div>}
-            <div className="sm:col-span-2"><dt className="text-[12px] font-semibold text-[#59626e]">Motif</dt><dd className="break-words">{detailReason || "Non renseigné"}</dd></div>
+        <div className="space-y-4 px-5 py-4 font-text text-label leading-[1.5] text-navy">
+          <div><p className="break-words text-[16px] font-semibold text-[#050616]">{detailName}</p>{selectedPatient.kind === "waiting" && <p className="text-ink-soft">Passage n° {selectedPatient.entry.number}</p>}{detailPatient && can("records.view") && <p className="text-ink-soft">{detailPatient.mrn}</p>}</div>
+          <dl className="grid grid-cols-1 gap-3 rounded-card bg-[#f7f9fb] p-4 sm:grid-cols-2">
+            <div><dt className="text-meta font-semibold text-ink-soft">Statut</dt><dd>{selectedPatient.kind === "waiting" ? (selectedPatient.entry.walkIn ? "En salle d’attente · Sans rendez-vous" : "En salle d’attente") : "Attendu"}</dd></div>
+            <div><dt className="text-meta font-semibold text-ink-soft">Médecin destinataire</dt><dd className="break-words">{doctorName(detailDoctorId)}</dd></div>
+            <div><dt className="text-meta font-semibold text-ink-soft">Salle de consultation attribuée</dt><dd>{roomOf(detailDoctorId)}</dd></div>
+            {detailVisit && !(selectedPatient.kind === "waiting" && selectedPatient.entry.walkIn) && <div><dt className="text-meta font-semibold text-ink-soft">Rendez-vous prévu</dt><dd>{detailVisit.time}</dd></div>}
+            {selectedPatient.kind === "waiting" && selectedPatient.entry.arrived && <div><dt className="text-meta font-semibold text-ink-soft">Arrivée enregistrée</dt><dd>{selectedPatient.entry.arrived}</dd></div>}
+            <div className="sm:col-span-2"><dt className="text-meta font-semibold text-ink-soft">Motif</dt><dd className="break-words">{detailReason || "Non renseigné"}</dd></div>
           </dl>
-          {!detailPatient && <p className="text-[#59626e]">Dossier indisponible ou identité ambiguë : les actions liées au dossier ne sont pas proposées.</p>}
+          {!detailPatient && <p className="text-ink-soft">Dossier indisponible ou identité ambiguë : les actions liées au dossier ne sont pas proposées.</p>}
         </div>
       </Modal>}
-      {returnPassageId && <Modal open compact onClose={() => setReturnPassageId(null)} labelledBy="return-passage-title" title="Remettre en attente ?" subtitle="Correction de l’appel dans cette session de démonstration." footer={<div className="flex w-full flex-col gap-2 sm:flex-row sm:justify-end"><button type="button" data-autofocus onClick={() => setReturnPassageId(null)} className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-4 text-[13px] font-semibold text-[#232c44]">Conserver l’appel</button><button type="button" onClick={() => { if (lastAnnouncedPassage.current === returnPassageId) { window.speechSynthesis?.cancel(); lastAnnouncedPassage.current = null; } dispatch({ type: "queueReturn", passageId: returnPassageId }); setReturnPassageId(null); }} className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 text-[13px] font-semibold text-white">Remettre en attente</button></div>}><p className="px-5 py-4 text-[13px] leading-[1.5] text-[#344054]">Le passage retrouvera sa place initiale et son numéro. Cette correction est possible uniquement si aucune consultation liée n’a commencé ; elle ne signifie pas que le patient est sorti.</p></Modal>}
-      {removeEntry && <Modal open compact onClose={() => setRemoveEntry(null)} labelledBy="remove-arrival-title" title="Retirer cette arrivée ?" subtitle="Correction limitée à cette session de démonstration." footer={<div className="flex w-full flex-col gap-2 sm:flex-row sm:justify-end"><button type="button" data-autofocus onClick={() => setRemoveEntry(null)} className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-4 text-[13px] font-semibold text-[#232c44]">Conserver</button><button type="button" onClick={() => { dispatch({ type: "queueRemove", passageId: removeEntry.id }); setRemoveEntry(null); }} className="clinical-touch min-h-[40px] rounded-full bg-[#9b1c1c] px-4 text-[13px] font-semibold text-white">Retirer l’arrivée</button></div>}><p className="px-5 py-4 text-[13px] leading-[1.5] text-[#344054]">{removeEntry.patient} sera retiré de la file. Un rendez-vous associé reste dans l’agenda et pourra être enregistré à nouveau. Cette action ne signifie pas que le patient a été pris en charge.</p></Modal>}
+      {returnPassageId && <Modal open compact onClose={() => setReturnPassageId(null)} labelledBy="return-passage-title" title="Remettre en attente ?" subtitle="Correction de l’appel dans cette session de démonstration." footer={<div className="flex w-full flex-col gap-2 sm:flex-row sm:justify-end"><button type="button" data-autofocus onClick={() => setReturnPassageId(null)} className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-4 text-label font-semibold text-navy">Conserver l’appel</button><button type="button" onClick={() => { if (lastAnnouncedPassage.current === returnPassageId) { window.speechSynthesis?.cancel(); lastAnnouncedPassage.current = null; } dispatch({ type: "queueReturn", passageId: returnPassageId }); setReturnPassageId(null); }} className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 text-label font-semibold text-white">Remettre en attente</button></div>}><p className="px-5 py-4 text-label leading-[1.5] text-[#344054]">Le passage retrouvera sa place initiale et son numéro. Cette correction est possible uniquement si aucune consultation liée n’a commencé ; elle ne signifie pas que le patient est sorti.</p></Modal>}
+      {removeEntry && <Modal open compact onClose={() => setRemoveEntry(null)} labelledBy="remove-arrival-title" title="Retirer cette arrivée ?" subtitle="Correction limitée à cette session de démonstration." footer={<div className="flex w-full flex-col gap-2 sm:flex-row sm:justify-end"><button type="button" data-autofocus onClick={() => setRemoveEntry(null)} className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-4 text-label font-semibold text-navy">Conserver</button><button type="button" onClick={() => { dispatch({ type: "queueRemove", passageId: removeEntry.id }); setRemoveEntry(null); }} className="clinical-touch min-h-[40px] rounded-full bg-[#9b1c1c] px-4 text-label font-semibold text-white">Retirer l’arrivée</button></div>}><p className="px-5 py-4 text-label leading-[1.5] text-[#344054]">{removeEntry.patient} sera retiré de la file. Un rendez-vous associé reste dans l’agenda et pourra être enregistré à nouveau. Cette action ne signifie pas que le patient a été pris en charge.</p></Modal>}
 
       {outOpen && (
         <RecentlyOutDialog

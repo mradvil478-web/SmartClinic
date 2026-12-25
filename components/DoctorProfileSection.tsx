@@ -4,7 +4,7 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { ArrowLeft, UserRound, List, CalendarClock, Files, BarChart3, RotateCcw } from "lucide-react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { useSafeReducedMotion } from "@/lib/use-safe-reduced-motion";
 
 
@@ -31,21 +31,19 @@ import { PrescriptionModels } from "./PrescriptionModels";
 import { PrescriptionPrintPreferences } from "./PrescriptionPrintPreferences";
 import { PageSizeSetting } from "./PageSizeSetting";
 import { ProfileAccountDemo } from "./ProfileAccountDemo";
-import { ExamModels } from "./ExamModels";
 import { DoctorAbsences } from "./DoctorAbsences";
 import { DoctorAvailability } from "./DoctorAvailability";
 import { MedicalActs } from "./MedicalActs";
 import { ClinicalCatalog } from "./ClinicalCatalog";
 import { LabCatalog } from "./LabCatalog";
 import { AllergenCatalog } from "./AllergenCatalog";
-import { VitalReferenceInformation } from "./VitalReferenceInformation";
 import { MedicineCatalog } from "./MedicineCatalog";
 
 const LABEL =
-  "font-text text-[12px] font-semibold uppercase leading-none tracking-[0.05em] text-[#5c6571]";
+  "font-text text-meta font-semibold uppercase leading-none tracking-[0.05em] text-muted-foreground";
 const PILL =
-  "rounded-full bg-white px-[7px] py-[3px] font-text text-[12px] font-semibold leading-none tabular-nums text-[#5c626b] ring-inset ring-1 ring-[#e4e9f0]";
-const CARD = "rounded-[10px] bg-[#f7f9fb] px-[13px] py-[11px]";
+  "rounded-full bg-white px-[7px] py-[3px] font-text text-meta font-semibold leading-none tabular-nums text-[#5c626b] ring-inset ring-1 ring-[#e4e9f0]";
+const CARD = "rounded-card bg-[#f7f9fb] px-[13px] py-[11px]";
 
 /** The subjects the page is cut into, in the order a doctor would set themselves up. */
 const TABS = [
@@ -72,7 +70,7 @@ const TABS = [
   {
     id: "models",
     label: "Modèles",
-    note: "Gérez vos modèles d’examen clinique, d’ordonnance et d’analyses biologiques.",
+    note: "Gérez vos modèles d’ordonnance et d’analyses biologiques.",
   },
   {
     id: "print",
@@ -102,7 +100,7 @@ function Row({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-baseline gap-[8px] border-b border-[#eef1f5] py-[6px] last:border-b-0 last:pb-0">
       <span className={`${LABEL} w-[86px] shrink-0`}>{label}</span>
-      <span className="min-w-0 flex-1 font-text text-[13px] leading-[1.4] tracking-[-0.01em] text-[#232c44]">
+      <span className="min-w-0 flex-1 font-text text-label leading-[1.4] tracking-[-0.01em] text-navy">
         {value}
       </span>
     </div>
@@ -114,7 +112,7 @@ export function DoctorProfileSection() {
   const reduceMotion = useSafeReducedMotion();
   const catalogTabsScroll = useRef<HTMLDivElement>(null);
   const modelTabsScroll = useRef<HTMLDivElement>(null);
-  const [modelTab, setModelTab] = useState<"exam" | "prescription" | "lab">("exam");
+  const [modelTab, setModelTab] = useState<"prescription" | "lab">("prescription");
   const actsTabGuard = useRef<((proceed: () => void) => boolean) | null>(null);
   const registerActsTabGuard = useCallback((guard: ((proceed: () => void) => boolean) | null) => { actsTabGuard.current = guard; }, []);
   const doctor = state.members.find((member) => member.id === state.profileId);
@@ -214,13 +212,13 @@ export function DoctorProfileSection() {
 
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col px-[15px] pb-[15px]">
-      <section aria-label="Contenu du profil" tabIndex={0} className="scroll-thin flex min-h-0 flex-1 flex-col overflow-y-auto rounded-[12px] bg-white px-[22px] py-[20px] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#232c44]">
+      <section aria-label="Contenu du profil" tabIndex={0} className="scroll-thin flex min-h-0 flex-1 flex-col overflow-y-auto rounded-[12px] bg-white px-[22px] py-[20px] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-navy">
         <div className="flex flex-wrap items-center gap-[11px]">
           <button
             type="button"
             onClick={() => dispatch({ type: "profile", id: null })}
             aria-label={`Retour à ${section}`}
-            className="clinical-touch flex size-[40px] shrink-0 items-center justify-center rounded-full bg-[#f1f4f8] text-[#232c44] transition-colors hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]"
+            className="clinical-touch flex size-[40px] shrink-0 items-center justify-center rounded-full bg-[#f1f4f8] text-navy transition-colors hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
           >
             <ArrowLeft aria-hidden="true" className="size-[16px]" strokeWidth={1.75} />
           </button>
@@ -229,17 +227,17 @@ export function DoctorProfileSection() {
             <h1 className="font-display text-[17px] font-medium leading-[1.3] tracking-[-0.004em] text-[#050616]">
               {memberDisplayName(doctor, state.signedInId)}{" "}
               {doctor.principal && (
-                <span className="ml-[7px] rounded-full bg-navy px-[7px] py-[3px] align-middle font-text text-[12px] font-semibold uppercase leading-none tracking-[0.04em] text-[#e6eff9]">
+                <span className="ml-[7px] rounded-full bg-navy px-[7px] py-[3px] align-middle font-text text-meta font-semibold uppercase leading-none tracking-[0.04em] text-[#e6eff9]">
                   Responsable
                 </span>
               )}
             </h1>
-            <p className="mt-[5px] break-words font-text text-[13px] leading-[1.4] tracking-[-0.01em] text-[#5c6571]">
+            <p className="mt-[5px] break-words font-text text-label leading-[1.4] tracking-[-0.01em] text-muted-foreground">
               {doctor.unit} · {doctor.email} · {doctor.phone}
             </p>
           </span>
           <span
-            className={`rounded-full px-[9px] py-[4px] font-text text-[12px] font-semibold leading-none ${
+            className={`rounded-full px-[9px] py-[4px] font-text text-meta font-semibold leading-none ${
               doctor.status === "on-shift"
                 ? "bg-lime text-[#315610]"
                 : "bg-[#eef1f5] text-[#5c626b]"
@@ -260,25 +258,25 @@ export function DoctorProfileSection() {
               const Icon = { identity: UserRound, referentials: Files, acts: List, availability: CalendarClock, models: Files, print: Files, learning: BarChart3 }[item.id];
               return (
                 <TabsTrigger unstyled key={item.id} value={item.id} id={`profile-tab-${item.id}`} aria-controls={`profile-panel-${item.id}`}
-                  className={`flex clinical-touch min-h-[40px] cursor-pointer items-center gap-[5px] rounded-full px-[13px] font-text text-[13px] font-semibold leading-none tracking-[-0.02em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44] ${on ? "bg-navy text-[#e6eff9]" : "text-[#59626e] hover:bg-white/70 hover:text-[#2c3037]"}`}
+                  className={`flex clinical-touch min-h-[40px] cursor-pointer items-center gap-[5px] rounded-full px-[13px] font-text text-label font-semibold leading-none tracking-[-0.02em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${on ? "bg-navy text-[#e6eff9]" : "text-ink-soft hover:bg-white/70 hover:text-[#2c3037]"}`}
                 >
                   <Icon aria-hidden="true" className="size-[13px] shrink-0" strokeWidth={1.75} />
                   {item.label}
-                  {item.id === "models" && <span className={`rounded-full px-[5px] py-[2px] font-text text-[12px] font-semibold leading-none tabular-nums ${on ? "bg-white/20 text-[#e6eff9]" : "bg-white text-[#5c626b]"}`}>{models}</span>}
+                  {item.id === "models" && <span className={`rounded-full px-[5px] py-[2px] font-text text-meta font-semibold leading-none tabular-nums ${on ? "bg-white/20 text-[#e6eff9]" : "bg-white text-[#5c626b]"}`}>{models}</span>}
                 </TabsTrigger>
               );
             })}
           </TabsList>
-          <motion.div key={active.id} initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: reduceMotion ? 0 : 0.12 }} role="tabpanel" id={`profile-panel-${active.id}`} aria-labelledby={`profile-tab-${active.id}`} className="profile-content mt-[12px] flex flex-col gap-[9px]">
+          <m.div key={active.id} initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: reduceMotion ? 0 : 0.12 }} role="tabpanel" id={`profile-panel-${active.id}`} aria-labelledby={`profile-tab-${active.id}`} className="profile-content mt-[12px] flex flex-col gap-[9px]">
           <h2 className="sr-only">{active.label}</h2>
-          <p className="font-text text-[13px] leading-[1.45] tracking-[-0.01em] text-[#5c6571]">
+          <p className="font-text text-label leading-[1.45] tracking-[-0.01em] text-muted-foreground">
             {active.note}
           </p>
 
           {active.id === "referentials" && <Tabs value={catalogTab} onValueChange={value => { if (isCatalogTab(value)) setCatalogTab(value); }} className="min-w-0 gap-3">
             <div ref={catalogTabsScroll} className="scroll-thin max-w-full overflow-x-auto rounded-full">
             <TabsList unstyled aria-label="Référentiels" className="flex w-max gap-1 rounded-full bg-[#eef1f5] p-1">
-              {CATALOG_TABS.map(item => <TabsTrigger unstyled key={item.id} value={item.id} id={`profile-tab-${item.id}`} aria-controls={`profile-panel-${item.id}`} className={`clinical-touch min-h-[40px] shrink-0 whitespace-nowrap rounded-full px-3 text-left text-[13px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44] ${catalogTab === item.id ? "bg-white text-[#172b4d] shadow-sm" : "text-[#59626e] hover:bg-white/70"}`}>{item.label}</TabsTrigger>)}
+              {CATALOG_TABS.map(item => <TabsTrigger unstyled key={item.id} value={item.id} id={`profile-tab-${item.id}`} aria-controls={`profile-panel-${item.id}`} className={`clinical-touch min-h-[40px] shrink-0 whitespace-nowrap rounded-full px-3 text-left text-label font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${catalogTab === item.id ? "bg-white text-[#172b4d] shadow-sm" : "text-ink-soft hover:bg-white/70"}`}>{item.label}</TabsTrigger>)}
             </TabsList>
             </div>
             <div role="tabpanel" id={`profile-panel-${catalogTab}`} aria-labelledby={`profile-tab-${catalogTab}`} className="min-w-0">
@@ -298,10 +296,10 @@ export function DoctorProfileSection() {
                   aria-label="Préférences des constantes"
                 >
                   <div className="flex flex-wrap items-center gap-[8px]">
-                    <h3 className="font-text text-[12px] font-semibold text-[#050515]">
+                    <h3 className="font-text text-meta font-semibold text-[#050515]">
                       Constantes affichées
                     </h3>
-                    <span className={PILL} aria-live="polite"><motion.span key={selected.length} initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: reduceMotion ? 0 : 0.12 }}>{selected.length} sélectionnée{selected.length === 1 ? "" : "s"}</motion.span></span>
+                    <span className={PILL} aria-live="polite"><m.span key={selected.length} initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: reduceMotion ? 0 : 0.12 }}>{selected.length} sélectionnée{selected.length === 1 ? "" : "s"}</m.span></span>
                     {editable && (
                       <Button
                         variant="outline"
@@ -314,18 +312,18 @@ export function DoctorProfileSection() {
                             keys: DEFAULT_VITAL_KEYS,
                           })
                         }
-                        className="ml-auto rounded-full bg-white px-[10px] py-[6px] font-text text-[12px] font-semibold text-[#232c44] ring-1 ring-inset ring-[#e4e9f0] hover:bg-[#eef2f7]"
+                        className="ml-auto rounded-full bg-white px-[10px] py-[6px] font-text text-meta font-semibold text-navy ring-1 ring-inset ring-[#e4e9f0] hover:bg-[#eef2f7]"
                       >
                         <RotateCcw aria-hidden="true" className="size-[12px]" strokeWidth={1.75} />
                         Rétablir les valeurs par défaut
                       </Button>
                     )}
                   </div>
-                  <p className="mt-[6px] font-text text-[13px] leading-[1.5] text-[#59626e]">
+                  <p className="mt-[6px] font-text text-label leading-[1.5] text-ink-soft">
                     Ces constantes sont disponibles dans cette démonstration ; elles ne constituent pas un catalogue clinique exhaustif. Les mesures déjà enregistrées restent visibles même si elles ne sont plus sélectionnées. Les préférences sont conservées pendant la session.
                   </p>
                   {!editable && (
-                    <p className="mt-[6px] font-text text-[13px] text-[#59626e]">
+                    <p className="mt-[6px] font-text text-label text-ink-soft">
                       Seul le médecin connecté peut modifier ces préférences.
                     </p>
                   )}
@@ -340,7 +338,7 @@ export function DoctorProfileSection() {
                         <label
                           key={vital.key}
                           htmlFor={`vital-pref-${vital.key}`}
-                          className={`flex min-h-[44px] min-w-0 items-center gap-[9px] rounded-[8px] bg-white px-[10px] py-[9px] ring-1 ring-inset ${on ? "ring-[#b7cadf]" : "ring-[#e4e9f0]"}`}
+                          className={`flex min-h-[44px] min-w-0 items-center gap-[9px] rounded-field bg-white px-[10px] py-[9px] ring-1 ring-inset ${on ? "ring-[#b7cadf]" : "ring-[#e4e9f0]"}`}
                         >
                           <Checkbox
                             id={`vital-pref-${vital.key}`}
@@ -357,11 +355,11 @@ export function DoctorProfileSection() {
                                   : [...selected, vital.key],
                               })
                             }
-                            className="size-[15px] rounded-[3px] border-[#8c99a9] shadow-none focus-visible:ring-2 focus-visible:ring-[#232c44]/50"
+                            className="size-[15px] rounded-[3px] border-[#8c99a9] shadow-none focus-visible:ring-2 focus-visible:ring-navy/50"
                           />
-                          <span className="min-w-0 font-text text-[13px] font-semibold text-[#232c44]">
+                          <span className="min-w-0 font-text text-label font-semibold text-navy">
                             {vital.label}{" "}
-                            <span className="font-normal text-[#59626e]">
+                            <span className="font-normal text-ink-soft">
                               {vital.unit}
                             </span>
                           </span>
@@ -369,17 +367,16 @@ export function DoctorProfileSection() {
                       );
                     })}
                   </fieldset>
-                  <p className="mt-[7px] font-text text-[12px] text-[#59626e]">
+                  <p className="mt-[7px] font-text text-meta text-ink-soft">
                     Au moins une constante doit rester sélectionnée. Aucun seuil clinique n’est défini pour les mesures supplémentaires.
                   </p>
-                  <VitalReferenceInformation />
                 </section>
               );
             })()}
 
             </div>
           </Tabs>}
-          {active.id === "print" && <div className="flex flex-col gap-3"><PageSizeSetting /><PrescriptionPrintPreferences /><section className="rounded-[10px] bg-[#f7f9fb] p-4" aria-labelledby="patient-print-fields-title"><h2 id="patient-print-fields-title" className="text-[14px] font-semibold text-[#152238]">Informations patient sur l’ordonnance</h2><p className="mt-2 text-[12px] leading-[1.5] text-[#59626e]">Ces informations ne sont imprimées que si elles sont disponibles. Le poids est celui de la consultation associée. Préférences personnelles pour cette session.</p>{([{field:'sex',label:'Imprimer le sexe du patient'},{field:'address',label:'Imprimer l’adresse du patient'},{field:'weight',label:'Imprimer le poids du patient'}] as const).map(({field,label}) => <label key={field} className="mt-3 flex min-h-[40px] cursor-pointer items-start gap-3 text-[13px] font-semibold text-[#232c44]"><Checkbox checked={state.doctorPrescriptionPatientFields[doctor.id]?.[field] ?? (field !== 'weight')} disabled={state.signedInId !== doctor.id || doctor.role !== 'doctor' || doctor.archived || !allowed.includes('prescriptions.issue')} onCheckedChange={value => dispatch({type:'doctorPrescriptionPatientField',doctorId:doctor.id,field,enabled:value === true})} />{label}</label>)}</section><section className="rounded-[10px] bg-[#f7f9fb] p-4" aria-labelledby="group-prescription-title"><h2 id="group-prescription-title" className="text-[14px] font-semibold text-[#152238]">Durées des ordonnances</h2><label className="mt-3 flex min-h-[40px] cursor-pointer items-start gap-3 text-[13px] font-semibold text-[#232c44]"><Checkbox checked={!!state.doctorGroupPrescriptionDurations[doctor.id]} disabled={state.signedInId !== doctor.id || doctor.role !== 'doctor' || doctor.archived || !allowed.includes('prescriptions.issue')} onCheckedChange={value => dispatch({type:'doctorGroupPrescriptionDurations',doctorId:doctor.id,enabled:value === true})} />Regrouper les médicaments de durée Qsp 3 mois avec une accolade</label><p className="mt-1 text-[12px] leading-[1.5] text-[#59626e]">Sur les ordonnances imprimées, seuls les médicaments de durée Qsp 3 mois sont rapprochés avec une seule indication. Les autres durées restent individuelles. Préférence personnelle valable pour cette session.</p></section></div>}
+          {active.id === "print" && <div className="flex flex-col gap-3"><PageSizeSetting /><PrescriptionPrintPreferences /><section className="rounded-card bg-[#f7f9fb] p-4" aria-labelledby="patient-print-fields-title"><h2 id="patient-print-fields-title" className="text-body font-semibold text-[#152238]">Informations patient sur l’ordonnance</h2><p className="mt-2 text-meta leading-[1.5] text-ink-soft">Ces informations ne sont imprimées que si elles sont disponibles. Le poids est celui de la consultation associée. Préférences personnelles pour cette session.</p>{([{field:'sex',label:'Imprimer le sexe du patient'},{field:'address',label:'Imprimer l’adresse du patient'},{field:'weight',label:'Imprimer le poids du patient'}] as const).map(({field,label}) => <label key={field} className="mt-3 flex min-h-[40px] cursor-pointer items-start gap-3 text-label font-semibold text-navy"><Checkbox checked={state.doctorPrescriptionPatientFields[doctor.id]?.[field] ?? true} disabled={state.signedInId !== doctor.id || doctor.role !== 'doctor' || doctor.archived || !allowed.includes('prescriptions.issue')} onCheckedChange={value => dispatch({type:'doctorPrescriptionPatientField',doctorId:doctor.id,field,enabled:value === true})} />{label}</label>)}</section><section className="rounded-card bg-[#f7f9fb] p-4" aria-labelledby="group-prescription-title"><h2 id="group-prescription-title" className="text-body font-semibold text-[#152238]">Durées des ordonnances</h2><label className="mt-3 flex min-h-[40px] cursor-pointer items-start gap-3 text-label font-semibold text-navy"><Checkbox checked={state.doctorGroupPrescriptionDurations[doctor.id] ?? true} disabled={state.signedInId !== doctor.id || doctor.role !== 'doctor' || doctor.archived || !allowed.includes('prescriptions.issue')} onCheckedChange={value => dispatch({type:'doctorGroupPrescriptionDurations',doctorId:doctor.id,enabled:value === true})} />Regrouper les médicaments de durée Qsp 3 mois avec une accolade</label><p className="mt-1 text-meta leading-[1.5] text-ink-soft">Sur les ordonnances imprimées, seuls les médicaments de durée Qsp 3 mois sont rapprochés avec une seule indication. Les autres durées restent individuelles. Préférence personnelle valable pour cette session.</p></section></div>}
           {active.id === "acts" && <MedicalActs key={doctor.id} doctorId={doctor.id} registerTabGuard={registerActsTabGuard} />}
 
           {active.id === "availability" && (
@@ -390,10 +387,10 @@ export function DoctorProfileSection() {
             <div className="grid grid-cols-1 gap-[9px] md:grid-cols-2">
               {doctor.id === state.signedInId && <ProfileAccountDemo member={doctor} />}
               <div className={CARD}>
-                <h3 className="font-text text-[12px] font-semibold leading-none tracking-[-0.02em] text-[#050515]">
+                <h3 className="font-text text-meta font-semibold leading-none tracking-[-0.02em] text-[#050515]">
                   Votre identité
                 </h3>
-                <p className="mt-[5px] font-text text-[12px] leading-[1.4] tracking-[-0.01em] text-[#5c6571]">
+                <p className="mt-[5px] font-text text-meta leading-[1.4] tracking-[-0.01em] text-muted-foreground">
                   {doctor.role === "doctor"
                     ? "Informations affichées par le cabinet et dans la page Équipe."
                     : "Informations affichées dans la page Équipe et sur vos documents professionnels."}
@@ -419,10 +416,10 @@ export function DoctorProfileSection() {
               </div>
 
               <div className={CARD}>
-                <h3 className="font-text text-[12px] font-semibold leading-none tracking-[-0.02em] text-[#050515]">
+                <h3 className="font-text text-meta font-semibold leading-none tracking-[-0.02em] text-[#050515]">
                   Votre lieu d’exercice
                 </h3>
-                <p className="mt-[5px] font-text text-[12px] leading-[1.4] tracking-[-0.01em] text-[#5c6571]">
+                <p className="mt-[5px] font-text text-meta leading-[1.4] tracking-[-0.01em] text-muted-foreground">
                   {doctor.role === "doctor"
                     ? "La salle de consultation affichée sur le tableau d’appels et les coordonnées du cabinet."
                     : "Le cabinet où vous exercez : adresse et spécialités."}
@@ -441,20 +438,20 @@ export function DoctorProfileSection() {
                   <Row label="Adresse" value={cabinet.address || "Non renseignée"} />
                   <Row label="Ville" value={cabinet.city || "Non renseignée"} />
                 </div>
-                <p className="mt-[8px] font-text text-[12px] leading-[1.4] tracking-[-0.01em] text-[#5c6571]">
+                <p className="mt-[8px] font-text text-meta leading-[1.4] tracking-[-0.01em] text-muted-foreground">
                   La salle de consultation est définie dans les paramètres du cabinet, sous « Salles de consultation » ; les coordonnées du cabinet figurent dans la rubrique « Cabinet ». Les images d’ordonnance sont fixes et se règlent séparément.
                 </p>
               </div>
 
               <div className={`${CARD} md:col-span-2`}>
                 <div className="flex flex-wrap items-center gap-[6px]">
-                  <h3 className="font-text text-[12px] font-semibold leading-none tracking-[-0.02em] text-[#050515]">
+                  <h3 className="font-text text-meta font-semibold leading-none tracking-[-0.02em] text-[#050515]">
                     Vos autorisations
                   </h3>
                   <span className={PILL}>
                     {allowed.length} sur {PERMISSIONS.length}
                   </span>
-                  <span className="ml-auto font-text text-[12px] leading-none tracking-[-0.01em] text-[#5c6571]">
+                  <span className="ml-auto font-text text-meta leading-none tracking-[-0.01em] text-muted-foreground">
                     Lecture seule — le médecin responsable les gère dans Équipe et Autorisations
                   </span>
                 </div>
@@ -464,10 +461,10 @@ export function DoctorProfileSection() {
                     return (
                       <li
                         key={permission.id}
-                        className={`rounded-full px-[8px] py-[4px] font-text text-[12px] font-semibold leading-none tracking-[-0.02em] ${
+                        className={`rounded-full px-[8px] py-[4px] font-text text-meta font-semibold leading-none tracking-[-0.02em] ${
                           on
-                            ? "bg-white text-[#232c44] ring-inset ring-1 ring-[#e4e9f0]"
-                            : "bg-[#f2f4f7] text-[#5c6571]"
+                            ? "bg-white text-navy ring-inset ring-1 ring-[#e4e9f0]"
+                            : "bg-[#f2f4f7] text-muted-foreground"
                         }`}
                       >
                         <span>{permission.label}</span>
@@ -481,10 +478,10 @@ export function DoctorProfileSection() {
               {doctor.role === "doctor" && (
                 <div className={`${CARD} md:col-span-2`}>
                   <div className="flex flex-wrap items-center gap-[6px]">
-                    <h3 className="font-text text-[12px] font-semibold leading-none tracking-[-0.02em] text-[#050515]">
+                    <h3 className="font-text text-meta font-semibold leading-none tracking-[-0.02em] text-[#050515]">
                       Votre activité du jour
                     </h3>
-                    <span className="font-text text-[12px] leading-none tracking-[-0.01em] text-[#5c6571]">
+                    <span className="font-text text-meta leading-none tracking-[-0.01em] text-muted-foreground">
                       Indicateurs de l’agenda et de la salle d’attente
                     </span>
                   </div>
@@ -492,15 +489,15 @@ export function DoctorProfileSection() {
                     {morning.map((item) => (
                       <li
                         key={item.label}
-                        className="rounded-[8px] bg-white px-[10px] py-[9px] ring-inset ring-1 ring-[#e4e9f0]"
+                        className="rounded-field bg-white px-[10px] py-[9px] ring-inset ring-1 ring-[#e4e9f0]"
                       >
-                        <span className="block font-text text-[12px] font-semibold uppercase leading-none tracking-[0.05em] text-[#5c6571]">
+                        <span className="block font-text text-meta font-semibold uppercase leading-none tracking-[0.05em] text-muted-foreground">
                           {item.label}
                         </span>
                         <span className="mt-[6px] block font-display text-[17px] font-medium leading-none tabular-nums tracking-[-0.004em] text-[#050616]">
                           {item.value}
                         </span>
-                        <span className="mt-[5px] block font-text text-[12px] leading-none tracking-[-0.01em] text-[#5c6571]">
+                        <span className="mt-[5px] block font-text text-meta leading-none tracking-[-0.01em] text-muted-foreground">
                           {item.note}
                         </span>
                       </li>
@@ -512,21 +509,20 @@ export function DoctorProfileSection() {
           )}
 
           {active.id === "models" && (
-            <Tabs value={modelTab} onValueChange={value => { if (value === "exam" || value === "prescription" || value === "lab") setModelTab(value); }} className="min-w-0 gap-3">
+            <Tabs value={modelTab} onValueChange={value => { if (value === "prescription" || value === "lab") setModelTab(value); }} className="min-w-0 gap-3">
               <div ref={modelTabsScroll} className="scroll-thin max-w-full overflow-x-auto rounded-full">
                 <TabsList unstyled aria-label="Types de modèles" className="flex w-max gap-1 rounded-full bg-[#eef1f5] p-1">
-                  {([{id:"exam", label:"Examen clinique"}, {id:"prescription", label:"Ordonnances"}, {id:"lab", label:"Analyses biologiques"}] as const).map(item => <TabsTrigger unstyled key={item.id} value={item.id} id={`model-tab-${item.id}`} aria-controls={`model-panel-${item.id}`} className={`clinical-touch min-h-[40px] shrink-0 whitespace-nowrap rounded-full px-3 text-left text-[13px] font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44] ${modelTab === item.id ? "bg-white text-[#172b4d] shadow-sm" : "text-[#59626e] hover:bg-white/70"}`}>{item.label}</TabsTrigger>)}
+                  {([{id:"prescription", label:"Ordonnances"}, {id:"lab", label:"Analyses biologiques"}] as const).map(item => <TabsTrigger unstyled key={item.id} value={item.id} id={`model-tab-${item.id}`} aria-controls={`model-panel-${item.id}`} className={`clinical-touch min-h-[40px] shrink-0 whitespace-nowrap rounded-full px-3 text-left text-label font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${modelTab === item.id ? "bg-white text-[#172b4d] shadow-sm" : "text-ink-soft hover:bg-white/70"}`}>{item.label}</TabsTrigger>)}
                 </TabsList>
               </div>
-              <div role="tabpanel" id="model-panel-exam" aria-labelledby="model-tab-exam" hidden={modelTab !== "exam"}>{doctor.role === "doctor" && <ExamModels doctorId={doctor.id} specialty={doctor.unit} />}</div>
               <div role="tabpanel" id="model-panel-prescription" aria-labelledby="model-tab-prescription" hidden={modelTab !== "prescription"}><PrescriptionModels doctorId={doctor.id} /></div>
               <div role="tabpanel" id="model-panel-lab" aria-labelledby="model-tab-lab" hidden={modelTab !== "lab"}>
-              <div className="rounded-[10px] bg-[#f7f9fb] px-[13px] py-[11px]">
+              <div className="rounded-card bg-[#f7f9fb] px-[13px] py-[11px]">
                 <div className="flex items-baseline justify-between gap-[6px]">
-                  <p className="font-text text-[12px] font-semibold uppercase leading-none tracking-[0.06em] text-[#5c6571]">
+                  <p className="font-text text-meta font-semibold uppercase leading-none tracking-[0.06em] text-muted-foreground">
                     Modèles d’analyses biologiques
                   </p>
-                  <span className="font-text text-[12px] text-[#5c6571]">
+                  <span className="font-text text-meta text-muted-foreground">
                     {
                       state.labTemplates.filter(
                         (item) => !item.doctorId || item.doctorId === doctor.id,
@@ -543,13 +539,13 @@ export function DoctorProfileSection() {
                     .map((item) => (
                       <li
                         key={item.id}
-                        className="flex items-center justify-between gap-[10px] rounded-[8px] bg-white px-[11px] py-[8px] ring-inset ring-1 ring-[#e4e9f0]"
+                        className="flex items-center justify-between gap-[10px] rounded-field bg-white px-[11px] py-[8px] ring-inset ring-1 ring-[#e4e9f0]"
                       >
                         <div className="min-w-0">
-                          <p className="break-words font-text text-[13px] font-semibold text-[#0b1020]">
+                          <p className="break-words font-text text-label font-semibold text-[#0b1020]">
                             {item.title}{item.example ? " · Exemple préchargé" : ""}
                           </p>
-                          <p className="mt-[2px] break-words font-text text-[12px] text-[#5c6571]">
+                          <p className="mt-[2px] break-words font-text text-meta text-muted-foreground">
                             {item.tests.join(" · ")}
                           </p>
                         </div>
@@ -558,7 +554,7 @@ export function DoctorProfileSection() {
                           onClick={() =>
                             dispatch({ type: "labTemplateRemove", id: item.id })
                           }
-                          className="shrink-0 cursor-pointer rounded-full px-[8px] py-[4px] font-text text-[12px] font-semibold text-[#9b1c1c] hover:bg-[#fdf0ee]"
+                          className="shrink-0 cursor-pointer rounded-full px-[8px] py-[4px] font-text text-meta font-semibold text-[#9b1c1c] hover:bg-[#fdf0ee]"
                         >
                           Retirer
                         </button>
@@ -573,10 +569,10 @@ export function DoctorProfileSection() {
           {active.id === "learning" && (
             <LearningPanel doctorId={doctor.id} doctorName={memberDisplayName(doctor, state.signedInId)} />
           )}
-          </motion.div>
+          </m.div>
         </Tabs>
 
-        <p className="mt-auto pt-[14px] font-text text-[12px] leading-none tracking-[-0.01em] text-[#5c6571]">
+        <p className="mt-auto pt-[14px] font-text text-meta leading-none tracking-[-0.01em] text-muted-foreground">
           {tab === "referentials" && catalogTab === "medicine-catalog" ? "Fichier fourni · lecture seule · statut non vérifié" : tab === "referentials" && catalogTab === "vitals" ? "Préférences des constantes conservées pendant la session" : tab === "referentials" ? "Catalogue commun de démonstration · lecture seule" : tab === "models"
               ? `${models} modèle${models === 1 ? "" : "s"} de prescription`
               : tab === "learning"

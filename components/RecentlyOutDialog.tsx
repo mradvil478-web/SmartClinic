@@ -35,7 +35,7 @@ export function RecentlyOutDialog({
       subtitle="Passages clôturés dans cette session, y compris sans rendez-vous."
       footer={
         <>
-          <span className="font-text text-[12px] leading-none tracking-[-0.01em] text-[#5c6571]">
+          <span className="font-text text-meta leading-none tracking-[-0.01em] text-muted-foreground">
             {rows.length === 0
               ? "Aucune visite clôturée"
               : `${rows.length} ${rows.length === 1 ? "patient" : "patients"}`}
@@ -43,7 +43,7 @@ export function RecentlyOutDialog({
           <button
             type="button"
             onClick={onClose}
-            className="clinical-touch ml-auto min-h-[40px] rounded-full bg-navy px-[14px] py-[7px] font-text text-[12px] font-semibold text-white transition-[filter,transform] hover:brightness-125 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]"
+            className="clinical-touch ml-auto min-h-[40px] rounded-full bg-navy px-[14px] py-[7px] font-text text-meta font-semibold text-white transition-[filter,transform] hover:brightness-125 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
           >
             Fermer
           </button>
@@ -52,7 +52,7 @@ export function RecentlyOutDialog({
     >
       <div className="px-[20px] py-[16px]">
         {rows.length === 0 ? (
-          <p className="rounded-[8px] bg-[#f7f9fb] px-[12px] py-[14px] font-text text-[13px] leading-[1.45] tracking-[-0.01em] text-[#5c6571]">
+          <p className="rounded-field bg-[#f7f9fb] px-[12px] py-[14px] font-text text-label leading-[1.45] tracking-[-0.01em] text-muted-foreground">
             Aucun patient n’a encore été indiqué comme sorti dans la salle d’attente.
           </p>
         ) : (
@@ -61,19 +61,19 @@ export function RecentlyOutDialog({
               return (
                 <li
                   key={visit.id}
-                  className="flex flex-wrap items-center gap-[9px] rounded-[8px] bg-[#f7f9fb] px-[10px] py-[9px]"
+                  className="flex flex-wrap items-center gap-[9px] rounded-field bg-[#f7f9fb] px-[10px] py-[9px]"
                 >
                   <PatientReferenceAvatar patientId={visit.patientId} name={visit.patient} size={24} />
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate font-text text-[13px] font-semibold leading-none tracking-[-0.02em] text-[#050515]">
+                    <span className="block truncate font-text text-label font-semibold leading-none tracking-[-0.02em] text-[#050515]">
                       {visit.patient}
                     </span>
-                    <span className="mt-[4px] block truncate font-text text-[12px] leading-none tracking-[-0.01em] text-[#5c6571]">
+                    <span className="mt-[4px] block truncate font-text text-meta leading-none tracking-[-0.01em] text-muted-foreground">
                       {doctorName(visit.doctorId)} ·{" "}
                       {roomOf(visit.doctorId)}
                     </span>
                   </span>
-                  <span className="shrink-0 text-right font-text text-[12px] leading-[1.35] tabular-nums text-[#5c6571]">
+                  <span className="shrink-0 text-right font-text text-meta leading-[1.35] tabular-nums text-muted-foreground">
                     <span className="block text-[#3f4652]">
                       {visit.time ? `Prévu à ${visit.time}` : "Sans rendez-vous"}
                     </span>
@@ -83,7 +83,7 @@ export function RecentlyOutDialog({
                       type="button"
                       onClick={() => onOpenRecord(visit.patientId)}
                       disabled={!canOpenRecord(visit.patientId)}
-                      className="cursor-pointer rounded-full bg-white px-[8px] py-[4px] font-text text-[12px] font-semibold leading-none text-[#232c44] ring-inset ring-1 ring-[#e4e9f0] transition-colors hover:bg-[#eef2f7] disabled:cursor-not-allowed disabled:text-[#5c6571] disabled:hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]"
+                      className="cursor-pointer rounded-full bg-white px-[8px] py-[4px] font-text text-meta font-semibold leading-none text-navy ring-inset ring-1 ring-[#e4e9f0] transition-colors hover:bg-[#eef2f7] disabled:cursor-not-allowed disabled:text-muted-foreground disabled:hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
                     >
                       Dossier patient
                     </button>
@@ -94,7 +94,7 @@ export function RecentlyOutDialog({
           </ul>
         )}
 
-        <p className="mt-[10px] font-text text-[12px] leading-[1.45] tracking-[-0.01em] text-[#5c6571]">
+        <p className="mt-[10px] font-text text-meta leading-[1.45] tracking-[-0.01em] text-muted-foreground">
           Les passages sont présentés dans l’ordre inverse de leur arrivée, et non selon leur heure de sortie. Les horaires de rendez-vous affichés sont prévus, pas des heures de sortie. Données de démonstration limitées à cette session.
         </p>
       </div>

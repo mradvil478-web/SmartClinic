@@ -8,7 +8,9 @@ const base = process.env.TEST_URL || 'http://127.0.0.1:3000/';
 const output = '.work/revenue-audit';
 await mkdir(output, { recursive: true });
 const browser = await puppeteer.launch({ args: chromium.args, executablePath: await chromium.executablePath(), headless: true });
-const policy = '[aria-label="Répartition des revenus"]';
+const policyTrigger = 'button::-p-text(Répartition comptable des paiements)';
+const policyDialog = '[role="dialog"]';
+const policyBody = '[aria-label="Répartition des revenus"]';
 const doctorList = '[aria-label="Encaissements par médecin"]';
 const normalize = value => value.replace(/\s+/g, ' ').trim();
 
@@ -24,15 +26,21 @@ async function scan(page, width, scheme, name) {
 }
 
 async function checkPolicy(page) {
-  const text = normalize(await page.$eval(policy, element => element.innerText));
+  assert.equal(await page.$('section[aria-label="Répartition des revenus"]'), null, 'la règle ne doit plus occuper une carte en ligne');
+  await page.waitForSelector(policyTrigger);
+  await page.click(policyTrigger);
+  await page.waitForSelector(policyBody);
+  const text = normalize(await page.$eval(policyDialog, element => element.innerText));
   assert(text.includes('Répartition comptable des paiements'));
   assert(text.includes('Individuels par médecin'));
   assert(text.includes('Chaque paiement est attribué au médecin indiqué sur la facture'));
   assert(text.includes('aucune part n’est transférée au titulaire'));
   assert(text.includes('Le solde impayé reste attribué au même médecin'));
-  assert.equal(await page.$$eval(`${policy} button, ${policy} input, ${policy} select`, elements => elements.length), 0);
+  assert.equal(await page.$$eval(`${policyBody} input, ${policyBody} select`, elements => elements.length), 0);
   assert(!text.toLowerCase().includes('mutualis'));
   assert.equal(await page.$('button::-p-text(Enregistrer les règles)'), null);
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => !document.querySelector('[role="dialog"]'));
 }
 
 async function rows(page) {
@@ -64,7 +72,6 @@ try {
     await page.goto(base, { waitUntil: 'networkidle0', timeout: 90000 });
     await page.addScriptTag({ content: axe.source });
     await page.click('nav button::-p-text(Finances)');
-    await page.waitForSelector(policy);
     await checkPolicy(page);
     await page.click('[aria-label="Période de facturation"] button::-p-text(Toutes les dates)');
     await page.click('[aria-label="Regrouper les montants par"] button::-p-text(Médecin)');

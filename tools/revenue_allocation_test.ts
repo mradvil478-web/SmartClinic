@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { initialState, reducer } from "../lib/dashboard-context";
 import { REVENUE_MODE, invoicePayments, owedOf, paidOf, type Invoice, type InvoicePayment } from "../lib/mock-data";
+import type { PermissionId } from '../lib/mock-data';
 
 const principal = initialState.members.find(member => member.principal)!;
 const doctor = initialState.members.find(member => member.role === "doctor" && member.id !== principal.id)!;
@@ -68,7 +69,7 @@ const ordinary = reducer({ ...ordinaryStart, signedInId: principal.id }, { type:
 const ordinaryInvoice = ordinary.invoices.find(item => item.consultId === ordinaryStart.consultId)!;
 assertIndividual(ordinaryInvoice, [101]);
 assert.deepEqual(ordinaryInvoice.payments?.[0].allocations, [{ doctorId: doctor.id, amount: 101 }], "the invoice doctor, not the collector, receives the money");
-const nurseCollector = { ...nurse, permissions: ["billing.view", "billing.collect"] as const };
+const nurseCollector = { ...nurse, permissions: ["billing.view", "billing.collect"] as PermissionId[] };
 const collectedByNurse = reducer({ ...ordinary, signedInId: nurse.id, members: ordinary.members.map(member => member.id === nurse.id ? nurseCollector : member) }, { type: "payInvoice", id: ordinaryInvoice.id, amount: 100, method: "card", paidOn: nextDate });
 assertIndividual(collectedByNurse.invoices.find(item => item.id === ordinaryInvoice.id)!, [101, 100]);
 const denied = { ...ordinary, signedInId: nurse.id, members: ordinary.members.map(member => member.id === nurse.id ? { ...member, permissions: [] } : member) };

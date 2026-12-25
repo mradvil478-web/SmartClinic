@@ -142,13 +142,13 @@ export function AddAllergyDialog({
             <Button variant="ghost" size={null}
               type="button"
               onClick={requestClose}
-              className="clinical-touch min-h-[40px] cursor-pointer rounded-full px-[14px] font-text text-[13px] font-semibold leading-none text-[#5c626b] transition-colors hover:bg-[#f1f4f8] hover:text-[#232c44] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]"
+              className="clinical-touch min-h-[40px] cursor-pointer rounded-full px-[14px] font-text text-label font-semibold leading-none text-[#5c626b] transition-colors hover:bg-[#f1f4f8] hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
             >
               Annuler
             </Button>
             <Button size={null}
               type="submit"
-              className="clinical-touch min-h-[40px] cursor-pointer rounded-full bg-navy px-[16px] font-text text-[13px] font-semibold leading-none text-[#f5fdff] transition-[filter,transform] hover:brightness-125 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1020]"
+              className="clinical-touch min-h-[40px] cursor-pointer rounded-full bg-navy px-[16px] font-text text-label font-semibold leading-none text-[#f5fdff] transition-[filter,transform] hover:brightness-125 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1020]"
             >
               Enregistrer l’allergie
             </Button>
@@ -160,9 +160,9 @@ export function AddAllergyDialog({
         <div className="sm:col-span-2">
           <Combobox id="allergen-name" label="Allergène ou substance" required autoFocus allowCreate createMeta="Substance hors catalogue" value={selection} options={ALLERGEN_OPTIONS} onInputEdit={setQuery} onChange={value => { setSelection(value); setQuery(""); setErrors(current => ({...current,name:undefined})); }} placeholder="Rechercher une substance…" invalid={Boolean(errors.name) || Boolean(duplicate)} hint={errors.name || (duplicate ? "Cet allergène figure déjà dans le dossier." : "Catalogue non exhaustif : recherchez aussi les synonymes ; vous pouvez ajouter une substance absente après vérification.")} />
           {taken.length > 0 && (
-            <p className="mt-[7px] font-text text-[12px] leading-[1.4] tracking-[-0.01em] text-[#5c6571]">
+            <p className="mt-[7px] font-text text-meta leading-[1.4] tracking-[-0.01em] text-muted-foreground">
               Déjà enregistré :{" "}
-              <span className="font-semibold text-[#59626e]">
+              <span className="font-semibold text-ink-soft">
                 {taken.join(", ")}
               </span>
               .
@@ -196,7 +196,7 @@ export function AddAllergyDialog({
               );
             })}
           </div>
-          <p className="mt-2 text-[12px] leading-[1.4] text-[#59626e]">{KINDS.find(item => item.id === fields.kind)?.hint}</p>
+          <p className="mt-2 text-meta leading-[1.4] text-ink-soft">{KINDS.find(item => item.id === fields.kind)?.hint}</p>
         </div>
 
         <Field id="allergen-since" label="Date de réaction · facultatif" error={errors.since}>
@@ -218,7 +218,7 @@ export function AddAllergyDialog({
             id="allergen-reaction"
             label="Réaction observée"
             aside={
-              <span className="font-text text-[12px] font-medium leading-none text-[#5c6571]">
+              <span className="font-text text-meta font-medium leading-none text-muted-foreground">
                 facultatif
               </span>
             }
@@ -230,7 +230,7 @@ export function AddAllergyDialog({
               value={fields.reaction}
               onChange={(event) => set("reaction", event.target.value)}
               placeholder="Éruption cutanée et gonflement, nausées, essoufflement…"
-              className={`${FIELD} clinical-touch text-[16px] sm:text-[14px]`}
+              className={`${FIELD} clinical-touch text-[16px] sm:text-body`}
             />
           </Field>
         </div>

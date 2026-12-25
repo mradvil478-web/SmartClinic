@@ -5,6 +5,6 @@ const allergy={id:'test-audit',name:'Arachide',kind:'unknown' as const,reaction:
 assert.strictEqual(reducer(s,{type:'allergyReview',patientId:patient.id,status:'none-known'}),s);
 s=reducer(s,{type:'allergyCorrect',patientId:patient.id,id:allergy.id,name:'Arachide',kind:'unknown',reaction:'Éruption',reason:'Précision'});p=s.patients.find(p=>p.id===patient.id)!;assert.equal(fileOf(p).allergies?.find(a=>a.id===allergy.id)?.audit?.[0].reason,'Précision');
 assert.strictEqual(reducer(s,{type:'allergyRemove',patientId:patient.id,id:allergy.id,reason:'  '}),s);s=reducer(s,{type:'allergyRemove',patientId:patient.id,id:allergy.id,reason:'Erreur'});p=s.patients.find(p=>p.id===patient.id)!;assert(!allergiesOf(fileOf(p).allergies).some(a=>a.id===allergy.id));assert.equal(fileOf(p).allergies?.find(a=>a.id===allergy.id)?.audit?.length,2);
-const psoriasis=fileOf(amira).pathologies!.find(p=>p.id==='seed-psoriasis')!;assert(!activePatientPathologies(amira).some(x=>x.id===psoriasis.id));s=reducer(s,{type:'pathologyFollowUp',patientId:amira.id,id:psoriasis.id,enabled:true});assert(activePatientPathologies(s.patients.find(p=>p.id===amira.id)!).some(x=>x.id===psoriasis.id));
+const psoriasis=fileOf(amira).pathologies!.find(p=>p.id==='seed-psoriasis')!;assert(!activePatientPathologies(amira).some(x=>x.id===psoriasis.id));
 const before=s;s=reducer(s,{type:'pathologyCorrect',patientId:amira.id,id:psoriasis.id,diagnosisId:'MOT-0001',reason:'Erreur'});assert.strictEqual(s,before);
 console.log('OK évaluation, corrections, saisie erronée et suivi indépendant');

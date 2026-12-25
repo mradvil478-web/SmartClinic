@@ -1,11 +1,12 @@
 "use client";
 
 /* Shared modal shell: overlay, panel, focus trap, Escape, backdrop and focus restore. */
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { useSafeReducedMotion } from "@/lib/use-safe-reduced-motion";
 import { Button } from "@/components/ui/button";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogTitle } from "@/components/ui/alert-dialog";
 
 import { FIELD, LABEL } from "./form";
 
@@ -30,6 +31,7 @@ export function Modal({
   sideDrawer = false,
   allowPopovers = false,
   touchClose = false,
+  draft = false,
 }: {
   open: boolean;
   id?: string;
@@ -42,6 +44,8 @@ export function Modal({
   sideDrawer?: boolean;
   allowPopovers?: boolean;
   touchClose?: boolean;
+  /** Protège une saisie non enregistrée : la fermeture demande confirmation si un champ a changé. */
+  draft?: boolean;
   onClose: () => void;
   /** when set, the panel body and footer are wrapped in a form */
   onSubmit?: (event: React.FormEvent) => void;
@@ -54,13 +58,36 @@ export function Modal({
 }) {
   const reduceMotion = useSafeReducedMotion();
   const panel = useRef<HTMLDivElement>(null);
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  /** Valeurs des champs au moment de l’ouverture : tout écart demande confirmation. */
+  const snapshot = useRef("");
   const returnTo = useRef<HTMLElement | null>(null);
   // kept in a ref so the key listener is registered once per open, not on every render
   const close = useRef(onClose);
   close.current = onClose;
 
+  const fieldsSignature = () => {
+    if (!draft || !panel.current) return "";
+    return [...panel.current.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>("input, select, textarea")]
+      .map((field) => `${field.tagName}:${field.type}:${field instanceof HTMLInputElement && field.type === "checkbox" ? (field.checked ? "1" : "0") : field.value}`)
+      .join("|");
+  };
+  /** Ferme la fenêtre, ou demande confirmation si une saisie est en cours. */
+  const requestClose = () => {
+    if (draft && fieldsSignature() !== snapshot.current) {
+      setConfirmOpen(true);
+      return;
+    }
+    close.current();
+  };
+  const discard = () => {
+    setConfirmOpen(false);
+    close.current();
+  };
+
   useEffect(() => {
     if (!open) return;
+    snapshot.current = fieldsSignature();
     returnTo.current = document.activeElement as HTMLElement | null;
     (
       panel.current?.querySelector<HTMLElement>("[data-autofocus]") ??
@@ -75,7 +102,7 @@ export function Modal({
       if (document.querySelector('[role="alertdialog"]') || event.composedPath().some((node) => node instanceof HTMLElement && node.getAttribute("role") === "alertdialog")) return;
       if (event.key === "Escape") {
         event.preventDefault();
-        close.current();
+        requestClose();
         return;
       }
       if (event.key !== "Tab" || !panel.current) return;
@@ -106,13 +133,13 @@ export function Modal({
   if (!open) return null;
 
   return (
-    <motion.div
+    <m.div
       initial={reduceMotion ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: reduceMotion ? 0 : 0.14, ease: "easeOut" }}
       className={`fixed inset-0 z-50 bg-[#0b1020]/45 backdrop-blur-[1.5px] ${sideDrawer ? "flex items-center justify-end" : `grid place-items-center ${fullScreenMobile ? "p-0 sm:p-4" : "p-4"}`}`}
       onMouseDown={(event) => {
-        if (event.target === event.currentTarget) close.current();
+        if (event.target === event.currentTarget) requestClose();
       }}
     >
       <div
@@ -132,7 +159,7 @@ export function Modal({
             >
               {title}
             </h2>
-            <p className="mt-[6px] font-text text-[13px] leading-[1.4] tracking-[-0.01em] text-[#59626e]">
+            <p className="mt-[6px] font-text text-label leading-[1.4] tracking-[-0.01em] text-ink-soft">
               {subtitle}
             </p>
           </div>
@@ -141,8 +168,8 @@ export function Modal({
             variant="ghost"
             size="icon"
             aria-label="Fermer"
-            onClick={onClose}
-            className={`clinical-touch header-icon-action !size-[40px] min-w-[40px] ml-auto flex shrink-0 cursor-pointer items-center justify-center rounded-full text-[#59626e] transition-colors hover:bg-[#f1f4f8] hover:text-[#232c44] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]`}
+            onClick={requestClose}
+            className={`clinical-touch header-icon-action !size-[40px] min-w-[40px] ml-auto flex shrink-0 cursor-pointer items-center justify-center rounded-full text-ink-soft transition-colors hover:bg-[#f1f4f8] hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy`}
           >
             <X aria-hidden="true" className="size-[13px]" strokeWidth={1.75} />
           </Button>
@@ -155,7 +182,7 @@ export function Modal({
             className={containedScroll ? "flex min-h-0 flex-col" : undefined}
           >
             {containedScroll ? (
-              <div data-modal-body role="region" aria-label="Contenu de la fenêtre" tabIndex={0} className="scroll-thin min-h-0 flex-1 overflow-y-auto overscroll-contain focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#232c44]">{children}</div>
+              <div data-modal-body role="region" aria-label="Contenu de la fenêtre" tabIndex={0} className="scroll-thin min-h-0 flex-1 overflow-y-auto overscroll-contain focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-navy">{children}</div>
             ) : (
               children
             )}
@@ -166,7 +193,7 @@ export function Modal({
         ) : (
           <>
             {containedScroll ? (
-              <div data-modal-body role="region" aria-label="Contenu de la fenêtre" tabIndex={0} className="scroll-thin min-h-0 flex-1 overflow-y-auto overscroll-contain focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#232c44]">{children}</div>
+              <div data-modal-body role="region" aria-label="Contenu de la fenêtre" tabIndex={0} className="scroll-thin min-h-0 flex-1 overflow-y-auto overscroll-contain focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-navy">{children}</div>
             ) : (
               children
             )}
@@ -177,8 +204,18 @@ export function Modal({
         )}
         <div data-toast-slot className="shrink-0" />
         </div>
+        {draft && <AlertDialog open={confirmOpen} onOpenChange={setConfirmOpen}>
+          <AlertDialogContent onEscapeKeyDown={(event) => event.stopPropagation()}>
+            <div className="shrink-0 border-b border-[#eef1f5] px-5 pb-[13px] pt-4"><AlertDialogTitle>Abandonner la saisie ?</AlertDialogTitle></div>
+            <div className="min-h-0 overflow-y-auto px-5 py-4"><AlertDialogDescription>Les valeurs saisies dans cette fenêtre seront perdues. Les informations déjà enregistrées restent inchangées.</AlertDialogDescription></div>
+            <div className="flex shrink-0 flex-col items-end gap-2 border-t border-[#eef1f5] px-5 py-[13px] sm:flex-row sm:justify-end">
+              <AlertDialogCancel className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-4 text-label font-semibold text-navy hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Continuer la saisie</AlertDialogCancel>
+              <AlertDialogAction onClick={discard} className="clinical-touch min-h-[40px] rounded-full bg-[#9b1c1c] px-4 text-label font-semibold text-white hover:bg-[#7f1d1d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9b1c1c]">Abandonner la saisie</AlertDialogAction>
+            </div>
+          </AlertDialogContent>
+        </AlertDialog>}
       </div>
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -210,7 +247,7 @@ export function Field({
       {error && (
         <p
           id={`err-${id}`}
-          className="mt-[4px] font-text text-[12px] leading-none text-[#b42318]"
+          className="mt-[4px] font-text text-meta leading-none text-[#b42318]"
         >
           {error}
         </p>

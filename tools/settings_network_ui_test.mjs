@@ -14,6 +14,10 @@ try {
   const serverInfo=await page.$eval('[aria-label="Aperçu du mode Serveur"]',el=>el.innerText);
   assert(serverInfo.includes('192.168.1.66:3000'));
   assert(serverInfo.includes('ne démarre pas de serveur'));
+  const qr = '[aria-label^="QR code de l’adresse d’exemple"]';
+  assert(await page.$(`${qr} svg`), 'the shared-access preview shows a QR code');
+  assert.equal(await page.$eval(`${qr} svg`, el => el.getAttribute('aria-hidden')), 'true', 'the QR is exposed through its labelled wrapper, not twice');
+  assert(await page.$('figure figcaption::-p-text(Scanner pour ouvrir)'));
   await page.click(`${radio} button[role="radio"]::-p-text(Solo)`);
   assert.equal(await page.$('[aria-label="Aperçu du mode Serveur"]'),null);
   await page.click('nav button::-p-text(Équipe)');

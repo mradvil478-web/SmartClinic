@@ -82,25 +82,8 @@ try {
     assert.equal(await page.$('#express-orders-menu button::-p-text(Joindre un document)'), null);
     assert.equal(await page.$('#express-orders-menu button::-p-text(Ajouter des documents)'), null);
     await click(page, '[aria-label="Actions du patient"]');
-    await click(page, 'button[aria-label="Vérifier les résultats biologiques"]');
-    await page.waitForSelector('#lab-result-review-title');
+    assert.equal(await page.$('button[aria-label="Vérifier les résultats biologiques"]'), null, 'lab-results review removed');
     assert.equal(await page.$('#upload-title'), null);
-    await click(page, '[role="dialog"] button::-p-text(Ajouter une ligne)');
-    await page.type('[aria-label="Paramètre 1"]', 'Test incomplet');
-    assert(await page.$eval('[role="dialog"] button::-p-text(Valider et enregistrer)', element => element.disabled));
-    assert((await page.$eval('[role="alert"]', element => element.textContent)).includes('Complétez'));
-    await scan(page, width, 'validation-resultats');
-    await click(page, '[role="dialog"] button::-p-text(Annuler)');
-    assert(!(await page.$eval('[aria-label="Chronologie du dossier"]', element => element.innerText)).includes('Test incomplet'));
-    {
-      await click(page, 'button[aria-label="Vérifier les résultats biologiques"]');
-      await click(page, '[role="dialog"] button::-p-text(Tester avec le PDF exemple)');
-      await page.waitForFunction(() => document.querySelector('[role="dialog"] [role="status"]')?.textContent.includes('ligne(s) détectée(s)'), { timeout: 30000 });
-      assert((await page.$eval('[role="dialog"] [role="status"]', element => element.textContent)).includes('bilan-biologique-diabete-test.pdf'));
-      assert(await page.$('[aria-label="Paramètre 1"]'));
-      await scan(page, width, 'scanner-biologique');
-      await click(page, '[role="dialog"] button::-p-text(Annuler)');
-    }
 
     await clickNav(page, 'Équipe');
     await click(page, '[aria-label="Trier les membres"]');

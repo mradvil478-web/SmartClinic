@@ -16,16 +16,17 @@ try {
 
     const filters = '#agenda-filter-panel';
     const doctorGroup = `${filters} [role="group"][aria-label="Filtrer par médecin"]`;
-    const toggle = 'button[aria-label="Masquer les filtres"], button[aria-label="Afficher les filtres"]';
+    const toggle = 'button[aria-label="Masquer les filtres"], button[aria-label="Afficher les filtres"], button[aria-label="Masquer le panneau des filtres"]';
     assert(await page.$(`${doctorGroup} button`));
     assert.equal(await page.$eval(`${doctorGroup} button:first-child`, element => element.getAttribute('aria-pressed')), 'true');
     assert.equal(await page.$eval('label[for="agenda-date"]', element => getComputedStyle(element).position), 'absolute');
     assert.equal(await page.$eval('#agenda-date', element => element.labels[0].textContent), 'Date sélectionnée');
     assert(await page.$(`${filters} button::-p-text(Aujourd’hui)`));
-    assert.equal(await page.$eval(toggle, element => element.getAttribute('aria-expanded')), 'true');
+    assert.equal(await page.$(toggle), null, 'the filters toggle is removed for good');
+    assert(await page.$(filters), 'the date + doctors rail is always visible');
 
     const info = await page.evaluate(() => {
-      const toolbar = [document.querySelector('main h1'), document.querySelector('[aria-label="Vue de l’agenda"]'), document.querySelector('button[aria-controls="agenda-filter-panel"]'), document.querySelector('[aria-label="Rechercher un patient dans l’agenda"]')];
+      const toolbar = [document.querySelector('main h1'), document.querySelector('[aria-label="Vue de l’agenda"]'), document.querySelector('[aria-label="Rechercher un patient dans l’agenda"]')];
       const boxes = toolbar.map(element => { const rect = element.getBoundingClientRect(); return { top: rect.top, bottom: rect.bottom, left: rect.left, right: rect.right }; });
       const sidebar = document.querySelector('#agenda-filter-panel').getBoundingClientRect();
       return { boxes, sidebar: { left: sidebar.left, right: sidebar.right, width: sidebar.width }, overflow: document.documentElement.scrollWidth > innerWidth, text: document.querySelector('main').innerText };
@@ -42,12 +43,7 @@ try {
     assert.equal(await page.$eval('[aria-label="Vue de l’agenda"] button::-p-text(Semaine)', element => element.getAttribute('aria-pressed')), 'true');
     assert(await page.$(filters), 'left filter panel stays visible in week view');
     assert(await page.$eval(`${filters} #agenda-date`, element => element.getAttribute('id')));
-    assert.equal(await page.$eval(toggle, element => element.getAttribute('aria-expanded')), 'true');
-    await page.click(toggle);
-    assert.equal(await page.$(filters), null, 'the panel remains manually collapsible');
-    assert.equal(await page.$eval(toggle, element => element.getAttribute('aria-expanded')), 'false');
-    await page.click(toggle);
-    assert(await page.$(filters), 'filters can be reopened in week view');
+    assert.equal(await page.$(toggle), null, 'no control can hide the rail in week view');
     await page.click('[aria-label="Vue de l’agenda"] button::-p-text(Jour)');
     const secondDoctor = `${doctorGroup} button:nth-child(2)`;
     await page.$eval(secondDoctor, element => element.click());

@@ -6,7 +6,7 @@ import { memberDisplayName } from "@/lib/member-display";
    access to records, or a doctor lose invoice access, without inventing a new role. */
 import { useEffect, useState } from "react";
 import { RotateCcw, Save } from "lucide-react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { useSafeReducedMotion } from "@/lib/use-safe-reduced-motion";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -88,7 +88,7 @@ export function PermissionsDialog() {
       footer={
         locked ? (
           <>
-            <p className="mr-auto font-text text-[12px] leading-[1.4] tracking-[-0.01em] text-[#5c6571]">
+            <p className="mr-auto font-text text-meta leading-[1.4] tracking-[-0.01em] text-muted-foreground">
               Le médecin responsable gère le cabinet, l’équipe et les autorisations.
               Ces autorisations ne peuvent pas lui être retirées.
             </p>
@@ -96,7 +96,7 @@ export function PermissionsDialog() {
               variant="ghost" size={null}
               type="button"
               onClick={close}
-              className="clinical-touch ml-auto min-h-[40px] cursor-pointer rounded-full bg-navy px-[14px] py-[7px] font-text text-[12px] font-semibold leading-none text-[#f5fdff] transition-[filter,transform] hover:brightness-125 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1020]"
+              className="clinical-touch ml-auto min-h-[40px] cursor-pointer rounded-full bg-navy px-[14px] py-[7px] font-text text-meta font-semibold leading-none text-[#f5fdff] transition-[filter,transform] hover:brightness-125 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1020]"
             >
               Fermer
             </Button>
@@ -108,7 +108,7 @@ export function PermissionsDialog() {
               type="button"
               disabled={sameSet(draft, defaults)}
               onClick={() => setDraft(defaults)}
-              className="clinical-touch min-h-[40px] whitespace-normal text-left cursor-pointer rounded-full bg-[#f1f4f8] px-[12px] py-[7px] font-text text-[12px] font-semibold leading-none text-[#232c44] transition-colors hover:bg-[#e6ebf2] disabled:cursor-default disabled:opacity-45 disabled:hover:bg-[#f1f4f8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]"
+              className="clinical-touch min-h-[40px] whitespace-normal text-left cursor-pointer rounded-full bg-[#f1f4f8] px-[12px] py-[7px] font-text text-meta font-semibold leading-none text-navy transition-colors hover:bg-[#e6ebf2] disabled:cursor-default disabled:opacity-45 disabled:hover:bg-[#f1f4f8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
             >
               <RotateCcw aria-hidden="true" className="size-[12px]" /> Rétablir les autorisations par défaut du profil {role.toLowerCase()}
             </Button>
@@ -116,7 +116,7 @@ export function PermissionsDialog() {
               variant="ghost" size={null}
               type="button"
               onClick={close}
-              className="clinical-touch ml-auto min-h-[40px] cursor-pointer rounded-full px-[12px] py-[7px] font-text text-[12px] font-semibold leading-none text-[#59626e] transition-colors hover:bg-[#f1f4f8] hover:text-[#232c44] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]"
+              className="clinical-touch ml-auto min-h-[40px] cursor-pointer rounded-full px-[12px] py-[7px] font-text text-meta font-semibold leading-none text-ink-soft transition-colors hover:bg-[#f1f4f8] hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
             >
               Annuler
             </Button>
@@ -132,7 +132,7 @@ export function PermissionsDialog() {
                   permissions: draft,
                 })
               }
-              className="clinical-touch min-h-[40px] whitespace-normal text-left cursor-pointer rounded-full bg-navy px-[14px] py-[7px] font-text text-[12px] font-semibold leading-none text-[#f5fdff] transition-[filter,transform] hover:brightness-125 disabled:cursor-default disabled:brightness-90 disabled:opacity-60 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1020]"
+              className="clinical-touch min-h-[40px] whitespace-normal text-left cursor-pointer rounded-full bg-navy px-[14px] py-[7px] font-text text-meta font-semibold leading-none text-[#f5fdff] transition-[filter,transform] hover:brightness-125 disabled:cursor-default disabled:brightness-90 disabled:opacity-60 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1020]"
             >
               <Save aria-hidden="true" className="size-[12px]" /> Enregistrer les autorisations
             </Button>
@@ -145,10 +145,10 @@ export function PermissionsDialog() {
         <div className="flex flex-wrap items-center gap-[11px]">
           <MemberAvatar member={member} size={36} className="bg-[#f1f4f8]" />
           <div className="min-w-0">
-            <p className="break-words font-display text-[14px] font-medium leading-[1.35] tracking-[-0.004em] text-[#050616]">
+            <p className="break-words font-display text-body font-medium leading-[1.35] tracking-[-0.004em] text-[#050616]">
               {memberDisplayName(member, state.signedInId)}
             </p>
-            <p className="mt-[5px] flex flex-wrap items-center gap-[5px] font-text text-[13px] leading-[1.4] tracking-[-0.01em] text-[#59626e]">
+            <p className="mt-[5px] flex flex-wrap items-center gap-[5px] font-text text-label leading-[1.4] tracking-[-0.01em] text-ink-soft">
               {locked && (
                 <span className="rounded-full bg-navy px-[6px] py-[2px] font-text text-[10px] font-semibold uppercase leading-none tracking-[0.04em] text-[#e6eff9]">
                   Responsable
@@ -157,18 +157,18 @@ export function PermissionsDialog() {
               {role} · {member.unit} · depuis {member.since}
             </p>
           </div>
-          <motion.span
+          <m.span
             aria-live="polite"
             animate={{ opacity: 1 }}
             initial={reduceMotion ? false : { opacity: 0.65 }}
             transition={{ duration: reduceMotion ? 0 : 0.15 }}
-            className="rounded-full bg-[#eef1f5] px-[10px] py-[5px] font-text text-[12px] font-semibold leading-none tabular-nums tracking-[-0.01em] text-[#3a4049]"
+            className="rounded-full bg-[#eef1f5] px-[10px] py-[5px] font-text text-meta font-semibold leading-none tabular-nums tracking-[-0.01em] text-[#3a4049]"
           >
             {draft.length} sur {PERMISSIONS.length} autorisations
-          </motion.span>
+          </m.span>
         </div>
 
-        <p className="mt-[10px] font-text text-[12px] leading-[1.45] tracking-[-0.01em] text-[#5c6571]">
+        <p className="mt-[10px] font-text text-meta leading-[1.45] tracking-[-0.01em] text-muted-foreground">
           {locked ? (
             <>
               Le médecin responsable dispose de toutes les autorisations du cabinet :
@@ -184,7 +184,7 @@ export function PermissionsDialog() {
           )}
         </p>
 
-        <p className="mt-[8px] font-text text-[12px] leading-[1.45] text-[#5c6571]">Autorisations locales de démonstration : elles ne remplacent pas un contrôle d’accès sécurisé.</p>
+        <p className="mt-[8px] font-text text-meta leading-[1.45] text-muted-foreground">Autorisations locales de démonstration : elles ne remplacent pas un contrôle d’accès sécurisé.</p>
 
         <div className="mt-[12px] grid grid-cols-1 items-start gap-[8px] md:grid-cols-2">
           {PERMISSION_GROUPS.map((group) => {
@@ -194,13 +194,13 @@ export function PermissionsDialog() {
               <section
                 key={group}
                 aria-label={group}
-                className="rounded-[10px] bg-[#f7f9fb] px-[10px] py-[9px]"
+                className="rounded-card bg-[#f7f9fb] px-[10px] py-[9px]"
               >
                 <div className="flex items-baseline gap-[6px]">
-                  <h3 className="font-text text-[12px] font-semibold uppercase leading-none tracking-[0.06em] text-[#5c6571]">
+                  <h3 className="font-text text-meta font-semibold uppercase leading-none tracking-[0.06em] text-muted-foreground">
                     {group}
                   </h3>
-                  <span className="font-text text-[12px] leading-none tabular-nums tracking-[-0.01em] text-[#5c6571]">
+                  <span className="font-text text-meta leading-none tabular-nums tracking-[-0.01em] text-muted-foreground">
                     {allowed} sur {rows.length}
                   </span>
                 </div>
@@ -215,7 +215,7 @@ export function PermissionsDialog() {
                       <label
                         key={permission.id}
                         htmlFor={`permission-${permission.id}`}
-                        className={`grid min-h-[44px] grid-cols-[20px_minmax(0,1fr)] items-start gap-x-[8px] gap-y-[3px] rounded-[7px] px-[6px] py-[7px] transition-colors ${
+                        className={`grid min-h-[44px] grid-cols-[20px_minmax(0,1fr)] items-start gap-x-[8px] gap-y-[3px] rounded-tile px-[6px] py-[7px] transition-colors ${
                           locked || restricted
                             ? "cursor-default"
                             : "cursor-pointer hover:bg-white"
@@ -231,25 +231,25 @@ export function PermissionsDialog() {
                         />
                         <span className="min-w-0 flex-1">
                           <span
-                            className={`block break-words font-text text-[13px] font-semibold leading-[1.35] tracking-[-0.02em] ${
-                              on ? "text-[#050515]" : "text-[#59626e]"
+                            className={`block break-words font-text text-label font-semibold leading-[1.35] tracking-[-0.02em] ${
+                              on ? "text-[#050515]" : "text-ink-soft"
                             }`}
                           >
                             {permission.label}
                           </span>
-                          <span className="mt-[3px] block break-words font-text text-[12px] leading-[1.4] tracking-[-0.01em] text-[#5c6571]">
+                          <span className="mt-[3px] block break-words font-text text-meta leading-[1.4] tracking-[-0.01em] text-muted-foreground">
                             {sharedRead
                               ? "Accès aux dossiers partagés selon l’autorisation de ce membre"
                               : restriction ?? permission.hint}
                           </span>
                         </span>
                         {isRoleDefault(member, permission.id) ? (
-                          <span className="col-start-2 font-text text-[11px] font-medium uppercase leading-[1.3] tracking-[0.04em] text-[#5c6571]">
+                          <span className="col-start-2 font-text text-[11px] font-medium uppercase leading-[1.3] tracking-[0.04em] text-muted-foreground">
                             profil
                           </span>
                         ) : (
                           on && (
-                            <span className="col-start-2 w-fit rounded-full bg-[#e6eff9] px-[5px] py-[2px] font-text text-[11px] font-medium uppercase leading-[1.3] tracking-[0.04em] text-[#232c44]">
+                            <span className="col-start-2 w-fit rounded-full bg-[#e6eff9] px-[5px] py-[2px] font-text text-[11px] font-medium uppercase leading-[1.3] tracking-[0.04em] text-navy">
                               accordée
                             </span>
                           )

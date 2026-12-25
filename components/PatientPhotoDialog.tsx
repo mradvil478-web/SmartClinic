@@ -9,7 +9,7 @@ import { PHOTO_LIMIT, readPhoto } from "./MemberAvatar";
 import { PatientAvatar } from "./PatientAvatar";
 
 const button =
-  "clinical-touch min-h-[40px] cursor-pointer rounded-full bg-[#f1f4f8] px-[12px] py-[7px] font-text text-[13px] font-semibold text-[#232c44] hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]";
+  "clinical-touch min-h-[40px] cursor-pointer rounded-full bg-[#f1f4f8] px-[12px] py-[7px] font-text text-label font-semibold text-navy hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
 export function PatientPhotoDialog({
   patient,
   onClose,
@@ -76,7 +76,7 @@ export function PatientPhotoDialog({
           <button
             type="button"
             disabled={!changed || busy}
-            className="clinical-touch min-h-[40px] cursor-pointer rounded-full bg-navy px-[12px] py-[7px] font-text text-[13px] font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44] disabled:cursor-not-allowed disabled:opacity-40"
+            className="clinical-touch min-h-[40px] cursor-pointer rounded-full bg-navy px-[12px] py-[7px] font-text text-label font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:cursor-not-allowed disabled:opacity-40"
             onClick={() => {
               if (!changed || busy) return;
               dispatch({ type: "patientPhoto", patientId: patient.id, photo });
@@ -92,10 +92,10 @@ export function PatientPhotoDialog({
         <div className="flex flex-wrap items-center gap-[12px]">
           <PatientAvatar patient={{ id: patient.id, name: patient.name, photo }} size={64} />
           <div className="min-w-0 flex-1">
-            <p className="font-text text-[12px] font-semibold text-[#232c44]">
+            <p className="font-text text-meta font-semibold text-navy">
               {photo ? "Aperçu de la photo" : "Aucune photo"}
             </p>
-            <p className="mt-[4px] font-text text-[13px] leading-[1.5] text-[#59626e]">
+            <p className="mt-[4px] font-text text-label leading-[1.5] text-ink-soft">
               JPG, PNG ou WebP, 8 Mo maximum. L’image est recadrée au centre.
             </p>
           </div>
@@ -104,7 +104,7 @@ export function PatientPhotoDialog({
           <label
             className={
               button +
-              " inline-flex focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#232c44]"
+              " inline-flex focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-navy"
             }
           >
             {photo ? "Choisir une autre photo" : "Choisir une photo"}
@@ -133,7 +133,7 @@ export function PatientPhotoDialog({
         {busy && (
           <p
             role="status"
-            className="mt-[8px] font-text text-[13px] text-[#59626e]"
+            className="mt-[8px] font-text text-label text-ink-soft"
           >
             Préparation de la photo…
           </p>
@@ -141,12 +141,12 @@ export function PatientPhotoDialog({
         {error && (
           <p
             role="alert"
-            className="mt-[8px] font-text text-[13px] text-[#a83232]"
+            className="mt-[8px] font-text text-label text-[#a83232]"
           >
             {error}
           </p>
         )}
-        <p className="mt-[12px] rounded-[8px] bg-[#f7f9fb] px-[10px] py-[9px] font-text text-[13px] leading-[1.5] text-[#59626e]">
+        <p className="mt-[12px] rounded-field bg-[#f7f9fb] px-[10px] py-[9px] font-text text-label leading-[1.5] text-ink-soft">
           N’ajoutez une photo qu’avec l’autorisation appropriée du patient. Les photos ne sont conservées que pendant cette session de démonstration et ne constituent pas une preuve d’identité. Vérifiez l’identité selon la procédure habituelle du cabinet.
         </p>
       </div>

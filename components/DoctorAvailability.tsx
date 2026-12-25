@@ -24,9 +24,9 @@ const copy = (value: DoctorAvailability): DoctorAvailability => ({
   days: value.days.map((day) => ({ ...day })),
 });
 const FIELD =
-  "h-[24px] cursor-pointer rounded-[6px] bg-white px-[5px] font-text text-[12px] font-semibold leading-none tabular-nums text-[#232c44] border border-[#75808f] transition-colors hover:border-[#596579] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]";
+  "h-[24px] cursor-pointer rounded-[6px] bg-white px-[5px] font-text text-meta font-semibold leading-none tabular-nums text-navy border border-[#75808f] transition-colors hover:border-[#596579] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
 const LABEL =
-  "font-text text-[12px] font-semibold uppercase leading-none tracking-[0.06em] text-[#5c6571]";
+  "font-text text-meta font-semibold uppercase leading-none tracking-[0.06em] text-muted-foreground";
 const TIMES = Array.from({ length: 96 }, (_, index) => clockOf(index * 15));
 
 export function DoctorAvailability({ doctorId }: { doctorId: string }) {
@@ -83,45 +83,45 @@ export function DoctorAvailability({ doctorId }: { doctorId: string }) {
   return (
     <section
       aria-label="Jours travaillés et durée des rendez-vous"
-      className="rounded-[10px] bg-[#f7f9fb] px-[13px] py-[12px]"
+      className="rounded-card bg-[#f7f9fb] px-[13px] py-[12px]"
     >
       <div className="flex flex-wrap items-start justify-between gap-[8px]">
         <div>
-          <h3 className="font-text text-[12px] font-semibold text-[#050515]">
+          <h3 className="font-text text-meta font-semibold text-[#050515]">
             Horaires hebdomadaires
           </h3>
-          <p className="mt-[5px] font-text text-[13px] leading-[1.5] text-[#59626e]">
+          <p className="mt-[5px] font-text text-label leading-[1.5] text-ink-soft">
             Définissez vos jours et horaires habituels ainsi que la durée des rendez-vous. Une seule plage horaire continue est autorisée par jour.
           </p>
         </div>
-        <span className="rounded-full bg-white px-[9px] py-[5px] font-text text-[12px] font-semibold text-[#5c626b] ring-1 ring-inset ring-[#e4e9f0]">
+        <span className="rounded-full bg-white px-[9px] py-[5px] font-text text-meta font-semibold text-[#5c626b] ring-1 ring-inset ring-[#e4e9f0]">
           {saved ? "Horaires personnalisés" : "Valeurs par défaut du cabinet · non enregistrées"}
         </span>
       </div>
       <div
         role="note"
-        className="mt-[10px] rounded-[8px] bg-[#fff8e9] px-[10px] py-[8px] font-text text-[13px] leading-[1.5] text-[#775b25]"
+        className="mt-[10px] rounded-field bg-[#fff8e9] px-[10px] py-[8px] font-text text-label leading-[1.5] text-[#775b25]"
       >
         Ces paramètres ne sont conservés que pendant la session. L’Agenda calcule vos créneaux à partir de ces horaires et de cette durée, dans les limites des horaires du cabinet. Les rendez-vous existants et leur durée restent inchangés. Les données ne sont pas synchronisées et ne confirment pas une disponibilité réelle.
       </div>
       {!editable && (
-        <p className="mt-[8px] font-text text-[13px] text-[#59626e]">
+        <p className="mt-[8px] font-text text-label text-ink-soft">
           Seul le médecin connecté peut modifier ces paramètres.
         </p>
       )}
       <form onSubmit={save} className="mt-[12px]">
         <fieldset disabled={!editable}>
           <legend className="sr-only">Jours et horaires de travail</legend>
-          <div className="rounded-[10px] bg-[#eef1f5] px-[12px] py-[11px]">
+          <div className="rounded-card bg-[#eef1f5] px-[12px] py-[11px]">
             <div className="flex flex-wrap items-center gap-[10px]">
-              <span className="flex size-[28px] shrink-0 items-center justify-center rounded-full bg-white font-text text-[13px] font-semibold text-[#232c44] ring-inset ring-1 ring-[#e4e9f0]">
+              <span className="flex size-[28px] shrink-0 items-center justify-center rounded-full bg-white font-text text-label font-semibold text-navy ring-inset ring-1 ring-[#e4e9f0]">
                 <CalendarDays aria-hidden="true" className="size-[14px]" />
               </span>
               <span>
                 <span className="block font-text text-[11px] font-semibold leading-none text-[#050515]">
                   Horaires de travail
                 </span>
-                <span className="mt-[4px] block font-text text-[12px] leading-none text-[#5c6571]">
+                <span className="mt-[4px] block font-text text-meta leading-none text-muted-foreground">
                   Chaque jour possède ses propres horaires
                 </span>
               </span>
@@ -146,14 +146,14 @@ export function DoctorAvailability({ doctorId }: { doctorId: string }) {
                   return (
                     <li
                       key={DAY_NAMES[index]}
-                      className="flex flex-wrap items-center gap-[7px] rounded-[7px] px-[4px] py-[2px]"
+                      className="flex flex-wrap items-center gap-[7px] rounded-tile px-[4px] py-[2px]"
                     >
                       <button
                         type="button"
                         aria-pressed={day.on}
                         aria-label={`${DAY_NAMES[index]} — ${day.on ? "travaillé" : "non travaillé"}`}
                         onClick={() => update({ on: !day.on })}
-                        className={`flex min-h-[40px] w-[104px] shrink-0 cursor-pointer items-center gap-[5px] rounded-full px-[9px] py-[5px] font-text text-[12px] font-semibold leading-none tracking-[-0.02em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44] ${day.on ? "bg-lime text-[#315610] hover:bg-[#c6f067]" : "bg-[#eef1f5] text-[#5c6571] hover:bg-[#e6eaf0]"}`}
+                        className={`flex min-h-[40px] w-[104px] shrink-0 cursor-pointer items-center gap-[5px] rounded-full px-[9px] py-[5px] font-text text-meta font-semibold leading-none tracking-[-0.02em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${day.on ? "bg-lime text-[#315610] hover:bg-[#c6f067]" : "bg-[#eef1f5] text-muted-foreground hover:bg-[#e6eaf0]"}`}
                       >
                         <span
                           aria-hidden="true"
@@ -197,12 +197,12 @@ export function DoctorAvailability({ doctorId }: { doctorId: string }) {
                               ))}
                             </SearchSelect>
                           </label>
-                          <span className="ml-auto font-text text-[12px] font-semibold tabular-nums text-[#5c6571]">
+                          <span className="ml-auto font-text text-meta font-semibold tabular-nums text-muted-foreground">
                             {hours > 0 ? `${hours} h` : "Horaires non valides"}
                           </span>
                         </>
                       ) : (
-                        <span className="font-text text-[12px] leading-none text-[#5c6571]">
+                        <span className="font-text text-meta leading-none text-muted-foreground">
                           Non travaillé
                         </span>
                       )}
@@ -230,7 +230,7 @@ export function DoctorAvailability({ doctorId }: { doctorId: string }) {
                         />
                       )}
                     </span>
-                    <span className="font-text text-[7px] font-semibold uppercase leading-none text-[#5c6571]">
+                    <span className="font-text text-[7px] font-semibold uppercase leading-none text-muted-foreground">
                       {WEEKDAYS[index][0]}
                     </span>
                   </span>
@@ -239,7 +239,7 @@ export function DoctorAvailability({ doctorId }: { doctorId: string }) {
             </div>
             <p
               aria-live="polite"
-              className="mt-[8px] border-t border-[#dfe5eb] pt-[8px] font-text text-[12px] leading-[1.45] text-[#5c6571]"
+              className="mt-[8px] border-t border-[#dfe5eb] pt-[8px] font-text text-meta leading-[1.45] text-muted-foreground"
             >
               {!validWeek
                 ? "Vérifiez les horaires de travail avant d’enregistrer."
@@ -248,16 +248,16 @@ export function DoctorAvailability({ doctorId }: { doctorId: string }) {
                   : "Aucun jour de travail sélectionné."}
             </p>
           </div>
-          <div className="mt-[12px] rounded-[10px] bg-[#eef1f5] px-[12px] py-[11px]">
+          <div className="mt-[12px] rounded-card bg-[#eef1f5] px-[12px] py-[11px]">
             <div className="flex flex-wrap items-center gap-[10px]">
-              <span className="flex size-[28px] shrink-0 items-center justify-center rounded-full bg-white font-text text-[13px] font-semibold text-[#232c44] ring-inset ring-1 ring-[#e4e9f0]">
+              <span className="flex size-[28px] shrink-0 items-center justify-center rounded-full bg-white font-text text-label font-semibold text-navy ring-inset ring-1 ring-[#e4e9f0]">
                 <Clock3 aria-hidden="true" className="size-[14px]" />
               </span>
               <span className="min-w-0">
                 <span className="block font-text text-[11px] font-semibold leading-none text-[#050515]">
                   Créneaux de rendez-vous
                 </span>
-                <span className="mt-[4px] block font-text text-[12px] leading-none text-[#5c6571]">
+                <span className="mt-[4px] block font-text text-meta leading-none text-muted-foreground">
                   Durée de vos rendez-vous
                 </span>
               </span>
@@ -271,14 +271,14 @@ export function DoctorAvailability({ doctorId }: { doctorId: string }) {
             </div>
           </div>
           {conflictDays.length > 0 && (
-            <p className="mt-[9px] font-text text-[13px] leading-[1.5] text-[#8c6125]">
+            <p className="mt-[9px] font-text text-label leading-[1.5] text-[#8c6125]">
               En dehors des horaires d’ouverture actuels du cabinet : {conflictDays.join(", ")}. Seule la partie comprise dans les horaires du cabinet sera proposée dans l’Agenda.
             </p>
           )}
           {error && (
             <p
               role="alert"
-              className="mt-[9px] font-text text-[13px] text-[#a83232]"
+              className="mt-[9px] font-text text-label text-[#a83232]"
             >
               {error}
             </p>
@@ -286,7 +286,7 @@ export function DoctorAvailability({ doctorId }: { doctorId: string }) {
           {message && (
             <p
               role="status"
-              className="mt-[9px] font-text text-[13px] text-[#315610]"
+              className="mt-[9px] font-text text-label text-[#315610]"
             >
               {message}
             </p>
@@ -296,7 +296,7 @@ export function DoctorAvailability({ doctorId }: { doctorId: string }) {
               <Button
                 variant="ghost" size={null}
                 type="submit"
-                className="cursor-pointer rounded-full bg-navy px-[12px] py-[7px] font-text text-[13px] font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]"
+                className="cursor-pointer rounded-full bg-navy px-[12px] py-[7px] font-text text-label font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
               >
                 <Save aria-hidden="true" className="mr-1 inline size-[12px]" /> Enregistrer les horaires
               </Button>
@@ -310,11 +310,11 @@ export function DoctorAvailability({ doctorId }: { doctorId: string }) {
                       setError("");
                       setMessage("");
                     }}
-                    className="cursor-pointer rounded-full bg-white px-[12px] py-[7px] font-text text-[13px] font-semibold text-[#232c44] ring-1 ring-inset ring-[#e4e9f0]"
+                    className="cursor-pointer rounded-full bg-white px-[12px] py-[7px] font-text text-label font-semibold text-navy ring-1 ring-inset ring-[#e4e9f0]"
                   >
                     <RotateCcw aria-hidden="true" className="mr-1 inline size-[12px]" /> Annuler les modifications
                   </Button>
-                  <span className="font-text text-[12px] text-[#59626e]">
+                  <span className="font-text text-meta text-ink-soft">
                     Les modifications non enregistrées seront perdues si vous quittez cet onglet.
                   </span>
                 </>

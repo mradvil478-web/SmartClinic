@@ -7,9 +7,8 @@ import { memberDisplayName } from "@/lib/member-display";
 import { patientAgeLabel, patientAgeYears, adultReferenceEligible, recordedLocalDay } from "@/lib/patient-age";
 import { Stethoscope, FileText, FlaskConical, ReceiptText, ArrowLeft, Clock, Check, Pause } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { useSafeReducedMotion } from "@/lib/use-safe-reduced-motion";
-import { ConsultationLabComparisons, emptyLabComparisonDraft } from "./ConsultationLabComparisons";
 import { ConsultationHistoryPanel } from "./ConsultationHistoryPanel";
 import { PrescriptionHistoryLines } from "./PrescriptionHistoryLines";
 import { ConsultationPrescriptionPanel } from "./ConsultationPrescriptionPanel";
@@ -34,7 +33,6 @@ import {
   type ConsultTab,
 } from "@/lib/dashboard-context";
 import { prescriptionNumber, shortDay } from "@/lib/format";
-import { examStarters } from "@/lib/exam-models";
 import {
   consultBook,
   diagnosisLabel,
@@ -102,19 +100,19 @@ function ConsultationTabIcon({ id }: { id: (typeof TABS)[number]["id"] }) {
 const VITALS = VITAL_FIELDS;
 
 const FIELD =
-  "h-[40px] w-full rounded-[7px] bg-white px-[9px] font-text text-[14px] font-medium leading-none tracking-[-0.01em] text-[#232c44] border border-[#75808f] transition-[border-color,box-shadow] placeholder:text-[#b3b9c2] focus:outline-none focus:border-[#232c44] focus:ring-2 focus:ring-[#232c44]";
+  "h-[40px] w-full rounded-tile bg-white px-[9px] font-text text-body font-medium leading-none tracking-[-0.01em] text-navy border border-[#75808f] transition-[border-color,box-shadow] placeholder:text-[#b3b9c2] focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy";
 
 /* the same field with no ink of its own: a vital wears the colour of its reading */
 const VITAL_FIELD =
-  "h-[40px] w-full rounded-[7px] border border-[#75808f] px-[9px] font-text text-[14px] font-medium leading-none tracking-[-0.01em] transition-[border-color,box-shadow] placeholder:text-[#b3b9c2] focus:outline-none focus:border-[#232c44] focus:ring-2 focus:ring-[#232c44]";
+  "h-[40px] w-full rounded-tile border border-[#75808f] px-[9px] font-text text-body font-medium leading-none tracking-[-0.01em] transition-[border-color,box-shadow] placeholder:text-[#b3b9c2] focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy";
 
-const CARD = "rounded-[10px] bg-[#f7f9fb] px-[14px] py-[12px]";
+const CARD = "rounded-card bg-[#f7f9fb] px-[14px] py-[12px]";
 
 /** The window's colours for a reading: the field it sits in, the word after the label, the dot
     beside it. Only where a reading leaves its range does the window raise its voice. */
 
 const HEADING =
-  "font-text text-[12px] font-semibold uppercase leading-none tracking-[0.06em] text-[#5c6571]";
+  "font-text text-meta font-semibold uppercase leading-none tracking-[0.06em] text-muted-foreground";
 
 /** A native select wearing the window's field: the list is the browser's, the shell is ours. */
 function Pick({
@@ -150,12 +148,12 @@ function Diagnoses({ consult, onToggle }: { consult: Consult; onToggle: (code: s
   const doctor = state.members.find(member => member.id === consult.doctorId);
   const options = diagnosisOptions(doctor?.unit, state.doctorLists[consult.doctorId]?.diagnoses ?? []).map(option => ({ ...option, meta: DIAGNOSES.find(item => item.code === option.id)?.group }));
   return <div className={`${CARD} flex min-h-[132px] shrink-0 flex-col`}>
-    <div className="flex flex-wrap items-baseline gap-[6px]"><p className={HEADING}>Diagnostic</p><span className="ml-auto text-[12px] text-[#5c6571]">{consult.diagnoses.length === 0 ? "Aucun pour le moment" : `${consult.diagnoses.length} ${consult.diagnoses.length === 1 ? "diagnostic" : "diagnostics"}`}</span></div>
+    <div className="flex flex-wrap items-baseline gap-[6px]"><p className={HEADING}>Diagnostic</p><span className="ml-auto text-meta text-muted-foreground">{consult.diagnoses.length === 0 ? "Aucun pour le moment" : `${consult.diagnoses.length} ${consult.diagnoses.length === 1 ? "diagnostic" : "diagnostics"}`}</span></div>
     <div className="mt-[7px]"><SearchableSelect id="consultation-diagnosis" label="Rechercher un diagnostic" placeholder="Rechercher un diagnostic…" options={options} selected={consult.diagnoses} onSelect={onToggle} keepOpen /></div>
-    <p className="mt-[6px] text-[12px] leading-[1.45] text-[#5c6571]">Catalogue importé : recherchez par libellé ou synonyme et vérifiez le diagnostic avant sélection.</p>
+    <p className="mt-[6px] text-meta leading-[1.45] text-muted-foreground">Catalogue importé : recherchez par libellé ou synonyme et vérifiez le diagnostic avant sélection.</p>
     <ul className="scroll-thin mt-[6px] flex min-h-0 flex-1 flex-col gap-[4px] overflow-y-auto">
-      {consult.diagnoses.length === 0 && <li className="rounded-[7px] bg-white px-[10px] py-[10px] text-[12px] leading-[1.4] text-[#5c6571] ring-1 ring-inset ring-[#e4e9f0]">Aucun diagnostic pour le moment — recherchez un diagnostic ci-dessus.</li>}
-      {consult.diagnoses.map(code => { const item = DIAGNOSES.find(entry => entry.code === code); const label = diagnosisDisplayLabel(code); return <li key={code} className="flex shrink-0 items-center gap-[8px] rounded-[7px] bg-white px-[9px] py-[6px] ring-1 ring-inset ring-[#dfe6f2]"><span className="min-w-0 flex-1"><span className="block break-words text-[13px] font-semibold leading-[1.35] text-[#050515]">{label}</span>{item?.group && <span className="mt-[3px] block break-words text-[12px] leading-[1.4] text-[#5c6571]">{item.group}</span>}</span><button type="button" onClick={() => onToggle(code)} aria-label={`Retirer le diagnostic ${label}`} className="clinical-touch grid min-h-[40px] min-w-[40px] shrink-0 place-items-center rounded-full text-[18px] text-[#5c6571] hover:bg-[#eef1f5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]"><X aria-hidden="true" className="size-[14px]" /></button></li>})}
+      {consult.diagnoses.length === 0 && <li className="rounded-tile bg-white px-[10px] py-[10px] text-meta leading-[1.4] text-muted-foreground ring-1 ring-inset ring-[#e4e9f0]">Aucun diagnostic pour le moment — recherchez un diagnostic ci-dessus.</li>}
+      {consult.diagnoses.map(code => { const item = DIAGNOSES.find(entry => entry.code === code); const label = diagnosisDisplayLabel(code); return <li key={code} className="flex shrink-0 items-center gap-[8px] rounded-tile bg-white px-[9px] py-[6px] ring-1 ring-inset ring-[#dfe6f2]"><span className="min-w-0 flex-1"><span className="block break-words text-label font-semibold leading-[1.35] text-[#050515]">{label}</span>{item?.group && <span className="mt-[3px] block break-words text-meta leading-[1.4] text-muted-foreground">{item.group}</span>}</span><button type="button" onClick={() => onToggle(code)} aria-label={`Retirer le diagnostic ${label}`} className="clinical-touch grid min-h-[40px] min-w-[40px] shrink-0 place-items-center rounded-full text-[18px] text-muted-foreground hover:bg-[#eef1f5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"><X aria-hidden="true" className="size-[14px]" /></button></li>})}
     </ul>
   </div>;
 }
@@ -227,7 +225,7 @@ function Prescriptions({
     <div className={`${CARD} flex min-h-0 shrink-0 flex-col`}>
       <div className="flex flex-wrap items-baseline gap-[6px]">
         <p className={HEADING}>Traitement patient et ordonnances précédentes</p>
-        <span className="ml-auto font-text text-[12px] leading-none text-[#5c6571]">
+        <span className="ml-auto font-text text-meta leading-none text-muted-foreground">
           {past.length === 0
             ? "Aucune ordonnance"
             : `${past.length} ordonnance${past.length === 1 ? "" : "s"} enregistrée${past.length === 1 ? "" : "s"}`}
@@ -236,7 +234,7 @@ function Prescriptions({
 
       <ul className="no-scrollbar mt-[8px] flex max-h-[260px] flex-initial flex-col gap-[5px] overflow-y-auto md:max-h-none md:min-h-0 md:flex-1">
         {past.length === 0 && (
-          <li className="rounded-[7px] bg-white px-[10px] py-[10px] font-text text-[12px] leading-[1.4] tracking-[-0.01em] text-[#5c6571] ring-inset ring-1 ring-[#e4e9f0]">
+          <li className="rounded-tile bg-white px-[10px] py-[10px] font-text text-meta leading-[1.4] tracking-[-0.01em] text-muted-foreground ring-inset ring-1 ring-[#e4e9f0]">
             Aucune ordonnance antérieure enregistrée.
           </li>
         )}
@@ -249,21 +247,21 @@ function Prescriptions({
               onClick={() => setOpenId(chronicOpen ? null : "chronic")}
               aria-expanded={chronicOpen}
               aria-label={`${chronicOpen ? "Fermer" : "Ouvrir"} le traitement chronique du ${chronic.date}`}
-              className="w-full cursor-pointer rounded-[7px] bg-[#f7f9ff] px-[9px] py-[7px] text-left ring-inset ring-1 ring-[#d3dcee] transition-colors hover:ring-[#b9c7e0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]"
+              className="w-full cursor-pointer rounded-tile bg-[#f7f9ff] px-[9px] py-[7px] text-left ring-inset ring-1 ring-[#d3dcee] transition-colors hover:ring-[#b9c7e0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
             >
               <span className="flex items-center gap-[5px]">
                 <span className="flex size-[14px] shrink-0 items-center justify-center rounded-[4px] bg-[#e3ecff] font-text text-[7px] font-bold uppercase leading-none tracking-[0.02em] text-[#1e3d8f]">
                   Rx
                 </span>
-                <span className="min-w-0 flex-1 truncate font-text text-[13px] font-semibold leading-none tracking-[-0.01em] text-[#232c44]">
+                <span className="min-w-0 flex-1 truncate font-text text-label font-semibold leading-none tracking-[-0.01em] text-navy">
                   Traitement chronique · dossier patient
                 </span>
-                <span className="shrink-0 font-text text-[12px] leading-none tabular-nums text-[#5c6571]">
+                <span className="shrink-0 font-text text-meta leading-none tabular-nums text-muted-foreground">
                   {chronic.date}
                 </span>
-                <ChevronDown aria-hidden="true" className={`size-[12px] shrink-0 text-[#5c6571] transition-transform ${chronicOpen ? "rotate-180" : ""}`} />
+                <ChevronDown aria-hidden="true" className={`size-[12px] shrink-0 text-muted-foreground transition-transform ${chronicOpen ? "rotate-180" : ""}`} />
               </span>
-              <span className="mt-[4px] flex items-center gap-[4px] truncate font-text text-[12px] leading-none tracking-[-0.01em] text-[#5c6571]">
+              <span className="mt-[4px] flex items-center gap-[4px] truncate font-text text-meta leading-none tracking-[-0.01em] text-muted-foreground">
                 {(() => {
                   const doctor = state.members.find(
                     (member) => member.id === chronic.doctorId,
@@ -281,28 +279,28 @@ function Prescriptions({
             </button>
 
             {chronicOpen && (
-              <div className="mt-[4px] rounded-[7px] bg-white px-[9px] py-[7px] ring-inset ring-1 ring-[#e4e9f0]">
+              <div className="mt-[4px] rounded-tile bg-white px-[9px] py-[7px] ring-inset ring-1 ring-[#e4e9f0]">
                 {running.length > 0 ? (
                   <ul className="flex flex-col gap-[6px]">
                     {running.map((line, index) => (
                       <li key={prescriptionMedicineDisplayName(line.name, line.medicineId)}>
                         <div className="flex items-baseline gap-[4px]">
-                          <span className="w-[11px] shrink-0 font-text text-[12px] font-semibold leading-none tabular-nums tracking-[-0.02em] text-[#5c6571]">
+                          <span className="w-[11px] shrink-0 font-text text-meta font-semibold leading-none tabular-nums tracking-[-0.02em] text-muted-foreground">
                             {index + 1}.
                           </span>
-                          <span className="min-w-0 truncate font-text text-[12px] font-semibold leading-none tracking-[-0.02em] text-[#050515]">
+                          <span className="min-w-0 truncate font-text text-meta font-semibold leading-none tracking-[-0.02em] text-[#050515]">
                             {prescriptionMedicineDisplayName(line.name, line.medicineId)}
                           </span>
                           <span
                             aria-hidden="true"
                             className="mx-[3px] min-w-[8px] flex-1 border-b border-dotted border-[#c9d1de]"
                           />
-                          <span className="shrink-0 font-text text-[12px] font-semibold leading-none tabular-nums tracking-[-0.01em] text-[#232c44]">
+                          <span className="shrink-0 font-text text-meta font-semibold leading-none tabular-nums tracking-[-0.01em] text-navy">
                             {line.duration}
                           </span>
                         </div>
                         {line.posology && (
-                          <div className="mt-[4px] pl-[15px] font-text text-[12px] leading-none tracking-[-0.01em] text-[#5c6571]">
+                          <div className="mt-[4px] pl-[15px] font-text text-meta leading-none tracking-[-0.01em] text-muted-foreground">
                             {line.posology}
                           </div>
                         )}
@@ -310,14 +308,14 @@ function Prescriptions({
                     ))}
                   </ul>
                 ) : (
-                  <p className="font-text text-[12px] leading-[1.4] tracking-[-0.01em] text-[#5c6571]">
+                  <p className="font-text text-meta leading-[1.4] tracking-[-0.01em] text-muted-foreground">
                     Tous les médicaments de ce traitement ont été arrêtés — aucun ne peut être renouvelé.
                   </p>
                 )}
 
                 {/* what has been done to it, newest first */}
                 <div className="mt-[7px] border-t border-dashed border-[#e4e9f0] pt-[6px]">
-                  <p className="font-text text-[12px] font-semibold uppercase leading-none tracking-[0.06em] text-[#5c6571]">
+                  <p className="font-text text-meta font-semibold uppercase leading-none tracking-[0.06em] text-muted-foreground">
                     Dernières actions
                     <span className="ml-[4px] font-normal normal-case tracking-[-0.01em]">
                       {treatment.events.length} dans l’historique
@@ -327,9 +325,9 @@ function Prescriptions({
                     {lastActions.map((event) => (
                       <li
                         key={event.id}
-                        className="flex items-baseline gap-[4px] font-text text-[12px] leading-none tracking-[-0.01em]"
+                        className="flex items-baseline gap-[4px] font-text text-meta leading-none tracking-[-0.01em]"
                       >
-                        <span className="shrink-0 tabular-nums text-[#5c6571]">
+                        <span className="shrink-0 tabular-nums text-muted-foreground">
                           {shortDay(event.date)} {event.time}
                         </span>
                         <span
@@ -350,7 +348,7 @@ function Prescriptions({
                     type="button"
                     onClick={() => renew(chronic)}
                     aria-label={`Renouveler les ${running.length} médicaments du traitement chronique`}
-                    className="mt-[7px] w-full cursor-pointer rounded-full bg-[#f1f4f8] py-[5px] font-text text-[12px] font-semibold leading-none text-[#232c44] transition-colors hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]"
+                    className="mt-[7px] w-full cursor-pointer rounded-full bg-[#f1f4f8] py-[5px] font-text text-meta font-semibold leading-none text-navy transition-colors hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
                   >
                     Renouveler les {running.length} médicaments
                   </button>
@@ -373,19 +371,19 @@ function Prescriptions({
                 onClick={() => setOpenId(open ? null : id)}
                 aria-expanded={open}
                 aria-label={`${open ? "Fermer" : "Ouvrir"} l’ordonnance fictive de la consultation du ${item.date}`}
-                className="w-full cursor-pointer rounded-[7px] bg-white px-[9px] py-[7px] text-left ring-inset ring-1 ring-[#dfe6f2] transition-colors hover:ring-[#c7d3e6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]"
+                className="w-full cursor-pointer rounded-tile bg-white px-[9px] py-[7px] text-left ring-inset ring-1 ring-[#dfe6f2] transition-colors hover:ring-[#c7d3e6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
               >
                 <span className="flex items-center gap-[6px]">
-                  <span className="min-w-0 flex-1 truncate font-text text-[13px] font-semibold leading-none tracking-[-0.01em] text-[#232c44]">
+                  <span className="min-w-0 flex-1 truncate font-text text-label font-semibold leading-none tracking-[-0.01em] text-navy">
                     {item.lines[0] ? prescriptionMedicineDisplayName(item.lines[0].name, item.lines[0].medicineId) : "Ordonnance"}
                     {item.lines.length > 1 ? ` +${item.lines.length - 1}` : ""}
                   </span>
-                  <span className="shrink-0 font-text text-[12px] leading-none tabular-nums text-[#5c6571]">
+                  <span className="shrink-0 font-text text-meta leading-none tabular-nums text-muted-foreground">
                     {item.date}
                   </span>
-                  <ChevronDown aria-hidden="true" className={`size-[12px] shrink-0 text-[#5c6571] transition-transform ${open ? "rotate-180" : ""}`} />
+                  <ChevronDown aria-hidden="true" className={`size-[12px] shrink-0 text-muted-foreground transition-transform ${open ? "rotate-180" : ""}`} />
                 </span>
-                <span className="mt-[4px] flex items-center gap-[4px] truncate font-text text-[12px] leading-none tracking-[-0.01em] text-[#5c6571]">
+                <span className="mt-[4px] flex items-center gap-[4px] truncate font-text text-meta leading-none tracking-[-0.01em] text-muted-foreground">
                   {doctor
                     ? memberDisplayName(doctor, state.signedInId)
                     : "Médecin non attribué"}
@@ -396,13 +394,13 @@ function Prescriptions({
               </button>
 
               {open && (
-                <div className="mt-[4px] rounded-[7px] bg-white px-[9px] py-[7px] ring-inset ring-1 ring-[#e4e9f0]">
-                  <div className="font-text text-[12px] leading-[1.4] text-[#232c44]"><PrescriptionHistoryLines lines={item.lines} label="Médicaments de l’ordonnance fictive" /></div>
+                <div className="mt-[4px] rounded-tile bg-white px-[9px] py-[7px] ring-inset ring-1 ring-[#e4e9f0]">
+                  <div className="font-text text-meta leading-[1.4] text-navy"><PrescriptionHistoryLines lines={item.lines} label="Médicaments de l’ordonnance fictive" /></div>
                   <button
                     type="button"
                     onClick={() => renew(item)}
                     aria-label={`Renouveler l’ordonnance du ${item.date}`}
-                    className="mt-[7px] w-full cursor-pointer rounded-full bg-[#f1f4f8] py-[5px] font-text text-[12px] font-semibold leading-none text-[#232c44] transition-colors hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]"
+                    className="mt-[7px] w-full cursor-pointer rounded-full bg-[#f1f4f8] py-[5px] font-text text-meta font-semibold leading-none text-navy transition-colors hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
                   >
                     Renouveler cette ordonnance
                   </button>
@@ -464,10 +462,7 @@ export function ConsultationWindow() {
   const [active, setActive] = useState<"consultation" | ConsultTab | "billing">(
     "consultation",
   );
-  const [labDraft, setLabDraft] = useState(emptyLabComparisonDraft);
-  const [examModelsOpen, setExamModelsOpen] = useState(false);
   const [reasonOpen, setReasonOpen] = useState(false);
-  const [chosenExamModel, setChosenExamModel] = useState("");
   const examRef = useRef<HTMLTextAreaElement>(null);
   const examListId = useId();
   const [examQuery, setExamQuery] = useState<{
@@ -582,7 +577,6 @@ export function ConsultationWindow() {
     setLabPrint(null);
     setAsModel(null);
     setExamQuery(null);
-    setLabDraft(emptyLabComparisonDraft());
   }, [consult?.id]);
 
   /* a medicine off the stock list, its posology, and a duration or a count of containers */
@@ -690,16 +684,6 @@ export function ConsultationWindow() {
     if (!recordedAt || !/^\d+(?:[.,]\d+)?$/.test(value) || Number(value.replace(",", ".")) <= 0 || !Number.isFinite(Number(value.replace(",", "."))) || Number.isNaN(Date.parse(recordedAt))) return [];
     return [{ label: key === "weight" ? "Poids" : "Taille", value, unit: key === "weight" ? "kg" : "cm", date: new Date(recordedAt).toLocaleDateString("fr-FR") }];
   });
-  const savedExamModels = state.examModels.filter(
-    (item) => item.doctorId === consult.doctorId,
-  );
-  const starterExamModels = examStarters(doctor?.unit ?? "").map(
-    (item, index) => ({ ...item, id: `starter:${index}` }),
-  );
-  const selectedExamModel = chosenExamModel.startsWith("saved:")
-    ? savedExamModels.find((item) => `saved:${item.id}` === chosenExamModel)
-    : starterExamModels.find((item) => item.id === chosenExamModel);
-
   /* what the patient reacts to and what is still running: a visit reads its prescription against
      these, so they stay on screen whichever tab it is on */
   const file = fileOf(patient);
@@ -712,7 +696,7 @@ export function ConsultationWindow() {
 
   // Le point signale des données présentes, pas la validation clinique de l’onglet.
   const tabHasData: Record<(typeof TABS)[number]["id"], boolean> = {
-    consultation: Boolean(consult.exam.trim() || consult.diagnoses.length || (consult.labComparisons?.length ?? 0) > 0 || Object.values(consult.vitals).some((value) => value.trim())),
+    consultation: Boolean(consult.exam.trim() || consult.diagnoses.length || Object.values(consult.vitals).some((value) => value.trim())),
     prescription: consult.meds.length > 0,
     labs: consult.tests.length > 0,
     billing: state.invoices.some((invoice) => invoice.consultId === consult.id),
@@ -810,10 +794,10 @@ export function ConsultationWindow() {
   };
 
   const tabClass = (on: boolean) =>
-    `clinical-touch flex min-h-[40px] cursor-pointer items-center gap-[5px] rounded-full px-[12px] font-text text-[13px] font-semibold leading-none tracking-[-0.02em] transition-colors xl:gap-[4px] xl:px-[8px] xl:text-[12px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44] ${
+    `clinical-touch flex min-h-[40px] cursor-pointer items-center gap-[5px] rounded-full px-[12px] font-text text-label font-semibold leading-none tracking-[-0.02em] transition-colors xl:gap-[4px] xl:px-[8px] xl:text-meta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${
       on
         ? "bg-navy text-[#e6eff9]"
-        : "text-[#59626e] hover:bg-white/70 hover:text-[#2c3037]"
+        : "text-ink-soft hover:bg-white/70 hover:text-[#2c3037]"
     }`;
 
   /* what the visit holds, in the words the finish button counts it by */
@@ -867,9 +851,9 @@ export function ConsultationWindow() {
           Consultation avec {patient.name}, commencée à {consult.time}
         </h1>
 
-        <Modal open={confirmSuspend} onClose={() => setConfirmSuspend(false)} labelledBy="suspend-consult-title" title="Mettre la consultation en attente ?" subtitle={`${patient.name} · ${patient.mrn}`} footer={<div className="flex w-full flex-wrap justify-end gap-2"><button type="button" data-autofocus onClick={() => setConfirmSuspend(false)} className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-4 text-[13px] font-semibold text-[#232c44]">Annuler</button><button type="button" onClick={() => {setConfirmSuspend(false); dispatch({type:"consultSuspend",id:consult.id,atMs:Date.now()});}} className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 text-[13px] font-semibold text-white">Confirmer : patient sorti de la salle de consultation</button></div>}><div className="space-y-2 px-5 py-4 text-[13px] leading-[1.5] text-[#344054]"><p>Confirmez que le patient a quitté la salle de consultation. Celle-ci sera libérée pour un autre patient ; la consultation restera ouverte et non terminée.</p><p>Les données déjà enregistrées restent disponibles pendant cette session. Ajoutez d’abord tout résultat ou médicament encore en cours de saisie : les formulaires non validés ne seront pas conservés.</p></div></Modal>
-        <Modal open={confirmResume} onClose={() => setConfirmResume(false)} labelledBy="resume-consult-title" title="Reprendre en salle de consultation ?" subtitle={`${patient.name} · ${patient.mrn}`} footer={<div className="flex w-full flex-wrap justify-end gap-2"><button type="button" data-autofocus onClick={() => setConfirmResume(false)} className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-4 text-[13px] font-semibold text-[#232c44]">Annuler</button><button type="button" onClick={() => {setConfirmResume(false); dispatch({type:"consultResume",id:consult.id,atMs:Date.now()});}} className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 text-[13px] font-semibold text-white">Confirmer la reprise en salle de consultation</button></div>}><p className="px-5 py-4 text-[13px] leading-[1.5] text-[#344054]">Confirmez que le patient est de retour en salle de consultation. La reprise est possible si le médecin et la salle de consultation partagée sont libres. Vous pouvez aussi compléter la saisie sans reprendre en salle de consultation.</p></Modal>
-        {!consult.finishedAt && consult.suspendedAtMs !== undefined && <p role="status" className="mt-2 text-[12px] leading-[1.4] text-[#77480a]">Consultation en attente : la saisie reste possible sans occuper la salle de consultation.</p>}
+        <Modal open={confirmSuspend} onClose={() => setConfirmSuspend(false)} labelledBy="suspend-consult-title" title="Mettre la consultation en attente ?" subtitle={`${patient.name} · ${patient.mrn}`} footer={<div className="flex w-full flex-wrap justify-end gap-2"><button type="button" data-autofocus onClick={() => setConfirmSuspend(false)} className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-4 text-label font-semibold text-navy">Annuler</button><button type="button" onClick={() => {setConfirmSuspend(false); dispatch({type:"consultSuspend",id:consult.id,atMs:Date.now()});}} className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 text-label font-semibold text-white">Confirmer : patient sorti de la salle de consultation</button></div>}><div className="space-y-2 px-5 py-4 text-label leading-[1.5] text-[#344054]"><p>Confirmez que le patient a quitté la salle de consultation. Celle-ci sera libérée pour un autre patient ; la consultation restera ouverte et non terminée.</p><p>Les données déjà enregistrées restent disponibles pendant cette session. Ajoutez d’abord tout résultat ou médicament encore en cours de saisie : les formulaires non validés ne seront pas conservés.</p></div></Modal>
+        <Modal open={confirmResume} onClose={() => setConfirmResume(false)} labelledBy="resume-consult-title" title="Reprendre en salle de consultation ?" subtitle={`${patient.name} · ${patient.mrn}`} footer={<div className="flex w-full flex-wrap justify-end gap-2"><button type="button" data-autofocus onClick={() => setConfirmResume(false)} className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-4 text-label font-semibold text-navy">Annuler</button><button type="button" onClick={() => {setConfirmResume(false); dispatch({type:"consultResume",id:consult.id,atMs:Date.now()});}} className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 text-label font-semibold text-white">Confirmer la reprise en salle de consultation</button></div>}><p className="px-5 py-4 text-label leading-[1.5] text-[#344054]">Confirmez que le patient est de retour en salle de consultation. La reprise est possible si le médecin et la salle de consultation partagée sont libres. Vous pouvez aussi compléter la saisie sans reprendre en salle de consultation.</p></Modal>
+        {!consult.finishedAt && consult.suspendedAtMs !== undefined && <p role="status" className="mt-2 text-meta leading-[1.4] text-[#77480a]">Consultation en attente : la saisie reste possible sans occuper la salle de consultation.</p>}
 
         <Modal
           open={confirmFinish}
@@ -882,21 +866,21 @@ export function ConsultationWindow() {
               <button
                 type="button"
                 onClick={() => setConfirmFinish(false)}
-                className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-[14px] py-[8px] font-text text-[13px] font-semibold text-[#232c44] hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2"
+                className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-[14px] py-[8px] font-text text-label font-semibold text-navy hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2"
               >
                 Continuer la modification
               </button>
               <button
                 type="button"
                 onClick={finishVisit}
-                className="clinical-touch min-h-[40px] rounded-full bg-navy px-[14px] py-[8px] font-text text-[13px] font-semibold text-white hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-2"
+                className="clinical-touch min-h-[40px] rounded-full bg-navy px-[14px] py-[8px] font-text text-label font-semibold text-white hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-2"
               >
                 Confirmer la fin de consultation
               </button>
             </div>
           }
         >
-          <div className="px-[20px] py-[16px] font-text text-[13px] leading-[1.5] text-[#232c44]">
+          <div className="px-[20px] py-[16px] font-text text-label leading-[1.5] text-navy">
             <p>
               <strong>Durée de la consultation :</strong> {elapsedLabel}
             </p>
@@ -906,7 +890,7 @@ export function ConsultationWindow() {
                 ? recorded.join(" · ")
                 : "Aucun examen clinique, diagnostic ou examen complémentaire enregistré."}
             </p>
-            <p className="mt-[8px] text-[#59626e]">
+            <p className="mt-[8px] text-ink-soft">
               La consultation sera clôturée et ajoutée au dossier patient. Les données sont
               conservées uniquement pendant la session.
             </p>
@@ -921,15 +905,15 @@ export function ConsultationWindow() {
               type="button"
               onClick={back}
               aria-label="Retour au dossier patient"
-              className="clinical-touch flex size-[38px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#f1f4f8] text-[#232c44] transition-colors hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]"
+              className="clinical-touch flex size-[38px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#f1f4f8] text-navy transition-colors hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
             >
               <ArrowLeft aria-hidden="true" className="size-[16px] shrink-0" strokeWidth={1.75} />
             </button>
             <span className="flex min-w-0 max-w-full shrink-0 flex-nowrap items-center gap-x-[6px] overflow-hidden rounded-full bg-[#f7f9fb] py-[5px] pr-[10px] pl-[5px] ring-inset ring-1 ring-[#e4e9f0]" title={`${patient.name} · ${patient.mrn}${fullSafety.length ? ` · ${fullSafety.join(" · ")}` : ""}`}>
               <PatientAvatar patient={patient} size={22} />
-              <span className="shrink-0 whitespace-nowrap font-text text-[13px] font-semibold leading-none tracking-[-0.02em] text-[#050515]">{patient.name}</span>
-              <span className="shrink-0 whitespace-nowrap font-text text-[11px] leading-none tabular-nums text-[#5c6571]">{patient.mrn}</span>
-              {safety.length > 0 && <span className="min-w-0 truncate whitespace-nowrap font-text text-[11px] leading-none text-[#5c6571]">{safety.join(" · ")}</span>}
+              <span className="shrink-0 whitespace-nowrap font-text text-label font-semibold leading-none tracking-[-0.02em] text-[#050515]">{patient.name}</span>
+              <span className="shrink-0 whitespace-nowrap font-text text-[11px] leading-none tabular-nums text-muted-foreground">{patient.mrn}</span>
+              {safety.length > 0 && <span className="min-w-0 truncate whitespace-nowrap font-text text-[11px] leading-none text-muted-foreground">{safety.join(" · ")}</span>}
             </span>
             <PatientClinicalContext patient={patient} inline hideLabels hideEmptyAllergies hideTooltips compactHeader />
             <div className="min-w-0 max-w-full flex-1 overflow-x-auto">
@@ -949,16 +933,16 @@ export function ConsultationWindow() {
                     <ConsultationTabIcon id={tab.id} />
                     <span className="xl:hidden">{tab.label}</span>
                     <span className="hidden xl:inline" title={tab.label}>{COMPACT_TAB_LABEL[tab.id]}</span>
-                    {tabHasData[tab.id] && <motion.span initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: reduceMotion ? 0 : 0.15 }} aria-hidden="true" className="size-[6px] shrink-0 rounded-full bg-[#71b62c] ring-1 ring-inset ring-[#4f8f1c]" />}
+                    {tabHasData[tab.id] && <m.span initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: reduceMotion ? 0 : 0.15 }} aria-hidden="true" className="size-[6px] shrink-0 rounded-full bg-[#71b62c] ring-1 ring-inset ring-[#4f8f1c]" />}
                   </TabsTrigger>
                 );
               })}
             </TabsList>
             </div>
           <div className="flex max-w-full flex-wrap items-center justify-end gap-[6px] sm:ml-auto sm:shrink-0 xl:flex-nowrap">
-            {!consult.finishedAt && consult.suspendedAtMs !== undefined && <span className="rounded-full bg-[#fff1d6] px-[10px] py-[6px] text-[12px] font-semibold text-[#77480a]">En attente</span>}
+            {!consult.finishedAt && consult.suspendedAtMs !== undefined && <span className="rounded-full bg-[#fff1d6] px-[10px] py-[6px] text-meta font-semibold text-[#77480a]">En attente</span>}
             {consult.finishedAt && (
-              <span className="flex items-center gap-[5px] rounded-full bg-lime px-[10px] py-[5px] font-text text-[12px] font-semibold leading-none tracking-[-0.02em] text-[#315610]">
+              <span className="flex items-center gap-[5px] rounded-full bg-lime px-[10px] py-[5px] font-text text-meta font-semibold leading-none tracking-[-0.02em] text-[#315610]">
                 <span
                   aria-hidden="true"
                   className="size-[4px] rounded-full bg-[#315610]"
@@ -968,21 +952,21 @@ export function ConsultationWindow() {
             )}
 
             <span
-              className="flex items-center gap-[5px] rounded-full bg-[#f1f4f8] px-[10px] py-[6px] font-text text-[12px] font-semibold leading-none tabular-nums text-[#3f4652]"
+              className="flex items-center gap-[5px] rounded-full bg-[#f1f4f8] px-[10px] py-[6px] font-text text-meta font-semibold leading-none tabular-nums text-[#3f4652]"
               aria-label={`Durée de la consultation : ${elapsedLabel}`}
             >
               <Clock aria-hidden="true" className="size-[12px] shrink-0" strokeWidth={1.75} />
               {elapsedLabel}
             </span>
 
-            {!consult.finishedAt && !readOnly && (consult.suspendedAtMs === undefined ? <button type="button" aria-label="Mettre en attente" title="Mettre en attente" onClick={() => setConfirmSuspend(true)} className="clinical-touch inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-white px-[14px] text-[13px] font-semibold text-[#232c44] ring-1 ring-inset ring-[#cdd7e3] hover:bg-[#eef2f7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44] xl:px-[10px]"><Pause aria-hidden="true" className="size-[13px]" /><span className="xl:hidden">Mettre en attente</span><span className="hidden xl:inline">Attente</span></button> : <button type="button" aria-label="Reprendre en salle de consultation" title="Reprendre en salle de consultation" onClick={() => setConfirmResume(true)} className="clinical-touch inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-white px-[14px] text-[13px] font-semibold text-[#232c44] ring-1 ring-inset ring-[#cdd7e3] hover:bg-[#eef2f7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44] xl:px-[10px]"><Pause aria-hidden="true" className="size-[13px]" /><span className="xl:hidden">Reprendre en salle de consultation</span><span className="hidden xl:inline">Reprendre</span></button>)}
+            {!consult.finishedAt && !readOnly && (consult.suspendedAtMs === undefined ? <button type="button" aria-label="Mettre en attente" title="Mettre en attente" onClick={() => setConfirmSuspend(true)} className="clinical-touch inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-white px-[14px] text-label font-semibold text-navy ring-1 ring-inset ring-[#cdd7e3] hover:bg-[#eef2f7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy xl:px-[10px]"><Pause aria-hidden="true" className="size-[13px]" /><span className="xl:hidden">Mettre en attente</span><span className="hidden xl:inline">Attente</span></button> : <button type="button" aria-label="Reprendre en salle de consultation" title="Reprendre en salle de consultation" onClick={() => setConfirmResume(true)} className="clinical-touch inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-white px-[14px] text-label font-semibold text-navy ring-1 ring-inset ring-[#cdd7e3] hover:bg-[#eef2f7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy xl:px-[10px]"><Pause aria-hidden="true" className="size-[13px]" /><span className="xl:hidden">Reprendre en salle de consultation</span><span className="hidden xl:inline">Reprendre</span></button>)}
             {!consult.finishedAt && (readOnly ? (
-              <span className="rounded-full bg-[#eef1f5] px-[10px] py-[6px] font-text text-[12px] font-semibold text-[#5c6571]">Lecture seule</span>
+              <span className="rounded-full bg-[#eef1f5] px-[10px] py-[6px] font-text text-meta font-semibold text-muted-foreground">Lecture seule</span>
             ) : (
               <button
                 type="button"
                 onClick={() => {  setConfirmFinish(true); }}
-                className="clinical-touch flex min-h-[40px] items-center gap-[6px] rounded-full bg-navy px-[14px] py-[8px] font-text text-[13px] font-semibold leading-none text-[#f5fdff] transition-[filter,transform] hover:brightness-125 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1020]"
+                className="clinical-touch flex min-h-[40px] items-center gap-[6px] rounded-full bg-navy px-[14px] py-[8px] font-text text-label font-semibold leading-none text-[#f5fdff] transition-[filter,transform] hover:brightness-125 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1020]"
               >
                 <Check aria-hidden="true" className="size-[12px] shrink-0" strokeWidth={1.75} />
                 Terminer
@@ -999,15 +983,15 @@ export function ConsultationWindow() {
             className="mt-[12px] flex min-h-0 min-w-0 flex-1 flex-col gap-3 overflow-y-auto xl:flex-row xl:overflow-hidden"
           >
             <fieldset disabled={readOnly} aria-label="Formulaire de consultation" className="no-scrollbar flex min-w-0 flex-col gap-[8px] xl:min-h-0 xl:flex-[2_1_0%] xl:overflow-y-auto">
-            <div className="flex flex-wrap items-center gap-x-[12px] gap-y-[7px] rounded-[10px] bg-[#f7f9fb] px-[14px] py-[10px] ring-inset ring-1 ring-[#eef2f7]">
+            <div className="flex flex-wrap items-center gap-x-[12px] gap-y-[7px] rounded-card bg-[#f7f9fb] px-[14px] py-[10px] ring-inset ring-1 ring-[#eef2f7]">
               <div className="min-w-0 basis-full sm:basis-0 sm:flex-1">
                 <p className={HEADING}>Motif de consultation</p>
-                <p className="mt-[5px] break-words font-display text-[14px] font-medium leading-[1.25] tracking-[-0.004em] text-[#050616]">
+                <p className="mt-[5px] break-words font-display text-body font-medium leading-[1.25] tracking-[-0.004em] text-[#050616]">
                   {consult.reason}
                 </p>
               </div>
-              {!consult.finishedAt && can("records.edit") && state.signedInId === consult.doctorId && <button type="button" onClick={() => {  setReasonOpen(true); }} className="rounded-full bg-white px-[10px] py-[6px] font-text text-[13px] font-semibold text-[#232c44] ring-1 ring-inset ring-[#dce3eb] hover:bg-[#eef2f7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]">Modifier le motif</button>}
-              <span className="rounded-full bg-white px-[9px] py-[4px] font-text text-[12px] font-semibold leading-none text-[#232c44] ring-inset ring-1 ring-[#e4e9f0]">
+              {!consult.finishedAt && can("records.edit") && state.signedInId === consult.doctorId && <button type="button" onClick={() => {  setReasonOpen(true); }} className="rounded-full bg-white px-[10px] py-[6px] font-text text-label font-semibold text-navy ring-1 ring-inset ring-[#dce3eb] hover:bg-[#eef2f7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Modifier le motif</button>}
+              <span className="rounded-full bg-white px-[9px] py-[4px] font-text text-meta font-semibold leading-none text-navy ring-inset ring-1 ring-[#e4e9f0]">
                 {doctor ? memberDisplayName(doctor, state.signedInId) : "Médecin non attribué"}
               </span>
             </div>
@@ -1016,11 +1000,11 @@ export function ConsultationWindow() {
             <div className="flex min-w-0 flex-col gap-[8px]">
               {/* what the visit found: the examination itself, then the diagnoses it leads to */}
               <div className="flex min-w-0 flex-col gap-[8px]">
-                <div className="grid shrink-0 grid-cols-1 items-start gap-3 md:grid-cols-2" aria-label="Mesures et résultats biologiques">
+                {/* measurements for the visit — the manual lab-results panel that shared this row was removed */}
                 <section aria-label="Constantes de la consultation" className="min-w-0 rounded-xl border border-[#dce5ee] bg-[#f8fafc] px-[14px] py-[12px]">
                   <div className="flex flex-wrap items-baseline gap-[6px]">
                     <p className={HEADING}>Constantes</p>
-                    <span className="flex flex-wrap items-center gap-x-[5px] gap-y-1 font-text text-[12px] leading-[1.4] sm:ml-auto">
+                    <span className="flex flex-wrap items-center gap-x-[5px] gap-y-1 font-text text-meta leading-[1.4] sm:ml-auto">
                       <span
                         className={`size-[5px] shrink-0 rounded-full ${
                           takenVitals === 0
@@ -1031,7 +1015,7 @@ export function ConsultationWindow() {
                       <span
                         className={`tabular-nums ${
                           takenVitals === 0
-                            ? "text-[#5c6571]"
+                            ? "text-muted-foreground"
                             : LEVEL_CLASS[vitalsTally.worst].word
                         }`}
                       >
@@ -1052,7 +1036,7 @@ export function ConsultationWindow() {
                   </div>
                   {/* whose numbers these are: the nurse took them in the waiting room, or they
                       were taken here in the room */}
-                  <p className="mt-[5px] flex flex-wrap items-center gap-[5px] font-text text-[12px] leading-none tracking-[-0.01em] text-[#5c6571]">
+                  <p className="mt-[5px] flex flex-wrap items-center gap-[5px] font-text text-meta leading-none tracking-[-0.01em] text-muted-foreground">
                     {consult.vitalsBy ? (
                       <>
                         <span className="rounded-full bg-[#f0f7e6] px-[6px] py-[3px] font-semibold uppercase leading-none tracking-[0.04em] text-[#3f6116]">
@@ -1080,14 +1064,14 @@ export function ConsultationWindow() {
                         <label key={vital.key}
                           className="flex min-w-0 flex-col gap-[4px]"
                         >
-                          <span className="flex min-h-[24px] flex-wrap items-baseline gap-x-[4px] gap-y-[2px] font-text text-[12px] font-semibold uppercase leading-[1.2] tracking-[0.05em] text-[#5c6571]">
+                          <span className="flex min-h-[24px] flex-wrap items-baseline gap-x-[4px] gap-y-[2px] font-text text-meta font-semibold uppercase leading-[1.2] tracking-[0.05em] text-muted-foreground">
                             {vital.key === "resp" ? "Fréq. respiratoire" : vital.label}
-                            <span className="text-[12px] font-normal normal-case tracking-normal text-[#5c6571]">
+                            <span className="text-meta font-normal normal-case tracking-normal text-muted-foreground">
                               {vital.unit}
                             </span>
                             {out && (
                               <span
-                                className={`ml-[5px] flex items-center gap-[3px] font-text text-[12px] font-semibold uppercase leading-none tracking-[0.04em] ${ink.word}`}
+                                className={`ml-[5px] flex items-center gap-[3px] font-text text-meta font-semibold uppercase leading-none tracking-[0.04em] ${ink.word}`}
                               >
                                 <span
                                   aria-hidden="true"
@@ -1123,7 +1107,7 @@ export function ConsultationWindow() {
                                 },
                               })
                             }
-                            className={`${VITAL_FIELD} ${ink.field} clinical-touch min-w-0 text-[16px] sm:text-[14px]`}
+                            className={`${VITAL_FIELD} ${ink.field} clinical-touch min-w-0 text-[16px] sm:text-body`}
                           />
                         </label>
                       );
@@ -1131,7 +1115,7 @@ export function ConsultationWindow() {
                   </div>
                   {/* what the window is saying, in words, under the fields */}
                   <p
-                    className="mt-[7px] font-text text-[12px] leading-none tracking-[-0.01em] text-[#5c6571]"
+                    className="mt-[7px] font-text text-meta leading-none tracking-[-0.01em] text-muted-foreground"
                     aria-live="polite"
                   >
                     {!referenceAvailable
@@ -1151,24 +1135,10 @@ export function ConsultationWindow() {
                             .join(" · ")} — hors des valeurs de référence pour un adulte.`}
                   </p>
                 </section>
-                <ConsultationLabComparisons consult={consult} draft={labDraft} setDraft={setLabDraft} />
-                </div>
-                <div className="flex min-h-[180px] shrink-0 flex-col rounded-[10px] bg-[#f7f9fb] px-[14px] py-[12px]">
+                <div className="flex min-h-[180px] shrink-0 flex-col rounded-card bg-[#f7f9fb] px-[14px] py-[12px]">
                   <div className="flex flex-wrap items-baseline gap-[6px]">
                     <p className={HEADING}>Examen clinique</p>
-                    <button
-                      type="button"
-                      disabled={Boolean(consult.finishedAt)}
-                      onClick={() => {
-
-                        setChosenExamModel("");
-                        setExamModelsOpen(true);
-                      }}
-                      className="clinical-touch min-h-[40px] cursor-pointer rounded-full bg-white px-[9px] py-[5px] font-text text-[12px] font-semibold text-[#232c44] ring-1 ring-inset ring-[#dce3eb] hover:bg-[#eef2f7] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                    >
-                      Charger un modèle
-                    </button>
-                    <span className="ml-auto font-text text-[12px] leading-none text-[#5c6571]">
+                    <span className="ml-auto font-text text-meta leading-none text-muted-foreground">
                       {consult.exam.trim()
                         ? `${consult.exam.trim().split(/\s+/).length} mots`
                         : "Description de l’examen clinique"}
@@ -1233,7 +1203,7 @@ export function ConsultationWindow() {
                         }
                       }}
                       placeholder="État général, cœur et poumons, abdomen, membres…"
-                      className="min-h-[96px] w-full flex-1 resize-none rounded-[8px] bg-white px-[10px] py-[9px] font-text text-[13px] leading-[1.55] tracking-[-0.01em] text-[#232c44] border border-[#75808f] transition-[border-color,box-shadow] placeholder:text-[#5c6571] focus:outline-none focus:ring-2 focus:ring-[#232c44]"
+                      className="min-h-[96px] w-full flex-1 resize-none rounded-field bg-white px-[10px] py-[9px] font-text text-label leading-[1.55] tracking-[-0.01em] text-navy border border-[#75808f] transition-[border-color,box-shadow] placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-navy"
                     />
                     {examSuggestions.length > 0 && (
                       <ul
@@ -1251,7 +1221,7 @@ export function ConsultationWindow() {
                             onMouseDown={(event) => event.preventDefault()}
                             onClick={() => applyExamSuggestion(term)}
                             onMouseEnter={() => setExamActive(index)}
-                            className={`cursor-pointer rounded-[6px] px-[10px] py-[8px] font-text text-[13px] leading-[1.4] text-[#232c44] ${index === examActive ? "bg-[#eef4fb]" : "hover:bg-[#f7f9fb]"}`}
+                            className={`cursor-pointer rounded-[6px] px-[10px] py-[8px] font-text text-label leading-[1.4] text-navy ${index === examActive ? "bg-[#eef4fb]" : "hover:bg-[#f7f9fb]"}`}
                           >
                             {term}
                           </li>
@@ -1335,111 +1305,6 @@ export function ConsultationWindow() {
       </section>
 
       {reasonOpen && <EditConsultationReason consult={consult} onClose={() => setReasonOpen(false)} />}
-      <Modal
-        open={examModelsOpen}
-        onClose={() => setExamModelsOpen(false)}
-        labelledBy="load-exam-model"
-        title="Charger un modèle d’examen"
-        subtitle="Relisez et modifiez le texte pour ce patient. Les modèles sont des suggestions et ne prouvent pas qu’un examen a été réalisé."
-        footer={
-          <div className="ml-auto flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:justify-end">
-            <button
-              type="button"
-              onClick={() => setExamModelsOpen(false)}
-              className="clinical-touch min-h-[40px] cursor-pointer rounded-full bg-[#f1f4f8] px-[12px] py-[7px] font-text text-[13px] font-semibold text-[#232c44] hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2"
-            >
-              Annuler
-            </button>
-            {(() => {
-              const model = selectedExamModel;
-              const load = (replace: boolean) => {
-                if (!model || consult.finishedAt) return;
-                dispatch({
-                  type: "consultPatch",
-                  id: consult.id,
-                  patch: {
-                    exam:
-                      replace || !consult.exam.trim()
-                        ? model.body
-                        : `${consult.exam.trimEnd()}\n\n${model.body}`,
-                  },
-                });
-                setExamModelsOpen(false);
-                setExamQuery(null);
-              };
-              return (
-                <>
-                  {consult.exam.trim() && (
-                    <button
-                      type="button"
-                      disabled={!model}
-                      onClick={() => load(true)}
-                      className="clinical-touch min-h-[40px] cursor-pointer rounded-full bg-[#f1f4f8] px-[12px] py-[7px] font-text text-[13px] font-semibold text-[#232c44] hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-40"
-                    >
-                      Remplacer le texte existant
-                    </button>
-                  )}
-                  <button
-                    type="button"
-                    disabled={!model}
-                    onClick={() => load(false)}
-                    className="clinical-touch min-h-[40px] cursor-pointer rounded-full bg-navy px-[12px] py-[7px] font-text text-[13px] font-semibold text-white hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-40"
-                  >
-                    {consult.exam.trim()
-                      ? "Ajouter à la suite du texte existant"
-                      : "Charger le modèle"}
-                  </button>
-                </>
-              );
-            })()}
-          </div>
-        }
-      >
-        <div className="flex flex-col gap-[10px] px-[20px] py-[16px]">
-          <label className="font-text text-[13px] font-semibold text-[#232c44]">
-            Modèle
-            <SearchSelect
-              data-autofocus
-              value={chosenExamModel}
-              onChange={(event) => setChosenExamModel(event.target.value)}
-              className="clinical-touch mt-[5px] min-h-[40px] w-full rounded-[8px] bg-white px-[10px] py-[8px] font-text text-[16px] sm:text-[14px] ring-1 ring-inset ring-[#75808f] focus-visible:outline-2 focus-visible:outline-offset-2"
-            >
-              <option value="">Choisir un modèle</option>
-              {savedExamModels.length > 0 && (
-                <optgroup label="Modèles enregistrés par le médecin">
-                  {savedExamModels.map((model) => (
-                    <option key={model.id} value={`saved:${model.id}`}>
-                      {model.title}
-                    </option>
-                  ))}
-                </optgroup>
-              )}
-              <optgroup label="Modèles proposés">
-                {starterExamModels.map((model) => (
-                  <option key={model.id} value={model.id}>
-                    {model.title}
-                  </option>
-                ))}
-              </optgroup>
-            </SearchSelect>
-          </label>
-          <p className="font-text text-[12px] leading-[1.5] text-[#59626e]">
-            Les modèles proposés sont des trames à compléter{doctor?.unit ? ` pour ${doctor.unit}` : ""}. Créez et modifiez vos modèles personnels dans Profil → Modèles.
-          </p>
-          {selectedExamModel && (
-            <div>
-              <p className="font-text text-[12px] font-semibold uppercase text-[#5c6571]">
-                Aperçu
-              </p>
-              <p className="mt-[5px] max-h-[220px] overflow-y-auto whitespace-pre-wrap break-words rounded-[8px] bg-[#f7f9fb] p-[10px] font-text text-[13px] leading-[1.5] text-[#232c44]">
-                {selectedExamModel.body}
-              </p>
-            </div>
-          )}
-        </div>
-      </Modal>
-
-
     </div>
   );
 }

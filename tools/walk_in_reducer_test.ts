@@ -17,8 +17,12 @@ assert.equal(state.queueChecked.at(-1)?.patientId,patient.id);
 assert.strictEqual(reducer(state,action),state);
 const called=reducer(state,{type:'queueCall',passageId:state.queueChecked[0].id});
 assert.equal(roomOccupantOf(called,doctor.id)?.patientId,patient.id);
+/* Règle documentée : un patient appelé mais sans consultation terminée ne libère pas la salle ;
+   le reducer explique quoi faire plutôt que de vider la salle en silence. */
 const free=reducer(called,{type:'roomFree',doctorId:doctor.id});
-assert.equal(roomOccupantOf(free,doctor.id),null);
+assert.equal(roomOccupantOf(free,doctor.id)?.patientId,patient.id);
+assert((free.toast?.text ?? '').includes('appelé'));
+assert.notStrictEqual(free,called);
 const dup={...initialState,patients:[...initialState.patients,{...patient,id:'another'}]};
 assert.equal(walkInPatientError(dup,patient.id),null);
 assert.equal(reducer(dup,action).queueChecked.length,1);

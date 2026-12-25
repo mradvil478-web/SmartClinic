@@ -56,8 +56,13 @@ try {
       await clickNav(page, label);
       if (name === 'finances') {
         const policy = '[aria-label="Répartition des revenus"]';
-        assert((await page.$eval(policy, element => element.textContent)).includes('Individuels par médecin'));
-        assert.equal(await page.$$eval(`${policy} button, ${policy} input, ${policy} select`, elements => elements.length), 0);
+        assert.equal(await page.$('section[aria-label="Répartition des revenus"]'), null);
+        await page.click('button::-p-text(Répartition comptable des paiements)');
+        await page.waitForSelector(policy);
+        assert((await page.$eval('[role="dialog"]', element => element.textContent)).includes('Individuels par médecin'));
+        assert.equal(await page.$$eval(`${policy} input, ${policy} select`, elements => elements.length), 0);
+        await page.keyboard.press('Escape');
+        await page.waitForFunction(() => !document.querySelector('[role="dialog"]'));
       }
       await scan(page, width, name);
     }
@@ -112,11 +117,7 @@ try {
     assert.equal(await page.$('#express-orders-menu button::-p-text(Joindre un document)'), null);
     assert.equal(await page.$('#express-orders-menu button::-p-text(Ajouter des documents)'), null);
     await page.click('[aria-label="Actions du patient"]');
-    await page.click('button[aria-label="Vérifier les résultats biologiques"]');
-    await page.waitForSelector('#lab-result-review-title');
-    assert.equal(await page.$('#upload-title'), null);
-    await scan(page, width, 'validation-biologique');
-    await page.click('[role=dialog] button::-p-text(Annuler)');
+    assert.equal(await page.$('button[aria-label="Vérifier les résultats biologiques"]'), null, `${width}: lab-results review removed`);
     assert.deepEqual(errors, [], `${width}: runtime errors`);
     await page.close();
   }

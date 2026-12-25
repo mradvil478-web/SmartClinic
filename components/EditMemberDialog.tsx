@@ -26,18 +26,18 @@ export function EditMemberDialog({ member, onClose }: { member: Member; onClose:
     }
     dispatch({ type: "editMember", id: member.id, ...draft }); onClose();
   }
-  return <Modal open touchClose onClose={onClose} onSubmit={save} labelledBy="edit-member-title" title="Modifier la fiche" subtitle="" footer={<div className="ml-auto flex w-full flex-col gap-2 sm:w-auto sm:flex-row"><Button variant="ghost" size={null} type="button" onClick={onClose} className="clinical-touch min-h-[40px] rounded-full px-4 py-2 text-[13px]">Annuler</Button><Button size={null} type="submit" className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 py-2 text-[13px] text-white"><Save aria-hidden="true" className="size-[12px]" />Enregistrer</Button></div>}>
+  return <Modal open touchClose draft onClose={onClose} onSubmit={save} labelledBy="edit-member-title" title="Modifier la fiche" subtitle="" footer={<div className="ml-auto flex w-full flex-col gap-2 sm:w-auto sm:flex-row"><Button variant="ghost" size={null} type="button" onClick={onClose} className="clinical-touch min-h-[40px] rounded-full px-4 py-2 text-label">Annuler</Button><Button size={null} type="submit" className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 py-2 text-label text-white"><Save aria-hidden="true" className="size-[12px]" />Enregistrer</Button></div>}>
     <div className="grid gap-3 px-5 py-4 sm:grid-cols-2">
-      {([{ key: "name", label: "Nom complet" }, { key: "unit", label: member.role === "doctor" ? "Spécialité" : "Service" }, { key: "email", label: "E-mail professionnel" }, { key: "phone", label: "Téléphone" }] as const).map(({key,label}) => <Field key={key} id={`edit-${key}`} label={label} required><Input id={`edit-${key}`} required type={key === "phone" ? "tel" : "text"} inputMode={key === "email" ? "email" : undefined} className={`${FIELD} clinical-touch text-[16px] sm:text-[14px]`} value={draft[key]} onChange={e => { setDraft({...draft,[key]:e.target.value}); setError(""); }} /></Field>)}
-      {member.role === "doctor" && <Field id="edit-ordre" label="N° d’ordre" required><Input id="edit-ordre" required aria-invalid={Boolean(error && !draft.ordre.trim())} maxLength={60} className={`${FIELD} clinical-touch text-[16px] sm:text-[14px]`} value={draft.ordre} onChange={e => { setDraft({...draft, ordre:e.target.value}); setError(""); }} /></Field>}
+      {([{ key: "name", label: "Nom complet" }, { key: "unit", label: member.role === "doctor" ? "Spécialité" : "Service" }, { key: "email", label: "E-mail professionnel" }, { key: "phone", label: "Téléphone" }] as const).map(({key,label}) => <Field key={key} id={`edit-${key}`} label={label} required><Input id={`edit-${key}`} required type={key === "phone" ? "tel" : "text"} inputMode={key === "email" ? "email" : undefined} className={`${FIELD} clinical-touch text-[16px] sm:text-body`} value={draft[key]} onChange={e => { setDraft({...draft,[key]:e.target.value}); setError(""); }} /></Field>)}
+      {member.role === "doctor" && <Field id="edit-ordre" label="N° d’ordre" required><Input id="edit-ordre" required aria-invalid={Boolean(error && !draft.ordre.trim())} maxLength={60} className={`${FIELD} clinical-touch text-[16px] sm:text-body`} value={draft.ordre} onChange={e => { setDraft({...draft, ordre:e.target.value}); setError(""); }} /></Field>}
       {member.role === "doctor" && <Field id="edit-replacement-for" label="Médecin remplacé (facultatif)">
-        <SearchSelect id="edit-replacement-for" value={draft.replacementForDoctorId} onChange={event => setDraft(current => ({...current, replacementForDoctorId:event.currentTarget.value}))} className={`${FIELD} clinical-touch text-[16px] sm:text-[14px]`} aria-label="Médecin remplacé">
+        <SearchSelect id="edit-replacement-for" value={draft.replacementForDoctorId} onChange={event => setDraft(current => ({...current, replacementForDoctorId:event.currentTarget.value}))} className={`${FIELD} clinical-touch text-[16px] sm:text-body`} aria-label="Médecin remplacé">
           <option value="">Aucun — médecin indépendant</option>
           {state.members.filter(item => item.role === "doctor" && item.id !== member.id && (!item.archived || item.id === member.replacementForDoctorId)).map(item => <option key={item.id} value={item.id}>{item.name} · {item.unit}{item.archived ? " · archivé" : item.principal ? " · médecin responsable" : ""}</option>)}
         </SearchSelect>
-        <p className="mt-[4px] text-[12px] leading-[1.4] text-[#5c6571]">Ce rattachement n’accorde pas de droits d’administration.</p>
+        <p className="mt-[4px] text-meta leading-[1.4] text-muted-foreground">Ce rattachement n’accorde pas de droits d’administration.</p>
       </Field>}
-      {error && <p role="alert" className="text-[13px] text-red-700 sm:col-span-2">{error}</p>}
+      {error && <p role="alert" className="text-label text-red-700 sm:col-span-2">{error}</p>}
     </div>
   </Modal>;
 }

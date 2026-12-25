@@ -14,7 +14,7 @@ import { ROOM_NAME_LIMIT } from "@/lib/cabinet-settings";
 import { MemberAvatar } from "./MemberAvatar";
 
 const FIELD =
-  "clinical-touch h-[40px] w-full max-w-full sm:w-[180px] sm:max-w-[48%] rounded-[6px] bg-white px-[7px] font-text text-[16px] sm:text-[14px] font-semibold leading-none tracking-[-0.01em] text-[#232c44] border border-[#75808f] transition-colors placeholder:font-normal placeholder:text-[#5c6571] hover:border-[#596579] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]";
+  "clinical-touch h-[40px] w-full max-w-full sm:w-[180px] sm:max-w-[48%] rounded-[6px] bg-white px-[7px] font-text text-[16px] sm:text-body font-semibold leading-none tracking-[-0.01em] text-navy border border-[#75808f] transition-colors placeholder:font-normal placeholder:text-muted-foreground hover:border-[#596579] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
 
 export function RoomsSetting() {
   const { state, dispatch, can } = useDashboard();
@@ -40,16 +40,16 @@ export function RoomsSetting() {
   );
 
   return (
-    <div className="rounded-[10px] bg-[#f7f9fb] px-[12px] py-[11px]">
+    <div className="rounded-card bg-[#f7f9fb] px-[12px] py-[11px]">
       <div className="flex flex-wrap items-center gap-[10px]">
-        <span className="flex size-[28px] shrink-0 items-center justify-center rounded-full bg-white font-text text-[13px] font-semibold text-[#232c44] ring-inset ring-1 ring-[#e4e9f0]">
+        <span className="flex size-[28px] shrink-0 items-center justify-center rounded-full bg-white font-text text-label font-semibold text-navy ring-inset ring-1 ring-[#e4e9f0]">
           <DoorOpen aria-hidden="true" className="size-[14px]" />
         </span>
         <span className="min-w-[150px] flex-1">
-          <span className="block font-text text-[14px] font-semibold leading-[1.3] tracking-[-0.02em] text-[#050515]">
+          <span className="block font-text text-body font-semibold leading-[1.3] tracking-[-0.02em] text-[#050515]">
             Salles de consultation
           </span>
-          <span className="mt-[4px] block font-text text-[13px] leading-[1.4] tracking-[-0.01em] text-[#5c6571]">
+          <span className="mt-[4px] block font-text text-label leading-[1.4] tracking-[-0.01em] text-muted-foreground">
             Une salle de consultation par médecin — les appels sont orientés vers sa salle de consultation
           </span>
         </span>
@@ -60,7 +60,7 @@ export function RoomsSetting() {
           onClick={() => {
             dispatch({ type: "roomsReset" });
           }}
-          className="clinical-touch ml-auto min-h-[40px] cursor-pointer rounded-full px-[12px] py-[6px] font-text text-[12px] font-semibold leading-none text-[#59626e] transition-colors hover:bg-white hover:text-[#232c44] disabled:cursor-default disabled:text-[#737c89] disabled:opacity-100 disabled:hover:bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]"
+          className="clinical-touch ml-auto min-h-[40px] cursor-pointer rounded-full px-[12px] py-[6px] font-text text-meta font-semibold leading-none text-ink-soft transition-colors hover:bg-white hover:text-navy disabled:cursor-default disabled:text-[#737c89] disabled:opacity-100 disabled:hover:bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
         >
           <RotateCcw aria-hidden="true" className="mr-1 inline size-[12px]" /> Rétablir les salles de consultation
         </Button>
@@ -70,14 +70,14 @@ export function RoomsSetting() {
         {doctors.map((doctor) => (
           <li
             key={doctor.id}
-            className="flex flex-wrap items-center gap-[10px] rounded-[8px] bg-white px-[10px] py-[9px] ring-inset ring-1 ring-[#e4e9f0]"
+            className="flex flex-wrap items-center gap-[10px] rounded-field bg-white px-[10px] py-[9px] ring-inset ring-1 ring-[#e4e9f0]"
           >
             <MemberAvatar member={doctor} size={32} className="bg-[#f7f9fb]" />
             <span className="min-w-[120px] flex-1">
-              <span className="block break-words font-text text-[14px] font-semibold leading-[1.3] tracking-[-0.02em] text-[#050515]">
+              <span className="block break-words font-text text-body font-semibold leading-[1.3] tracking-[-0.02em] text-[#050515]">
                 {memberDisplayName(doctor, state.signedInId)}
               </span>
-              <span className="mt-[3px] block break-words font-text text-[12px] leading-[1.3] tracking-[-0.01em] text-[#5c6571]">
+              <span className="mt-[3px] block break-words font-text text-meta leading-[1.3] tracking-[-0.01em] text-muted-foreground">
                 {doctor.unit}
               </span>
             </span>
@@ -104,8 +104,8 @@ export function RoomsSetting() {
       <p
         id="settings-rooms-hint"
         aria-live="polite"
-        className={`mt-[8px] font-text text-[12px] leading-[1.45] tracking-[-0.01em] ${
-          shared.length ? "text-[#795619]" : "text-[#5c6571]"
+        className={`mt-[8px] font-text text-meta leading-[1.45] tracking-[-0.01em] ${
+          shared.length ? "text-[#795619]" : "text-muted-foreground"
         }`}
       >
         {shared.length

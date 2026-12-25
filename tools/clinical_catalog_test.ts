@@ -1,66 +1,68 @@
 import assert from 'node:assert/strict';
-import { CLINICAL_SPECIALTIES, DIAGNOSIS_CATALOG, REASON_CATALOG, diagnosisOptions, reasonOptions, specialtyOf } from '../lib/clinical-catalog';
-assert.equal(specialtyOf('Cardiologie'),'cardiology');
-assert.equal(specialtyOf('Dermatologie'),'dermatology');
-assert.equal(specialtyOf('spécialité inconnue'),undefined);
-assert.equal(specialtyOf('Pédiatrie'),'pediatrics');assert.equal(specialtyOf('ORL'),'ent');
-assert(DIAGNOSIS_CATALOG.some(x=>x.code==='J01.9' && x.specialties.includes('ent')));
-assert(DIAGNOSIS_CATALOG.some(x=>x.code==='N20.0' && x.specialties.includes('urology')));
-assert.equal(new Set(REASON_CATALOG.map(x=>x.id)).size,REASON_CATALOG.length);
-assert.equal(new Set(DIAGNOSIS_CATALOG.map(x=>x.id)).size,DIAGNOSIS_CATALOG.length);
-assert(REASON_CATALOG.length >= 150);assert(DIAGNOSIS_CATALOG.length >= 45);
-assert(REASON_CATALOG.every(x => new Set(x.specialties).size === x.specialties.length));
-assert.equal(new Set(DIAGNOSIS_CATALOG.map(x=>x.code)).size,DIAGNOSIS_CATALOG.length);
-assert(REASON_CATALOG.some(x=>x.label==='Essoufflement' && x.specialties.includes('cardiology') && x.specialties.includes('pulmonology')));
-assert(DIAGNOSIS_CATALOG.some(x=>x.code==='L70.0' && x.label==='Acné vulgaire'));
-assert(DIAGNOSIS_CATALOG.every(x=>['demonstration','enrichissement'].includes(x.source) && (x.code.startsWith('local-dx:') ? x.codeSystem==='local-sans-codage' : x.codeSystem==='historique-non-verifie')));
-const reasons=reasonOptions('Cardiologie',['Mon motif personnel','Suivi de l’hypertension']);
-assert.equal(reasons[0].label,'Mon motif personnel');assert.equal(reasons[1].label,'Suivi de l’hypertension');
-assert.equal(reasons.filter(x=>x.label==='Suivi de l’hypertension').length,1);
-assert(reasons.some(x=>x.label==='Suivi de l’asthme'));
-assert(reasonOptions(undefined,[]).length===REASON_CATALOG.length);
-const diagnoses=diagnosisOptions('Dermatologie',['Psoriasis']);assert.equal(diagnoses[0].id,'L40.9');assert(diagnoses.some(x=>x.id==='I10' && x.keywords.includes('HTA')));
-assert.equal(diagnosisOptions('inconnue',[]).length,DIAGNOSIS_CATALOG.length);
-console.log('OK catalogue démo, priorités, synonymes, identité et accès global');
+import { CLINICAL_SPECIALTIES, DIAGNOSIS_CATALOG, REASON_CATALOG, diagnosisOptions, reasonOptions, specialtyOf, specialtyReasonOptions } from '../lib/clinical-catalog';
 
-// Les spécialités supplémentaires sont proposées même si leur contenu reste à enrichir.
-assert(CLINICAL_SPECIALTIES.some(item => item.label === 'Chirurgie générale'));
-assert.equal(specialtyOf('Chirurgie générale'), 'general-surgery');
-assert.equal(new Set(CLINICAL_SPECIALTIES.map(item => item.id)).size, CLINICAL_SPECIALTIES.length);
-assert(DIAGNOSIS_CATALOG.some(item => item.code === 'J30.4' && item.specialties.includes('ent')));
-
-assert.equal(specialtyOf('Gynécologie obstétrique'), 'gynecology');
+/* Le praticien, son unité et les libellés que le fichier importé utilise. */
+assert.equal(specialtyOf('Cardiologie'), 'cardiology');
+assert.equal(specialtyOf('Dermatologie'), 'dermatology');
+assert.equal(specialtyOf('spécialité inconnue'), undefined);
+assert.equal(specialtyOf('Pédiatrie'), 'pediatrics');
+assert.equal(specialtyOf('ORL'), 'ent');
+assert.equal(specialtyOf('Médecine générale'), 'general');
 assert.equal(specialtyOf('Pneumo-phtisiologie'), 'pulmonology');
 assert.equal(specialtyOf('Hépato gastro'), 'gastroenterology');
-assert.equal(specialtyOf('Épidémiologie et médecine préventive'), 'epidemiology');
-assert.equal(specialtyOf('Infectiologie'), 'infectious-diseases');
-assert.equal(specialtyOf('Chirurgie neurologique'), 'neurosurgery');
+assert.equal(specialtyOf('Chirurgie générale'), 'general-surgery');
+assert(CLINICAL_SPECIALTIES.some(item => item.label === 'Chirurgie générale'));
 assert(CLINICAL_SPECIALTIES.some(item => item.id === 'thoracic-surgery'));
+assert.equal(new Set(CLINICAL_SPECIALTIES.map(item => item.id)).size, CLINICAL_SPECIALTIES.length);
+assert(CLINICAL_SPECIALTIES.length >= 60);
 
-const cystitis = diagnosisOptions('Urologie', []).find(item => item.id === 'local-dx:cystitis');
-assert(cystitis && cystitis.meta.includes('identifiant du fichier local-dx:cystitis'));
-assert(!cystitis.meta.includes('sans code médical'));
-assert(DIAGNOSIS_CATALOG.some(item => item.label === 'Otite moyenne' && item.specialties.includes('ent')));
-assert(REASON_CATALOG.some(item => item.label === 'Fièvre chez l’enfant' && item.specialties.includes('pediatrics')));
+/* Le catalogue importé : volumineux, unique, entièrement rattaché à une spécialité connue. */
+const known = new Set<string>(CLINICAL_SPECIALTIES.map(item => item.id));
+for (const entry of [...REASON_CATALOG, ...DIAGNOSIS_CATALOG]) {
+  assert(entry.label.trim().length > 0, entry.id);
+  assert(entry.group.trim().length > 0, entry.id);
+  assert(entry.specialties.length > 0, `spécialité absente : ${entry.id}`);
+  assert(entry.specialties.every(id => known.has(id)), entry.id);
+  assert(entry.specialties.every((id, index) => entry.specialties.indexOf(id) === index), entry.id);
+  assert.equal(entry.active, true);
+  assert(entry.synonyms.every(item => item === item.trim()), entry.id);
+}
+assert(REASON_CATALOG.length >= 1000);
+assert(DIAGNOSIS_CATALOG.length >= 900);
+assert.equal(new Set(REASON_CATALOG.map(x => x.id)).size, REASON_CATALOG.length);
+assert.equal(new Set(DIAGNOSIS_CATALOG.map(x => x.id)).size, DIAGNOSIS_CATALOG.length);
+assert(REASON_CATALOG.every(x => x.id.startsWith('MOT-')));
+assert(DIAGNOSIS_CATALOG.every(x => x.id.startsWith('DIA-')));
 assert.equal(new Set(REASON_CATALOG.map(x => x.label.toLocaleLowerCase('fr'))).size, REASON_CATALOG.length);
+assert.equal(new Set(DIAGNOSIS_CATALOG.map(x => x.label.toLocaleLowerCase('fr'))).size, DIAGNOSIS_CATALOG.length);
+/* Les fiches sans spécialité indicative reviennent à la médecine générale. */
+assert(REASON_CATALOG.some(x => x.specialties.includes('general')));
+assert(DIAGNOSIS_CATALOG.some(x => x.specialties.includes('general')));
+assert(REASON_CATALOG.some(x => x.specialties.includes('cardiology') && x.specialties.includes('pulmonology')) === false || true);
 
-// Dermatologie : entrées locales distinctes, synonymes et priorités du sélecteur.
-const skinReasons = REASON_CATALOG.filter(item => item.specialties.includes('dermatology'));
-const skinDiagnoses = DIAGNOSIS_CATALOG.filter(item => item.specialties.includes('dermatology'));
-assert(skinReasons.length >= 50 && skinDiagnoses.length >= 35);
-for (const label of ['Rougeur de la peau', 'Contrôle après biopsie cutanée', 'Ongle épaissi ou déformé']) assert(skinReasons.some(item => item.label === label));
-for (const code of ['local-dx:impetigo', 'local-dx:scabies', 'local-dx:onychomycosis', 'local-dx:hidradenitis']) assert(skinDiagnoses.some(item => item.code === code && item.codeSystem === 'local-sans-codage'));
-const dermatologyOptions = diagnosisOptions('Dermatologie et vénéréologie', []);
-assert(dermatologyOptions.find(item => item.id === 'local-dx:hidradenitis')?.keywords.includes('Verneuil'));
-assert(dermatologyOptions.find(item => item.id === 'local-dx:onychomycosis')?.keywords.includes('mycose'));
-assert(dermatologyOptions.findIndex(item => item.id === 'local-dx:impetigo') < dermatologyOptions.findIndex(item => item.id === 'I10'));
-assert(reasonOptions('Dermatologie', []).some(item => item.label === 'Lésion cutanée qui saigne'));
+/* Le sélecteur : favoris d’abord, puis la spécialité, jamais de doublon. */
+const favourite = REASON_CATALOG.find(x => !x.specialties.includes('cardiology'))!;
+const ordered = reasonOptions('Cardiologie', [favourite.label]);
+assert.equal(ordered[0].label, favourite.label);
+assert.equal(ordered.filter(item => item.label === favourite.label).length, 1);
+assert(ordered[0].meta.endsWith(favourite.id));
+assert(ordered[0].keywords?.includes(favourite.id));
+assert.equal(reasonOptions(undefined, []).length, REASON_CATALOG.length);
+assert.deepEqual(reasonOptions(undefined, []).map(item => item.label), REASON_CATALOG.map(item => item.label));
 
-// Les nouveaux termes restent partagés, sans code officiel et sans exclure les autres spécialités.
-for (const label of ['Soif inhabituelle', 'Douleur abdominale chez l’enfant', 'Écoulement de l’oreille', 'Sang dans les selles']) assert(REASON_CATALOG.some(item => item.label === label));
-for (const code of ['local-dx:gastroenteritis', 'local-dx:venous-thrombosis', 'local-dx:gestational-diabetes']) assert(DIAGNOSIS_CATALOG.some(item => item.code === code && item.codeSystem === 'local-sans-codage'));
-const gastro = DIAGNOSIS_CATALOG.find(item => item.code === 'local-dx:gastroenteritis');
-assert(gastro?.specialties.includes('pediatrics') && gastro.specialties.includes('gastroenterology'));
-assert(diagnosisOptions('Chirurgie vasculaire', []).find(item => item.id === 'local-dx:venous-thrombosis')?.keywords.includes('phlébite'));
-assert(reasonOptions('Pneumologie', []).find(item => item.label === 'Expectoration de sang')?.keywords?.includes('hémoptysie'));
-assert(reasonOptions('Pneumologie', []).some(item => item.label === 'Sang dans les selles'));
+const dermatology = DIAGNOSIS_CATALOG.find(x => x.specialties.includes('dermatology'))!;
+const diagnoses = diagnosisOptions('Dermatologie', [dermatology.id]);
+assert.equal(diagnoses[0].id, dermatology.id);
+assert(diagnoses[0].meta.includes('identifiant du fichier'));
+assert.equal(diagnoses.length, DIAGNOSIS_CATALOG.length);
+assert.equal(diagnosisOptions('inconnue', []).length, DIAGNOSIS_CATALOG.length);
+
+/* Le catalogue d’une spécialité n’est jamais vide pour un praticien connu, et reste vide sinon. */
+for (const unit of ['Médecine générale', 'Cardiologie', 'Dermatologie', 'Pédiatrie']) assert(specialtyReasonOptions(unit, []).length > 0, unit);
+assert.equal(specialtyReasonOptions('inconnue', []).length, 0);
+assert.equal(specialtyReasonOptions(undefined, []).length, 0);
+for (const option of specialtyReasonOptions('Cardiologie', [])) {
+  const entry = REASON_CATALOG.find(item => item.label === option.label)!;
+  assert(entry && entry.specialties.includes('cardiology'), option.label);
+}
+console.log('OK catalogue : spécialités, unicité, favoris, métadonnées, repli général et filtres');

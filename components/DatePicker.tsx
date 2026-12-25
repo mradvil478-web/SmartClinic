@@ -31,9 +31,9 @@ export function DatePicker({ id, name, label, value, onChange, min = "0001-01-01
   return <Popover open={open} onOpenChange={setOpen}>
     <PopoverTrigger asChild>
       <button ref={node => { if (node) setContainer(node.closest<HTMLElement>('[role="dialog"]')); }} type="button" id={id} name={name} aria-invalid={invalid || undefined} aria-describedby={[required ? `${id}-required` : null, describedBy].filter(Boolean).join(" ") || undefined}
-        className="clinical-touch flex min-h-[40px] w-full items-center justify-between gap-2 rounded-[10px] bg-white px-[10px] text-left font-text text-[14px] text-[#0b1020] border border-[#75808f] focus-visible:outline focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-[#232c44] aria-[invalid=true]:border-[#c0392b]">
+        className="clinical-touch flex min-h-[40px] w-full items-center justify-between gap-2 rounded-card bg-white px-[10px] text-left font-text text-body text-[#0b1020] border border-[#75808f] focus-visible:outline focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-navy aria-[invalid=true]:border-[#c0392b]">
         <span>{selected ? selected.toLocaleDateString("fr-FR") : "Choisir une date"}</span>
-        <CalendarDays aria-hidden="true" className="size-4 shrink-0 text-[#5c6571]" />
+        <CalendarDays aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
       </button>
     </PopoverTrigger>
     {required && <span id={`${id}-required`} className="sr-only">Date obligatoire.</span>}

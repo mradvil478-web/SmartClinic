@@ -4,7 +4,7 @@ import { FormReadiness } from "./FormReadiness";
 /* The "add member" flow: a modal form that hires someone into the mock clinic team. */
 import { useEffect, useRef, useState } from "react";
 import { UserPlus } from "lucide-react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { useSafeReducedMotion } from "@/lib/use-safe-reduced-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -170,6 +170,7 @@ export function AddMemberDialog() {
 
   return (
     <Modal
+      draft
       open={open}
       touchClose
       containedScroll
@@ -185,7 +186,7 @@ export function AddMemberDialog() {
               variant="ghost" size={null}
               type="button"
               onClick={close}
-              className="clinical-touch min-h-[40px] cursor-pointer rounded-full px-[14px] font-text text-[13px] font-semibold leading-none text-[#5c626b] transition-colors hover:bg-[#f1f4f8] hover:text-[#232c44] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]"
+              className="clinical-touch min-h-[40px] cursor-pointer rounded-full px-[14px] font-text text-label font-semibold leading-none text-[#5c626b] transition-colors hover:bg-[#f1f4f8] hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
             >
               Annuler
             </Button>
@@ -193,7 +194,7 @@ export function AddMemberDialog() {
               size={null}
               type="submit"
               disabled={!ready}
-              className="clinical-touch min-h-[40px] cursor-pointer rounded-full bg-navy px-[16px] font-text text-[13px] font-semibold leading-none text-[#f5fdff] transition-[filter,transform] hover:brightness-125 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1020]"
+              className="clinical-touch min-h-[40px] cursor-pointer rounded-full bg-navy px-[16px] font-text text-label font-semibold leading-none text-[#f5fdff] transition-[filter,transform] hover:brightness-125 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1020]"
             >
               <UserPlus aria-hidden="true" className="size-[12px]" /> Ajouter membre
             </Button>
@@ -216,7 +217,7 @@ export function AddMemberDialog() {
             aria-describedby={
               errors.firstName ? "err-memberFirstName" : undefined
             }
-            className={`${FIELD} clinical-touch text-[16px] sm:text-[14px]`}
+            className={`${FIELD} clinical-touch text-[16px] sm:text-body`}
             placeholder="Karim"
           />
         </Field>
@@ -233,7 +234,7 @@ export function AddMemberDialog() {
             aria-describedby={
               errors.lastName ? "err-memberLastName" : undefined
             }
-            className={`${FIELD} clinical-touch text-[16px] sm:text-[14px]`}
+            className={`${FIELD} clinical-touch text-[16px] sm:text-body`}
             placeholder="Belkacem"
           />
         </Field>
@@ -275,7 +276,7 @@ export function AddMemberDialog() {
           </div>
         </div>
 
-        <motion.div key={fields.role} initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: reduceMotion ? 0 : 0.12 }}>
+        <m.div key={fields.role} initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: reduceMotion ? 0 : 0.12 }}>
         {fields.role === "doctor" ? (
           <Combobox
             id="memberRole"
@@ -283,7 +284,7 @@ export function AddMemberDialog() {
             required
             placeholder="Rechercher une spécialité…"
             options={SPECIALTIES}
-            fieldClassName={`${FIELD} clinical-touch text-[16px] sm:text-[14px]`}
+            fieldClassName={`${FIELD} clinical-touch text-[16px] sm:text-body`}
             value={fields.unit ? (SPECIALTIES.some((option) => option.id === fields.unit) ? fields.unit : `create:${encodeURIComponent(fields.unit)}`) : ""}
             onChange={(value) => set("unit", value.startsWith("create:") ? decodeURIComponent(value.slice(7)) : value)}
             onInputEdit={() => set("unit", "")}
@@ -303,26 +304,26 @@ export function AddMemberDialog() {
               onChange={(event) => set("unit", event.target.value)}
               aria-invalid={Boolean(errors.unit)}
               aria-describedby={errors.unit ? "err-memberRole" : undefined}
-              className={`${FIELD} clinical-touch text-[16px] sm:text-[14px]`}
+              className={`${FIELD} clinical-touch text-[16px] sm:text-body`}
               placeholder={UNIT.nurse.placeholder}
             />
           </Field>
         )}
 
-        </motion.div>
+        </m.div>
 
         {fields.role === "doctor" && (
           <Field id="memberOrdre" label="N° d’ordre" required error={errors.ordre}>
-            <Input id="memberOrdre" name="ordre" required aria-invalid={Boolean(errors.ordre)} aria-describedby={errors.ordre ? "err-memberOrdre" : undefined} autoComplete="off" maxLength={60} value={fields.ordre} onChange={(event) => set("ordre", event.target.value)} className={`${FIELD} clinical-touch text-[16px] sm:text-[14px]`} placeholder="Ex. 16/13638" />
+            <Input id="memberOrdre" name="ordre" required aria-invalid={Boolean(errors.ordre)} aria-describedby={errors.ordre ? "err-memberOrdre" : undefined} autoComplete="off" maxLength={60} value={fields.ordre} onChange={(event) => set("ordre", event.target.value)} className={`${FIELD} clinical-touch text-[16px] sm:text-body`} placeholder="Ex. 16/13638" />
           </Field>
         )}
 
         {fields.role === "doctor" && <Field id="member-replacement-for" label="Médecin remplacé (facultatif)">
-          <SearchSelect id="member-replacement-for" value={fields.replacementForDoctorId} onChange={event => set("replacementForDoctorId", event.currentTarget.value)} className={`${FIELD} clinical-touch text-[16px] sm:text-[14px]`} aria-label="Médecin remplacé">
+          <SearchSelect id="member-replacement-for" value={fields.replacementForDoctorId} onChange={event => set("replacementForDoctorId", event.currentTarget.value)} className={`${FIELD} clinical-touch text-[16px] sm:text-body`} aria-label="Médecin remplacé">
             <option value="">Aucun — médecin indépendant</option>
             {state.members.filter(member => member.role === "doctor" && !member.archived).map(member => <option key={member.id} value={member.id}>{member.name} · {member.unit}{member.principal ? " · médecin responsable" : ""}</option>)}
           </SearchSelect>
-          <p className="mt-[4px] text-[12px] leading-[1.4] text-[#5c6571]">Le médecin conserve ses droits cliniques ordinaires. Ce rattachement ne lui donne aucun droit d’administration.</p>
+          <p className="mt-[4px] text-meta leading-[1.4] text-muted-foreground">Le médecin conserve ses droits cliniques ordinaires. Ce rattachement ne lui donne aucun droit d’administration.</p>
         </Field>}
 
         <div className="min-w-0">
@@ -337,7 +338,7 @@ export function AddMemberDialog() {
               onChange={(event) => set("email", event.target.value)}
               aria-invalid={Boolean(errors.email)}
               aria-describedby={errors.email ? "err-memberEmail" : undefined}
-              className={`${FIELD} clinical-touch text-[16px] sm:text-[14px]`}
+              className={`${FIELD} clinical-touch text-[16px] sm:text-body`}
               placeholder="exemple@cabinet.dz"
             />
           </Field>
@@ -355,7 +356,7 @@ export function AddMemberDialog() {
               onChange={(event) => set("phone", event.target.value)}
               aria-invalid={Boolean(errors.phone)}
               aria-describedby={errors.phone ? "err-memberPhone" : undefined}
-              className={`${FIELD} clinical-touch text-[16px] sm:text-[14px]`}
+              className={`${FIELD} clinical-touch text-[16px] sm:text-body`}
               placeholder="+213 661 00 00 00"
             />
           </Field>
@@ -363,11 +364,11 @@ export function AddMemberDialog() {
 
         <div className="sm:col-span-2">
           <Field id="memberDemoPassword" label="Mot de passe fictif initial" required error={passwordError}>
-            <Input id="memberDemoPassword" type="password" autoComplete="new-password" required minLength={8} maxLength={128} value={password} onChange={event => { setPassword(event.target.value); setPasswordError(""); }} aria-invalid={!!passwordError} aria-describedby="member-password-note" className={`${FIELD} clinical-touch text-[16px] sm:text-[14px]`} />
+            <Input id="memberDemoPassword" type="password" autoComplete="new-password" required minLength={8} maxLength={128} value={password} onChange={event => { setPassword(event.target.value); setPasswordError(""); }} aria-invalid={!!passwordError} aria-describedby="member-password-note" className={`${FIELD} clinical-touch text-[16px] sm:text-body`} />
           </Field>
-          <p id="member-password-note" className="mt-1 text-[12px] leading-[1.45] text-[#59626e]">Simulation uniquement : utilisez une valeur fictive de 8 caractères minimum, jamais un vrai mot de passe. Elle ne permet pas de se connecter, n’est pas envoyée au membre et disparaît au rechargement.</p>
+          <p id="member-password-note" className="mt-1 text-meta leading-[1.45] text-ink-soft">Simulation uniquement : utilisez une valeur fictive de 8 caractères minimum, jamais un vrai mot de passe. Elle ne permet pas de se connecter, n’est pas envoyée au membre et disparaît au rechargement.</p>
         </div>
-        <p className="sm:col-span-2 font-text text-[12px] leading-[1.4] tracking-[-0.01em] text-[#5c6571]">
+        <p className="sm:col-span-2 font-text text-meta leading-[1.4] tracking-[-0.01em] text-muted-foreground">
           Le nouveau membre sera ajouté avec le statut « En service ».
         </p>
       </div>
