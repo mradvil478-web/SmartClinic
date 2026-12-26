@@ -49,7 +49,7 @@ export function PageSizeSetting() {
               className={`clinical-touch flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-full px-[8px] font-text text-meta font-semibold leading-none tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${
                 size === option
                   ? "bg-navy text-[#e6eff9] shadow-[0_1px_2px_rgba(11,16,32,0.25)]"
-                  : "text-[#5c626b] hover:bg-[#f1f4f8] hover:text-navy"
+                  : "text-[#5c626b] hover:bg-secondary hover:text-navy"
               }`}
             >
               {option}

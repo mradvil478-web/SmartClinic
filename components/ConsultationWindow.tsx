@@ -73,6 +73,7 @@ import { PatientClinicalContext } from "./PatientClinicalContext";
 import { Modal } from "./Modal";
 import { ConsultationBilling } from "./ConsultationBilling";
 import { EditConsultationReason } from "./EditConsultationReason";
+import { PILL_PRIMARY, PILL_SECONDARY } from "@/components/ui/pill";
 
 /** The tabs of a visit, in the order a visit is written. */
 const TABS: { id: "consultation" | ConsultTab | "billing"; label: string }[] = [
@@ -100,11 +101,11 @@ function ConsultationTabIcon({ id }: { id: (typeof TABS)[number]["id"] }) {
 const VITALS = VITAL_FIELDS;
 
 const FIELD =
-  "h-[40px] w-full rounded-tile bg-white px-[9px] font-text text-body font-medium leading-none tracking-[-0.01em] text-navy border border-[#75808f] transition-[border-color,box-shadow] placeholder:text-[#b3b9c2] focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy";
+  "h-[40px] w-full rounded-tile bg-white px-[9px] font-text text-body font-medium leading-none tracking-[-0.01em] text-navy border border-input transition-[border-color,box-shadow] placeholder:text-[#b3b9c2] focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy";
 
 /* the same field with no ink of its own: a vital wears the colour of its reading */
 const VITAL_FIELD =
-  "h-[40px] w-full rounded-tile border border-[#75808f] px-[9px] font-text text-body font-medium leading-none tracking-[-0.01em] transition-[border-color,box-shadow] placeholder:text-[#b3b9c2] focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy";
+  "h-[40px] w-full rounded-tile border border-input px-[9px] font-text text-body font-medium leading-none tracking-[-0.01em] transition-[border-color,box-shadow] placeholder:text-[#b3b9c2] focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy";
 
 const CARD = "rounded-card bg-[#f7f9fb] px-[14px] py-[12px]";
 
@@ -348,7 +349,7 @@ function Prescriptions({
                     type="button"
                     onClick={() => renew(chronic)}
                     aria-label={`Renouveler les ${running.length} médicaments du traitement chronique`}
-                    className="mt-[7px] w-full cursor-pointer rounded-full bg-[#f1f4f8] py-[5px] font-text text-meta font-semibold leading-none text-navy transition-colors hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                    className="mt-[7px] w-full cursor-pointer rounded-full bg-secondary py-[5px] font-text text-meta font-semibold leading-none text-navy transition-colors hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
                   >
                     Renouveler les {running.length} médicaments
                   </button>
@@ -400,7 +401,7 @@ function Prescriptions({
                     type="button"
                     onClick={() => renew(item)}
                     aria-label={`Renouveler l’ordonnance du ${item.date}`}
-                    className="mt-[7px] w-full cursor-pointer rounded-full bg-[#f1f4f8] py-[5px] font-text text-meta font-semibold leading-none text-navy transition-colors hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                    className="mt-[7px] w-full cursor-pointer rounded-full bg-secondary py-[5px] font-text text-meta font-semibold leading-none text-navy transition-colors hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
                   >
                     Renouveler cette ordonnance
                   </button>
@@ -851,8 +852,8 @@ export function ConsultationWindow() {
           Consultation avec {patient.name}, commencée à {consult.time}
         </h1>
 
-        <Modal open={confirmSuspend} onClose={() => setConfirmSuspend(false)} labelledBy="suspend-consult-title" title="Mettre la consultation en attente ?" subtitle={`${patient.name} · ${patient.mrn}`} footer={<div className="flex w-full flex-wrap justify-end gap-2"><button type="button" data-autofocus onClick={() => setConfirmSuspend(false)} className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-4 text-label font-semibold text-navy">Annuler</button><button type="button" onClick={() => {setConfirmSuspend(false); dispatch({type:"consultSuspend",id:consult.id,atMs:Date.now()});}} className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 text-label font-semibold text-white">Confirmer : patient sorti de la salle de consultation</button></div>}><div className="space-y-2 px-5 py-4 text-label leading-[1.5] text-[#344054]"><p>Confirmez que le patient a quitté la salle de consultation. Celle-ci sera libérée pour un autre patient ; la consultation restera ouverte et non terminée.</p><p>Les données déjà enregistrées restent disponibles pendant cette session. Ajoutez d’abord tout résultat ou médicament encore en cours de saisie : les formulaires non validés ne seront pas conservés.</p></div></Modal>
-        <Modal open={confirmResume} onClose={() => setConfirmResume(false)} labelledBy="resume-consult-title" title="Reprendre en salle de consultation ?" subtitle={`${patient.name} · ${patient.mrn}`} footer={<div className="flex w-full flex-wrap justify-end gap-2"><button type="button" data-autofocus onClick={() => setConfirmResume(false)} className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-4 text-label font-semibold text-navy">Annuler</button><button type="button" onClick={() => {setConfirmResume(false); dispatch({type:"consultResume",id:consult.id,atMs:Date.now()});}} className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 text-label font-semibold text-white">Confirmer la reprise en salle de consultation</button></div>}><p className="px-5 py-4 text-label leading-[1.5] text-[#344054]">Confirmez que le patient est de retour en salle de consultation. La reprise est possible si le médecin et la salle de consultation partagée sont libres. Vous pouvez aussi compléter la saisie sans reprendre en salle de consultation.</p></Modal>
+        <Modal open={confirmSuspend} onClose={() => setConfirmSuspend(false)} labelledBy="suspend-consult-title" title="Mettre la consultation en attente ?" subtitle={`${patient.name} · ${patient.mrn}`} footer={<div className="flex w-full flex-wrap justify-end gap-2"><button type="button" data-autofocus onClick={() => setConfirmSuspend(false)} className={PILL_SECONDARY}>Annuler</button><button type="button" onClick={() => {setConfirmSuspend(false); dispatch({type:"consultSuspend",id:consult.id,atMs:Date.now()});}} className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 text-label font-semibold text-white">Confirmer : patient sorti de la salle de consultation</button></div>}><div className="space-y-2 px-5 py-4 text-label leading-[1.5] text-[#344054]"><p>Confirmez que le patient a quitté la salle de consultation. Celle-ci sera libérée pour un autre patient ; la consultation restera ouverte et non terminée.</p><p>Les données déjà enregistrées restent disponibles pendant cette session. Ajoutez d’abord tout résultat ou médicament encore en cours de saisie : les formulaires non validés ne seront pas conservés.</p></div></Modal>
+        <Modal open={confirmResume} onClose={() => setConfirmResume(false)} labelledBy="resume-consult-title" title="Reprendre en salle de consultation ?" subtitle={`${patient.name} · ${patient.mrn}`} footer={<div className="flex w-full flex-wrap justify-end gap-2"><button type="button" data-autofocus onClick={() => setConfirmResume(false)} className={PILL_SECONDARY}>Annuler</button><button type="button" onClick={() => {setConfirmResume(false); dispatch({type:"consultResume",id:consult.id,atMs:Date.now()});}} className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 text-label font-semibold text-white">Confirmer la reprise en salle de consultation</button></div>}><p className="px-5 py-4 text-label leading-[1.5] text-[#344054]">Confirmez que le patient est de retour en salle de consultation. La reprise est possible si le médecin et la salle de consultation partagée sont libres. Vous pouvez aussi compléter la saisie sans reprendre en salle de consultation.</p></Modal>
         {!consult.finishedAt && consult.suspendedAtMs !== undefined && <p role="status" className="mt-2 text-meta leading-[1.4] text-[#77480a]">Consultation en attente : la saisie reste possible sans occuper la salle de consultation.</p>}
 
         <Modal
@@ -866,14 +867,14 @@ export function ConsultationWindow() {
               <button
                 type="button"
                 onClick={() => setConfirmFinish(false)}
-                className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-[14px] py-[8px] font-text text-label font-semibold text-navy hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2"
+                className="clinical-touch min-h-[40px] rounded-full bg-secondary px-[14px] py-[8px] font-text text-label font-semibold text-navy hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2"
               >
                 Continuer la modification
               </button>
               <button
                 type="button"
                 onClick={finishVisit}
-                className="clinical-touch min-h-[40px] rounded-full bg-navy px-[14px] py-[8px] font-text text-label font-semibold text-white hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-2"
+                className={PILL_PRIMARY}
               >
                 Confirmer la fin de consultation
               </button>
@@ -905,7 +906,7 @@ export function ConsultationWindow() {
               type="button"
               onClick={back}
               aria-label="Retour au dossier patient"
-              className="clinical-touch flex size-[38px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#f1f4f8] text-navy transition-colors hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+              className="clinical-touch flex size-[38px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-secondary text-navy transition-colors hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
             >
               <ArrowLeft aria-hidden="true" className="size-[16px] shrink-0" strokeWidth={1.75} />
             </button>
@@ -952,14 +953,14 @@ export function ConsultationWindow() {
             )}
 
             <span
-              className="flex items-center gap-[5px] rounded-full bg-[#f1f4f8] px-[10px] py-[6px] font-text text-meta font-semibold leading-none tabular-nums text-[#3f4652]"
+              className="flex items-center gap-[5px] rounded-full bg-secondary px-[10px] py-[6px] font-text text-meta font-semibold leading-none tabular-nums text-[#3f4652]"
               aria-label={`Durée de la consultation : ${elapsedLabel}`}
             >
               <Clock aria-hidden="true" className="size-[12px] shrink-0" strokeWidth={1.75} />
               {elapsedLabel}
             </span>
 
-            {!consult.finishedAt && !readOnly && (consult.suspendedAtMs === undefined ? <button type="button" aria-label="Mettre en attente" title="Mettre en attente" onClick={() => setConfirmSuspend(true)} className="clinical-touch inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-white px-[14px] text-label font-semibold text-navy ring-1 ring-inset ring-[#cdd7e3] hover:bg-[#eef2f7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy xl:px-[10px]"><Pause aria-hidden="true" className="size-[13px]" /><span className="xl:hidden">Mettre en attente</span><span className="hidden xl:inline">Attente</span></button> : <button type="button" aria-label="Reprendre en salle de consultation" title="Reprendre en salle de consultation" onClick={() => setConfirmResume(true)} className="clinical-touch inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-white px-[14px] text-label font-semibold text-navy ring-1 ring-inset ring-[#cdd7e3] hover:bg-[#eef2f7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy xl:px-[10px]"><Pause aria-hidden="true" className="size-[13px]" /><span className="xl:hidden">Reprendre en salle de consultation</span><span className="hidden xl:inline">Reprendre</span></button>)}
+            {!consult.finishedAt && !readOnly && (consult.suspendedAtMs === undefined ? <button type="button" aria-label="Mettre en attente" title="Mettre en attente" onClick={() => setConfirmSuspend(true)} className="clinical-touch inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-white px-[14px] text-label font-semibold text-navy ring-1 ring-inset ring-[#cdd7e3] hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy xl:px-[10px]"><Pause aria-hidden="true" className="size-[13px]" /><span className="xl:hidden">Mettre en attente</span><span className="hidden xl:inline">Attente</span></button> : <button type="button" aria-label="Reprendre en salle de consultation" title="Reprendre en salle de consultation" onClick={() => setConfirmResume(true)} className="clinical-touch inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-white px-[14px] text-label font-semibold text-navy ring-1 ring-inset ring-[#cdd7e3] hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy xl:px-[10px]"><Pause aria-hidden="true" className="size-[13px]" /><span className="xl:hidden">Reprendre en salle de consultation</span><span className="hidden xl:inline">Reprendre</span></button>)}
             {!consult.finishedAt && (readOnly ? (
               <span className="rounded-full bg-[#eef1f5] px-[10px] py-[6px] font-text text-meta font-semibold text-muted-foreground">Lecture seule</span>
             ) : (
@@ -990,7 +991,7 @@ export function ConsultationWindow() {
                   {consult.reason}
                 </p>
               </div>
-              {!consult.finishedAt && can("records.edit") && state.signedInId === consult.doctorId && <button type="button" onClick={() => {  setReasonOpen(true); }} className="rounded-full bg-white px-[10px] py-[6px] font-text text-label font-semibold text-navy ring-1 ring-inset ring-[#dce3eb] hover:bg-[#eef2f7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Modifier le motif</button>}
+              {!consult.finishedAt && can("records.edit") && state.signedInId === consult.doctorId && <button type="button" onClick={() => {  setReasonOpen(true); }} className="rounded-full bg-white px-[10px] py-[6px] font-text text-label font-semibold text-navy ring-1 ring-inset ring-[#dce3eb] hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Modifier le motif</button>}
               <span className="rounded-full bg-white px-[9px] py-[4px] font-text text-meta font-semibold leading-none text-navy ring-inset ring-1 ring-[#e4e9f0]">
                 {doctor ? memberDisplayName(doctor, state.signedInId) : "Médecin non attribué"}
               </span>
@@ -1203,7 +1204,7 @@ export function ConsultationWindow() {
                         }
                       }}
                       placeholder="État général, cœur et poumons, abdomen, membres…"
-                      className="min-h-[96px] w-full flex-1 resize-none rounded-field bg-white px-[10px] py-[9px] font-text text-label leading-[1.55] tracking-[-0.01em] text-navy border border-[#75808f] transition-[border-color,box-shadow] placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-navy"
+                      className="min-h-[96px] w-full flex-1 resize-none rounded-field bg-white px-[10px] py-[9px] font-text text-label leading-[1.55] tracking-[-0.01em] text-navy border border-input transition-[border-color,box-shadow] placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-navy"
                     />
                     {examSuggestions.length > 0 && (
                       <ul

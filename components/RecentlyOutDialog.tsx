@@ -83,7 +83,7 @@ export function RecentlyOutDialog({
                       type="button"
                       onClick={() => onOpenRecord(visit.patientId)}
                       disabled={!canOpenRecord(visit.patientId)}
-                      className="cursor-pointer rounded-full bg-white px-[8px] py-[4px] font-text text-meta font-semibold leading-none text-navy ring-inset ring-1 ring-[#e4e9f0] transition-colors hover:bg-[#eef2f7] disabled:cursor-not-allowed disabled:text-muted-foreground disabled:hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                      className="cursor-pointer rounded-full bg-white px-[8px] py-[4px] font-text text-meta font-semibold leading-none text-navy ring-inset ring-1 ring-[#e4e9f0] transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:text-muted-foreground disabled:hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
                     >
                       Dossier patient
                     </button>

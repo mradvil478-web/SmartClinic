@@ -218,7 +218,7 @@ export function DoctorProfileSection() {
             type="button"
             onClick={() => dispatch({ type: "profile", id: null })}
             aria-label={`Retour à ${section}`}
-            className="clinical-touch flex size-[40px] shrink-0 items-center justify-center rounded-full bg-[#f1f4f8] text-navy transition-colors hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+            className="clinical-touch flex size-[40px] shrink-0 items-center justify-center rounded-full bg-secondary text-navy transition-colors hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
           >
             <ArrowLeft aria-hidden="true" className="size-[16px]" strokeWidth={1.75} />
           </button>
@@ -312,7 +312,7 @@ export function DoctorProfileSection() {
                             keys: DEFAULT_VITAL_KEYS,
                           })
                         }
-                        className="ml-auto rounded-full bg-white px-[10px] py-[6px] font-text text-meta font-semibold text-navy ring-1 ring-inset ring-[#e4e9f0] hover:bg-[#eef2f7]"
+                        className="ml-auto rounded-full bg-white px-[10px] py-[6px] font-text text-meta font-semibold text-navy ring-1 ring-inset ring-[#e4e9f0] hover:bg-accent"
                       >
                         <RotateCcw aria-hidden="true" className="size-[12px]" strokeWidth={1.75} />
                         Rétablir les valeurs par défaut
@@ -554,7 +554,7 @@ export function DoctorProfileSection() {
                           onClick={() =>
                             dispatch({ type: "labTemplateRemove", id: item.id })
                           }
-                          className="shrink-0 cursor-pointer rounded-full px-[8px] py-[4px] font-text text-meta font-semibold text-[#9b1c1c] hover:bg-[#fdf0ee]"
+                          className="shrink-0 cursor-pointer rounded-full px-[8px] py-[4px] font-text text-meta font-semibold text-destructive hover:bg-[#fdf0ee]"
                         >
                           Retirer
                         </button>

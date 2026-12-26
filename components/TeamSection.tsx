@@ -159,7 +159,7 @@ export function TeamSection() {
           </h1>
 
           <div className="ml-auto flex max-w-full flex-wrap items-center gap-[8px]">
-            <Button type="button" variant="secondary" size={null} onClick={printRoster} className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-3 py-2 text-label font-semibold"><Printer aria-hidden="true" className="size-[12px]" strokeWidth={1.75} />Imprimer l’équipe</Button>
+            <Button type="button" variant="secondary" size={null} onClick={printRoster} className="clinical-touch min-h-[40px] rounded-full bg-secondary px-3 py-2 text-label font-semibold"><Printer aria-hidden="true" className="size-[12px]" strokeWidth={1.75} />Imprimer l’équipe</Button>
             <Tooltip className="inline-flex"><Button
               size={null}
               type="button"
@@ -242,7 +242,7 @@ export function TeamSection() {
               {shown.map((member) => {
                 const status = STATUS[member.status];
                 const allowed = permissionsOf(member);
-                return <m.li key={member.id} initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: reduceMotion ? 0 : 0.14 }} className="flex min-w-0 items-center gap-[6px] rounded-[9px] bg-[#f7f9fb] px-[12px] py-[10px] transition-colors hover:bg-[#eef2f7]">
+                return <m.li key={member.id} initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: reduceMotion ? 0 : 0.14 }} className="flex min-w-0 items-center gap-[6px] rounded-[9px] bg-[#f7f9fb] px-[12px] py-[10px] transition-colors hover:bg-accent">
                   <button type="button" onClick={() => select(member)} data-member-id={member.id} className="clinical-touch flex min-h-[44px] min-w-0 flex-1 items-center gap-[10px] rounded-[6px] text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
                     <MemberAvatar member={member} size={36} />
                     <span className="min-w-0 flex-1"><span className="block break-words font-text text-label font-semibold leading-[1.35] text-[#050515]">{displayName(member, signedInId)}</span><span className="mt-[3px] block break-words font-text text-meta leading-[1.4] text-muted-foreground">{ROLE[member.role].label} · {member.unit}{member.replacementForDoctorId ? ` · remplaçant de ${state.members.find(item => item.id === member.replacementForDoctorId)?.name ?? "médecin archivé"}` : ""}</span>
@@ -264,7 +264,7 @@ export function TeamSection() {
           >
             {selected ? (
               <div key={selected.id} className="mx-auto max-w-[760px]">
-                <Button type="button" variant="secondary" size={null} ref={detailBack} onClick={() => { setSelectedId(null); setConfirmId(null); requestAnimationFrame(() => document.querySelector<HTMLButtonElement>(`[data-member-id="${lastSelected.current}"]`)?.focus()); }} className="clinical-touch min-h-[40px] mb-[14px] rounded-full bg-[#f1f4f8] px-[12px] py-[7px] font-text text-label font-semibold text-navy hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-navy"><ArrowLeft aria-hidden="true" className="size-[12px]" strokeWidth={1.75} />Retour à l’équipe</Button>
+                <Button type="button" variant="secondary" size={null} ref={detailBack} onClick={() => { setSelectedId(null); setConfirmId(null); requestAnimationFrame(() => document.querySelector<HTMLButtonElement>(`[data-member-id="${lastSelected.current}"]`)?.focus()); }} className="clinical-touch min-h-[40px] mb-[14px] rounded-full bg-secondary px-[12px] py-[7px] font-text text-label font-semibold text-navy hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-navy"><ArrowLeft aria-hidden="true" className="size-[12px]" strokeWidth={1.75} />Retour à l’équipe</Button>
                 <div className="flex items-center gap-[10px]">
                   <MemberAvatar
                     member={selected}
@@ -395,7 +395,7 @@ export function TeamSection() {
                   <button
                     type="button"
                     onClick={() => openPermissions(selected)}
-                    className="clinical-touch mt-[11px] min-h-[40px] w-full cursor-pointer rounded-full bg-[#f1f4f8] px-[12px] py-[7px] font-text text-meta font-semibold leading-none text-navy transition-colors hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                    className="clinical-touch mt-[11px] min-h-[40px] w-full cursor-pointer rounded-full bg-secondary px-[12px] py-[7px] font-text text-meta font-semibold leading-none text-navy transition-colors hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
                   >
                     Gérer les autorisations
                   </button>
@@ -434,7 +434,7 @@ export function TeamSection() {
                         <button
                           type="button"
                           onClick={() => setConfirmId(null)}
-                          className="clinical-touch min-h-[40px] cursor-pointer rounded-full bg-[#f1f4f8] px-[11px] py-[6px] font-text text-meta font-semibold leading-none text-navy transition-colors hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                          className="clinical-touch min-h-[40px] cursor-pointer rounded-full bg-secondary px-[11px] py-[6px] font-text text-meta font-semibold leading-none text-navy transition-colors hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
                         >
                           Annuler
                         </button>
@@ -443,7 +443,7 @@ export function TeamSection() {
                       <button
                         type="button"
                         onClick={() => setConfirmId(selected.id)}
-                        className="clinical-touch mt-[7px] min-h-[40px] w-full cursor-pointer rounded-full bg-white px-[11px] py-[6px] font-text text-meta font-semibold leading-none text-[#b4232a] ring-1 ring-[#f0c9c9] transition-colors hover:bg-[#ffe9e9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b4232a]"
+                        className="clinical-touch mt-[7px] min-h-[40px] w-full cursor-pointer rounded-full bg-white px-[11px] py-[6px] font-text text-meta font-semibold leading-none text-destructive ring-1 ring-[#f0c9c9] transition-colors hover:bg-[#ffe9e9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b4232a]"
                       >
                         Archiver le membre
                       </button>

@@ -123,7 +123,7 @@ export function PatientClinicalContext({
         </div>
       )}
       {(!hideEmptyAllergies || allergies.length > 0) && <div className="flex min-w-0 flex-wrap items-center gap-[5px]">
-        <span className={`${hideLabels ? "sr-only" : "font-text text-meta font-semibold uppercase tracking-[0.05em] text-[#9b1c1c]"}`}>
+        <span className={`${hideLabels ? "sr-only" : "font-text text-meta font-semibold uppercase tracking-[0.05em] text-destructive"}`}>
           Allergies
         </span>
         {allergies.length ? (

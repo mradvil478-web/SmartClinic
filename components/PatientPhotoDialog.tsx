@@ -9,7 +9,7 @@ import { PHOTO_LIMIT, readPhoto } from "./MemberAvatar";
 import { PatientAvatar } from "./PatientAvatar";
 
 const button =
-  "clinical-touch min-h-[40px] cursor-pointer rounded-full bg-[#f1f4f8] px-[12px] py-[7px] font-text text-label font-semibold text-navy hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
+  "clinical-touch min-h-[40px] cursor-pointer rounded-full bg-secondary px-[12px] py-[7px] font-text text-label font-semibold text-navy hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
 export function PatientPhotoDialog({
   patient,
   onClose,

@@ -16,6 +16,7 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Modal } from "./Modal";
 
 import { LAB_CATALOGUE, matchesLabSearch } from "@/lib/lab-catalog";
+import { PILL_SECONDARY } from "@/components/ui/pill";
 
 const CARD = "min-w-0 rounded-xl border border-[#dce5ee] bg-[#f8fafc] px-[14px] py-[12px]";
 const HEADING =
@@ -125,7 +126,7 @@ export function LabTestsPanel({
                     className={`clinical-touch flex min-h-[40px] w-full cursor-pointer items-center justify-between gap-2 rounded-field px-[10px] py-[7px] text-left font-text text-label font-semibold leading-[1.35] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${
                       allSelected
                         ? "bg-navy text-white hover:bg-navy hover:text-white"
-                        : "bg-white text-navy ring-inset ring-1 ring-[#dbe2ec] hover:bg-[#eef2f7]"
+                        : "bg-white text-navy ring-inset ring-1 ring-[#dbe2ec] hover:bg-accent"
                     } disabled:cursor-not-allowed disabled:opacity-50`}
                   >
                     <span className="min-w-0 break-words">{model.title} ({model.tests.length})</span><span className="shrink-0 text-meta">{allSelected ? "Ajouté" : "Ajouter"}</span>
@@ -147,7 +148,7 @@ export function LabTestsPanel({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Rechercher une analyse…"
-              className="h-[40px] w-full rounded-tile border border-[#75808f] bg-white px-[9px] py-0 shadow-none focus-visible:ring-2 focus-visible:ring-navy font-text text-label text-[#050515] placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-navy sm:w-[220px]"
+              className="h-[40px] w-full rounded-tile border border-input bg-white px-[9px] py-0 shadow-none focus-visible:ring-2 focus-visible:ring-navy font-text text-label text-[#050515] placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-navy sm:w-[220px]"
             />
           </div>
 
@@ -163,7 +164,7 @@ export function LabTestsPanel({
                   className={`clinical-touch flex min-h-[40px] w-full cursor-pointer items-center justify-between gap-2 rounded-field px-[10px] py-[6px] text-left font-text text-label font-semibold leading-[1.35] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${
                     on
                       ? "bg-navy text-[#e6eff9] hover:brightness-125"
-                      : "bg-white text-navy ring-inset ring-1 ring-[#e4e9f0] hover:bg-[#eef2f7]"
+                      : "bg-white text-navy ring-inset ring-1 ring-[#e4e9f0] hover:bg-accent"
                   }`}
                 >
                   <span className="min-w-0 break-words"><span>{item.name}</span>
@@ -200,7 +201,7 @@ export function LabTestsPanel({
                 type="button"
                 onClick={clearAll}
                 aria-label="Effacer toutes les analyses sélectionnées"
-                className="clinical-touch min-h-[40px] cursor-pointer rounded px-1 font-text text-meta font-semibold text-[#9b1c1c] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                className="clinical-touch min-h-[40px] cursor-pointer rounded px-1 font-text text-meta font-semibold text-destructive hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
               >
                 Effacer
               </button>
@@ -250,7 +251,7 @@ export function LabTestsPanel({
                     type="button"
                     aria-label={`Retirer ${name}`}
                     onClick={() => onToggle(name)}
-                    className="clinical-touch min-h-[40px] min-w-[40px] inline-flex items-center justify-center cursor-pointer rounded-full px-[5px] py-[2px] font-text text-label font-semibold text-muted-foreground hover:bg-[#fdf0ee] hover:text-[#9b1c1c]"
+                    className="clinical-touch min-h-[40px] min-w-[40px] inline-flex items-center justify-center cursor-pointer rounded-full px-[5px] py-[2px] font-text text-label font-semibold text-muted-foreground hover:bg-[#fdf0ee] hover:text-destructive"
                   >
                     <X aria-hidden="true" className="size-[12px]" strokeWidth={1.75} />
                   </button>
@@ -270,7 +271,7 @@ export function LabTestsPanel({
                   className={`clinical-touch min-h-[40px] cursor-pointer rounded-full px-[9px] py-[4px] font-text text-meta font-semibold capitalize leading-none transition-colors ${
                     urgency === level
                       ? level === "urgent"
-                        ? "bg-[#9b1c1c] text-white"
+                        ? "bg-destructive text-white"
                         : "bg-navy text-white"
                       : "text-[#5c626b] hover:text-navy"
                   }`}
@@ -287,7 +288,7 @@ export function LabTestsPanel({
               className={`clinical-touch min-h-[40px] cursor-pointer rounded-full px-[10px] py-[5px] font-text text-meta font-semibold leading-none ring-inset ring-1 transition-colors ${
                 fasting
                   ? "bg-navy text-white ring-navy"
-                  : "bg-white text-[#5c626b] ring-[#e4e9f0] hover:bg-[#eef2f7]"
+                  : "bg-white text-[#5c626b] ring-[#e4e9f0] hover:bg-accent"
               }`}
             >
               À jeun
@@ -301,7 +302,7 @@ export function LabTestsPanel({
               onChange={(e) => setIndication(e.target.value)}
               placeholder="Ex. : suivi du diabète, contrôle de la fonction rénale…"
               rows={2}
-              className="mt-[5px] field-sizing-fixed min-h-0 w-full resize-none rounded-field border border-[#75808f] bg-white px-[9px] py-[7px] shadow-none focus-visible:ring-2 focus-visible:ring-navy font-text text-label text-[#050515] placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-navy"
+              className="mt-[5px] field-sizing-fixed min-h-0 w-full resize-none rounded-field border border-input bg-white px-[9px] py-[7px] shadow-none focus-visible:ring-2 focus-visible:ring-navy font-text text-label text-[#050515] placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-navy"
             />
           </label>
         </div>
@@ -314,7 +315,7 @@ export function LabTestsPanel({
               size={null}
               onClick={() => { setModelTitle(""); setSavingModel(true); }}
               disabled={picked.length === 0 || unavailablePicked.length > 0}
-              className="clinical-touch min-h-[40px] min-w-0 disabled:cursor-not-allowed disabled:opacity-50 w-full cursor-pointer rounded-full bg-white py-[7px] font-text text-meta font-semibold leading-none text-navy ring-inset ring-1 ring-[#dbe2ec] transition-colors hover:bg-[#eef2f7]"
+              className="clinical-touch min-h-[40px] min-w-0 disabled:cursor-not-allowed disabled:opacity-50 w-full cursor-pointer rounded-full bg-white py-[7px] font-text text-meta font-semibold leading-none text-navy ring-inset ring-1 ring-[#dbe2ec] transition-colors hover:bg-accent"
             >
               <Save aria-hidden="true" className="size-[12px]" strokeWidth={1.75} />
               Enregistrer modèle
@@ -357,7 +358,7 @@ export function LabTestsPanel({
           setSavingModel(false);
         }}
         footer={<div className="flex w-full flex-wrap justify-end gap-2">
-          <button type="button" onClick={() => { setSavingModel(false); setModelTitle(""); }} className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-4 text-label font-semibold text-navy">Annuler</button>
+          <button type="button" onClick={() => { setSavingModel(false); setModelTitle(""); }} className={PILL_SECONDARY}>Annuler</button>
           <button type="submit" disabled={!modelTitle.trim() || picked.length === 0 || unavailablePicked.length > 0} className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 text-label font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40">Enregistrer le modèle</button>
         </div>}
       >
@@ -371,13 +372,13 @@ export function LabTestsPanel({
               value={modelTitle}
               onChange={(event) => setModelTitle(event.target.value)}
               placeholder="Ex. : bilan de suivi du diabète"
-              className="clinical-touch mt-1 h-[40px] w-full rounded-tile border border-[#75808f] bg-white px-[9px] py-0 font-text text-[16px] text-[#050515] shadow-none focus-visible:ring-2 focus-visible:ring-navy sm:text-body"
+              className="clinical-touch mt-1 h-[40px] w-full rounded-tile border border-input bg-white px-[9px] py-0 font-text text-[16px] text-[#050515] shadow-none focus-visible:ring-2 focus-visible:ring-navy sm:text-body"
             />
           </label>
           <div>
             <p className="text-meta font-semibold text-ink-soft">Analyses sélectionnées ({picked.length})</p>
             <ul aria-label="Analyses du modèle de bilan" className="mt-2 flex flex-wrap gap-1.5">
-              {picked.map((name) => <li key={name} className="rounded-full bg-[#f1f4f8] px-2.5 py-1 text-meta text-[#344054]">{name}</li>)}
+              {picked.map((name) => <li key={name} className="rounded-full bg-secondary px-2.5 py-1 text-meta text-[#344054]">{name}</li>)}
             </ul>
           </div>
           {unavailablePicked.length > 0 && <p role="alert" className="text-meta text-[#805827]">Retirez les analyses absentes du catalogue avant d’enregistrer ce modèle.</p>}

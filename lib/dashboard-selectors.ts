@@ -117,7 +117,7 @@ export const PATHOLOGY_KIND: Record<
   reactivated: {
     label: "Réactivé",
     toast: "Pathologie réactivée",
-    className: "bg-[#fde2e1] text-[#9b1c1c]",
+    className: "bg-[#fde2e1] text-destructive",
   },
   "status-changed": { label: "Statut modifié", toast: "Statut clinique modifié", className: "bg-[#e3ecff] text-[#1e3d8f]" },
 };
@@ -130,7 +130,7 @@ export const ALLERGEN_KIND: Record<
   allergy: {
     label: "Allergie",
     short: "A",
-    className: "bg-[#fde2e1] text-[#9b1c1c]",
+    className: "bg-[#fde2e1] text-destructive",
   },
   unknown: { label: "Mécanisme inconnu", short: "?", className: "bg-[#eef1f5] text-[#3f4652]" },
   intolerance: {
@@ -183,6 +183,6 @@ export const CHRONIC_KIND: Record<
   stopped: {
     label: "Arrêté",
     toast: "Traitement arrêté",
-    className: "bg-[#fde2e1] text-[#9b1c1c]",
+    className: "bg-[#fde2e1] text-destructive",
   },
 };

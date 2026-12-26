@@ -36,6 +36,7 @@ import {
   tally,
   type VitalKey,
 } from "@/lib/vitals";
+import { PILL_DANGER, PILL_SECONDARY } from "@/components/ui/pill";
 
 const CARD =
   "rounded-card bg-[#f7f9fb] px-[14px] py-[12px] ring-inset ring-1 ring-[#eef2f7]";
@@ -45,7 +46,7 @@ const LABEL =
   "font-text text-meta font-semibold uppercase leading-none tracking-[0.05em] text-muted-foreground";
 
 const FIELD =
-  "h-[40px] w-full rounded-tile bg-white px-[9px] font-text text-body font-medium leading-none tabular-nums tracking-[-0.01em] border border-[#75808f] transition-[border-color,box-shadow] placeholder:text-muted-foreground focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy";
+  "h-[40px] w-full rounded-tile bg-white px-[9px] font-text text-body font-medium leading-none tabular-nums tracking-[-0.01em] border border-input transition-[border-color,box-shadow] placeholder:text-muted-foreground focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy";
 
 export function PreConsultationWindow() {
   const {
@@ -209,7 +210,7 @@ export function PreConsultationWindow() {
             <button
               type="button"
               onClick={leave}
-              className="flex cursor-pointer items-center gap-[5px] rounded-full bg-[#f1f4f8] px-[12px] py-[7px] font-text text-label font-semibold leading-none text-navy transition-colors hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+              className="flex cursor-pointer items-center gap-[5px] rounded-full bg-secondary px-[12px] py-[7px] font-text text-label font-semibold leading-none text-navy transition-colors hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
             >
               <ArrowLeft aria-hidden="true" className="size-[12px] shrink-0" strokeWidth={1.8} />
               {state.recordId ? "Dossier patient" : "Salle d’attente"}
@@ -257,7 +258,7 @@ export function PreConsultationWindow() {
               )}
               {!mayTake && (
                 <span
-                  className="rounded-full bg-[#f1f4f8] px-[9px] py-[5px] font-text text-meta font-semibold leading-none text-muted-foreground"
+                  className="rounded-full bg-secondary px-[9px] py-[5px] font-text text-meta font-semibold leading-none text-muted-foreground"
                 >
                   Consultation seule
                 </span>
@@ -360,7 +361,7 @@ export function PreConsultationWindow() {
                   disabled={!mayTake}
                   onChange={(event) => setNote(event.target.value)}
                   placeholder="Oppression thoracique, phrases courtes, légère amélioration après nébulisation…"
-                  className="mt-[6px] h-[132px] resize-none rounded-field border border-[#75808f] bg-white px-[10px] py-[8px] font-text text-label leading-[1.5] tracking-[-0.01em] text-navy transition-[border-color,box-shadow] placeholder:text-muted-foreground focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy disabled:cursor-not-allowed disabled:bg-[#f2f4f7] disabled:text-muted-foreground"
+                  className="mt-[6px] h-[132px] resize-none rounded-field border border-input bg-white px-[10px] py-[8px] font-text text-label leading-[1.5] tracking-[-0.01em] text-navy transition-[border-color,box-shadow] placeholder:text-muted-foreground focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy disabled:cursor-not-allowed disabled:bg-[#f2f4f7] disabled:text-muted-foreground"
                 />
               </div>
 
@@ -517,7 +518,7 @@ export function PreConsultationWindow() {
               type="button"
               disabled={!mayTake}
               onClick={save}
-              className="cursor-pointer rounded-full bg-white px-[14px] py-[6px] font-text text-meta font-semibold leading-none text-[#0a1024] transition-[filter,transform] hover:bg-[#eef2f7] active:scale-[0.99] disabled:cursor-default disabled:bg-white/20 disabled:text-[#a8b2c6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="cursor-pointer rounded-full bg-white px-[14px] py-[6px] font-text text-meta font-semibold leading-none text-[#0a1024] transition-[filter,transform] hover:bg-accent active:scale-[0.99] disabled:cursor-default disabled:bg-white/20 disabled:text-[#a8b2c6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               {existing ? "Enregistrer une nouvelle version" : "Enregistrer les constantes"}
             </button>
@@ -535,8 +536,8 @@ export function PreConsultationWindow() {
           <AlertDialogDescription>Les modifications non enregistrées du motif, des constantes et de la note seront perdues. Les informations déjà enregistrées restent inchangées.</AlertDialogDescription>
         </div>
         <div className="flex shrink-0 flex-col items-end gap-2 border-t border-[#eef1f5] px-5 py-[13px] sm:flex-row sm:justify-end">
-          <AlertDialogCancel className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-4 text-label font-semibold text-navy hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Continuer la saisie</AlertDialogCancel>
-          <AlertDialogAction onClick={() => { const proceed = pendingLeave.current; pendingLeave.current = null; proceed?.(); }} className="clinical-touch min-h-[40px] rounded-full bg-[#9b1c1c] px-4 text-label font-semibold text-white hover:bg-[#7f1d1d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9b1c1c]">Abandonner les modifications</AlertDialogAction>
+          <AlertDialogCancel className={PILL_SECONDARY}>Continuer la saisie</AlertDialogCancel>
+          <AlertDialogAction onClick={() => { const proceed = pendingLeave.current; pendingLeave.current = null; proceed?.(); }} className={PILL_DANGER}>Abandonner les modifications</AlertDialogAction>
         </div>
       </AlertDialogContent>
     </AlertDialog>
@@ -549,8 +550,8 @@ export function PreConsultationWindow() {
           <AlertDialogDescription>Le motif, les constantes et la note de ce brouillon seront effacés. Les informations déjà enregistrées restent inchangées.</AlertDialogDescription>
         </div>
         <div className="flex shrink-0 flex-col items-end gap-2 border-t border-[#eef1f5] px-5 py-[13px] sm:flex-row sm:justify-end">
-          <AlertDialogCancel className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-4 text-label font-semibold text-navy hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Conserver les champs</AlertDialogCancel>
-          <AlertDialogAction onClick={clear} className="clinical-touch min-h-[40px] rounded-full bg-[#9b1c1c] px-4 text-label font-semibold text-white hover:bg-[#7f1d1d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9b1c1c]">Effacer les champs</AlertDialogAction>
+          <AlertDialogCancel className={PILL_SECONDARY}>Conserver les champs</AlertDialogCancel>
+          <AlertDialogAction onClick={clear} className={PILL_DANGER}>Effacer les champs</AlertDialogAction>
         </div>
       </AlertDialogContent>
     </AlertDialog>

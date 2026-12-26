@@ -6,6 +6,7 @@ import { fileOf, isExpressLabOrder, type Patient, type Result } from "@/lib/mock
 export { isExpressLabOrder } from "@/lib/mock-data";
 import { LabOrderSheet } from "./LabOrderSheet";
 import { Modal } from "./Modal";
+import { PILL_SECONDARY } from "@/components/ui/pill";
 
 export function LabOrderDetails({ result }: { result: Result }) {
   const order = result.labOrder;
@@ -45,7 +46,7 @@ export function LabOrderDetails({ result }: { result: Result }) {
         {order && (
           <div className="mt-3 flex flex-wrap gap-2">
             {order.urgency === "urgent" && (
-              <span className="rounded-full bg-[#fde2e1] px-2 py-1 font-semibold text-[#9b1c1c]">
+              <span className="rounded-full bg-[#fde2e1] px-2 py-1 font-semibold text-destructive">
                 Urgent
               </span>
             )}
@@ -168,7 +169,7 @@ export function LabOrderDetailsDialog({
         fullScreenMobile
         footer={
           <div className="flex w-full flex-col gap-2 sm:flex-row sm:justify-end">
-            <button type="button" onClick={onClose} className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-4 text-label font-semibold text-navy hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Fermer</button>
+            <button type="button" onClick={onClose} className={PILL_SECONDARY}>Fermer</button>
             {order && doctor && <button type="button" onClick={() => setPrintJob(job => job + 1)} className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 text-label font-semibold text-white hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Imprimer le bilan</button>}
           </div>
         }

@@ -89,7 +89,7 @@ export function ConsultationDialog({
           <button
             type="button"
             onClick={requestClose}
-            className="clinical-touch min-h-[40px] cursor-pointer rounded-full bg-[#f1f4f8] px-[12px] py-[7px] font-text text-label font-semibold leading-none text-navy transition-colors hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+            className="clinical-touch min-h-[40px] cursor-pointer rounded-full bg-secondary px-[12px] py-[7px] font-text text-label font-semibold leading-none text-navy transition-colors hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
           >
             Annuler
           </button>
@@ -119,7 +119,7 @@ export function ConsultationDialog({
                 {preconsult.at} · {taker ? memberDisplayName(taker, state.signedInId) : "Membre non identifié"}
               </span>
               {taken.out.length > 0 && (
-                <span className="rounded-full bg-[#fdf0ee] px-[7px] py-[3px] font-text text-meta font-semibold leading-none text-[#9b1c1c]">
+                <span className="rounded-full bg-[#fdf0ee] px-[7px] py-[3px] font-text text-meta font-semibold leading-none text-destructive">
                   {taken.out.length} hors des plages de référence
                 </span>
               )}
@@ -131,7 +131,7 @@ export function ConsultationDialog({
                 const read = taken.readings[vital.key];
                 const out = read.level === "warning" || read.level === "danger";
                 return (
-                  <span key={vital.key} className={out ? "font-semibold text-[#9b1c1c]" : "text-[#5c626b]"}>
+                  <span key={vital.key} className={out ? "font-semibold text-destructive" : "text-[#5c626b]"}>
                     {vital.label} : {preconsult.vitals[vital.key]} {vital.unit}{out && <> <CircleAlert role="img" aria-label="Hors plage de démonstration" className="inline-block size-[14px] align-[-2px]" strokeWidth={2} /></>}
                   </span>
                 );
@@ -172,7 +172,7 @@ export function ConsultationDialog({
           hint={
             <span
               id="consultation-error"
-              className={error ? "text-[#9b1c1c]" : undefined}
+              className={error ? "text-destructive" : undefined}
             >
               {error ||
                 (reason

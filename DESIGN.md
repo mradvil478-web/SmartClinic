@@ -23,7 +23,9 @@ Les jetons effectifs sont définis dans `app/globals.css` (`@theme`).
 | Texte secondaire | `#5c6571` | métadonnées et aide |
 | Citron | `#aae009` | accent et état positif avec texte foncé |
 | Alerte | fond `#ffe3b0`, texte `#77480a` | état nécessitant attention |
-| Erreur | `#b4232a` ou jeton destructif `#9b1c1c` | actions destructives et erreurs |
+| Erreur | jeton `--color-destructive` `#9b1c1c` (survol `--color-destructive-hover` `#7f1d1d`, fond `#fde2e1`) | actions destructives, erreurs de champ, bordures invalides — **un seul rouge pour un seul rôle** |
+| Encre désactivée | `#c3cad4` | uniquement sur un contrôle `disabled` (exempté de contraste) ; jamais du texte lisible |
+| Survol secondaire | `--color-secondary-hover` `#e6ebf2` | survol des contrôles gris ; ne plus recopier la valeur |
 | Bordure de champ | `#75808f` | contours des champs |
 
 Contrôler les contrastes réels selon le contexte (WCAG AA : texte normal 4,5:1, grand texte 3:1 ; éléments et focus généralement 3:1). Ne jamais communiquer un état uniquement par sa couleur.
@@ -37,7 +39,9 @@ Contrôler les contrastes réels selon le contexte (WCAG AA : texte normal 4,5:1
 
 ## Composants
 
-- **Boutons** : primaire marine, secondaire gris clair, destructif explicitement nommé. États survol, focus visible et désactivé distincts. Cible visée : au moins 40 px au pointeur et 44 × 44 px au tactile ; la classe `clinical-touch` agrandit la hauteur en pointeur tactile.
+- **Boutons** : une seule primitive pour les écrans cliniques, `Pill` (`components/ui/pill.tsx`) : `variant` `primary` / `secondary` / `ghost` / `danger`, `size` `sm` 36 / `md` 40 / `lg` 48, arrondi complet, `clinical-touch` intégré. `Button` (`components/ui/button.tsx`) reste la primitive des surfaces `ui/*` (shadcn) et ne doit plus servir à composer une action clinique : deux langages de bouton dans un même écran étaient le premier défaut constaté. Pour migrer un `<button>` existant sans toucher à sa structure, employer les constantes `PILL_PRIMARY`, `PILL_SECONDARY`, `PILL_GHOST`, `PILL_DANGER` exportées par le même module : `className={PILL_SECONDARY}`.
+- États survol, focus visible et désactivé distincts et obligatoires. Cible visée : au moins 40 px au pointeur et 44 × 44 px au tactile.
+- **Règle tactile globale** : `@media (pointer: coarse), (any-pointer: coarse)` porte tout contrôle sans hauteur explicite (`:not([class*="h-["])`), sans dimension fixe et sans positionnement absolu à 44 px ; `any-pointer` couvre les portables tactiles de cabinet, que `pointer: coarse` seul ignore. `compact-touch` (32 px) est l'échappatoire documentée pour les puces de densité ; ne jamais élargir par `min-height` un élément calé sur une grille au pixel (créneaux d'agenda, pastilles d'icône).
 - **Champs** : `FIELD` et `Field` dans `components/form.ts` et `components/Modal.tsx` ; libellé persistant, exemple non substitut du libellé, erreur associée avec `aria-describedby` et `aria-invalid`. Indiquer les champs obligatoires visuellement et sémantiquement.
 - **Sélections** : Select shadcn/Radix pour une liste de choix simple lorsque pertinent ; pour les choix nécessitant une recherche, utiliser le sélecteur shadcn Popover + Command comme dans Traitement chronique. Préserver la recherche par libellé et identifiant, les choix personnalisés autorisés, les brouillons, les permissions et la navigation au clavier. Les recherches libres et la navigation rapide ne sont pas des sélecteurs. Contrôles segmentés pour peu de choix. Garder les options et leurs états lisibles.
 - **Recherche** : `SearchField`, nom accessible, effacement explicite et résultats annoncés ; aucun accès aux données sans permission.

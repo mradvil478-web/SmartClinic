@@ -1,0 +1,454 @@
+# Audit UI/UX, design system, couleurs, composants partagés, tactile et responsive
+
+**Périmètre** : `app/`, `components/`, `lib/`, `app/globals.css`, `DESIGN.md`, `captures/`.
+**Méthode** : lecture du code + mesures automatisées (greps quantifiés, calcul WCAG des contrastes, recensement des primitives) + revue visuelle des captures 1366×768 existantes.
+**Base** : commit `026cf61` (branche `arena/9242ddcb-smartclinic`).
+**Aucune modification applicative n'a été faite** : ce document est une analyse, il n'est pas commité.
+
+---
+
+## 0. Verdict en une page
+
+| Axe | Note | Constat en une phrase |
+| --- | --- | --- |
+| Direction artistique | **A−** | Langage visuel cohérent, calme, crédible médicalement (marine/blanc/gris + accent citron), typographie SF Pro maîtrisée, cibles visuelles justes. |
+| Jetons de design (tokens) | **B+** | Le socle `@theme` est bon et documenté, mais **il n'est pas la source de vérité** : 1 640 couleurs hexadécimales en dur dans 96 fichiers. |
+| Cohérence des composants partagés | **C** | `Modal`, `Field`, `Pagination`, `Toasts` sont solides ; en revanche **il n'existe pas de bouton clinique ni d'en-tête de section partagés** → 38 fichiers dupliquent la pastille marine avec 5 variantes. |
+| Accessibilité (contraste/clavier) | **B** | 834 `focus-visible`, 289 `aria-label`, `role=status` sur les toasts, piège de focus maison : sérieux. Deux échecs de contraste réels et un piège de focus incomplet. |
+| Tactile | **B−** | Excellent pattern `@media (pointer: coarse) { min-height: 44px }` + `clinical-touch`… mais seuls **74 %** des boutons y optent, et la règle ne couvre pas les pointeurs hybrides. |
+| Responsive | **C+** | Tablette paysage (1024–1279 px) est le trou noir : les vues cliniques à deux colonnes ne s'activent qu'à `xl:`. |
+| Performance perçue | **C** | 481 kB de route / 584 kB First Load, aucun `next/dynamic` : les fenêtres Consultation (1 310 lignes) et Traitement chronique (1 281 lignes) sont dans le bundle initial. |
+| Dette « morte » | **D** | `components/Filters.tsx` : **35 filtres SVG, 26,7 KB, montés sur toutes les pages, zéro référence**. |
+
+**Ce qui est excellent et qu'il ne faut pas casser** : la discipline typographique des tailles de jeton (`text-meta` 649, `text-label` 463, `text-body` 71 usages), la convention `clinical-touch` + `@media (pointer: coarse)`, le contrat clavier de `Modal` (Échap, focus restitué, garde de brouillon), la règle « la couleur ne porte jamais seule l'information », et les contrastes des statuts métier (mesurés AA ci-dessous).
+
+---
+
+## 1. Couleurs
+
+### 1.1 Ce que déclarent les jetons (`app/globals.css`)
+
+Palette sémantique complète : `--color-navy #232c44`, `--color-window #edeff3`, `--color-lime #aae009` / `--color-lime-ink #042900`, `--color-ink-soft #59626e`, `--color-input #75808f`, `--color-destructive #9b1c1c`, et **sept jetons de statut** (`neutral / info / warning / danger / success` avec leur encre). C'est un travail de qualité, rare dans un prototype.
+
+### 1.2 La réalité du terrain : 1 640 hex en dur dans 96 fichiers
+
+| Hex en dur | Occurrences | Rôle réel | Jeton existant ? |
+| --- | --- | --- | --- |
+| `#f7f9fb` | 116 | surface secondaire | ❌ pas de jeton |
+| `#f1f4f8` | 108 | contrôle secondaire / survol | `--color-secondary` (**existe**) |
+| `#e4e9f0` | 104 | filet de carte | ❌ pas de jeton |
+| `#9b1c1c` | 78 | destructif | `--color-destructive` (**existe**) |
+| `#eef2f7` | 76 | survol doux | `--color-accent` (**existe**) |
+| `#eef1f5` | 66 | filet interne | ❌ pas de jeton |
+| `#050515` | 55 | titre quasi-noir | ❌ (`--color-foreground #232c44`) |
+| `#5c626b` | 54 | texte secondaire | `--color-muted-foreground #5c6571` (variante **non alignée**) |
+| `#0b1020` | 44 | texte fort / voile | ❌ |
+| `#344054` | 42 | texte fort | ❌ |
+| `#75808f` | 34 (toutes en bordure) | bordure de champ | `--color-input` (**existe**) |
+
+**Trois problèmes distincts, à ne pas mélanger** :
+
+1. **Jetons existants non utilisés** (`#f1f4f8`, `#eef2f7`, `#9b1c1c`, `#75808f`) : simple remplacement mécanique, risque nul, gain immédiat.
+2. **Jetons manquants** (`#f7f9fb`, `#e4e9f0`, `#eef1f5`, `#0b1020`, `#344054`, `#050515`) : il faut **créer** les jetons (`--color-surface`, `--color-hairline`, `--color-hairline-soft`, `--color-ink-strong`) avant tout codemod. C'est le vrai chantier.
+3. **Quasi-doublons** : `#5c626b` (54) vs `--color-muted-foreground #5c6571` (même rôle, Δ imperceptible) et `#59626e` (`ink-soft`). Trois gris de texte secondaire → un seul.
+
+> Les 6 couleurs les plus fréquentes (≈ 500 occurrences) couvrent un tiers du volume : un codemod sur ~15 motifs traite **≈ 43 %** de la dette couleur pour un effort de quelques heures.
+
+### 1.3 Contrastes mesurés (WCAG 2.1, calcul luminance relative)
+
+Référence : texte normal 4,5:1 · grand texte et frontières de composant 3:1.
+
+| Paire | Ratio | Verdict |
+| --- | --- | --- |
+| texte courant `#05070f` / blanc | **20,12:1** | AA |
+| marine `#232c44` / blanc | **13,86:1** | AA |
+| blanc / marine (bouton primaire) | **13,86:1** | AA |
+| `#344054` / blanc (42 usages) | **10,46:1** | AA |
+| `#042900` / `#aae009` (lime-ink) | **10,11:1** | AA |
+| `#1e3d8f` / `#e3ecff` (statut info) | **8,36:1** | AA |
+| `#9b1c1c` / blanc · blanc / `#9b1c1c` | **8,15:1** | AA |
+| `#3f4652` / `#e6eaf0` (statut neutre) | **7,87:1** | AA |
+| `#77480a` / `#fff8eb` (alerte) | **7,32:1** | AA |
+| `#9b1c1c` / `#fde2e1` (danger) | **6,65:1** | AA |
+| `#77480a` / `#ffe3b0` (pathologie, 17 usages) | **6,21:1** | AA |
+| `#59626e` / blanc (ink-soft) | **6,18:1** | AA |
+| `#5c626b` / blanc (54 usages) | **6,15:1** | AA |
+| `--muted-foreground` / blanc | **5,91:1** | AA |
+| `#315610` / `#aae009` (succès) | **5,42:1** | AA |
+| `#697586` / blanc (nav inactive, 10 usages) | 4,68:1 | AA (limite) |
+| `#697586` / `#f1f4f8` (nav au survol) | 4,24:1 | ⚠️ AA grand texte seulement |
+| `#75808f` bordure champ / blanc | **4,01:1** | AA (frontière ≥ 3:1 ✓) |
+| `#748196` icône / blanc | 3,95:1 | AA (icône ≥ 3:1 ✓) |
+| `#c3cad4` / blanc (7 usages) | 1,65:1 | ✅ conforme **en tant qu'encre `disabled`** — vérification faite après audit : les 7 usages sont `disabled:text-[#c3cad4]` (5) ou un chevron `aria-hidden` (2). Les contrôles désactivés sont exemptés par WCAG 1.4.3 ; cette valeur ne doit simplement jamais servir de texte lisible. |
+| **blanc / `#aae009`** | **1,57:1** | ❌ **échec** (à interdire) |
+| `#e4e9f0` filet / blanc | 1,22:1 | toléré (séparation décorative, pas une frontière de contrôle) |
+| `#eef1f5` filet / blanc | 1,13:1 | toléré (idem) |
+
+**Rectificatif après vérification (P0)** : `#c3cad4` n'est **pas** un défaut — les 7 occurrences sont des états `disabled` ou un chevron décoratif, tous hors du périmètre de contraste WCAG. La seule action est documentaire (cf. `DESIGN.md` : encre réservée aux contrôles désactivés).
+
+**Actions correctives réelles** :
+1. Formaliser l'interdiction `bg-lime + text-white` (1,57:1) : aucune occurrence aujourd'hui, mais `--color-lime` existe et l'erreur est facile — règle écrite dans `DESIGN.md`.
+2. Cinq rouges pour un rôle → un seul (§1.4).
+
+### 1.4 Rouges d'erreur : cinq rouges pour un seul rôle
+
+`#9b1c1c` 78 · `#7f1d1d` 10 · `#b42318` 5 · `#b4232a` 4 · `#c0392b` 1.
+
+`components/form.ts` (le `FIELD` **partagé**) utilise `aria-[invalid=true]:border-[#c0392b]` — un rouge absent de la palette de `DESIGN.md`, alors que les dialogues utilisent `#b42318` et le destructif `#9b1c1c`. Un champ invalide et un bouton destructif n'ont pas la même couleur : c'est exactement le genre de dérive que la revue visuelle remarque inconsciemment.
+
+**Décision à acter** : `--color-danger-ink #9b1c1c` pour le texte d'erreur et la bordure de champ invalide, `--color-danger-surface #fde2e1` pour le fond. Un seul rouge.
+
+---
+
+## 2. Typographie
+
+### 2.1 Trois échelles cohabitent
+
+| Famille | Occurrences | Verdict |
+| --- | --- | --- |
+| Jetons maison (`text-meta` 12 / `text-label` 13 / `text-body` 14) | **1 183** | ✅ à généraliser |
+| Tailles arbitraires | **113** | ⚠️ dont 35 < 12 px |
+| Échelle Tailwind (`xs/sm/base/lg`) | 19 | ⚠️ à réserver aux primitives `ui/*` |
+
+Détail des arbitraires : `text-[16px]` 51 (règle iOS, voir §2.3), `text-[11px]` 21, `text-[17px]` 15 (titres), `text-[15px]` 7, `text-[10px]` 7, `text-[7px]` 3, `text-[18px]` 3, `text-[9px]` 2, `text-[9.5px]` / `text-[10.5px]` / `text-[20px]` / `text-[7.5px]` 1 chacun.
+
+**Corps inférieurs à 12 px (35 occurrences)** : `DESIGN.md` fixe un plancher à 12 px. Exemples fautifs :
+- `components/DoctorAvailability.tsx:233` → `text-[7px] font-semibold uppercase` (libellé de disponibilité !)
+- `components/Header.tsx:109` → compteur de salle d'attente `text-[9px]`
+- `components/Header.tsx:216` → initiales d'avatar `text-[9.5px]`
+- `components/NetworkModeSetting.tsx:52` → légende `text-[10px]`
+
+Sur un écran de cabinet à 1 m et sur tablette, 7–10 px est illisible : ce sont des libellés **porteurs de sens** (disponibilité médecin, compteur d'attente), pas des ornements.
+
+### 2.2 Micro-typographie : trois valeurs de tracking seulement
+
+`tracking-[-0.01em]` 151 · `-0.02em` 66 · `-0.004em` 13. Bien plus discipliné que les couleurs — à figer dans deux jetons (`--tracking-tight`, `--tracking-snug`) plutôt qu'en 230 classes arbitraires.
+
+### 2.3 La règle iOS des 16 px est contournée
+
+`DESIGN.md` : « Sur mobile, 16 px pour les champs de saisie évite le zoom automatique ». Or `components/form.ts` → `FIELD` impose **`text-[14px]`**. Les 51 `text-[16px]` sont des **rattrapages au cas par cas** (`className={`${FIELD} clinical-touch text-[16px] sm:text-body`}`). Conséquence : tout nouveau champ qui oublie le rattrapage déclenche un zoom iOS. **Correctif** : `text-[16px] sm:text-body` **dans** `FIELD`.
+
+### 2.4 Titres `<h1>` : cinq variantes pour un rôle
+
+| Variante | Fichiers |
+| --- | --- |
+| `text-[17px] font-medium … text-[#050616]` | 5 (Finances, Patients, Team, PreConsult, DoctorProfile) |
+| `text-[18px] font-semibold … text-[#10192b]` | 2 (Agenda, Salle d'attente) |
+| `text-[20px]` | 1 (Dossier patient) |
+| `text-[17px] font-semibold text-[#10192b]` | 1 (écran vide) |
+| `sr-only` | 1 (Consultation) |
+
+Deux tailles (17 / 18) et deux couleurs de titre (`#050616` / `#10192b`) pour le même niveau hiérarchique, plus un 20 px isolé. `DESIGN.md` annonce 17 px : **c'est le code qui n'est pas aligné**, pas la doc.
+
+---
+
+## 3. Rayons, ombres, profondeur
+
+| Rayon | Occurrences | Commentaire |
+| --- | --- | --- |
+| `rounded-full` | **423** | pastilles cliniques : c'est l'ADN visuel du produit |
+| `rounded-card` (10 px) | 103 | jeton ✅ |
+| `rounded-field` (8 px) | 72 | jeton ✅ |
+| `rounded-tile` (7 px) | 27 | jeton ✅ |
+| `rounded-lg` | 37 | échelle Tailwind (concurrence inutile) |
+| `rounded-[9px]` | 24 | arbitraire |
+| `rounded-[12px]` | 20 | arbitraire (cartes d'écran) |
+| `rounded-[14px]` | 12 | arbitraire (fenêtres, champs) |
+| `rounded-[6px]` / `[16px]` / `xl` | 5 / 1 / 7 | arbitraires |
+
+**Incohérence de fond** : `components/form.ts` → `FIELD` = `rounded-[14px]`, alors que `--radius-field: 8px` et que `DESIGN.md` recommande « rayons de carte 9–12 px ». Résultat : les champs de formulaire (14 px) sont **plus arrondis** que les cartes qui les contiennent (9–12 px) — inversion de la hiérarchie visuelle, visible sur la capture Consultation.
+
+**Ombres** : 18 valeurs arbitraires distinctes pour 3 rôles (carte posée, menu flottant, fenêtre modale). À remplacer par `--shadow-card`, `--shadow-popover`, `--shadow-dialog`.
+
+---
+
+## 4. Composants partagés
+
+### 4.1 Ce qui est bien fait
+
+| Primitive | État | Preuve |
+| --- | --- | --- |
+| `Modal` | ✅ solide | piège de focus, Échap, restitution du focus, fermeture par voile, `draft` (garde de saisie, 27 montages), `containedScroll` (en-tête/pied fixes, corps défilant), `fullScreenMobile`, `sideDrawer` |
+| `Field` / `FIELD` / `LABEL` | ✅ bonne intention | libellé persistant, erreur liée, `required` avec astérisque `aria-hidden` |
+| `Pagination` | ✅ | `touchFriendly` (28 usages) qui élargit les cibles et autorise le retour à la ligne |
+| `Toasts` | ✅ | `role="status"` + `aria-live="polite"` + `aria-atomic`, suspension du délai, migration inter-dialogues |
+| `PatientAvatar` / `MemberAvatar` / `PathologyChip` | ✅ | conventions documentées et respectées |
+
+### 4.2 Le trou principal : **aucun bouton partagé**
+
+```
+balises <button>  : 224
+usages <Button>   : 96   (dont beaucoup en variant="ghost" pour de l'iconographie)
+fichiers contenant un pill marin copié-collé : 38
+```
+
+Cinq variantes du **même** bouton primaire coexistent, toutes en dur :
+
+```
+rounded-full bg-navy px-[14px] py-[8px] … text-white        ×2
+rounded-full bg-navy px-[14px] py-[8px] …                  ×2   (sans text-white → hérite)
+rounded-full bg-navy px-[14px] py-[8px] … text-[#f5fdff]   ×1
+rounded-full bg-navy px-[14px] py-[7px] … text-white       ×2   (padding différent)
+```
+
+…auxquelles s'ajoute le `Button` shadcn (`rounded-card` 10 px, `h-9` = **36 px**, `text-sm` 14 px) qui **parle une autre langue** : arrondi différent, taille différente, corps différent. Deux systèmes de boutons cohabitent dans le même écran (cf. capture Consultation : « Modifier le motif » en pill full vs les boutons `Button` ghost).
+
+**Coût** : chaque nouveau bouton est une décision de 10 classes ; les divergences de padding (7 vs 8 px) et d'encre (`#f5fdff` vs `white`) sont invisibles à la relecture mais visibles à l'œil.
+
+### 4.3 Pas d'en-tête de section
+
+Aucun `SectionHeader`/`PageHeader` : chaque écran réimplémente `titre + sous-titre + méta + actions` (cf. §2.4 pour les 5 h1). Les marges d'écran sont heureusement, elles, disciplinées (`px-[15px] pb-[15px]` partout) — c'est le seul invariant réellement tenu.
+
+### 4.4 `Filters.tsx` : 35 filtres SVG morts, sur toutes les pages
+
+```
+définitions <filter> dans components/Filters.tsx : 35   (776 lignes, 26,7 KB de source)
+références url(#…) dans tout app/ + components/  : 0
+```
+
+`AppShell` monte `<Filters />` inconditionnellement : **35 filtres `<feConvolveMatrix>`/`<feComponentTransfer>` sont dans le DOM de chaque écran** pour zéro usage. C'est du poids de parsing et de style, et un piège pour le prochain développeur qui croira qu'un de ces filtres est actif. **Suppression pure.**
+
+### 4.5 Autres traces de dette
+
+- `img` natifs : 7 vs `next/image` : 3 → les photos patients/médecins ne profitent pas de l'optimisation (poids `public/assets/patients` 500 KB, `doctor.jpg` 264 KB).
+- `public/data/medicaments-product.json` : **3,2 MB** chargé par `fetch` dans `MedicineCatalog` et `use-medicine-file`. Acceptable en « à la demande », coûteux sur un forfait mobile de cabinet → prévoir un index allégé (nom + dosage + forme) et charger le détail à l'ouverture.
+- `next/dynamic` : **0**. Les fenêtres Consultation (1 310 lignes) et Traitement chronique (1 281 lignes) sont dans le bundle de la route `/`.
+
+---
+
+## 5. Tactile
+
+### 5.1 Le bon pattern, insuffisamment appliqué
+
+```css
+@media (pointer: coarse) {
+  .clinical-touch, .touch-navigation button { min-height: 44px; }
+  .header-icon-action { min-width: 44px; }
+}
+```
+
+C'est la bonne approche (ne pas gonfler les layouts desktop au pointeur fin). Mesures :
+
+| Indicateur | Valeur |
+| --- | --- |
+| `<button>` avec cible tactile explicite (`clinical-touch` / `min-h-[40px+]` / `header-icon-action`) | **166 / 224 = 74 %** |
+| Hauteur fixe en px seulement (36–40 px possibles) | 5 |
+| **Aucune garantie de hauteur** | **53 (23 %)** |
+| `min-h-[40px]` en dur | 259 |
+| `min-h-[44px]` en dur | 10 |
+
+Les 53 boutons non protégés sont concentrés là où c'est le plus gênant — les listes denses : `MedicineCatalog` 7, `ConsultationWindow` 5, `Pagination` 5, `PatientRecord` 5, `DoctorCalledPatient` 4, `PrescriptionModels` 4. Leurs hauteurs viennent de `py-[6px]` / `py-[7px]` sur du 12–13 px → **≈ 30–32 px réels**, très en dessous de 44.
+
+### 5.2 Trois pièges supplémentaires
+
+1. **`@media (pointer: coarse)` ne couvre pas les portables tactiles** (Surface, Lenovo Yoga — matériel courant en cabinet). Sur ces machines, `pointer: fine` est primaire et `any-pointer: coarse` est vrai. → ajouter la même règle sous `@media (any-pointer: coarse)`.
+2. **Contrôles segmentés `TRACK`** (`h-[34px]`, `components/form.ts`) : 34 px, donc sous la cible ; seuls certains appels ajoutent `clinical-touch` (ex. `AddAllergyDialog:192`), rendant le même composant tactile ici et non tactile là.
+3. **Pastilles de navigation du header** : `h-[36px]` ; le parent porte `touch-navigation` (donc 44 px sur pointeur grossier ✅) — mais l'inline `h-[36px]` crée une bataille `height` vs `min-height` et un dépassement possible du conteneur (`p-[3px]`, pas de hauteur fixe). À remplacer par `min-h-[36px]`.
+
+**Recommandation structurante** : une seule règle globale, plutôt que 259 classes opt-in :
+
+```css
+@media (pointer: coarse), (any-pointer: coarse) {
+  :is(button, [role="button"], a[href], summary, input[type="checkbox"], input[type="radio"]) {
+    min-height: 44px;
+  }
+  .compact-touch { min-height: 36px; }   /* échappatoire explicite et documentée */
+}
+```
+
+---
+
+## 6. Responsive : desktop / tablette / mobile
+
+### 6.1 La coquille
+
+```tsx
+<body className="flex h-[100dvh] overflow-hidden …">
+  <main className="flex h-[100dvh] w-full flex-col overflow-hidden">
+    <Header /> <Screen /> <Toasts />
+```
+
+Métaphore « poste de travail » : la page ne défile jamais, chaque section gère son propre défilement (`min-h-0` + `overflow-y-auto`). C'est cohérent et adapté au métier… **à condition que chaque écran ait son scroller**. Vérifié : Patients, Finances, Équipe, Paramètres, Dossier patient ont `overflow-y-auto` ; Agenda, Salle d'attente, Consultation ont des sous-scrolls `min-h-0` corrects.
+
+**Risque mobile non couvert** : avec `h-[100dvh]` + `overflow-hidden` sur `body`, l'ouverture du clavier virtuel iOS/Android réduit la zone visuelle sans que le shell se réadapte (pas de `visualViewport`), et le `overflow-hidden` bloque le rebond/pull-to-refresh. À tester sur appareil réel (aucune capture mobile n'existe dans `captures/` : **la seule liste de captures est 1366×768**, ce qui est en soi le symptôme d'un produit pensé desktop).
+
+### 6.2 Distribution des points de rupture
+
+| Préfixe | Occurrences | Lecture |
+| --- | --- | --- |
+| `sm:` (640) | 264 | ajustements de padding/largeur |
+| `md:` (768) | **40** | très peu — la tablette portrait n'est presque pas traitée |
+| `lg:` (1024) | 42 | peu |
+| `xl:` (1280) | **68** | **c'est le vrai point « desktop » du produit** |
+| `2xl:` | 0 | — |
+
+### 6.3 Matrice par écran
+
+| Écran | ≥ 1280 (`xl`) | 1024–1279 (tablette paysage, portable 125 %) | 768–1023 | < 768 (mobile) |
+| --- | --- | --- | --- | --- |
+| Header | 1 ligne : logo, pastilles, date+heure, recherche, cloche, avatar | date+heure passent en `hidden` (sauf recherche fermée), pastilles sur 1 ligne | wrap sur 2 lignes, nav en `order-last` + `overflow-x-auto` ✅ | **2–3 lignes ≈ 90–110 px** dans un shell de 100dvh |
+| Agenda | rail de filtres 232 px + grille semaine | rail **empilé au-dessus** de la grille (perte de hauteur) | idem | grille `min-w-[600px]` dans `overflow-auto` → **panoramique horizontal obligatoire** |
+| Salle d'attente | 3 colonnes `md:grid-cols-3` | 3 colonnes | 3 colonnes dès 768 → **colonnes de 320 px** | 1 colonne empilée |
+| Dossier patient | entête riche + 2 zones | idem (scroll unique) | idem | entête en `flex-wrap` |
+| **Consultation** | formulaire 2fr + historique 1fr | ⚠️ **empilé** : l'historique passe *sous* le formulaire | idem | idem + onglets |
+| Traitement chronique | 13 `xl:` | ⚠️ dégradé | | |
+| Finances | KPI 4 col. + `[1fr_262px]` | KPI 2 col., résumé empilé | | |
+| Équipe | liste + panneau max 760 px | idem | `md:grid-cols-2` | 1 col. |
+| Patients | table `hidden md:block` + cartes `md:hidden` ✅ | table | table | **cartes** (bon pattern) |
+
+**Deux défauts de responsive à corriger en priorité :**
+
+1. **La tablette paysage 1024–1279 est le parent pauvre.** Les deux vues où la simultanéité compte — **Consultation** (écrire *en lisant* l'historique) et **Agenda** (filtrer *en voyant* la grille) — ne s'activent qu'à `xl`. Sur un iPad en paysage (1024–1180 px) ou un portable 1280 à 125 % de zoom (1024 px effectifs), le médecin perd la colonne d'historique et le rail de filtres. **Correctif** : passer ces deux layouts à `lg:` (1024) et réserver `xl:` au 3ᵉ panneau.
+2. **`md:` est sous-exploité (40 usages)** alors que c'est la largeur tablette portrait réelle. Notamment `Waitingsection` force 3 colonnes dès 768 px → 3 × ~236 px de contenu utile, ce qui écrase les noms et les méta.
+
+### 6.4 Défilement : « découvrable » ou caché ?
+
+`DESIGN.md` exige un défilement visible ou découvrable. Mesure : `scroll-thin` 34 ✅, `subtle-scroll` 13 ✅, `overscroll-contain` 16 ✅, mais **`no-scrollbar` 9** — dont la grille de la semaine d'agenda (`ScheduleSection:542`) et le corps de `Modal` quand `touchClose` est faux. Or c'est précisément là que l'utilisateur doit comprendre qu'il reste du contenu (capture : la grille s'arrête net à 12:45, sans indice).
+
+---
+
+## 7. Revue d'écrans (captures 1366×768)
+
+### 7.1 Consultation — la plus aboutie
+
+**Points forts** : hiérarchie limpide (identité → motif → constantes → biologie → examen), zones fonctionnelles bien séparées, chronomètre et boutons d'état (Attente / Terminer) clairement distincts, marine réservé aux actions.
+
+**Défauts relevés** (capture + code) :
+
+1. **Groupement des constantes discutable** : la grille 2 colonnes aligne `Taille` avec `Glycémie` — deux grandeurs sans parenté clinique. Un regroupement `Signes vitaux` (TA, pouls, T°, FR, SpO₂) / `Anthropométrie` (poids, taille, IMC) / `Biologie` (glycémie) serait plus juste métier et faciliterait l'IMC calculé (aujourd'hui affiché « IMC — » en méta alors que poids et taille sont saisis juste à côté).
+2. **Méta la plus utile = la moins lisible** : « Aucune mesure saisie · IMC — » est dans le gris le plus pâle de l'écran.
+3. **Identité répétée 5 fois** : « Dr. A. Vance (Vous) » apparaît dans la pastille du motif *et* dans chacune des 4 cartes d'historique, chaque fois suivi de « · Données de démonstration ». Bruit visuel sur la colonne de droite, qui est une colonne de lecture rapide.
+4. **Carte « Examen clinique » coupée** en bas de viewport sans indice de défilement.
+5. Deux langages de bouton dans le même écran (§4.2).
+
+### 7.2 Agenda (semaine) — le plus bruyant
+
+1. **« Créneau libre » × ~30** en pastilles vertes pointillées : l'état vide domine visuellement les 2 vrais rendez-vous. Un médecin doit voir ses rendez-vous, pas ses disponibilités. → résumer par plage (`08:00 – 12:45 libre`) ou rétrograder en fond (hachures très claires, sans texte répété).
+2. **Colonnes inégales / séparateurs faibles** : la grille se lit mal ; seuls les entêtes de jour et le bandeau « Aujourd'hui » portent la structure.
+3. **Règle horaire incomplète** (08:00 / 09:00 / 10:00 / 12:00) : 11:00 semble absorbée par le contenu, ce qui casse le repère temporel.
+4. **Défilement invisible** (cf. §6.4) et contenu tronqué à 12:45.
+5. **État des filtres non signalé** : le bouton « Filtres » ne montre pas le nombre de filtres actifs, alors que la liste est filtrée.
+
+### 7.3 Salle d'attente — le plus vide
+
+1. **≈ 60 % de la surface est vide** (colonne centrale « 0 en attente » + colonne droite « Sans patient » ×2) alors que la colonne de gauche est dense. Les trois colonnes ont le même poids visuel : l'œil ne sait pas où est l'action.
+2. **L'action primaire de l'écran est en fantôme** : « Arrivée » (blanc, filet gris) sur chaque ligne, alors que la seule pastille marine est un filtre (« Tous les médecins »). Inversion de la hiérarchie d'action.
+3. **« Son coupé »** : libellé ambigu (notification ? audio ?) à côté de « Récemment sortis ».
+4. Les cartes utilisent le même gris de surface que les panneaux vides → aucune distinction « contenu » / « contenant ».
+
+### 7.4 Patients / Dossier
+
+Le pattern *table ≥ md / cartes < md* est le bon et devrait servir de modèle aux autres écrans. Le dossier patient est la seule vue à 20 px de titre et à entête `flex-wrap` riche : c'est cohérent avec son statut de « fiche », à condition d'assumer la rupture d'échelle dans la doc.
+
+---
+
+## 8. Plan d'action priorisé
+
+> **État au terme du P0 (branche `arena/9242ddcb-smartclinic`, non poussé)** : items 1, 2 (première vague : 24 sites), 4, 5 livrés ; item 3 annulé après vérification (faux positif) ; complété par l'unification des rouges et l'alias des jetons existants (334 remplacements dans 73 fichiers). Détail des preuves en fin de document.
+
+### P0 — à faire avant toute nouvelle fonctionnalité (≈ 1 jour, risque quasi nul)
+
+| # | Action | Fichiers | Gain |
+| --- | --- | --- | --- |
+| 1 | **Supprimer `Filters.tsx`** et son montage dans `AppShell` | 2 | −35 filtres SVG, −26,7 KB de source, −un piège |
+| 2 | **Créer `components/ui/pill.tsx`** (`primary/secondary/ghost/danger` × `sm 36 / md 40 / lg 44`, `clinical-touch` intégré) et migrer les 38 fichiers | 38 | fin de 5 variantes, tactile homogène |
+| 3 | **Corriger `#c3cad4` en texte** (`PrescriptionModels:192`) | 1 | échec WCAG 1,65:1 → 5,9:1 |
+| 4 | **`FIELD` : `text-[16px] sm:text-body`** + erreur sur `--color-danger-ink` | 1 | fin du zoom iOS, un seul rouge d'erreur |
+| 5 | **Règle tactile globale** `@media (pointer: coarse), (any-pointer: coarse)` | `globals.css` | +23 % de boutons protégés, hybrides couverts |
+
+### P1 — cohérence du système (≈ 3–4 jours)
+
+6. `--color-surface #f7f9fb`, `--color-hairline #e4e9f0`, `--color-hairline-soft #eef1f5`, `--color-ink-strong #0b1020` et codemod des 15 hex les plus fréquents (≈ 43 % de la dette).
+7. `SectionHeader` (titre 17 px + méta + actions) et migration des 11 écrans → fin des 5 h1.
+8. Aligner `ui/button.tsx` sur les jetons cliniques (`rounded-card` 10, `min-h-40`, `text-label`) **ou** le réserver aux surfaces `ui/*` en le documentant — mais décider.
+9. `FIELD` → `rounded-field` (8 px) : rétablir la hiérarchie champs < cartes.
+10. Ombres : 3 jetons (`card`, `popover`, `dialog`) au lieu de 18 valeurs.
+11. Interdire `< 12 px` : remonter les 35 occurrences (dont `DoctorAvailability:233` à 7 px) — règle de lint.
+
+### P2 — responsive et expérience clinique (≈ 1 semaine)
+
+12. **Consultation et Agenda en `lg:`** (2 panneaux dès 1024) ; `xl:` pour le 3ᵉ panneau seulement.
+13. Salle d'attente : 2 colonnes à `md`, 3 à `lg` ; action « Arrivée » en primaire ; repenser l'état vide pour récupérer la surface perdue.
+14. Agenda : remplacer les ~30 « Créneau libre » par des plages résumées ; rétablir une barre de défilement découvrable (`scroll-thin` au lieu de `no-scrollbar`) ; indicateur de filtres actifs.
+15. Consultation : regroupement métier des constantes (vitaux / anthropométrie / biologie) + IMC calculé ; dé-dupliquer « Dr X (Vous) · Données de démonstration ».
+16. `fullScreenMobile` sur les 4 grands formulaires restants (Patient, Traitement chronique, Facturation, Permissions) — aujourd'hui 4 modales sur 53.
+17. `Modal` : `aria-describedby` vers le sous-titre ; piège de focus filtrant les éléments `hidden`/`aria-hidden`.
+
+### P3 — performance perçue (≈ 2–3 jours)
+
+18. `next/dynamic` pour `ConsultationWindow`, `ChronicTreatmentWindow`, `PatientRecord` (0 usage aujourd'hui ; First Load 584 kB).
+19. Index allégé pour `medicaments-product.json` (3,2 MB) + détail à la demande.
+20. `next/image` pour les 7 `img` natifs (photos patients/médecins).
+
+---
+
+## 9. Ce que je recommande de **ne pas** toucher
+
+- La palette marine/blanc/gris/citron : elle est médicalement crédible, sobre, et les contrastes sont mesurés AA. Aucune raison de la « moderniser ».
+- Les jetons de statut (7 rôles avec encre dédiée) : c'est ce qui manque à 90 % des produits santé.
+- Le pattern `clinical-touch` + media query pointeur : le principe est juste, il faut l'étendre, pas le remplacer par des tailles fixes partout.
+- Le contrat clavier de `Modal` et la garde de brouillon : au-dessus de la moyenne du marché.
+- Le shell « application plein viewport » : c'est le bon modèle pour un poste de cabinet ; le problème n'est pas le modèle, c'est que les paliers responsive et les scrollers internes ne suivent pas partout.
+
+---
+
+## 10. Limites de cet audit
+
+- Les captures disponibles sont **toutes en 1366×768** et certaines précèdent l'état actuel du code (l'agenda n'y montre pas encore le rail de filtres, qui existe en `xl:` aujourd'hui). Aucune capture tablette/mobile n'existe : les constats responsive sont **déduits du code** (breakpoints, `min-w`, scrollers), pas observés.
+- Chromium/axe ne sont pas exécutables dans cet environnement : pas de test automatisé de contraste effectif sur le rendu réel, pas de mesure de cibles au doigt réelle.
+- Les ratios WCAG sont calculés sur les couleurs déclarées (sRGB, sans transparence) ; les compositions avec `/45` (voile de modale) ou les dégradés ne sont pas couverts.
+- Aucune mesure de performance réelle (LCP/INP) : les chiffres de bundle cités proviennent du dernier `npm run build` connu sur cette lignée de commits.
+
+---
+
+## 11. Journal du P0 (livré, non poussé)
+
+### Livré
+
+| # | Action | Preuve |
+| --- | --- | --- |
+| 1 | `components/Filters.tsx` supprimé (35 filtres SVG, 26,7 KB, zéro référence) + montage retiré de `AppShell` | `git rm` ; `grep -rn "Filters" components/AppShell.tsx` → 0 ; route `/` **481 → 479 kB**, First Load **584 → 582 kB** |
+| 2 | `components/ui/pill.tsx` créé : `Pill` (`primary/secondary/ghost/danger` × `36/40/48`) + constantes de migration `PILL_PRIMARY/SECONDARY/GHOST/DANGER` | migration de **26 sites dans 24 fichiers** ; les chaînes canoniques ne subsistent plus que dans `pill.tsx` et deux variantes à icône/largeur (`ConsultationWindow:970`, `ClinicalCatalog:35`) |
+| 4 | `FIELD` : `text-[16px] sm:text-body` (fin du zoom iOS) + bordure/anneau invalides sur `--color-destructive` | `components/form.ts:4` |
+| 5 | Règle tactile globale `(pointer: coarse), (any-pointer: coarse)` + échappatoire `compact-touch` + exclusions des éléments dimensionnés/absolus | `app/globals.css` ; `grep -c any-pointer` dans le CSS livré → 1 |
+| + | Un seul rouge pour un rôle : `#b42318`, `#b4232a`, `#c0392b` → `--color-destructive` ; `#7f1d1d` → `--color-destructive-hover` (nouveau jeton) | 334 remplacements / 73 fichiers |
+| + | Jetons ajoutés : `--color-secondary-hover #e6ebf2` (49 usages en dur), `--color-destructive-hover #7f1d1d` (10 usages) — et aliases `bg-[#f1f4f8]→bg-secondary`, `bg-[#eef2f7]→bg-accent`, `border-[#75808f]→border-input` | classes vérifiées dans `.next/static/css` : `.border-input`, `.bg-destructive`, `hover:bg-secondary-hover`, `hover:bg-destructive-hover` |
+| + | `DESIGN.md` : primitive `Pill`, règle tactile globale, encre désactivée, rouge unique | doc à jour |
+
+### Bug attrapé en cours de route (et verrouillé par un test)
+
+La migration mécanique a produit **une interpolation inerte** : dans
+`WaitingSection.tsx:520`, `${PILL_SECONDARY}` s'est retrouvé dans une chaîne à
+**guillemets doubles**. Ni TypeScript ni le build ne le signalent : la classe
+`${PILL_SECONDARY}` est simplement rendue telle quelle, le bouton perd toute sa
+pastille. Corrigé en template literal, puis **verrouillé** par un nouveau test
+`tools/design_system_test.ts` qui refuse désormais :
+
+1. toute interpolation dans `className="…"` ;
+2. le retour de `components/Filters.tsx` ou d'un `feConvolveMatrix` ;
+3. la duplication des trois chaînes de pastille canoniques hors `pill.tsx` ;
+4. les rouges et alias de jetons en dur (`#b42318`, `#9b1c1c`, `#c0392b`, `#f1f4f8`, `#75808f`, `#eef2f7`, `#e6ebf2`) ;
+5. `bg-lime` + `text-white` ;
+6. la règle tactile et l'échappatoire `compact-touch` ;
+7. `FIELD` en 14 px ou avec un rouge hors jeton.
+
+### Vérifications
+
+```
+npx tsc --noEmit                → 0 erreur
+npx tsc -p tsconfig.tools.json  → 0 erreur
+npm test                        → 94/94 tests de logique réussis (dont design_system_test)
+npm run build                   → ✓ / 479 kB · First Load 582 kB
+GET / (next start)              → 200 · 23 722 octets · 0 feConvolveMatrix · 0 interpolation inerte
+```
+
+Le périmètre couleur est passé de **1 640 à 1 302** hexadécimaux en dur dans les
+`.tsx` (−21 %), sans aucune modification de valeur visuelle : chaque remplacement
+vise un alias exact de jeton (`#f1f4f8` → `bg-secondary`, `#9b1c1c` →
+`bg-destructive`, `#75808f` → `border-input`) ou unifie un rouge d'erreur.
+
+### Reste à faire (P1)
+
+- **61 pastilles d'action** dans **31 fichiers** encore en classes littérales (chacune dévie par le padding, la police, l'anneau de focus ou une largeur `w-full`) : `PatientRecord` 8, `ChronicTreatmentWindow` 6, `PermissionsDialog` 4, `ConsultationPrescriptionPanel` 3, `FinancesSection` 3, `TeamSection` 3, `WaitingSection` 3… Chaque site demande une décision visuelle courte (padding commun, icône, largeur) : c'est le prochain lot mécanique.
+- **9 boutons-icônes ronds** (`size-[40px]`) à faire passer sur un futur `IconPill` (même contrat de focus, `aria-label` obligatoire).
+- `FIELD` reste en `rounded-[14px]` alors que `--radius-field` vaut 8 px : décision **visuelle** (P1), volontairement hors P0 pour ne pas changer l'aspect des formulaires sans validation.

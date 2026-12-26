@@ -30,8 +30,8 @@ export function NetworkModeSetting() {
           if (event.key === "End") next = options.length - 1;
           if (next === undefined) return;
           event.preventDefault(); buttons.current[next]?.focus(); dispatch({type:"networkMode",mode:options[next].id});
-        }} className={`clinical-touch flex min-h-[72px] items-start gap-[10px] rounded-card border bg-white p-[12px] text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${state.networkMode === id ? "border-navy ring-1 ring-navy" : "border-[#75808f] hover:bg-[#f8fafc]"}`}>
-          <span aria-hidden="true" className={`mt-[1px] flex size-[30px] shrink-0 items-center justify-center rounded-full ${state.networkMode === id ? "bg-[#e8edf5] text-navy" : "bg-[#f1f4f8] text-ink-soft"}`}><Icon className="size-[16px]" /></span>
+        }} className={`clinical-touch flex min-h-[72px] items-start gap-[10px] rounded-card border bg-white p-[12px] text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${state.networkMode === id ? "border-navy ring-1 ring-navy" : "border-input hover:bg-[#f8fafc]"}`}>
+          <span aria-hidden="true" className={`mt-[1px] flex size-[30px] shrink-0 items-center justify-center rounded-full ${state.networkMode === id ? "bg-[#e8edf5] text-navy" : "bg-secondary text-ink-soft"}`}><Icon className="size-[16px]" /></span>
           <span><span id={`network-mode-${id}-label`} className="block font-text text-label font-semibold text-[#17243a]">{title}</span><span id={`network-mode-${id}-description`} className="mt-[3px] block font-text text-meta leading-[1.4] text-ink-soft">{description}</span></span>
         </button>)}
       </div>

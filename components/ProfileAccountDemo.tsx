@@ -47,7 +47,7 @@ export function ProfileAccountDemo({ member }: { member: Member }) {
     <div className="mt-3 flex flex-wrap items-center gap-3">
       <MemberAvatar member={member} size={44} />
       <button type="button" onClick={() => input.current?.click()} className={`${button} bg-white ring-1 ring-inset ring-[#cbd3dd]`}>{member.photo ? "Remplacer ma photo" : "Ajouter ma photo"}</button>
-      {member.photo && <button type="button" onClick={() => dispatch({type:"memberPhoto", id:member.id})} className={`${button} text-[#9b1c1c] hover:bg-[#fff0ef]`}>Retirer ma photo</button>}
+      {member.photo && <button type="button" onClick={() => dispatch({type:"memberPhoto", id:member.id})} className={`${button} text-destructive hover:bg-[#fff0ef]`}>Retirer ma photo</button>}
       <input ref={input} type="file" accept="image/*" aria-label="Choisir ma photo" className="hidden" onChange={upload} />
     </div>
     <p className="mt-2 text-meta leading-[1.45] text-ink-soft">La photo reste dans cette session. Seul ce profil peut la modifier dans la démonstration.</p>
@@ -56,7 +56,7 @@ export function ProfileAccountDemo({ member }: { member: Member }) {
       {saved && <label className="text-meta font-semibold text-[#344054]">Mot de passe fictif actuel<Input type="password" autoComplete="current-password" required value={current} onChange={e=>setCurrent(e.target.value)} className="mt-1 min-h-[40px]" /></label>}
       <label className="text-meta font-semibold text-[#344054]">Nouveau mot de passe fictif<Input type="password" autoComplete="new-password" required minLength={8} maxLength={128} value={next} onChange={e=>setNext(e.target.value)} className="mt-1 min-h-[40px]" /></label>
       <label className="text-meta font-semibold text-[#344054]">Confirmer le mot de passe fictif<Input type="password" autoComplete="new-password" required minLength={8} maxLength={128} value={confirmation} onChange={e=>setConfirmation(e.target.value)} className="mt-1 min-h-[40px]" /></label>
-      {error && <p role="alert" className="text-meta text-[#b42318]">{error}</p>}
+      {error && <p role="alert" className="text-meta text-destructive">{error}</p>}
       <div className="flex flex-wrap gap-2"><Button type="button" variant="secondary" size={null} onClick={reset} className={button}>Annuler</Button><Button type="submit" size={null} disabled={busy} className={`${button} bg-navy text-white`}>Enregistrer</Button></div>
     </form>}
   </div>;

@@ -115,9 +115,13 @@
   --color-primary-foreground: #ffffff;
   --color-secondary: #f1f4f8;
   --color-secondary-foreground: #232c44;
+  /* Survol du contrôle secondaire : #e6ebf2 était recopié 49 fois en dur. */
+  --color-secondary-hover: #e6ebf2;
   --color-accent: #eef2f7;
   --color-accent-foreground: #232c44;
   --color-destructive: #9b1c1c;
+  /* Survol du destructif : #7f1d1d était recopié 10 fois. */
+  --color-destructive-hover: #7f1d1d;
   --color-input: #75808f;
   --color-ring: #232c44;
 
@@ -319,11 +323,22 @@
 }
 
 /* Touch targets on clinical actions, without inflating desktop pointer layouts. */
-@media (pointer: coarse) {
+@media (pointer: coarse), (any-pointer: coarse) {
   .clinical-touch, .touch-navigation button { min-height: 44px; }
   .header-icon-action { min-width: 44px; }
   .touch-combobox-clear { width: 36px; height: 36px; }
   .touch-combobox-input { padding-right: 64px; }
+
+  /* Filet de sécurité tactile : tout contrôle SANS hauteur explicite ni positionnement
+     absolu atteint 44 px. Les éléments dimensionnés à la main (créneaux d'agenda,
+     pastilles d'icône, lignes de cases à cocher) sont exclus : agrandir leur min-height
+     déformerait des grilles calées au pixel. `compact-touch` reste l'échappatoire. */
+  :is(button, [role="button"], a[href], summary):not([class*="h-["]):not([class*="size-["]):not([class*="absolute"]):not(.compact-touch),
+  [data-touch-target] {
+    min-height: 44px;
+  }
+  /* Échappatoire documentée pour les puces et liens de densité (listes cliniques). */
+  .compact-touch { min-height: 32px; }
 }
 
 /* Un message en cours de disparition ne doit pas bloquer les commandes en dessous. */

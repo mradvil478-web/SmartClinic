@@ -29,6 +29,7 @@ import { Modal } from "./Modal";
 import { SearchField } from "./SearchField";
 import { Tooltip } from "./Tooltip";
 import { Pagination } from "./Pagination";
+import { PILL_PRIMARY } from "@/components/ui/pill";
 
 type Period = FinancePeriod;
 
@@ -232,7 +233,7 @@ export function FinancesSection() {
               <Wallet aria-hidden="true" className="size-[12px] shrink-0" strokeWidth={1.75} />
               Enregistrer un paiement
             </Button>
-            <Button variant="secondary" size={null} type="button" disabled aria-describedby="finance-export-info" className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-[13px] py-[7px] font-text text-label font-semibold text-muted-foreground disabled:opacity-100">
+            <Button variant="secondary" size={null} type="button" disabled aria-describedby="finance-export-info" className="clinical-touch min-h-[40px] rounded-full bg-secondary px-[13px] py-[7px] font-text text-label font-semibold text-muted-foreground disabled:opacity-100">
               <FileDown aria-hidden="true" className="size-[14px] shrink-0" strokeWidth={1.75} /> Export indisponible
             </Button>
           </div>}
@@ -253,7 +254,7 @@ export function FinancesSection() {
           type="button"
           onClick={() => setPolicyOpen(true)}
           aria-haspopup="dialog"
-          className="clinical-touch mt-[12px] flex w-fit max-w-full cursor-pointer items-center gap-[6px] rounded-full bg-[#f7f9fb] px-[12px] py-[8px] font-text text-label font-semibold leading-none text-navy ring-1 ring-inset ring-[#e8edf3] transition-colors hover:bg-[#eef2f7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+          className="clinical-touch mt-[12px] flex w-fit max-w-full cursor-pointer items-center gap-[6px] rounded-full bg-[#f7f9fb] px-[12px] py-[8px] font-text text-label font-semibold leading-none text-navy ring-1 ring-inset ring-[#e8edf3] transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
         >
           <Info aria-hidden="true" className="size-[14px] shrink-0 text-[#3b5675]" strokeWidth={1.75} />
           Répartition comptable des paiements
@@ -266,7 +267,7 @@ export function FinancesSection() {
           labelledBy="finance-revenue-policy-title"
           title="Répartition comptable des paiements"
           subtitle="Règle d’attribution appliquée aux encaissements de cette session de démonstration."
-          footer={<Button type="button" onClick={() => setPolicyOpen(false)} className="clinical-touch min-h-[40px] rounded-full bg-navy px-[14px] py-[8px] font-text text-label font-semibold text-white hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Fermer</Button>}
+          footer={<Button type="button" onClick={() => setPolicyOpen(false)} className={PILL_PRIMARY}>Fermer</Button>}
         >
           <div role="group" aria-label="Répartition des revenus" className="flex flex-col gap-[10px] px-[20px] py-[16px]">
             <StatusBadge tone="info">Individuels par médecin</StatusBadge>
@@ -386,7 +387,7 @@ export function FinancesSection() {
                 const left = owedOf(invoice);
                 return (
                   <m.li key={invoice.id} initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: reduceMotion ? 0 : 0.14 }}>
-                    <button type="button" aria-haspopup="dialog" onClick={() => setOpenId(invoice.id)} className="clinical-touch grid min-h-[56px] w-full cursor-pointer grid-cols-[auto_minmax(0,1fr)] items-start gap-x-[10px] gap-y-[6px] rounded-[9px] bg-[#f7f9fb] px-[11px] py-[10px] text-left transition-colors hover:bg-[#eef2f7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy sm:flex sm:items-center">
+                    <button type="button" aria-haspopup="dialog" onClick={() => setOpenId(invoice.id)} className="clinical-touch grid min-h-[56px] w-full cursor-pointer grid-cols-[auto_minmax(0,1fr)] items-start gap-x-[10px] gap-y-[6px] rounded-[9px] bg-[#f7f9fb] px-[11px] py-[10px] text-left transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy sm:flex sm:items-center">
                       <PatientReferenceAvatar patientId={invoice.patientId} name={invoice.patient} size={32} />
                       <span className="min-w-0 flex-1">
                         <span className="block break-words font-text text-label font-semibold leading-[1.35] text-[#050515]">{invoice.patient}</span>
@@ -496,7 +497,7 @@ export function FinancesSection() {
                           <span className="block truncate font-text text-meta font-semibold leading-none tracking-[-0.02em] text-[#050515]">
                             {invoice.patient}
                           </span>
-                          <span className="mt-[3px] block truncate font-text text-meta leading-none tracking-[-0.01em] text-[#9b1c1c]">
+                          <span className="mt-[3px] block truncate font-text text-meta leading-none tracking-[-0.01em] text-destructive">
                             {money(owedOf(invoice))} · {late} jour{late === 1 ? "" : "s"} de retard
                           </span>
                         </span>

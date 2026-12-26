@@ -39,7 +39,7 @@ export function SearchField({
   return (
     <div className="flex flex-wrap items-center gap-[10px]">
       <div
-        className={`relative flex h-[32px] ${touchFriendly ? "min-h-[42px] clinical-touch" : ""} ${width} max-w-full items-center rounded-card border border-[#75808f] bg-white transition-[border-color,box-shadow] focus-within:border-navy focus-within:ring-2 focus-within:ring-navy`}
+        className={`relative flex h-[32px] ${touchFriendly ? "min-h-[42px] clinical-touch" : ""} ${width} max-w-full items-center rounded-card border border-input bg-white transition-[border-color,box-shadow] focus-within:border-navy focus-within:ring-2 focus-within:ring-navy`}
       >
         <Search aria-hidden="true" strokeWidth={1.75} className="ml-[10px] size-[12px] shrink-0 text-muted-foreground" />
         <Input

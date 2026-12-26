@@ -142,7 +142,7 @@ export function AddAllergyDialog({
             <Button variant="ghost" size={null}
               type="button"
               onClick={requestClose}
-              className="clinical-touch min-h-[40px] cursor-pointer rounded-full px-[14px] font-text text-label font-semibold leading-none text-[#5c626b] transition-colors hover:bg-[#f1f4f8] hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+              className="clinical-touch min-h-[40px] cursor-pointer rounded-full px-[14px] font-text text-label font-semibold leading-none text-[#5c626b] transition-colors hover:bg-secondary hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
             >
               Annuler
             </Button>

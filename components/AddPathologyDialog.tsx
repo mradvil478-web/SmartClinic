@@ -119,7 +119,7 @@ export function AddPathologyDialog({
             <Button variant="ghost" size={null}
               type="button"
               onClick={requestClose}
-              className="clinical-touch min-h-[40px] cursor-pointer rounded-full px-[14px] font-text text-label font-semibold leading-none text-[#5c626b] transition-colors hover:bg-[#f1f4f8] hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+              className="clinical-touch min-h-[40px] cursor-pointer rounded-full px-[14px] font-text text-label font-semibold leading-none text-[#5c626b] transition-colors hover:bg-secondary hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
             >
               Annuler
             </Button>
@@ -158,7 +158,7 @@ export function AddPathologyDialog({
             value={note}
             onChange={(event) => setNote(event.target.value)}
             placeholder="Préciser les éléments constatés"
-            className="h-[40px] min-h-[40px] w-full resize-y rounded-field border-[#75808f] bg-white px-[10px] py-2 font-text text-[16px] leading-[1.45] text-[#0b1020] focus-visible:border-navy focus-visible:ring-1 focus-visible:ring-navy sm:text-body"
+            className="h-[40px] min-h-[40px] w-full resize-y rounded-field border-input bg-white px-[10px] py-2 font-text text-[16px] leading-[1.45] text-[#0b1020] focus-visible:border-navy focus-visible:ring-1 focus-visible:ring-navy sm:text-body"
           />
         </Field>
 

@@ -24,7 +24,7 @@ export function NotificationsDrawer({ onClose }: { onClose: () => void }) {
         {state.notifications.map(item => <li key={item.id} className="flex min-w-0 items-start gap-[10px] rounded-field bg-[#f7f9fb] px-[12px] py-[10px]">
           <span aria-hidden="true" className={`mt-[6px] size-[8px] shrink-0 rounded-full ${item.unread ? "bg-[#7aa700]" : "bg-[#aab4c0]"}`} />
           <div className="min-w-0 flex-1"><p className="break-words font-text text-label font-semibold leading-[1.4] text-[#0b1020]">{item.title}</p><p className="mt-[3px] break-words font-text text-meta leading-[1.5] text-muted-foreground">{item.body}</p><p className="mt-[5px] font-text text-meta leading-[1.4] text-muted-foreground">{item.time}</p></div>
-          <button type="button" aria-label={`Masquer la notification : ${item.title}`} onClick={() => { dispatch({ type: "dismissNotification", id: item.id }); requestAnimationFrame(() => closeButton.current?.focus()); }} className="clinical-touch flex size-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-navy"><X aria-hidden="true" className="size-[15px]" /></button>
+          <button type="button" aria-label={`Masquer la notification : ${item.title}`} onClick={() => { dispatch({ type: "dismissNotification", id: item.id }); requestAnimationFrame(() => closeButton.current?.focus()); }} className="clinical-touch flex size-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-navy"><X aria-hidden="true" className="size-[15px]" /></button>
         </li>)}
       </ul>}
     </div>

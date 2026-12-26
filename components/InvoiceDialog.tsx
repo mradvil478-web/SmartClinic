@@ -21,6 +21,7 @@ import {
 import { Modal } from "./Modal";
 import { money, shortDay } from "@/lib/format";
 import { memberDisplayName } from "@/lib/member-display";
+import { PILL_SECONDARY } from "@/components/ui/pill";
 
 const PILL = INVOICE_STATUS;
 
@@ -80,14 +81,14 @@ export function InvoiceDialog({
         <div className="flex w-full flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
           {onOpenRecord && (
             <Button size={null} variant="secondary" type="button" onClick={onOpenRecord}
-              className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-4 font-text text-label font-semibold text-navy hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
+              className={PILL_SECONDARY}>
               <UserRound aria-hidden="true" className="size-[14px]" strokeWidth={1.75} /> Dossier patient
             </Button>
           )}
           <div className="flex w-full flex-col gap-2 sm:ml-auto sm:w-auto sm:flex-row sm:items-center">
             {owed <= 0 && <span className="font-text text-meta font-semibold text-[#315610]">Réglée {invoice.paidOn ? shortDay(invoice.paidOn) : ""}</span>}
             <Button size={null} variant="secondary" type="button" onClick={onClose}
-              className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-4 font-text text-label font-semibold text-navy hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Fermer</Button>
+              className={PILL_SECONDARY}>Fermer</Button>
             {owed > 0 && onPay && <Button size={null} type="button" data-autofocus onClick={onPay}
               className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 font-text text-label font-semibold text-white hover:bg-[#344260] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1020]">
               <Wallet aria-hidden="true" className="size-[14px]" strokeWidth={1.75} /> Enregistrer un paiement
@@ -154,7 +155,7 @@ export function InvoiceDialog({
           <div className="mt-[7px] flex items-baseline justify-between gap-[8px] font-text text-label leading-none tracking-[-0.01em]">
             <span className="text-ink-soft">Reste à payer</span>
             <span
-              className={`font-semibold tabular-nums ${owed > 0 ? "text-[#9b1c1c]" : "text-[#315610]"}`}
+              className={`font-semibold tabular-nums ${owed > 0 ? "text-destructive" : "text-[#315610]"}`}
             >
               {money(owed)}
             </span>

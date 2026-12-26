@@ -88,7 +88,7 @@ export function Toasts() {
           <p className="break-words font-text text-label font-semibold leading-[1.35] text-[#172b4d]">{toast.title}</p>
           <div className="mt-[3px] space-y-[2px]">{toast.details?.map((detail, index) => <p key={index} className={`break-words font-text leading-[1.35] ${index === 0 ? "text-meta font-medium text-[#44546a]" : "text-[11px] text-[#697586]"}`}>{detail}</p>)}</div>
         </div> : <p className="min-w-0 flex-1 break-words py-[11px] text-left font-text text-label font-semibold leading-[1.45]">{toast.text}</p>}
-        <Button type="button" variant={null} size={null} aria-label="Fermer le message" onClick={close} className="clinical-touch flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full text-[#697586] transition-colors hover:bg-[#f1f4f8] hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-navy"><X aria-hidden="true" className="size-4" /></Button>
+        <Button type="button" variant={null} size={null} aria-label="Fermer le message" onClick={close} className="clinical-touch flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-full text-[#697586] transition-colors hover:bg-secondary hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-navy"><X aria-hidden="true" className="size-4" /></Button>
       </div>
     </div>}
   </div>;

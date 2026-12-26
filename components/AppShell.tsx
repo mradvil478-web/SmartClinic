@@ -3,7 +3,6 @@
 import { DashboardProvider } from "@/lib/dashboard-context";
 import { AddMemberDialog } from "./AddMemberDialog";
 import { AddPatientDialog } from "./AddPatientDialog";
-import { Filters } from "./Filters";
 import { Header } from "./Header";
 import { MotionProvider } from "./lazy-motion";
 import { PermissionsDialog } from "./PermissionsDialog";
@@ -19,7 +18,6 @@ export function AppShell() {
   return (
     <DashboardProvider>
       <MotionProvider>
-        <Filters />
         <Body />
       </MotionProvider>
     </DashboardProvider>

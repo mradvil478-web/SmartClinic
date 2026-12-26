@@ -88,7 +88,7 @@ export function RecordAppointmentDialog({
       }
       footer={
         <div className="ml-auto flex w-full flex-col gap-[8px] sm:w-auto sm:flex-row sm:items-center sm:justify-end">
-          <Button type="button" variant="secondary" size={null} onClick={requestClose} className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-[16px] text-label font-semibold text-navy hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Fermer</Button>
+          <Button type="button" variant="secondary" size={null} onClick={requestClose} className="clinical-touch min-h-[40px] rounded-full bg-secondary px-[16px] text-label font-semibold text-navy hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Fermer</Button>
           <Button type="button" size={null} onClick={book} disabled={!chosen || !canBook} className="clinical-touch min-h-[40px] rounded-full bg-navy px-[16px] text-label font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Réserver le rendez-vous</Button>
         </div>
       }

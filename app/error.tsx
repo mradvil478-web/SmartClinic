@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { PILL_PRIMARY } from "@/components/ui/pill";
 
 /** Une erreur de rendu ne doit jamais laisser un écran blanc : on explique et on propose de reprendre. */
 export default function Error({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
@@ -18,10 +19,10 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
           Une erreur est survenue dans cette session de démonstration. Aucune donnée patient n’a été envoyée : les informations restent dans cet onglet et sont perdues au rechargement.
         </p>
         <div className="mt-[14px] flex flex-wrap gap-[8px]">
-          <button type="button" onClick={reset} className="clinical-touch min-h-[40px] rounded-full bg-navy px-[14px] py-[8px] font-text text-label font-semibold text-white hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
+          <button type="button" onClick={reset} className={PILL_PRIMARY}>
             Réessayer
           </button>
-          <a href="/" className="clinical-touch inline-flex min-h-[40px] items-center rounded-full bg-[#f1f4f8] px-[14px] font-text text-label font-semibold text-navy hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
+          <a href="/" className="clinical-touch inline-flex min-h-[40px] items-center rounded-full bg-secondary px-[14px] font-text text-label font-semibold text-navy hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
             Revenir à l’agenda
           </a>
         </div>

@@ -134,7 +134,7 @@ export function PrescriptionTemplates({
                     · {template.note}
                   </span>
                 </span>
-                <span className="shrink-0 rounded-full bg-[#f1f4f8] px-[6px] py-[2px] font-text text-meta font-semibold leading-none tabular-nums text-[#5c626b]">
+                <span className="shrink-0 rounded-full bg-secondary px-[6px] py-[2px] font-text text-meta font-semibold leading-none tabular-nums text-[#5c626b]">
                   {template.lines.length}
                 </span>
               </button>

@@ -168,13 +168,13 @@ export function ScheduleAppointment({
         <p id="appointment-doctor-label" className="font-text text-meta font-semibold uppercase tracking-[0.06em] text-muted-foreground">Médecin</p>
         {!currentAvailable && patient && <p className="mt-[7px] font-text text-label text-[#697586]">Médecin actuel : {doctor} (indisponible)</p>}
         {doctors.length === 0 ? (
-          <p className="mt-[7px] font-text text-label text-[#9b1c1c]">Aucun médecin disponible pour la réservation.</p>
+          <p className="mt-[7px] font-text text-label text-destructive">Aucun médecin disponible pour la réservation.</p>
         ) : doctors.length === 1 && currentAvailable ? (
           <p className="mt-[7px] rounded-field bg-[#f7f9fb] px-[12px] py-[10px] font-text text-label font-semibold leading-[1.4] text-navy">{memberDisplayName(doctors[0], state.signedInId)} · {doctors[0].unit}</p>
         ) : (
           <div role="group" aria-labelledby="appointment-doctor-label" className="mt-[7px] flex flex-wrap gap-[6px]">
             {doctors.map((member) => (
-              <button key={member.id} type="button" aria-pressed={member.id === value} onClick={() => onChange(member.id)} className={`min-h-[34px] rounded-full px-[12px] py-[7px] text-left font-text text-label font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${member.id === value ? "bg-navy text-white" : "bg-white text-[#566276] ring-1 ring-inset ring-[#dce3eb] hover:bg-[#f1f4f8]"}`}>
+              <button key={member.id} type="button" aria-pressed={member.id === value} onClick={() => onChange(member.id)} className={`min-h-[34px] rounded-full px-[12px] py-[7px] text-left font-text text-label font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${member.id === value ? "bg-navy text-white" : "bg-white text-[#566276] ring-1 ring-inset ring-[#dce3eb] hover:bg-secondary"}`}>
                 {memberDisplayName(member, state.signedInId)}
               </button>
             ))}
@@ -202,21 +202,21 @@ export function ScheduleAppointment({
         <>
           {confirmCancel ? (
             <div className="flex w-full flex-col gap-[8px] sm:flex-row sm:justify-end">
-              <button ref={keepAppointment} type="button" onClick={() => setConfirmCancel(false)} className="clinical-touch min-h-[40px] cursor-pointer rounded-full bg-[#f1f4f8] px-[12px] py-[7px] font-text text-label font-semibold text-navy focus-visible:outline-2 focus-visible:outline-navy">Conserver le rendez-vous</button>
-              <button type="button" onClick={onCancel} className="clinical-touch min-h-[40px] cursor-pointer rounded-full bg-[#9b1c1c] px-[12px] py-[7px] font-text text-label font-semibold text-white hover:bg-[#7f1d1d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9b1c1c]">Confirmer l’annulation</button>
+              <button ref={keepAppointment} type="button" onClick={() => setConfirmCancel(false)} className="clinical-touch min-h-[40px] cursor-pointer rounded-full bg-secondary px-[12px] py-[7px] font-text text-label font-semibold text-navy focus-visible:outline-2 focus-visible:outline-navy">Conserver le rendez-vous</button>
+              <button type="button" onClick={onCancel} className="clinical-touch min-h-[40px] cursor-pointer rounded-full bg-destructive px-[12px] py-[7px] font-text text-label font-semibold text-white hover:bg-destructive-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-destructive">Confirmer l’annulation</button>
             </div>
           ) : <>
           {patient && editable && (
             <button
               type="button"
               onClick={() => setConfirmCancel(true)}
-              className="clinical-touch min-h-[40px] cursor-pointer rounded-full px-[12px] py-[7px] font-text text-meta font-semibold leading-none text-[#9b1c1c] transition-colors hover:bg-[#fde2e1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9b1c1c]"
+              className="clinical-touch min-h-[40px] cursor-pointer rounded-full px-[12px] py-[7px] font-text text-meta font-semibold leading-none text-destructive transition-colors hover:bg-[#fde2e1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-destructive"
             >
               Annuler le rendez-vous
             </button>
           )}
           <div className="ml-auto flex w-full flex-col gap-[8px] sm:w-auto sm:flex-row sm:items-center sm:justify-end">
-            <Button variant={null} size={null} type="button" onClick={requestClose} className="clinical-touch min-h-[40px] cursor-pointer rounded-full bg-[#f1f4f8] px-[16px] font-text text-label font-semibold text-navy transition-colors hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Fermer</Button>
+            <Button variant={null} size={null} type="button" onClick={requestClose} className="clinical-touch min-h-[40px] cursor-pointer rounded-full bg-secondary px-[16px] font-text text-label font-semibold text-navy transition-colors hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Fermer</Button>
             {!patient && (
               <Button variant={null} size={null} type="button" onClick={() => onBook(picked, chosenDoctor)} disabled={!picked || !doctors.some((member) => member.id === chosenDoctor) || !!(isAvailable && !isAvailable(picked, chosenDoctor))} className="clinical-touch min-h-[40px] cursor-pointer rounded-full bg-navy px-[16px] font-text text-label font-semibold text-[#f5fdff] transition-[filter,transform] hover:brightness-125 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1020] disabled:cursor-not-allowed disabled:opacity-40">Réserver le rendez-vous</Button>
             )}
@@ -239,8 +239,8 @@ export function ScheduleAppointment({
               </dl>
             </section>
             {(!editable || (onOpenRecord && can("records.view"))) && <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-              {onOpenRecord && can("records.view") && <button type="button" data-autofocus onClick={() => onOpenRecord(patient.id)} className="clinical-touch inline-flex min-h-[40px] items-center gap-2 rounded-full bg-[#eef2f7] px-[14px] text-label font-semibold text-navy hover:bg-[#e2eaf3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Dossier patient <ArrowUpRight aria-hidden="true" className="size-[14px]" /></button>}
-              {!editable && <span className="inline-flex items-center gap-[6px] rounded-full bg-[#f1f4f8] px-[10px] py-[6px] text-meta font-medium text-[#596579]"><LockKeyhole aria-hidden="true" className="size-[13px]" />Rendez-vous en lecture seule.</span>}
+              {onOpenRecord && can("records.view") && <button type="button" data-autofocus onClick={() => onOpenRecord(patient.id)} className="clinical-touch inline-flex min-h-[40px] items-center gap-2 rounded-full bg-accent px-[14px] text-label font-semibold text-navy hover:bg-[#e2eaf3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Dossier patient <ArrowUpRight aria-hidden="true" className="size-[14px]" /></button>}
+              {!editable && <span className="inline-flex items-center gap-[6px] rounded-full bg-secondary px-[10px] py-[6px] text-meta font-medium text-[#596579]"><LockKeyhole aria-hidden="true" className="size-[13px]" />Rendez-vous en lecture seule.</span>}
             </div>}
 
             {doctorUnavailable(state.doctorAbsences, doctorId, slot.date, slot.time, durationMinutes ?? doctorSchedule(state, doctorId).slotMinutes) && <p role="status" className="mt-3 rounded-lg bg-[#fff8e9] p-3 text-label leading-[1.45] text-[#705018]">Médecin indisponible sur ce rendez-vous : vérifiez-le. Il reste réservé et n’a pas été déplacé ni annulé.</p>}
@@ -344,12 +344,12 @@ export function ScheduleAppointment({
                     hint="Aucune notification ne sera envoyée au patient."
                   />
                   {can("patients.register") && <div className="mt-[12px] flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-[#eef1f5] pt-[10px]">
-                    <button type="button" onClick={startPatientCreation} className="clinical-touch inline-flex min-h-[38px] items-center gap-[7px] rounded-full px-[9px] text-left font-text text-label font-semibold text-[#234c78] hover:bg-[#eef2f7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"><UserPlus aria-hidden="true" className="size-[16px]" />Créer un nouveau patient</button>
+                    <button type="button" onClick={startPatientCreation} className="clinical-touch inline-flex min-h-[38px] items-center gap-[7px] rounded-full px-[9px] text-left font-text text-label font-semibold text-[#234c78] hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"><UserPlus aria-hidden="true" className="size-[16px]" />Créer un nouveau patient</button>
                     <p className="font-text text-[11px] leading-[1.4] text-[#778294]">La création seule ne réserve pas le créneau.</p>
                   </div>}
                 </section>
               )}
-              {!presetPatient && picked && isAvailable && !isAvailable(picked, chosenDoctor) && <p role="status" className="mt-2 text-label font-semibold text-[#9b1c1c]">Créneau indisponible : vérifiez les horaires et les conflits du patient ou du médecin, ou choisissez un autre créneau.</p>}
+              {!presetPatient && picked && isAvailable && !isAvailable(picked, chosenDoctor) && <p role="status" className="mt-2 text-label font-semibold text-destructive">Créneau indisponible : vérifiez les horaires et les conflits du patient ou du médecin, ou choisissez un autre créneau.</p>}
             </div>
           </>
         )}

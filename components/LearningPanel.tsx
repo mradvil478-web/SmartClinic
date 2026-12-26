@@ -130,7 +130,7 @@ export function LearningPanel({
               className={`min-h-[40px] cursor-pointer rounded-full px-[8px] font-text text-meta font-semibold leading-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${
                 limit === depth
                   ? "bg-navy text-[#e6eff9]"
-                  : "text-ink-soft hover:bg-[#f1f4f8]"
+                  : "text-ink-soft hover:bg-secondary"
               }`}
             >
               Les {depth} premiers

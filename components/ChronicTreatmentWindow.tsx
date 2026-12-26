@@ -47,14 +47,14 @@ import { ALLERGEN_KIND, CHRONIC_KIND, useDashboard } from "@/lib/dashboard-conte
 import { casesFromExpressResults, consultBook } from "@/lib/learning";
 
 const CONFIRM_BODY = "space-y-3 px-5 py-4 font-text text-label leading-[1.45] text-navy";
-const CONFIRM_SECONDARY = "clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-4 py-2 text-label font-semibold text-navy hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
+const CONFIRM_SECONDARY = "clinical-touch min-h-[40px] rounded-full bg-secondary px-4 py-2 text-label font-semibold text-navy hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
 const CONFIRM_PRIMARY = "clinical-touch min-h-[40px] rounded-full px-4 py-2 text-label font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
-const CONFIRM_TEXTAREA = "min-h-[64px] w-full rounded-lg border border-[#75808f] bg-white px-3 py-2 font-text text-[16px] leading-[1.4] text-navy shadow-none focus-visible:border-navy focus-visible:ring-2 focus-visible:ring-navy sm:text-label";
+const CONFIRM_TEXTAREA = "min-h-[64px] w-full rounded-lg border border-input bg-white px-3 py-2 font-text text-[16px] leading-[1.4] text-navy shadow-none focus-visible:border-navy focus-visible:ring-2 focus-visible:ring-navy sm:text-label";
 
 const CARD =
   "rounded-card bg-[#f7f9fb] px-[14px] py-[12px] ring-inset ring-1 ring-[#eef2f7]";
 const FIELD =
-  "clinical-touch h-[40px] w-full rounded-field border border-[#75808f] bg-white px-[9px] font-text text-label leading-none text-[#0b1020] outline-none transition-colors focus:border-navy focus:ring-1 focus:ring-navy";
+  "clinical-touch h-[40px] w-full rounded-field border border-input bg-white px-[9px] font-text text-label leading-none text-[#0b1020] outline-none transition-colors focus:border-navy focus:ring-1 focus:ring-navy";
 const HEADING =
   "font-text text-meta font-semibold uppercase leading-none tracking-[0.06em] text-muted-foreground";
 const LABEL =
@@ -501,7 +501,7 @@ export function ChronicTreatmentWindow() {
             type="button"
             aria-label="Retour au dossier patient"
             onClick={() => dispatch({ type: "record", id: patient.id })}
-            className="clinical-touch flex size-[40px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#f1f4f8] text-navy transition-colors hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+            className="clinical-touch flex size-[40px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-secondary text-navy transition-colors hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
           >
             <ArrowLeft aria-hidden="true" className="size-[18px]" />
           </button>
@@ -645,7 +645,7 @@ export function ChronicTreatmentWindow() {
                                 className={`clinical-touch min-h-[40px] cursor-pointer rounded-full px-[8px] py-[4px] font-text text-meta font-semibold leading-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${
                                   adjust?.lineId === chronicLineKey(line)
                                     ? "bg-navy text-[#f5fdff]"
-                                    : "bg-white text-navy ring-inset ring-1 ring-[#e4e9f0] hover:bg-[#eef2f7]"
+                                    : "bg-white text-navy ring-inset ring-1 ring-[#e4e9f0] hover:bg-accent"
                                 }`}
                               >
                                 Modifier
@@ -658,7 +658,7 @@ export function ChronicTreatmentWindow() {
                                   setStopLine(line);
                                 }}
                                 aria-label={`Arrêter ${medicineDisplayName(line.name, line.medicineId)}`}
-                                className="clinical-touch min-h-[40px] cursor-pointer rounded-full bg-white px-[8px] py-[4px] font-text text-meta font-semibold leading-none text-[#9b1c1c] ring-inset ring-1 ring-[#f0d6d4] transition-colors hover:bg-[#fdf2f1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9b1c1c]"
+                                className="clinical-touch min-h-[40px] cursor-pointer rounded-full bg-white px-[8px] py-[4px] font-text text-meta font-semibold leading-none text-destructive ring-inset ring-1 ring-[#f0d6d4] transition-colors hover:bg-[#fdf2f1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-destructive"
                               >
                                 Arrêter
                               </button>
@@ -721,7 +721,7 @@ export function ChronicTreatmentWindow() {
                                     setAdjust(null);
                                     setAdjustError("");
                                   }}
-                                  className="clinical-touch min-h-[40px] cursor-pointer rounded-full px-[9px] py-[5px] font-text text-meta font-semibold leading-none text-ink-soft transition-colors hover:bg-[#eef2f7] hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                                  className="clinical-touch min-h-[40px] cursor-pointer rounded-full px-[9px] py-[5px] font-text text-meta font-semibold leading-none text-ink-soft transition-colors hover:bg-accent hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
                                 >
                                   Annuler
                                 </button>
@@ -736,7 +736,7 @@ export function ChronicTreatmentWindow() {
                               {adjustError && (
                                 <p
                                   role="alert"
-                                  className="mt-[6px] font-text text-meta font-semibold leading-none tracking-[-0.01em] text-[#9b1c1c]"
+                                  className="mt-[6px] font-text text-meta font-semibold leading-none tracking-[-0.01em] text-destructive"
                                 >
                                   {adjustError}
                                 </p>
@@ -769,7 +769,7 @@ export function ChronicTreatmentWindow() {
                     <span id="chronic-medicine-label" className={LABEL}>Médicament</span>
                     <Popover open={medicineOpen} onOpenChange={(open) => { setMedicineOpen(open); if (!open) { setMedicineQuery(""); setProtocolMedicine(null); } }}>
                       <PopoverTrigger asChild>
-                        <Button id="chronic-medicine" disabled={medicineFile.loading || medicineFile.error} type="button" variant="outline" role="combobox" aria-labelledby="chronic-medicine-label chronic-medicine-value" aria-expanded={medicineOpen} className="clinical-touch !h-auto min-h-[40px] w-full justify-between border-[#75808f] bg-white px-[9px] text-left text-label font-normal text-[#0b1020] shadow-none hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
+                        <Button id="chronic-medicine" disabled={medicineFile.loading || medicineFile.error} type="button" variant="outline" role="combobox" aria-labelledby="chronic-medicine-label chronic-medicine-value" aria-expanded={medicineOpen} className="clinical-touch !h-auto min-h-[40px] w-full justify-between border-input bg-white px-[9px] text-left text-label font-normal text-[#0b1020] shadow-none hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
                           <span id="chronic-medicine-value" className="min-w-0 whitespace-normal break-words">{name ? medicineDisplayName(medicineCatalog.find((item) => item.id === name)?.name ?? name, name) : "Choisir un médicament…"}</span>
                           <ChevronsUpDown aria-hidden="true" className="size-4 shrink-0 text-ink-soft" />
                         </Button>
@@ -831,7 +831,7 @@ export function ChronicTreatmentWindow() {
                   {error && (
                     <p
                       role="alert"
-                      className="font-text text-meta font-semibold leading-none tracking-[-0.01em] text-[#9b1c1c]"
+                      className="font-text text-meta font-semibold leading-none tracking-[-0.01em] text-destructive"
                     >
                       {error}
                     </p>
@@ -943,7 +943,7 @@ export function ChronicTreatmentWindow() {
             <div className="px-5 py-4"><AlertDialogDescription>Les modifications non enregistrées seront perdues. Les informations déjà enregistrées dans le dossier restent inchangées.</AlertDialogDescription></div>
             <div className="flex flex-col items-end gap-2 border-t border-[#eef1f5] px-5 py-[13px] sm:flex-row sm:justify-end">
               <AlertDialogCancel className={CONFIRM_SECONDARY}>Continuer la saisie</AlertDialogCancel>
-              <AlertDialogAction onClick={() => { const proceed = pendingLeave.current; pendingLeave.current = null; proceed?.(); }} className={`${CONFIRM_PRIMARY} bg-[#9b1c1c] hover:bg-[#7f1d1d]`}>Quitter sans enregistrer</AlertDialogAction>
+              <AlertDialogAction onClick={() => { const proceed = pendingLeave.current; pendingLeave.current = null; proceed?.(); }} className={`${CONFIRM_PRIMARY} bg-destructive hover:bg-destructive-hover`}>Quitter sans enregistrer</AlertDialogAction>
             </div>
           </AlertDialogContent>
         </AlertDialog>
@@ -1048,7 +1048,7 @@ export function ChronicTreatmentWindow() {
               <button
                 type="button"
                 onClick={() => setReactivateLine(null)}
-                className="clinical-touch min-h-[40px] rounded-full px-4 py-2 text-label font-semibold text-[#5c626b] hover:bg-[#f1f4f8]"
+                className="clinical-touch min-h-[40px] rounded-full px-4 py-2 text-label font-semibold text-[#5c626b] hover:bg-secondary"
               >
                 Annuler
               </button>
@@ -1117,7 +1117,7 @@ export function ChronicTreatmentWindow() {
                   {nameOfDoctor(reactivateLine.doctorId, reactivateLine.doctorNameSnapshot)}
                 </p>
                 {reactivateLine.reason && (
-                  <p className="mt-1 text-[#9b1c1c]">
+                  <p className="mt-1 text-destructive">
                     Motif de l’arrêt : {reactivateLine.reason}
                   </p>
                 )}
@@ -1169,7 +1169,7 @@ export function ChronicTreatmentWindow() {
                 </span>
               </label>
               {reactivateError && (
-                <p role="alert" className="text-[#9b1c1c]">
+                <p role="alert" className="text-destructive">
                   {reactivateError}
                 </p>
               )}
@@ -1236,7 +1236,7 @@ export function ChronicTreatmentWindow() {
                     );
                   setStopLine(null);
                 }}
-                className={`${CONFIRM_PRIMARY} bg-[#9b1c1c] hover:bg-[#7f1d1d]`}
+                className={`${CONFIRM_PRIMARY} bg-destructive hover:bg-destructive-hover`}
               >
                 Confirmer l’arrêt
               </Button>

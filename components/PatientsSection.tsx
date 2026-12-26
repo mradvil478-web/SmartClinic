@@ -64,7 +64,7 @@ export function PatientsSection() {
       header: "Action",
       enableSorting: false,
       size: 125,
-      cell: ({ row }) => <button type="button" onClick={() => dispatch({ type: "record", id: row.original.id })} aria-label={`Ouvrir le dossier de ${row.original.name}`} className="clinical-touch min-h-[40px] rounded-full bg-[#eef2f7] px-3 text-meta font-semibold text-navy hover:bg-[#e3eaf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Ouvrir le dossier</button>,
+      cell: ({ row }) => <button type="button" onClick={() => dispatch({ type: "record", id: row.original.id })} aria-label={`Ouvrir le dossier de ${row.original.name}`} className="clinical-touch min-h-[40px] rounded-full bg-accent px-3 text-meta font-semibold text-navy hover:bg-[#e3eaf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Ouvrir le dossier</button>,
     },
   ];
 
@@ -142,7 +142,7 @@ export function PatientsSection() {
                       onClick={() =>
                         dispatch({ type: "record", id: patient.id })
                       }
-                      className="clinical-touch flex min-h-[44px] w-full min-w-0 cursor-pointer items-center gap-[10px] rounded-[9px] bg-[#f7f9fb] px-[12px] py-[11px] text-left transition-colors hover:bg-[#eef2f7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy active:scale-[0.997]"
+                      className="clinical-touch flex min-h-[44px] w-full min-w-0 cursor-pointer items-center gap-[10px] rounded-[9px] bg-[#f7f9fb] px-[12px] py-[11px] text-left transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy active:scale-[0.997]"
                     >
                       <span className="sr-only">Ouvrir le dossier patient de </span>
                       <PatientAvatar patient={patient} size={36} />

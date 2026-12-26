@@ -24,7 +24,7 @@ const copy = (value: DoctorAvailability): DoctorAvailability => ({
   days: value.days.map((day) => ({ ...day })),
 });
 const FIELD =
-  "h-[24px] cursor-pointer rounded-[6px] bg-white px-[5px] font-text text-meta font-semibold leading-none tabular-nums text-navy border border-[#75808f] transition-colors hover:border-[#596579] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
+  "h-[24px] cursor-pointer rounded-[6px] bg-white px-[5px] font-text text-meta font-semibold leading-none tabular-nums text-navy border border-input transition-colors hover:border-[#596579] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
 const LABEL =
   "font-text text-meta font-semibold uppercase leading-none tracking-[0.06em] text-muted-foreground";
 const TIMES = Array.from({ length: 96 }, (_, index) => clockOf(index * 15));

@@ -36,13 +36,14 @@ import {
   PATHOLOGY_KIND,
   useDashboard,
 } from "@/lib/dashboard-context";
+import { PILL_SECONDARY } from "@/components/ui/pill";
 
 const CARD =
   "rounded-card bg-[#f7f9fb] px-[14px] py-[12px] ring-inset ring-1 ring-[#eef2f7]";
 const HEADING =
   "font-text text-meta font-semibold uppercase leading-none tracking-[0.06em] text-muted-foreground";
 const SMALL_BUTTON =
-  "clinical-touch min-h-[40px] cursor-pointer rounded-full bg-white px-[8px] py-[4px] font-text text-meta font-semibold leading-none text-navy ring-inset ring-1 ring-[#e4e9f0] transition-colors hover:bg-[#eef2f7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
+  "clinical-touch min-h-[40px] cursor-pointer rounded-full bg-white px-[8px] py-[4px] font-text text-meta font-semibold leading-none text-navy ring-inset ring-1 ring-[#e4e9f0] transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
 
 /** Formate une date complète selon les usages français. */
 function dayLong(iso: string) {
@@ -218,7 +219,7 @@ export function PatientHistoryWindow() {
             type="button"
             aria-label="Retour au dossier patient"
             onClick={() => { dispatch({ type: "record", id: patient.id }); requestAnimationFrame(() => document.querySelector<HTMLButtonElement>('[aria-label="Actions du patient"]')?.focus({ preventScroll: true })); }}
-            className="clinical-touch flex size-[40px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#f1f4f8] text-navy transition-colors hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+            className="clinical-touch flex size-[40px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-secondary text-navy transition-colors hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
           >
             <ArrowLeft aria-hidden="true" className="size-[16px] shrink-0" strokeWidth={1.75} />
           </button>
@@ -302,7 +303,7 @@ export function PatientHistoryWindow() {
                         type="button"
                         onClick={() => askAction({ kind: "remove", item })}
                         aria-label={`Retirer ${item.name} du dossier`}
-                        className="clinical-touch min-h-[40px] shrink-0 cursor-pointer rounded-full bg-white px-[8px] py-[4px] font-text text-meta font-semibold leading-none text-[#9b1c1c] ring-inset ring-1 ring-[#f0d6d4] transition-colors hover:bg-[#fdf2f1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9b1c1c]"
+                        className="clinical-touch min-h-[40px] shrink-0 cursor-pointer rounded-full bg-white px-[8px] py-[4px] font-text text-meta font-semibold leading-none text-destructive ring-inset ring-1 ring-[#f0d6d4] transition-colors hover:bg-[#fdf2f1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-destructive"
                       >
                         <Trash2 aria-hidden="true" className="mr-[4px] inline size-[10px]" strokeWidth={1.75} />Retirer (erreur)
                       </button>}
@@ -344,7 +345,7 @@ export function PatientHistoryWindow() {
       <Modal open={!!pendingAction} touchClose draft onClose={() => setPendingAction(null)} onSubmit={submitAction} labelledBy="history-action-title"
         title={pendingAction?.kind === 'remove' ? 'Retirer cette allergie ou intolérance ?' : 'Modifier le statut clinique'}
         subtitle={`${patient.name} · ${patient.mrn}`}
-        footer={<div className="ml-auto flex w-full flex-col gap-2 sm:w-auto sm:flex-row"><Button type="button" variant="secondary" size={null} onClick={() => setPendingAction(null)} className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-4 text-label font-semibold text-navy">Annuler</Button><Button type="submit" size={null} className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 text-label font-semibold text-white">{pendingAction?.kind === 'remove' ? 'Confirmer le retrait' : 'Enregistrer le statut'}</Button></div>}>
+        footer={<div className="ml-auto flex w-full flex-col gap-2 sm:w-auto sm:flex-row"><Button type="button" variant="secondary" size={null} onClick={() => setPendingAction(null)} className={PILL_SECONDARY}>Annuler</Button><Button type="submit" size={null} className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 text-label font-semibold text-white">{pendingAction?.kind === 'remove' ? 'Confirmer le retrait' : 'Enregistrer le statut'}</Button></div>}>
         {pendingAction && <div className="space-y-3 px-5 py-4 text-label leading-[1.45] text-navy">
           <p className="font-semibold break-words">{pendingAction.item.name}</p>
           {pendingAction.kind === 'remove' ? <><p>Cette information sera signalée comme saisie erronée et masquée des allergies actives. Ce retrait n’indique pas que l’allergie a disparu.</p><label htmlFor="allergy-error-reason" className="block font-semibold">Motif de la correction *</label><Textarea id="allergy-error-reason" value={statusNote} onChange={e=>setStatusNote(e.target.value)} rows={2} className="bg-white" /></> : <>
@@ -354,7 +355,7 @@ export function PatientHistoryWindow() {
             <div><label htmlFor="pathology-status-note" className="block font-semibold">Précisions <span className="font-normal">· facultatif</span></label><Textarea id="pathology-status-note" value={statusNote} onChange={event => setStatusNote(event.target.value)} rows={2} className="mt-1 bg-white" /></div>
             <p className="text-muted-foreground">Choisissez selon votre évaluation clinique. Le statut clinique et l’inclusion dans les suivis sont distincts. Une rémission peut nécessiter un suivi.</p>
           </>}
-          {actionError && <p role="alert" className="font-semibold text-[#9b1c1c]">{actionError}</p>}
+          {actionError && <p role="alert" className="font-semibold text-destructive">{actionError}</p>}
           <p className="text-muted-foreground">Les modifications sont conservées uniquement pendant cette session de démonstration.</p>
         </div>}
       </Modal>

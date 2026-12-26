@@ -108,7 +108,7 @@ export function PermissionsDialog() {
               type="button"
               disabled={sameSet(draft, defaults)}
               onClick={() => setDraft(defaults)}
-              className="clinical-touch min-h-[40px] whitespace-normal text-left cursor-pointer rounded-full bg-[#f1f4f8] px-[12px] py-[7px] font-text text-meta font-semibold leading-none text-navy transition-colors hover:bg-[#e6ebf2] disabled:cursor-default disabled:opacity-45 disabled:hover:bg-[#f1f4f8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+              className="clinical-touch min-h-[40px] whitespace-normal text-left cursor-pointer rounded-full bg-secondary px-[12px] py-[7px] font-text text-meta font-semibold leading-none text-navy transition-colors hover:bg-secondary-hover disabled:cursor-default disabled:opacity-45 disabled:hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
             >
               <RotateCcw aria-hidden="true" className="size-[12px]" /> Rétablir les autorisations par défaut du profil {role.toLowerCase()}
             </Button>
@@ -116,7 +116,7 @@ export function PermissionsDialog() {
               variant="ghost" size={null}
               type="button"
               onClick={close}
-              className="clinical-touch ml-auto min-h-[40px] cursor-pointer rounded-full px-[12px] py-[7px] font-text text-meta font-semibold leading-none text-ink-soft transition-colors hover:bg-[#f1f4f8] hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+              className="clinical-touch ml-auto min-h-[40px] cursor-pointer rounded-full px-[12px] py-[7px] font-text text-meta font-semibold leading-none text-ink-soft transition-colors hover:bg-secondary hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
             >
               Annuler
             </Button>
@@ -143,7 +143,7 @@ export function PermissionsDialog() {
       <div className="px-[20px] py-[16px]">
         {/* who, and how much they hold */}
         <div className="flex flex-wrap items-center gap-[11px]">
-          <MemberAvatar member={member} size={36} className="bg-[#f1f4f8]" />
+          <MemberAvatar member={member} size={36} className="bg-secondary" />
           <div className="min-w-0">
             <p className="break-words font-display text-body font-medium leading-[1.35] tracking-[-0.004em] text-[#050616]">
               {memberDisplayName(member, state.signedInId)}

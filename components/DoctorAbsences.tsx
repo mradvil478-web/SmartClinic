@@ -11,7 +11,7 @@ import { DatePicker } from './DatePicker';
 import { Modal } from './Modal';
 
 const REASONS: Record<DoctorAbsence['reason'], string> = { unspecified: 'Non renseigné', leave: 'Congé', training: 'Formation médicale', other: 'Autre indisponibilité' };
-const FIELD = 'clinical-touch min-h-[40px] w-full rounded-field border border-[#75808f] bg-white px-3 py-2 text-[16px] text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy sm:text-body';
+const FIELD = 'clinical-touch min-h-[40px] w-full rounded-field border border-input bg-white px-3 py-2 text-[16px] text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy sm:text-body';
 const displayDate = (value: string) => new Date(`${value}T12:00:00`).toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' });
 
 export function DoctorAbsences({ doctorId }: { doctorId: string }) {
@@ -71,7 +71,7 @@ export function DoctorAbsences({ doctorId }: { doctorId: string }) {
       title="Déclarer une indisponibilité"
       subtitle="Les champs marqués d’un astérisque sont obligatoires."
       footer={<div className="ml-auto flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
-        <Button type="button" variant={null} size={null} onClick={() => setOpen(false)} className="clinical-touch min-h-[40px] w-full rounded-full bg-[#f1f4f8] px-4 text-label font-semibold text-[#34415a] hover:bg-[#e6ebf2] sm:w-auto">Annuler</Button>
+        <Button type="button" variant={null} size={null} onClick={() => setOpen(false)} className="clinical-touch min-h-[40px] w-full rounded-full bg-secondary px-4 text-label font-semibold text-[#34415a] hover:bg-secondary-hover sm:w-auto">Annuler</Button>
         <Button type="submit" size={null} disabled={!!error || !can('schedule.view')} className="clinical-touch min-h-[40px] w-full rounded-full bg-navy px-4 text-label font-semibold text-white disabled:opacity-40 sm:w-auto">Enregistrer l’indisponibilité</Button>
       </div>}
     >
@@ -91,7 +91,7 @@ export function DoctorAbsences({ doctorId }: { doctorId: string }) {
         </>}
         <label className="block text-meta font-semibold text-[#344054]">Motif facultatif<SearchSelect aria-label="Motif de l’indisponibilité" value={reason} onChange={event => { setReason(event.target.value as DoctorAbsence['reason']); setMessage(''); }} className={`${FIELD} mt-1`}>{Object.entries(REASONS).map(([id,label]) => <option key={id} value={id}>{label}</option>)}</SearchSelect></label>
         {error
-          ? <p role="status" className="text-label text-[#9b1c1c]">{error}</p>
+          ? <p role="status" className="text-label text-destructive">{error}</p>
           : can('schedule.view') && <p role="status" className="rounded-field bg-[#fff8e9] p-3 text-label leading-[1.45] text-[#705018]"><strong>{affected} rendez-vous concerné{affected === 1 ? '' : 's'}.</strong> Ils resteront réservés et seront signalés à vérifier. Aucun déplacement ni annulation automatique.</p>}
       </div>
     </Modal>
