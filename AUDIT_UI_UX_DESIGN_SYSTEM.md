@@ -978,3 +978,43 @@ CSS livré                        → .rounded-card · .rounded-surface · .roun
                                    .hover\:bg-surface-raised · .text-text-secondary ·
                                    .to-primary-light · primary-xl (cerclage) · rail-active 0 (jeton)
 ```
+
+## 20. Lot P8-a — la coque passe au rail latéral (livré, non poussé)
+
+La référence n’a pas de navigation horizontale : `doctor/src/app/AppShell.jsx` monte un
+`.layout-shell` (rangée, fond `--color-surface`, gouttière 16) avec un `.sidebar` de 260 px
+dégradé `#0b1d2e` → `#122840`, rayon 16, `shadow-xl`, repliable à 68 px, et une colonne de
+contenu `.main-content`. Le dépôt avait une barre horizontale en pilules dans un en-tête blanc.
+
+### Ce qui a été porté
+
+| Élément | Source | Porté |
+|---|---|---|
+| Coque | `.layout-shell` : `display:flex; flex-direction:row; gap:16; padding:16; height:100vh` | `flex h-[100dvh] bg-surface` ; le rail porte ses 15 px de marge |
+| Rail | 260 px / 68 px, dégradé, rayon 16, `shadow-xl`, sticky | `w-[260px]` / `lg:w-[68px]`, `bg-gradient-to-b from-rail to-rail-light`, `rounded-surface`, `shadow-xl` |
+| Marque | `.sidebar__brand` : pastille 32 px dégradé teal, nom 15/800 Manrope, accroche 10,5 capitales 0,1 em | idem, pastille reprise du logo du dépôt |
+| Libellé de groupe | `.sidebar__nav-label` 10,5/800 capitales 0,1 em, blanc 55 % | « Cabinet » |
+| Entrée | `.nav-item` 13,5 px, rayon 8, `9px 12px`, actif `#0aa3ae` plein + reflet, survol blanc 11 % | idem, `min-h-[40px]` (cible tactile du dépôt), badge de salle d’attente conservé |
+| Pied | `.sidebar__footer` filet blanc 7 % | identité (initiales, nom, rôle) |
+| Repli | 260 → 68 px animé | bouton chevron, préférence gardée dans `localStorage` |
+| Mobile | `.mobile-topbar` 52 px, bouton 44 px | barre de 52 px, bouton 40 px, tiroir de 280 px + voile, fermeture par `Échap` |
+
+L’en-tête du dépôt devient la barre de contenu de 52 px (`border-b`, `shadow-sm`) : il garde la
+recherche patient, l’horloge, les notifications et le menu de compte, et perd sa marque et ses
+pilules — la navigation vit désormais dans le rail.
+
+### Écart assumé
+
+La référence range le compte dans le pied du rail et n’a pas de barre de contenu sur desktop.
+Ici les utilitaires (recherche, horloge, notifications, compte) restent dans une barre de 52 px
+au-dessus de l’écran : ils sont déjà branchés sur l’état du cabinet (notifications, recherche,
+changement d’utilisateur) et les déplacer dans le pied du rail aurait dupliqué cette logique.
+La géométrie du rail, elle, est celle de la source.
+
+```
+npx tsc --noEmit                 → 0
+npx tsc -p tsconfig.tools.json   → 0
+npm test                         → 95/95
+tools/design_system_test.ts      → OK (15 garde-fous)
+npm run build                    → ✓ 11,2 s · / 482 kB · First Load 584 kB
+```

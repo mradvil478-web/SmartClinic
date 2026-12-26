@@ -4,7 +4,7 @@ import Image from "next/image";
 
 /* Navigation principale, notifications et compte connecté. */
 import { useEffect, useRef, useState } from "react";
-import { Bell, CalendarDays, Clock3, Armchair, UserRound, UsersRound, Wallet, Settings2, ChevronRight, UsersRound as SwitchUsers } from "lucide-react";
+import { Bell, CalendarDays, Clock3, ChevronRight, Menu, Settings2, UserRound, UsersRound as SwitchUsers, Wallet } from "lucide-react";
 
 import { m } from "framer-motion";
 import { useSafeReducedMotion } from "@/lib/use-safe-reduced-motion";
@@ -22,7 +22,7 @@ import { useDoctorCalledPatient } from "./DoctorCalledPatient";
 import { PILL_BASE, PILL_SECONDARY, PILL_TONE } from "@/components/ui/pill";
 
 /** Barre de navigation adaptée aux différentes tailles d’écran. */
-export function Header() {
+export function Header({ onMenu }: { onMenu: () => void }) {
   const { nav } = dashboard;
   const reduceMotion = useSafeReducedMotion();
   const {
@@ -64,17 +64,7 @@ export function Header() {
      opens their profile */
   const tag = memberDisplayName(me, state.signedInId);
   const settingsIndex = nav.findIndex((item) => item.label === "Settings");
-  const navRef = useRef<HTMLElement>(null);
   const activeIndex = availableNavIndex(state.navIndex, me);
-  const icons: Record<string, typeof CalendarDays> = { Schedule: CalendarDays, Waiting: Armchair, "My patients": UserRound, Team: UsersRound, Finances: Wallet, Settings: Settings2 };
-  useEffect(() => {
-    const bar = navRef.current;
-    const active = bar?.querySelector<HTMLElement>('[aria-current="page"]');
-    if (!bar || !active) return;
-    const a = active.getBoundingClientRect(), b = bar.getBoundingClientRect();
-    if (a.left < b.left) bar.scrollLeft -= b.left - a.left;
-    else if (a.right > b.right) bar.scrollLeft += a.right - b.right;
-  }, [activeIndex]);
   useEffect(() => {
     if (!menuOpen) return;
     menuRef.current?.querySelector<HTMLElement>('[role="menuitem"]')?.focus();
@@ -95,22 +85,19 @@ export function Header() {
   }, [menuOpen]);
 
   return (
-    <header className="flex shrink-0 flex-wrap items-center gap-x-[10px] gap-y-[8px] px-[15px] py-[10px] sm:flex-nowrap sm:px-[20px]">
-      <div className="flex h-[38px] shrink-0 items-center gap-[7px] rounded-full bg-white px-[7px] pr-[13px]" aria-label="SmartClinic">
-        <Image src="/assets/smartclinic-mark.png" alt="" width={28} height={28} priority className="size-[28px] shrink-0 rounded-tile" />
-        <span className="font-display text-body font-semibold leading-none tracking-[-0.02em] text-[#10192b]">{dashboard.brand}</span>
-      </div>
-      <nav ref={navRef} aria-label="Navigation principale" className="touch-navigation subtle-scroll order-last flex w-fit min-w-0 max-w-full items-center gap-[2px] overflow-x-auto rounded-full bg-white p-[3px] sm:order-none sm:w-auto sm:flex-[0_1_auto]">
-        {nav.filter((item) => sections.includes(item)).map((item) => {
-          const active = nav.indexOf(item) === activeIndex;
-          const Icon = icons[item.label];
-          return <Button variant={null} size={null} key={item.label} type="button" aria-current={active ? "page" : undefined} onClick={() => dispatch({type: "nav", index: nav.indexOf(item)})} className={`flex h-[36px] shrink-0 cursor-pointer items-center gap-[6px] rounded-full px-[12px] font-text text-label font-semibold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary ${active ? "bg-primary text-white hover:bg-primary hover:text-white" : "text-[#697586] hover:bg-secondary hover:text-navy"}`}>
-            {Icon && <Icon aria-hidden="true" className="size-[16px] shrink-0" strokeWidth={1.75} />}
-            {navLabel(item.label)}
-            {item.label === "Waiting" && waitingCount > 0 && <span aria-label={`${waitingCount} en salle d’attente`} className={`flex min-w-[18px] justify-center rounded-full px-[5px] py-[4px] text-[9px] leading-none tabular-nums ${active ? "bg-success-soft text-success-ink" : "bg-[#eef2f6] text-[#556274]"}`}>{waitingCount}</span>}
-          </Button>;
-        })}
-      </nav>
+    <header className="flex h-[52px] shrink-0 items-center gap-x-[10px] border-b border-line bg-white px-[15px] shadow-sm sm:px-[20px]">
+      <button
+        type="button"
+        onClick={onMenu}
+        aria-label="Ouvrir la navigation"
+        className="clinical-touch flex size-[40px] shrink-0 items-center justify-center rounded-field border border-line bg-white text-ink-muted transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:hidden"
+      >
+        <Menu aria-hidden="true" className="size-[18px]" strokeWidth={1.75} />
+      </button>
+      <span className="flex items-center gap-[8px] lg:hidden" aria-hidden="true">
+        <Image src="/assets/smartclinic-mark.png" alt="" width={24} height={24} priority className="size-[24px] shrink-0 rounded-tile" />
+        <span className="font-display text-label font-bold leading-none tracking-[-0.02em] text-ink-strong">{dashboard.brand}</span>
+      </span>
 
       <div className={`ml-auto hidden shrink-0 items-center ${searchOpen && can("records.view") ? "" : "xl:flex"}`}>
         {now && <time dateTime={now.toISOString()} aria-label={`Date et heure locales : ${new Intl.DateTimeFormat("fr-FR", { dateStyle: "full", timeStyle: "short" }).format(now)}`} className="inline-flex h-[36px] items-center gap-[9px] whitespace-nowrap rounded-full border border-[#e8edf3] bg-white px-[12px] font-text text-meta text-[#596579] shadow-[0_1px_2px_rgba(25,38,58,0.03)]">
