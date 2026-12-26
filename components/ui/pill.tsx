@@ -96,6 +96,15 @@ export const PILL_TONE = {
     "bg-destructive text-white hover:bg-destructive-hover focus-visible:outline-destructive",
 } as const;
 
+/** Action principale d'un écran, **disponible** : marine, encre blanche, enfoncement à l'appui.
+    Sept boutons la recopiaient à la main (`bg-navy text-[#f5fdff] … active:scale-[0.99]`), avec
+    deux encres de focus différentes ; ils n'en portent plus qu'une. */
+export const PILL_PRIMARY_ON =
+  "cursor-pointer bg-navy text-white hover:brightness-125 active:scale-[0.99] focus-visible:outline-navy";
+/** La même action, **indisponible** : gris neutre, jamais un gris qui a l'air cliquable. */
+export const PILL_PRIMARY_OFF =
+  "cursor-default bg-[#eef1f5] text-muted-foreground focus-visible:outline-navy";
+
 /** Bascule d'état (filtres de barre d'outils, préférences) : une seule variante de
     forme, deux tonalités — la couleur ne porte jamais seule l'état, l'`aria-pressed`
     ou le libellé doivent l'accompagner. */

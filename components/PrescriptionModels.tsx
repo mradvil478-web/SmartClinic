@@ -289,7 +289,7 @@ export function PrescriptionModels({ doctorId }: { doctorId: string }) {
         <button
           type="button"
           onClick={() => start(blank(doctorId))}
-          className="mt-[10px] flex h-[40px] cursor-pointer items-center gap-[5px] rounded-full bg-navy px-[12px] font-text text-meta font-semibold leading-none text-[#f5fdff] transition-[filter] hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1020]"
+          className={`${PILL_BASE} ${PILL_TONE.primary} mt-[10px] flex h-[40px] items-center gap-[5px] px-[12px] text-meta`}
         >
           <Plus aria-hidden="true" className="size-[12px] shrink-0" strokeWidth={1.8} />
           Nouveau modèle

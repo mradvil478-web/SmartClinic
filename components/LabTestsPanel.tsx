@@ -16,7 +16,7 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Modal } from "./Modal";
 
 import { LAB_CATALOGUE, matchesLabSearch } from "@/lib/lab-catalog";
-import { PILL_BASE, PILL_SECONDARY, PILL_TOGGLE, PILL_TOGGLE_OFF, PILL_TOGGLE_ON, PILL_TONE } from "@/components/ui/pill";
+import { PILL_BASE, PILL_PRIMARY_ON, PILL_SECONDARY, PILL_TOGGLE, PILL_TOGGLE_OFF, PILL_TOGGLE_ON, PILL_TONE } from "@/components/ui/pill";
 
 const CARD = "min-w-0 rounded-xl border border-[#dce5ee] bg-[#f8fafc] px-[14px] py-[12px]";
 const HEADING =
@@ -329,9 +329,9 @@ export function LabTestsPanel({
             disabled={picked.length === 0 || printDisabled}
             onClick={() => onPrint({ urgency, fasting, indication })}
             aria-label={`Imprimer le bilan biologique (${picked.length})`}
-            className={`clinical-touch min-h-[40px] min-w-0 w-full rounded-full px-2 py-[8px] font-text text-label font-semibold leading-none transition-[filter,transform] ${
+            className={`${PILL_BASE} min-h-[40px] min-w-0 w-full px-2 py-[8px] text-label ${
               picked.length > 0 && !printDisabled
-                ? "cursor-pointer bg-navy text-[#f5fdff] hover:brightness-125 active:scale-[0.99]"
+                ? PILL_PRIMARY_ON
                 : "cursor-not-allowed bg-[#eef1f5] text-muted-foreground"
             }`}
           >

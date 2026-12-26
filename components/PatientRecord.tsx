@@ -61,7 +61,7 @@ import { SearchField } from "./SearchField";
 
 import { DOCUMENT_KIND, DOCUMENT_STATUS, INVOICE_STATUS, STATUS_TONE_CLASS } from "@/lib/ui-status";
 import { StatusBadge } from "./StatusBadge";
-import { PILL_BASE, PILL_SECONDARY, PILL_SEGMENT, PILL_SEGMENT_OFF, PILL_SEGMENT_ON, PILL_TOGGLE, PILL_TOGGLE_OFF, PILL_TOGGLE_ON, PILL_TONE } from "@/components/ui/pill";
+import { PILL_BASE, PILL_PRIMARY_OFF, PILL_SECONDARY, PILL_SEGMENT, PILL_SEGMENT_OFF, PILL_SEGMENT_ON, PILL_TOGGLE, PILL_TOGGLE_OFF, PILL_TOGGLE_ON, PILL_TONE } from "@/components/ui/pill";
 
 /** The record's two subjects: what has happened to this patient, and what it costs. */
 const PANES = [
@@ -493,6 +493,18 @@ export function PatientRecord() {
     ["Suivi depuis", file.since ?? DASH],
   ];
 
+  /* Une consultation mise en attente est le prochain geste de ce dossier : reprendre prime sur
+     créer, et une seule action du bandeau porte la tonalité primaire. */
+  const suspendedConsults = state.consults.filter(
+    (item) => item.patientId === patient.id && !item.finishedAt && item.suspendedAtMs !== undefined,
+  );
+  const mayStartConsult = mayConsult && !patient.archived;
+  const newConsultTone = mayStartConsult
+    ? suspendedConsults.length
+      ? PILL_TONE.secondary
+      : PILL_TONE.primary
+    : PILL_PRIMARY_OFF;
+
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col px-[15px] pb-[15px]">
       <section role="region" aria-label="Contenu du dossier patient" tabIndex={0} className="scroll-thin flex min-h-0 flex-1 flex-col overflow-y-auto focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-navy rounded-surface bg-white px-[22px] py-[20px]">
@@ -503,7 +515,7 @@ export function PatientRecord() {
             type="button"
             aria-label={`Retour à ${section}`}
             onClick={back}
-            className="clinical-touch flex size-[40px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-secondary text-navy transition-colors hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+            className={`${PILL_BASE} ${PILL_TONE.secondary} grid size-[40px] shrink-0 place-items-center`}
           >
             <ArrowLeft className="size-[18px]" aria-hidden="true" />
           </button>
@@ -597,7 +609,7 @@ export function PatientRecord() {
                 </div>
               )}
             </div>
-            {state.consults.filter(item => item.patientId === patient.id && !item.finishedAt && item.suspendedAtMs !== undefined).map(item => <button key={item.id} type="button" onClick={() => dispatch({type:"consult",id:item.id})} className="clinical-touch min-h-[40px] rounded-full bg-[#fff1d6] px-[14px] text-label font-semibold text-[#704a0a] ring-1 ring-inset ring-[#e7c88f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Reprendre la saisie</button>)}
+            {suspendedConsults.map(item => <button key={item.id} type="button" onClick={() => dispatch({type:"consult",id:item.id})} className={`${PILL_BASE} ${PILL_TONE.primary} min-h-[40px] px-[14px] text-label`}>Reprendre la saisie</button>)}
             <button
               type="button"
               aria-disabled={!mayConsult || !!patient.archived}
@@ -610,11 +622,7 @@ export function PatientRecord() {
                       text: "L’ouverture d’une consultation est réservée au médecin. Vous pouvez consulter le dossier.",
                     })
               }
-              className={`clinical-touch flex min-h-[40px] items-center gap-[5px] rounded-full px-[14px] py-[7px] font-text text-label font-semibold leading-none transition-[filter,transform] focus-visible:outline-2 focus-visible:outline-offset-2 ${
-                mayConsult && !patient.archived
-                  ? "cursor-pointer bg-navy text-[#f5fdff] hover:brightness-125 active:scale-[0.99] focus-visible:outline-[#0b1020]"
-                  : "cursor-default bg-[#eef1f5] text-muted-foreground focus-visible:outline-navy"
-              }`}
+              className={`${PILL_BASE} ${newConsultTone} flex min-h-[40px] items-center gap-[5px] px-[14px] py-[7px] text-label`}
             >
               <Plus aria-hidden="true" className="size-[12px] shrink-0" strokeWidth={1.8} />
               Nouvelle consultation
@@ -650,7 +658,7 @@ export function PatientRecord() {
           <section className="self-start rounded-card bg-[#f7f9fb] px-[14px] py-[13px]">
             <div className="flex items-center justify-between gap-2">
               <h2 className="font-text text-meta font-semibold uppercase leading-none tracking-[0.06em] text-muted-foreground">Détails</h2>
-              {mayConsult && <button type="button" onClick={() => {  setDetailsOpen(true); }} aria-label={`Modifier les détails de ${patient.name}`} aria-haspopup="dialog" className="clinical-touch grid size-[40px] shrink-0 place-items-center rounded-full bg-white text-navy ring-1 ring-inset ring-[#dbe2ec] hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"><Pencil aria-hidden="true" className="size-[16px]" strokeWidth={1.8} /></button>}
+              {mayConsult && <button type="button" onClick={() => {  setDetailsOpen(true); }} aria-label={`Modifier les détails de ${patient.name}`} aria-haspopup="dialog" className={`${PILL_BASE} ${PILL_TONE.outline} grid size-[40px] shrink-0 place-items-center`}><Pencil aria-hidden="true" className="size-[16px]" strokeWidth={1.8} /></button>}
             </div>
             <dl className="mt-[10px] flex flex-col gap-[8px]">
               {details.map(([label, value]) => (

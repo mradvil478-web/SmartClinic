@@ -168,4 +168,25 @@ assert.ok(runs.includes('MAX_RUN_GAP_MINUTES'), 'plages libres : cadence maximal
 assert.ok(agenda.includes('isSummarisedRun'), 'Agenda : les plages libres passent par le résumé');
 assert.ok(agenda.includes('dayListItems('), 'Agenda : la liste du jour vient de lib/agenda-free-runs');
 
+/** 12. L'action principale n'est plus recopiée : `PILL_PRIMARY_ON` / `PILL_PRIMARY_OFF`. */
+for (const name of ['PILL_PRIMARY_ON', 'PILL_PRIMARY_OFF']) {
+  assert.ok(pill.includes(`export const ${name}`), `pill.tsx exporte ${name}`);
+}
+const usesPrimaryOn = [...sources.entries()].filter(([, s]) => s.includes('PILL_PRIMARY_ON'));
+assert.ok(usesPrimaryOn.length >= 4, `action principale composée (${usesPrimaryOn.length} fichiers)`);
+const handWrittenPrimary = 'bg-navy text-[#f5fdff] hover:brightness-125';
+for (const [path, source] of sources) {
+  assert.equal(source.includes(handWrittenPrimary), false, `${path} recopie l’action principale marine`);
+}
+/* une bascule n'est pas une action principale : elle garde sa paire ON/OFF nommée */
+assert.ok(read('components/PatientRecord.tsx').includes('suspendedConsults.length'),
+  'Dossier patient : l’action dominante dépend de la consultation en attente');
+
+/** 13. Reprendre prime sur créer : une seule tonalité primaire dans le bandeau du dossier. */
+const record = read('components/PatientRecord.tsx');
+assert.ok(/suspendedConsults\.length\s*\?\s*PILL_TONE\.secondary\s*:\s*PILL_TONE\.primary/.test(record),
+  'Dossier patient : « Nouvelle consultation » s’efface quand une saisie est en attente');
+assert.ok(/PILL_TONE\.primary\} min-h-\[40px\] px-\[14px\] text-label`}>Reprendre la saisie/.test(record),
+  'Dossier patient : « Reprendre la saisie » porte la tonalité primaire');
+
 console.log('OK design system : pastille unique, un seul rouge, jetons, tactile et champ 16 px');

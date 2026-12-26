@@ -17,6 +17,7 @@ import { DataTable } from "./DataTable";
 import { PatientAvatar } from "./PatientAvatar";
 import { Pagination } from "./Pagination";
 import { SearchField } from "./SearchField";
+import { PILL_BASE, PILL_PRIMARY_OFF, PILL_PRIMARY_ON } from "@/components/ui/pill";
 
 /**
  * The patient panel. The search runs over name, condition and record number; the list is paged so
@@ -94,10 +95,8 @@ export function PatientsSection() {
                       text: "Vous ne disposez pas de l’autorisation de créer un dossier patient.",
                     })
               }
-              className={`clinical-touch flex min-h-[40px] items-center gap-[5px] rounded-full px-[14px] py-[7px] font-text text-label font-semibold leading-none transition-[filter,transform] focus-visible:outline-2 focus-visible:outline-offset-2 ${
-                mayRegister
-                  ? "cursor-pointer bg-navy text-[#f5fdff] hover:brightness-125 active:scale-[0.99] focus-visible:outline-[#0b1020]"
-                  : "cursor-default bg-[#eef1f5] text-muted-foreground focus-visible:outline-navy"
+              className={`${PILL_BASE} flex min-h-[40px] items-center gap-[5px] px-[14px] py-[7px] text-label ${
+                mayRegister ? PILL_PRIMARY_ON : PILL_PRIMARY_OFF
               }`}
             >
               <Plus aria-hidden="true" className="size-[14px] shrink-0" strokeWidth={1.75} />

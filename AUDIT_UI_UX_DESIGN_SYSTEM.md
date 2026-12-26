@@ -690,3 +690,99 @@ le CSS compilé, la logique de plages par `tools/agenda_free_runs_test.ts` (8 sc
 libre, rendez-vous au milieu, paire, cadence 30, trou de 45, deux médecins, créneau non proposable,
 jour plein) et le rendu par la présence des libellés dans le bundle. Le contrôle à 320 / 768 / 1024
 / 1440 px reste à faire dans un vrai navigateur.
+
+## 15. Lot P3 — une seule action dominante, et le troisième panneau refusé
+
+### 15.1 Dossier patient : l’action dominante dépend de l’état, pas de l’ordre des boutons
+
+Le bandeau du dossier portait jusqu’à quatre boutons de même poids visuel, dont une
+« Nouvelle consultation » recopiée à la main (`bg-navy text-[#f5fdff] hover:brightness-125
+active:scale-[0.99] focus-visible:outline-[#0b1020]`) et une « Reprendre la saisie » ambre, plus
+discrète que la précédente alors qu’elle était le bon geste.
+
+| État du dossier | Avant | Après |
+| --- | --- | --- |
+| Aucune saisie en attente | « Nouvelle consultation » marine (recopiée), « Reprendre » absent | « Nouvelle consultation » = `PILL_TONE.primary` |
+| Une consultation mise en attente | « Nouvelle consultation » **marine** + « Reprendre la saisie » **ambre** | **« Reprendre la saisie » = `PILL_TONE.primary`**, « Nouvelle consultation » = `PILL_TONE.secondary` |
+| Profil sans droit de prescrire | « Nouvelle consultation » gris ad hoc | `PILL_PRIMARY_OFF`, identique partout |
+| Dossier archivé | bouton actif mais `disabled` gris | inchangé (`disabled` + `PILL_PRIMARY_OFF` en repli) |
+
+Règle ajoutée au contrat : **une seule action dominante par zone**, et « reprendre prime sur
+créer ». L’ambre de mise en attente reste employée là où elle décrit un **état** (badge « En
+attente » de la fenêtre de consultation, bandeau « Dossier archivé ») et non une action : une
+pastille ambre d’action n’a plus de site.
+
+Deux commandes d’icône du même écran sont passées à la composition (`retour`, 40 px, et
+`modifier les détails`, 40 px) : mêmes cibles, anneau `#dbe2ec` unique au lieu de trois valeurs.
+
+### 15.2 Les six dernières actions principales recopiées
+
+| Fichier | Action | Avant | Après |
+| --- | --- | --- | --- |
+| `PatientsSection.tsx` | Ajouter le patient | `bg-navy text-[#f5fdff] …` | `PILL_PRIMARY_ON` / `PILL_PRIMARY_OFF` |
+| `TeamSection.tsx` | Ajouter membre | idem | idem |
+| `LabTestsPanel.tsx` | Imprimer le bilan | idem (sans anneau de focus) | `PILL_PRIMARY_ON`, indisponible inchangé |
+| `PrescriptionModels.tsx` | Nouveau modèle | idem, `h-[40px]` | `${PILL_BASE} ${PILL_TONE.primary}` + géométrie |
+| `PrescriptionTemplates.tsx` | Créer un modèle | idem | idem |
+| `PatientRecord.tsx` | Nouvelle consultation | idem | `PILL_TONE.primary` selon l’état |
+
+Il reste exactement **trois** usages de l’encre `#f5fdff`, tous légitimes : deux **bascules**
+(`ChronicTreatmentWindow` « Modifier » actif, `PaymentDialog` méthode de paiement active — elles
+gardent leur paire ON/OFF) et un **bandeau marine** de `PreConsultationWindow`. Aucune action
+principale ne recopie plus l’encre ni le gris « qui a l’air cliquable ».
+
+### 15.3 Refus documenté : pas de troisième panneau dans la Consultation à 1280
+
+Le lot précédent a ramené les deux panneaux à `lg` (1024) et réservé `xl` (1280) au **troisième**.
+Mesure avant de l’implémenter — largeur utile = largeur de fenêtre − 30 px (`px-[15px]`) − 44 px
+(`px-[22px]`) − 12 px de gouttière (`gap-3`), puis partage 2fr / 1fr :
+
+| Fenêtre | Contenu utile | Formulaire (2fr) | Historique (1fr) | Trois colonnes égalent |
+| --- | --- | --- | --- | --- |
+| 1024 | 938 | **625** | 313 | 305 |
+| 1280 | 1194 | **796** | 398 | 390 |
+| 1920 | 1834 | **1223** | 611 | 598 |
+
+Décision : **non**. Deux raisons, dans cet ordre.
+
+1. **Il n’y a pas de troisième bloc.** L’onglet « Consultation » contient exactement deux
+   ensembles : le `fieldset` (motif, constantes, examen, diagnostics, conduite) et l’historique.
+   Les trois autres onglets (Ordonnance, Biologie, Facturation) sont mono-bloc. Un troisième
+   panneau afficherait du vide ou forcerait à sortir les diagnostics du formulaire — c’est-à-dire à
+   casser l’ordre clinique constantes → examen → diagnostics → conduite et à créer une seconde
+   zone défilante côte à côte.
+2. **Le prix serait de 406 px sur le formulaire.** À 1280, trois colonnes donnent 390 px chacune :
+   le formulaire perdrait la moitié de sa largeur (796 → 390) pour gagner une colonne sans
+   contenu. À 1024, il tomberait à 305 px — moins que la largeur d’un téléphone de 390 px.
+
+`xl` reste donc le seuil du troisième panneau **dans le contrat**, mais aucune vue ne l’emploie
+encore : c’est une réserve nommée, pas un oubli. La même mesure explique le deuxième point.
+
+### 15.4 Pourquoi les libellés d’onglets sont abrégés dès 1280
+
+La barre de la fenêtre de consultation est forcée sur **une seule ligne** à partir de `xl`
+(`xl:flex-nowrap`) pour que la rangée d’outils ne saute pas pendant la saisie. Cette ligne doit
+tenir six groupes : retour, identité + allergies, onglets (4), statut/durée, mise en attente,
+terminer. À 1280, les libellés complets ne tiennent pas : ils s’abrègent donc (`Consult.`, `Ordo`,
+`Bio`, `Fact.`) **uniquement** à partir de `xl`, les libellés entiers revenant en dessous, où la
+rangée a le droit de se replier. Chaque onglet conserve son nom accessible complet
+(`aria-label`), l’abréviation n’est qu’un affichage. C’est un compromis assumé et mesurable, pas un
+résidu.
+
+### 15.5 Vérifications
+
+```
+npx tsc --noEmit                → 0
+npx tsc -p tsconfig.tools.json  → 0
+npm test                        → 95/95
+npm run build                   → ✓ 10,1 s · / 479 kB · First Load 582 kB
+tools/design_system_test.ts     → garde-fous 12 et 13 (action principale composée,
+                                  « reprendre prime sur créer », encre `#f5fdff` interdite
+                                  sur une action principale)
+CSS livré                       → .bg-navy, .active\:scale-\[0\.99\], .bg-\[#eef1f5\], .outline-navy
+GET /                           → 200 · 23 843 octets · interpolations inertes 0
+```
+
+Limite explicite : toujours **aucun contrôle visuel navigateur** dans cet environnement. Les
+gains sont donc prouvés par le typage, le build, les garde-fous de source et les utilitaires
+livrés dans le CSS compilé — pas par une capture.

@@ -9,6 +9,7 @@ import {
   SEED_MEDICINES,
   type PrescriptionTemplate,
 } from "@/lib/mock-data";
+import { PILL_BASE, PILL_TONE } from "@/components/ui/pill";
 
 const CARD = "rounded-card bg-[#f7f9fb] px-[14px] py-[12px]";
 const HEADING =
@@ -87,7 +88,7 @@ export function PrescriptionTemplates({
             onClick={() =>
               dispatch({ type: "profile", id: doctorId, tab: "models" })
             }
-            className="mt-[7px] cursor-pointer rounded-full bg-navy px-[10px] py-[5px] font-text text-meta font-semibold leading-none text-[#f5fdff] transition-[filter] hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1020]"
+            className={`${PILL_BASE} ${PILL_TONE.primary} mt-[7px] px-[10px] py-[5px] text-meta`}
           >
             {expanded ? "Créer un modèle" : "Créer le premier modèle"}
           </button>
