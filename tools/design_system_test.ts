@@ -153,4 +153,19 @@ assert.equal(/xl:w-\[232px\]/.test(agenda), false, 'Agenda : plus de rail à xl 
 assert.ok(/className="mt-3 flex min-h-0 min-w-0 flex-1 flex-col gap-3 lg:flex-row"/.test(agenda),
   'Agenda : rangée rail + grille dès lg');
 
+/** 10. Salle d'attente : deux colonnes dès md (768), trois dès lg (1024). */
+const waiting = read('components/WaitingSection.tsx');
+assert.ok(/md:grid-cols-2[^\n]*lg:grid-cols-3/.test(waiting), 'Salle d’attente : 2 colonnes à md, 3 à lg');
+assert.equal(waiting.includes('md:grid-cols-3'), false, 'Salle d’attente : plus de trois colonnes dès 768 px');
+assert.ok(waiting.includes('md:col-span-2 lg:col-span-1'), 'Salle d’attente : les salles en pleine largeur à md');
+const primaryWaiting = (waiting.match(/\$\{PILL_TONE\.primary\}/g) ?? []).length;
+assert.ok(primaryWaiting >= 2, `Salle d’attente : « Arrivée » et « Appeler » en action primaire (${primaryWaiting})`);
+
+/** 11. Agenda : les créneaux libres sont résumés en plages, heure par heure. */
+const runs = read('lib/agenda-free-runs.ts');
+assert.ok(runs.includes('RUN_SUMMARY_THRESHOLD'), 'plages libres : seuil nommé');
+assert.ok(runs.includes('MAX_RUN_GAP_MINUTES'), 'plages libres : cadence maximale nommée');
+assert.ok(agenda.includes('isSummarisedRun'), 'Agenda : les plages libres passent par le résumé');
+assert.ok(agenda.includes('dayListItems('), 'Agenda : la liste du jour vient de lib/agenda-free-runs');
+
 console.log('OK design system : pastille unique, un seul rouge, jetons, tactile et champ 16 px');

@@ -2,6 +2,7 @@
 import { doctorUnavailable } from "@/lib/doctor-absence";
 import { localAgendaStamp, slotIsFuture, recordSlotAvailable } from "@/lib/record-appointment";
 import { agendaSlotsForDates, doctorSchedule, withinDoctorHours } from "@/lib/agenda-slots";
+import { dayListItems, isSummarisedRun, type FreeRun } from "@/lib/agenda-free-runs";
 import { matchesSearchFields, normalizeSearchTerm } from "@/lib/search-normalization";
 import { memberDisplayName } from "@/lib/member-display";
 import { Tooltip } from "./Tooltip";
@@ -350,6 +351,138 @@ export function ScheduleSection() {
   const editedBooking = editor ? bookingOf(editor) : undefined;
   const editedPatient = patientOf(editedBooking?.patientId);
 
+  /**
+   * Une ligne du jour : un rendez-vous, ou un créneau libre resté seul. Les plages libres de
+   * trois créneaux et plus sont résumées par `freeRunBand`, qui garde chaque heure cliquable.
+   */
+  const daySlotRow = (slot: ScheduleSlot) => {
+                  const booking = bookingOf(slot.id);
+                  const patient = patientOf(booking?.patientId);
+                  /* a free slot outside the clinic's hours is not offered, the way the grid hides it */
+                  if (!patient && !bookable(slot)) return null;
+                  const late = !bookable(slot);
+                  const absence = !!booking && doctorUnavailable(state.doctorAbsences, booking.doctorId, slot.date, slot.time, booking.durationMinutes ?? state.slotMinutes);
+                  const room = roomOf(doctorOf(slot));
+                  const doctor = doctorName(doctorOf(slot));
+                  const who = patient?.name ?? "Patient";
+                  return (
+                    <m.li key={slot.id} initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: reduceMotion ? 0 : 0.12 }}>
+                      <Tooltip className="flex w-full"><button
+                        type="button"
+                        data-agenda-booked={patient ? "true" : "false"}
+                        aria-haspopup={patient || mayBook ? "dialog" : undefined}
+                        aria-disabled={!patient && !mayBook}
+                        title={
+                          mayBook || patient
+                            ? undefined
+                            : "La réservation n’est pas autorisée pour votre profil"
+                        }
+                        onClick={() => openSlot(slot.id)}
+                        className={`flex w-full cursor-pointer flex-wrap items-center gap-[8px] rounded-card px-[12px] py-[10px] text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy active:scale-[0.997] ${
+                          patient
+                            ? late
+                              ? "bg-[#fbf4e6] ring-inset ring-1 ring-[#ecd9b6] hover:bg-[#fdf8ee]"
+                              : "bg-white ring-inset ring-1 ring-[#dce4ee] hover:bg-[#f5f8fc] hover:ring-[#aabbd0]"
+                            : "border border-dashed border-[#ccd4de] bg-white/50 hover:bg-white"
+                        }`}
+                      >
+                        <span className="w-[44px] sm:w-[58px] shrink-0 font-text text-label font-semibold leading-none tabular-nums tracking-[-0.02em] text-navy">
+                          {clock(slot.time)}
+                        </span>
+                        {patient ? (
+                          <PatientAvatar patient={patient} size={26} />
+                        ) : (
+                          <span
+                            aria-hidden="true"
+                            className="flex size-[26px] shrink-0 items-center justify-center rounded-full border border-dashed border-[#ccd4de] font-text text-meta leading-none text-muted-foreground"
+                          >
+                            <Plus aria-hidden="true" className="size-[12px]" strokeWidth={1.75} />
+                          </span>
+                        )}
+                        <span className="min-w-[120px] flex-1">
+                          <span className="flex min-w-0 flex-wrap items-center gap-x-[6px] gap-y-[4px]">
+                            <span className={`min-w-0 break-words font-text text-label font-semibold leading-[1.3] tracking-[-0.02em] ${patient ? late ? "text-[#8a6a2f]" : "text-[#050515]" : "text-[#4f7a14]"}`}>{patient ? who : "Créneau libre"}</span>
+                          </span>
+                          <span className="mt-[4px] block break-words font-text text-meta leading-[1.35] tracking-[-0.02em] text-muted-foreground">
+                            {doctor} · {room}{patient?.archived ? " · Dossier archivé" : ""}
+                          </span>
+                        </span>
+                        <span className="ml-auto flex shrink-0 items-center gap-[6px]">
+                          {patient ? (
+                            <>
+                              {late && (
+                                <span className="rounded-full bg-[#f6e6c6] px-[8px] py-[4px] font-text text-meta font-semibold leading-none tracking-[-0.02em] text-[#8a6a2f]">
+                                  {absence ? "Médecin indisponible · à vérifier" : "Hors horaires"}
+                                </span>
+                              )}
+                              <Badge variant="outline" className="border-0 rounded-full bg-white px-[8px] py-[4px] font-text text-meta font-semibold leading-none tracking-[-0.01em] text-[#5c626b] ring-inset ring-1 ring-[#e4e9f0]">
+                                réservé
+                              </Badge>
+                              {bookingHasElapsed(slot) && <Badge variant="outline" title="L’horaire est passé ; la présence n’est pas confirmée." aria-label="Horaire passé, présence non confirmée" className="border-0 rounded-full bg-[#eef1f5] px-[8px] py-[4px] font-text text-[11px] font-semibold leading-none tracking-[-0.01em] text-ink-soft">
+                                Passé
+                              </Badge>}
+                            </>
+                          ) : (
+                            <Badge variant="outline" className="border-0 rounded-full bg-lime px-[8px] py-[4px] font-text text-meta font-semibold leading-none tracking-[-0.02em] text-[#315610]">
+                              Réserver
+                            </Badge>
+                          )}
+                        </span>
+                        <span className="sr-only">{dayLabel(slot.date)} · {patient ? "modifier le rendez-vous" : "réserver ce créneau"}</span>
+                      </button></Tooltip>
+                    </m.li>
+                  );
+  };
+
+  /** La plage libre : une ligne de résumé, puis une pastille par heure disponible. */
+  const freeRunBand = (run: FreeRun) => {
+    const first = run.slots[0];
+    const last = run.slots[run.slots.length - 1];
+    const doctor = doctorName(doctorOf(first));
+    const room = roomOf(doctorOf(first));
+    return (
+      <m.li
+        key={run.key}
+        initial={reduceMotion ? false : { opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: reduceMotion ? 0 : 0.12 }}
+      >
+        <div className="rounded-card border border-dashed border-[#ccd4de] bg-white/50 px-[12px] py-[10px]">
+          <div className="flex flex-wrap items-center gap-[8px]">
+            <span className="w-[44px] shrink-0 font-text text-label font-semibold leading-none tabular-nums tracking-[-0.02em] text-[#4f7a14] sm:w-[58px]">
+              {clock(first.time)}
+            </span>
+            <span className="min-w-[120px] flex-1">
+              <span className="block break-words font-text text-label font-semibold leading-[1.3] tracking-[-0.02em] text-[#4f7a14]">
+                {run.slots.length} créneaux libres · {clock(first.time)} – {clock(last.time)}
+              </span>
+              <span className="mt-[4px] block break-words font-text text-meta leading-[1.35] tracking-[-0.02em] text-muted-foreground">
+                {doctor} · {room} · choisissez l’heure
+              </span>
+            </span>
+          </div>
+          <ul className="mt-[8px] flex flex-wrap gap-[6px]">
+            {run.slots.map((free) => (
+              <li key={free.id}>
+                <button
+                  type="button"
+                  data-agenda-booked="false"
+                  aria-haspopup={mayBook ? "dialog" : undefined}
+                  aria-disabled={!mayBook}
+                  aria-label={`Réserver le créneau de ${clock(free.time)} · ${dayLabel(free.date)} · ${doctor} · ${room}`}
+                  onClick={() => openSlot(free.id)}
+                  className={`${PILL_BASE} min-h-[36px] bg-white px-[10px] py-[5px] font-text text-meta font-semibold tabular-nums leading-none text-[#3f6310] ring-1 ring-inset ring-[#ccd4de] hover:bg-[#f5f8fc] hover:ring-[#aabbd0] aria-disabled:cursor-not-allowed aria-disabled:opacity-50`}
+                >
+                  {clock(free.time)}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </m.li>
+    );
+  };
+
   if (!selectedDate) return <div className="p-5 text-label text-ink-soft">Chargement de la date locale…</div>;
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col px-[15px] pb-[15px]">
@@ -438,7 +571,7 @@ export function ScheduleSection() {
               </span>
             </div>
 
-            <div className="mt-[12px] min-h-0 flex-1 overflow-y-auto pr-[2px] lg:overflow-hidden">
+            <div className="scroll-thin mt-[12px] min-h-0 flex-1 overflow-y-auto pr-[2px] lg:overflow-hidden">
               <div className={`grid grid-cols-1 gap-[12px] lg:h-full lg:min-h-0 lg:gap-[16px] ${dayPeriodsGridClass}`}>
                 {dayPeriods.map((period) => (
                   <section key={period.id} aria-labelledby={`agenda-${period.id}`} className={`min-w-0 lg:flex lg:min-h-0 lg:flex-col ${onePeriodHasAppointments && period.slots.length === 0 ? "lg:pt-[1px]" : ""}`}>
@@ -447,89 +580,24 @@ export function ScheduleSection() {
                       <span className="font-text text-meta text-muted-foreground">{period.range}</span>
                       <span className="ml-auto font-text text-meta font-medium tabular-nums text-muted-foreground">{period.slots.length} {period.slots.length === 1 ? "créneau" : "créneaux"}</span>
                     </div>
-                    <div role="region" aria-label={`Créneaux ${period.label.toLocaleLowerCase("fr")}`} tabIndex={0} className={`min-h-0 rounded-field focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-navy ${period.slots.length === 0 && onePeriodHasAppointments ? "lg:flex-none" : "lg:flex-1 lg:overflow-y-auto lg:overscroll-contain lg:pr-[4px]"}`}>
+                    <div role="region" aria-label={`Créneaux ${period.label.toLocaleLowerCase("fr")}`} tabIndex={0} className={`min-h-0 rounded-field focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-navy ${period.slots.length === 0 && onePeriodHasAppointments ? "lg:flex-none" : "scroll-thin lg:flex-1 lg:overflow-y-auto lg:overscroll-contain lg:pr-[4px]"}`}>
                     {period.slots.length === 0 ? (
                       <p className={`rounded-card border border-dashed border-[#d9e1eb] bg-[#f8fafc] px-[14px] py-[16px] font-text text-label leading-[1.45] text-muted-foreground ${onePeriodHasAppointments ? "lg:border-0 lg:bg-transparent lg:px-1 lg:py-2 lg:text-meta" : ""}`}>{searchingPatient ? "Aucun rendez-vous correspondant pour cette période." : "Aucun rendez-vous ni créneau disponible pour cette période."}</p>
                     ) : (
                       <ol className="flex flex-col gap-[6px]">
-                {period.slots.map((slot) => {
-                  const booking = bookingOf(slot.id);
-                  const patient = patientOf(booking?.patientId);
-                  /* a free slot outside the clinic's hours is not offered, the way the grid hides it */
-                  if (!patient && !bookable(slot)) return null;
-                  const late = !bookable(slot);
-                  const absence = !!booking && doctorUnavailable(state.doctorAbsences, booking.doctorId, slot.date, slot.time, booking.durationMinutes ?? state.slotMinutes);
-                  const room = roomOf(doctorOf(slot));
-                  const doctor = doctorName(doctorOf(slot));
-                  const who = patient?.name ?? "Patient";
-                  return (
-                    <m.li key={slot.id} initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: reduceMotion ? 0 : 0.12 }}>
-                      <Tooltip className="flex w-full"><button
-                        type="button"
-                        data-agenda-booked={patient ? "true" : "false"}
-                        aria-haspopup={patient || mayBook ? "dialog" : undefined}
-                        aria-disabled={!patient && !mayBook}
-                        title={
-                          mayBook || patient
-                            ? undefined
-                            : "La réservation n’est pas autorisée pour votre profil"
-                        }
-                        onClick={() => openSlot(slot.id)}
-                        className={`flex w-full cursor-pointer flex-wrap items-center gap-[8px] rounded-card px-[12px] py-[10px] text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy active:scale-[0.997] ${
-                          patient
-                            ? late
-                              ? "bg-[#fbf4e6] ring-inset ring-1 ring-[#ecd9b6] hover:bg-[#fdf8ee]"
-                              : "bg-white ring-inset ring-1 ring-[#dce4ee] hover:bg-[#f5f8fc] hover:ring-[#aabbd0]"
-                            : "border border-dashed border-[#ccd4de] bg-white/50 hover:bg-white"
-                        }`}
-                      >
-                        <span className="w-[44px] sm:w-[58px] shrink-0 font-text text-label font-semibold leading-none tabular-nums tracking-[-0.02em] text-navy">
-                          {clock(slot.time)}
-                        </span>
-                        {patient ? (
-                          <PatientAvatar patient={patient} size={26} />
-                        ) : (
-                          <span
-                            aria-hidden="true"
-                            className="flex size-[26px] shrink-0 items-center justify-center rounded-full border border-dashed border-[#ccd4de] font-text text-meta leading-none text-muted-foreground"
-                          >
-                            <Plus aria-hidden="true" className="size-[12px]" strokeWidth={1.75} />
-                          </span>
-                        )}
-                        <span className="min-w-[120px] flex-1">
-                          <span className="flex min-w-0 flex-wrap items-center gap-x-[6px] gap-y-[4px]">
-                            <span className={`min-w-0 break-words font-text text-label font-semibold leading-[1.3] tracking-[-0.02em] ${patient ? late ? "text-[#8a6a2f]" : "text-[#050515]" : "text-[#4f7a14]"}`}>{patient ? who : "Créneau libre"}</span>
-                          </span>
-                          <span className="mt-[4px] block break-words font-text text-meta leading-[1.35] tracking-[-0.02em] text-muted-foreground">
-                            {doctor} · {room}{patient?.archived ? " · Dossier archivé" : ""}
-                          </span>
-                        </span>
-                        <span className="ml-auto flex shrink-0 items-center gap-[6px]">
-                          {patient ? (
-                            <>
-                              {late && (
-                                <span className="rounded-full bg-[#f6e6c6] px-[8px] py-[4px] font-text text-meta font-semibold leading-none tracking-[-0.02em] text-[#8a6a2f]">
-                                  {absence ? "Médecin indisponible · à vérifier" : "Hors horaires"}
-                                </span>
-                              )}
-                              <Badge variant="outline" className="border-0 rounded-full bg-white px-[8px] py-[4px] font-text text-meta font-semibold leading-none tracking-[-0.01em] text-[#5c626b] ring-inset ring-1 ring-[#e4e9f0]">
-                                réservé
-                              </Badge>
-                              {bookingHasElapsed(slot) && <Badge variant="outline" title="L’horaire est passé ; la présence n’est pas confirmée." aria-label="Horaire passé, présence non confirmée" className="border-0 rounded-full bg-[#eef1f5] px-[8px] py-[4px] font-text text-[11px] font-semibold leading-none tracking-[-0.01em] text-ink-soft">
-                                Passé
-                              </Badge>}
-                            </>
-                          ) : (
-                            <Badge variant="outline" className="border-0 rounded-full bg-lime px-[8px] py-[4px] font-text text-meta font-semibold leading-none tracking-[-0.02em] text-[#315610]">
-                              Réserver
-                            </Badge>
-                          )}
-                        </span>
-                        <span className="sr-only">{dayLabel(slot.date)} · {patient ? "modifier le rendez-vous" : "réserver ce créneau"}</span>
-                      </button></Tooltip>
-                    </m.li>
-                  );
-                })}
+                {dayListItems(
+                  period.slots,
+                  period.id,
+                  (slot) => Boolean(bookingOf(slot.id)),
+                  bookable,
+                  doctorOf,
+                ).map((item) =>
+                  item.kind === "slot"
+                    ? daySlotRow(item.slot)
+                    : isSummarisedRun(item.run)
+                      ? freeRunBand(item.run)
+                      : item.run.slots.map((slot) => daySlotRow(slot)),
+                )}
                       </ol>
                     )}
                     </div>

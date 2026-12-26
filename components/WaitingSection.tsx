@@ -41,12 +41,15 @@ function Panel({
   title,
   count,
   footer,
+  className = "",
   children,
 }: {
   title: string;
   count?: string;
   /** a line pinned under the list, so a short column does not end in mid-air */
   footer?: React.ReactNode;
+  /** placement of the lane in the board grid (span, max height) */
+  className?: string;
   children: React.ReactNode;
 }) {
   const list = useRef<HTMLDivElement>(null);
@@ -68,7 +71,7 @@ function Panel({
     <div
       role="group"
       aria-label={title}
-      className="flex min-w-0 flex-col rounded-panel bg-[#f5f7fa] px-[12px] py-[14px] ring-1 ring-inset ring-[#e7ebf1] md:min-h-0"
+      className={`flex min-w-0 flex-col rounded-panel bg-[#f5f7fa] px-[12px] py-[14px] ring-1 ring-inset ring-[#e7ebf1] md:min-h-0 ${className}`}
     >
       <div className="flex shrink-0 flex-wrap items-center gap-[6px]">
         <h2 className="font-text text-meta font-bold uppercase leading-[1.3] tracking-[0.06em] text-[#46566a]">
@@ -278,7 +281,9 @@ export function WaitingSection() {
             </button>
           </div>
         </div>
-        <div className="mt-[14px] grid grid-cols-1 gap-[10px] md:min-h-0 md:flex-1 md:grid-cols-3">
+        {/* Two lanes from 768 px (the two act on the same queue) and the rooms underneath at full
+            width; the three-lane board waits for 1024 px, where each lane still fits a row. */}
+        <div className="mt-[14px] grid grid-cols-1 gap-[10px] md:min-h-0 md:flex-1 md:grid-cols-2 md:grid-rows-[minmax(0,1fr)_auto] lg:grid-cols-3 lg:grid-rows-1">
           {/* who is still to walk in — one press checks them into the room beside */}
           <Panel
             title="Arrivées à enregistrer"
@@ -338,7 +343,7 @@ export function WaitingSection() {
                                   "Vous n’avez pas l’autorisation d’enregistrer l’arrivée d’un patient.",
                                 )
                           }
-                          className="clinical-touch min-h-[40px] shrink-0 cursor-pointer rounded-full bg-white px-[10px] py-[6px] font-text text-meta font-semibold leading-[1.3] text-navy ring-inset ring-1 ring-[#e4e9f0] transition-colors hover:bg-navy hover:text-[#f5fdff] hover:ring-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                          className={`${PILL_BASE} ${PILL_TONE.primary} min-h-[40px] shrink-0 px-[12px] py-[6px] font-text text-meta leading-[1.3] disabled:bg-secondary disabled:text-[#697586] disabled:hover:brightness-100`}
                         >
                           Arrivée
                         </button>
@@ -400,7 +405,7 @@ export function WaitingSection() {
                             : `Appeler — indisponible : vérifiez les autorisations, le médecin affecté et la disponibilité de la salle de consultation pour ${entry.patient}`
                         }
                         onClick={() => call(entry)}
-                        className="clinical-touch min-h-[40px] shrink-0 rounded-full bg-white px-[10px] py-[5px] font-text text-meta font-semibold leading-none text-navy ring-inset ring-1 ring-[#cbd4df] hover:bg-navy hover:text-[#f5fdff] disabled:cursor-not-allowed disabled:bg-secondary disabled:text-[#697586] disabled:hover:bg-secondary disabled:hover:text-[#697586] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                        className={`${PILL_BASE} ${PILL_TONE.primary} min-h-[40px] shrink-0 px-[12px] py-[5px] font-text text-meta disabled:bg-secondary disabled:text-[#697586] disabled:hover:brightness-100`}
                       >
                         Appeler
                       </button>
@@ -414,8 +419,9 @@ export function WaitingSection() {
           {/* doctors */}
           <Panel
             title="Médecins et salles de consultation"
+            className="md:col-span-2 lg:col-span-1"
           >
-            <ul className="flex flex-col gap-[6px]">
+            <ul className="flex flex-col gap-[6px] md:grid md:grid-cols-2 md:items-start lg:flex lg:flex-col">
               {doctors.map((slot) => {
                 const member = slot.member;
                 const onShift = member?.status === "on-shift";
@@ -467,7 +473,7 @@ export function WaitingSection() {
 
                       {occupant && unavailableNow(slot.doctorId) && <p className="mt-2 text-meta font-semibold text-[#805827]">Médecin indisponible maintenant · patient conservé en salle de consultation.</p>}
                       <div className="mt-[9px] flex flex-wrap items-center gap-[8px] border-t border-[#eef1f5] pt-[8px]">
-                        {canReturn && occupant && <button type="button" onClick={() => setReturnPassageId(occupant.passageId!)} className="clinical-touch min-h-[40px] max-w-full rounded-full bg-[#eef1f5] px-3 text-left text-meta font-semibold leading-[1.4] text-navy hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-navy">Remettre en attente {occupant.name}</button>}
+                        {canReturn && occupant && <button type="button" onClick={() => setReturnPassageId(occupant.passageId!)} className={`${PILL_BASE} ${PILL_TONE.secondary} min-h-[40px] max-w-full px-3 text-left font-text text-meta leading-[1.4]`}>Remettre en attente {occupant.name}</button>}
                         {occupant && !canReturn && <span className="min-w-0 flex-1 break-words font-text text-meta leading-[1.4] text-muted-foreground">{occupant.name}</span>}
                         {!occupant && !nextInLine && <span className="min-w-0 flex-1 text-meta text-muted-foreground">Aucun patient en attente</span>}
                         {occupant?.source === "consultation" ? (
@@ -484,7 +490,7 @@ export function WaitingSection() {
                                       "Vous n’avez pas l’autorisation de libérer cette salle de consultation.",
                                     )
                               }
-                              className="shrink-0 cursor-pointer rounded-full bg-white px-[9px] py-[5px] font-text text-meta font-semibold leading-none text-navy ring-inset ring-1 ring-[#e4e9f0] transition-colors hover:bg-secondary-hover disabled:cursor-default disabled:bg-transparent disabled:text-[#c2c8d1] disabled:ring-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                              className={`${PILL_BASE} ${PILL_TONE.outline} min-h-[36px] shrink-0 px-[9px] py-[5px] font-text text-meta disabled:bg-transparent disabled:text-[#c2c8d1] disabled:ring-0 disabled:hover:bg-transparent`}
                             >
                               Libérer la salle de consultation
                             </button>
@@ -518,7 +524,7 @@ export function WaitingSection() {
 
       {selectedPatient && <Modal open onClose={() => setSelectedPatient(null)} labelledBy="waiting-patient-detail-title" title="Détails du patient" subtitle={selectedPatient.kind === "waiting" ? "Salle d’attente" : "Patient attendu"} footer={<div className="flex w-full flex-col gap-2 sm:flex-row sm:justify-end">
         <button type="button" data-autofocus onClick={() => setSelectedPatient(null)} className={`${PILL_SECONDARY} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy`}>Fermer</button>
-        {detailPatient && can("records.view") && <button type="button" onClick={() => { setSelectedPatient(null); dispatch({ type: "record", id: detailPatient.id }); }} className="clinical-touch min-h-[40px] rounded-full bg-[#eef1f5] px-4 text-label font-semibold text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Voir le dossier</button>}
+        {detailPatient && can("records.view") && <button type="button" onClick={() => { setSelectedPatient(null); dispatch({ type: "record", id: detailPatient.id }); }} className={`${PILL_BASE} ${PILL_TONE.secondary} min-h-[40px] px-4 text-label`}>Voir le dossier</button>}
         {mayOpenPreconsult && detailPatient && <button type="button" onClick={() => { setSelectedPatient(null); dispatch({ type: "preconsult", patient: detailPatient.id }); }} className={`${PILL_BASE} ${PILL_TONE.primary} min-h-[40px] px-4 text-label`}>{detailPreconsult ? "Voir la préconsultation" : "Démarrer la préconsultation"}</button>}
       </div>}>
         <div className="space-y-4 px-5 py-4 font-text text-label leading-[1.5] text-navy">

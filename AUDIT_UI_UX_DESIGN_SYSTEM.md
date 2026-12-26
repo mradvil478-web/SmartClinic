@@ -598,3 +598,95 @@ CSS livré                       → .lg\:flex-row, .lg\:w-\[232px\], .lg\:flex-
 en une passe. Leçon identique à la précédente : sur des attributs `className`,
 remplacer la **valeur entière** de l'attribut, jamais un préfixe au milieu d'un
 littéral.
+
+## 14. Lot P2 — la salle d’attente à deux couloirs, et le bruit des créneaux libres
+
+Deux défauts mesurés à l’audit, restés ouverts après P0/P1/P1-bis. Aucun changement de
+comportement clinique : les mêmes actions, les mêmes permissions, les mêmes données. Ce lot ne
+touche que la mise en page, la hiérarchie d’action et le rendu des créneaux libres.
+
+### 14.1 Le tableau de la salle d’attente démarrait à trois colonnes dès 768 px
+
+| Élément | Avant | Après |
+| --- | --- | --- |
+| Grille du tableau | `md:grid-cols-3` — **trois couloirs dès 768 px** | `md:grid-cols-2 lg:grid-cols-3` — **deux dès 768, trois dès 1024** |
+| Hauteurs de rangée | une seule rangée implicite | `md:grid-rows-[minmax(0,1fr)_auto]`, `lg:grid-rows-1` |
+| Panneau « Médecins et salles » | troisième colonne de 228 px | `md:col-span-2 lg:col-span-1` : pleine largeur sous les deux files |
+| Liste des médecins | une carte par ligne | deux cartes par ligne à `md` (`md:grid md:grid-cols-2 md:items-start`), une à `lg` |
+| Action de ligne « Arrivée » | pastille blanche bordée | `PILL_TONE.primary` (marine pleine), état désactivé explicite |
+| Action de ligne « Appeler » | pastille blanche bordée | `PILL_TONE.primary` |
+| « Libérer la salle de consultation » | classes recopiées (`ring-[#e4e9f0]`) | `${PILL_BASE} ${PILL_TONE.outline}` |
+| « Remettre en attente … » | classes recopiées (`bg-[#eef1f5]`) | `${PILL_BASE} ${PILL_TONE.secondary}` |
+| « Voir le dossier » (dialogue) | classes recopiées | `${PILL_BASE} ${PILL_TONE.secondary}` |
+
+À 768 px, trois couloirs laissent ≈ 202 px utiles par panneau après les marges (768 − 30 de
+coque − 32 de section − 20 de gouttières, ÷ 3) : l’avatar (28 px), l’heure (32 px), le nom et la
+pastille d’action ne tiennent plus sur une ligne, chaque rangée se replie sur trois lignes et la
+surface utile du tableau se perd en hauteurs de repli. À deux couloirs, la même rangée tient sur
+une ligne et les deux files qui agissent sur **la même queue** (« Arrivée » et « Appeler ») restent
+côte à côte — c’est leur simultanéité qui justifie l’écran, pas celle des salles. Le panneau des
+médecins, lui, n’agit pas sur la file : il passe dessous, en pleine largeur.
+
+### 14.2 Règle ajoutée : une ligne, une action pleine
+
+Une seule pastille marine pleine par rangée — « Arrivée » dans la file des attendus, « Appeler »
+dans la salle d’attente. Le reste est secondaire ou contour. Deux actions pleines dans la même
+rangée ne hiérarchisent plus rien ; c’était le cas avant ce lot, où les deux étaient blanches et
+bordées, donc également muettes.
+
+### 14.3 Le bruit des créneaux libres
+
+Registre réel de la démonstration : `doctorSchedule(...).slotMinutes` = **15 minutes**, journée
+08:00–17:00 → `generateAgendaSlots` produit **36 créneaux par médecin**, 72 pour deux médecins.
+Dans la vue Jour filtrée sur un médecin, la matinée libre (16 créneaux) et l’après-midi (20)
+s’affichaient donc en **36 rangées « Créneau libre · Réserver »**, qui noient les rendez-vous
+réels — c’est le sens du constat « ~30 pastilles ».
+
+Nouveau module `lib/agenda-free-runs.ts` (pur, testé) :
+
+| Règle | Comportement |
+| --- | --- |
+| Créneau réservé | toujours une ligne à part entière ; il **coupe** la plage |
+| Créneau libre contigu, même médecin, écart ≤ 30 min | ajouté à la plage courante |
+| Créneau libre **non proposable** (hors horaires, médecin archivé) | ignoré **et** ferme la plage : aucun résumé ne franchit un trou |
+| Plage de moins de 3 créneaux | rendue en ligne ordinaire : le résumé coûterait plus qu’il ne gagne |
+| Écart > 30 min (cadence 30 acceptée, trou réel refusé) | nouvelle plage |
+
+Rendu : une ligne de résumé (« 16 créneaux libres · 08:00 – 11:45 », médecin · salle · « choisissez
+l’heure »), puis **une pastille par heure** — chaque heure reste réservable d’un seul geste. Aucune
+heure n’est retirée, aucun menu à ouvrir : la densité baisse, la précision reste. La pastille porte
+`data-agenda-booked="false"` (même crochet de test que les lignes existantes), un `aria-label`
+complet (« Réserver le créneau de 09:15 · ven. 25 déc. · Dr X · Salle 1 ») et `aria-disabled` quand
+le profil n’a pas `schedule.book`.
+
+Sur 36 créneaux libres d’une journée vide : **36 rangées → 2 plages** (matin, après-midi), la
+hauteur de la liste passe d’environ 36 × 45 px à 2 × ≈ 110 px, et les rendez-vous redeviennent
+visibles sans défiler.
+
+### 14.4 Barre de défilement découvrable
+
+La liste du jour (`overflow-y-auto`) et chaque période en `lg` portent désormais `scroll-thin`
+(barre de 6 px, pouce `#c9d2e0`) au lieu d’un défilement sans indice visuel. Le conteneur reste
+`tabIndex={0}` avec anneau de focus : le défilement clavier est inchangé.
+
+### 14.5 Vérifications
+
+```
+npx tsc --noEmit                          → 0
+npx tsc -p tsconfig.tools.json            → 0
+npm test                                  → 95/95 (nouveau : agenda_free_runs_test.ts)
+npm run build                             → ✓ 11,6 s · / 479 kB · First Load 582 kB
+tools/design_system_test.ts               → garde-fous 10 et 11 (seuils du tableau, plages libres)
+CSS livré                                 → .md\:grid-cols-2, .md\:grid-rows-[minmax(0,1fr)_auto],
+                                            .lg\:grid-cols-3, .lg\:grid-rows-1, .md\:col-span-2,
+                                            .aria-disabled\:opacity-50, .scroll-thin
+Bundle client                             → « choisissez l’heure » présent (échappé \xe9 par SWC)
+GET /                                     → 200 · 23 843 octets · interpolations inertes 0
+```
+
+Limite explicite : **aucune vérification visuelle par navigateur** dans cet environnement
+(Chromium/axe indisponible). Les seuils sont prouvés par les utilitaires effectivement livrés dans
+le CSS compilé, la logique de plages par `tools/agenda_free_runs_test.ts` (8 scénarios : journée
+libre, rendez-vous au milieu, paire, cadence 30, trou de 45, deux médecins, créneau non proposable,
+jour plein) et le rendu par la présence des libellés dans le bundle. Le contrôle à 320 / 768 / 1024
+/ 1440 px reste à faire dans un vrai navigateur.
