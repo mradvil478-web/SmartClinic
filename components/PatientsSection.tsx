@@ -4,7 +4,7 @@ import { nextAppointmentLabel } from "@/lib/record-appointment";
 import { patientAgeLabel } from "@/lib/patient-age";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Plus } from "lucide-react";
+import { Archive, FileText, Plus, UserCheck, Users } from "lucide-react";
 import { m } from "framer-motion";
 import { useSafeReducedMotion } from "@/lib/use-safe-reduced-motion";
 
@@ -32,6 +32,13 @@ export function PatientsSection() {
   const visibleTotal = state.patients.filter(patient => !!patient.archived === showArchived).length;
   /* L’inscription reste distincte de la lecture partagée des dossiers. */
   const mayRegister = can("patients.register");
+
+  /* The four figures at the top of the panel come straight from the roster, so they never drift
+     from the table below: active dossiers, planned follow-ups, recorded histories, archives. */
+  const activeCount = state.patients.filter(patient => !patient.archived).length;
+  const archivedCount = state.patients.filter(patient => patient.archived).length;
+  const followUpCount = state.patients.filter(patient => !patient.archived && (patient.followUps?.length ?? 0) > 0).length;
+  const historyCount = state.patients.filter(patient => !patient.archived && (patient.pathologies?.length ?? 0) > 0).length;
 
   /* the rows-per-page comes from Settings, so this list and the others page alike */
   const size = state.pageSize;
@@ -72,11 +79,43 @@ export function PatientsSection() {
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col px-[15px] pb-[15px]">
       <section role="region" aria-label="Contenu des patients" tabIndex={0} className="scroll-thin flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary rounded-surface bg-white px-[22px] py-[20px]">
-        <div className="flex flex-wrap items-center gap-[8px]">
-          <h1 className="font-display text-[17px] font-medium leading-none tracking-[-0.004em] text-[#050616]">
-            Mes patients
-          </h1>
-          <div className="ml-auto flex items-center gap-[8px]">
+        <div className="flex min-w-0 items-start gap-[12px]">
+          <span aria-hidden="true" className="grid size-[40px] shrink-0 place-items-center rounded-[10px] bg-primary-soft text-primary">
+            <Users className="size-[20px]" strokeWidth={1.75} />
+          </span>
+          <div className="min-w-0">
+            <h1 className="font-display text-[17px] font-medium leading-none tracking-[-0.004em] text-[#050616]">Mes patients</h1>
+            <p className="mt-[6px] font-text text-meta leading-[1.4] text-muted-foreground">Dossiers, antécédents et prochains rendez-vous du cabinet.</p>
+          </div>
+        </div>
+
+        <div className="mt-[16px] grid grid-cols-1 gap-[12px] sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { label: "Patients actifs", value: activeCount, icon: Users, tile: "bg-primary-soft text-primary" },
+            { label: "Suivis en cours", value: followUpCount, icon: UserCheck, tile: "bg-success-soft text-success-ink" },
+            { label: "Antécédents suivis", value: historyCount, icon: FileText, tile: "bg-warning-soft text-warning-ink" },
+            { label: "Dossiers archivés", value: archivedCount, icon: Archive, tile: "bg-window text-ink-muted" },
+          ].map(({ label, value, icon: Icon, tile }) => (
+            <div key={label} className="flex min-w-0 items-center gap-[12px] rounded-card border border-[#eef1f4] bg-white px-[16px] py-[14px]">
+              <span aria-hidden="true" className={`grid size-[36px] shrink-0 place-items-center rounded-tile ${tile}`}>
+                <Icon className="size-[18px]" strokeWidth={1.75} />
+              </span>
+              <span className="min-w-0">
+                <span className="block font-display text-[20px] font-semibold leading-none tracking-[-0.01em] tabular-nums text-navy">{value}</span>
+                <span className="mt-[6px] block font-text text-meta leading-[1.3] text-muted-foreground">{label}</span>
+              </span>
+            </div>
+          ))}
+        </div>
+
+        {!mayRegister && <p className="mt-1 text-meta leading-[1.4] text-muted-foreground">Votre profil ne permet pas de créer un dossier patient.</p>}
+
+        <div className="mt-[16px] flex min-w-0 flex-col gap-[10px]" aria-label="Recherche et statut des dossiers">
+          <div className="flex min-w-0 flex-wrap items-center gap-[8px]">
+            <div className="flex w-fit max-w-full flex-wrap gap-[8px]" role="group" aria-label="Statut des dossiers">
+              <Button type="button" variant="outline" size={null} aria-pressed={!showArchived} onClick={() => { setShowArchived(false); dispatch({ type: "patientPage", page: 1 }); }} className={`clinical-touch min-h-[40px] rounded-tile border px-[12px] text-label font-semibold ${!showArchived ? "border-primary bg-primary-soft text-primary" : "border-transparent bg-white text-ink-muted hover:bg-[#f7f9fb]"}`}>Actifs <span className="ml-[6px] tabular-nums opacity-70">{activeCount}</span></Button>
+              <Button type="button" variant="outline" size={null} aria-pressed={showArchived} onClick={() => { setShowArchived(true); dispatch({ type: "patientPage", page: 1 }); }} className={`clinical-touch min-h-[40px] rounded-tile border px-[12px] text-label font-semibold ${showArchived ? "border-primary bg-primary-soft text-primary" : "border-transparent bg-white text-ink-muted hover:bg-[#f7f9fb]"}`}>ArchivÃ©s <span className="ml-[6px] tabular-nums opacity-70">{archivedCount}</span></Button>
+            </div>
             <Button
               variant={null}
               size={null}
@@ -95,7 +134,7 @@ export function PatientsSection() {
                       text: "Vous ne disposez pas de l’autorisation de créer un dossier patient.",
                     })
               }
-              className={`${PILL_BASE} flex min-h-[40px] items-center gap-[5px] px-[14px] py-[7px] text-label ${
+              className={`${PILL_BASE} ml-auto flex min-h-[40px] items-center gap-[5px] px-[14px] py-[7px] text-label ${
                 mayRegister ? PILL_PRIMARY_ON : PILL_PRIMARY_OFF
               }`}
             >
@@ -103,13 +142,7 @@ export function PatientsSection() {
               Ajouter le patient
             </Button>
           </div>
-        </div>
-
-        {!mayRegister && <p className="mt-1 text-meta leading-[1.4] text-muted-foreground">Votre profil ne permet pas de créer un dossier patient.</p>}
-
-        <div className="mt-3 flex min-w-0 flex-col gap-[8px] sm:flex-row sm:flex-wrap sm:items-center" aria-label="Recherche et statut des dossiers">
-          <div className="flex w-fit max-w-full flex-wrap gap-2" role="group" aria-label="Statut des dossiers"><Button type="button" variant="outline" size={null} aria-pressed={!showArchived} onClick={() => { setShowArchived(false); dispatch({ type: "patientPage", page: 1 }); }} className={`clinical-touch min-h-[40px] rounded-full px-4 ${!showArchived ? "bg-primary text-white" : "bg-white text-navy"}`}>Actifs</Button><Button type="button" variant="outline" size={null} aria-pressed={showArchived} onClick={() => { setShowArchived(true); dispatch({ type: "patientPage", page: 1 }); }} className={`clinical-touch min-h-[40px] rounded-full px-4 ${showArchived ? "bg-primary text-white" : "bg-white text-navy"}`}>Archivés</Button></div>
-          <div className="min-w-0 sm:ml-auto sm:max-w-full">
+          <div className="min-w-0">
             <SearchField
               value={query}
               onChange={(value) => dispatch({ type: "patientQuery", query: value })}
@@ -117,7 +150,7 @@ export function PatientsSection() {
               placeholder="Nom ou numéro de dossier"
               clearLabel="Effacer la recherche de patients"
               touchFriendly
-              width="w-full sm:w-[300px]"
+              width="w-full sm:w-[360px]"
               summary={searching ? `${visiblePatients.length} résultat${visiblePatients.length === 1 ? "" : "s"} sur ${visibleTotal} patients pour « ${query.trim()} »` : `${visibleTotal} dossier${visibleTotal === 1 ? "" : "s"} ${showArchived ? (visibleTotal === 1 ? "archivé" : "archivés") : (visibleTotal === 1 ? "actif" : "actifs")}`}
             />
           </div>

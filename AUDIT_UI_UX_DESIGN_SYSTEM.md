@@ -786,3 +786,80 @@ GET /                           → 200 · 23 843 octets · interpolations inert
 Limite explicite : toujours **aucun contrôle visuel navigateur** dans cet environnement. Les
 gains sont donc prouvés par le typage, le build, les garde-fous de source et les utilitaires
 livrés dans le CSS compilé — pas par une capture.
+
+## 16. Lot P4 — la bascule sur le teal de la référence (livré, non poussé)
+
+Décision utilisateur : **porter le langage teal** de `https://doctor-seven-phi.vercel.app/` dans le
+dépôt. Le navy cesse d’être la couleur d’action ; il survit en chrome (rail) et en encre forte.
+
+| Rôle | Avant (`DESIGN.md`) | Après (livré) | Contraste (calculé) |
+|---|---|---|---|
+| Action primaire | navy `#232c44` | **`#057b86`** | 5,02 sur blanc · 4,62 sur fenêtre |
+| Action primaire, survol | `#1b2338` | `#056d77` | 6,07 / 5,59 |
+| Fond d’action douce | lime `#aae009` | `#e6f5f6` | encre `#057b86` dessus |
+| Rail / chrome | navy `#232c44` | `#10253b` | 15,56 |
+| Encre forte | `#0b0f1a` | `#14212c` | 16,36 |
+| Encre atténuée | `#59626e` | `#5c6874` | 5,70 / 5,24 |
+| Filet | `#dbe2ec` | `#dbe3e9` · doux `#ecf1f4` | — |
+| Fenêtre | `#edeff3` | `#f3f6f7` | — |
+| Succès doux / encre | — | `#e6f5ee` / `#1b7a52` | 5,31 ; 4,72 sur le doux |
+| Alerte doux / filet / encre | — | `#fcf2df` / `#c59e67` / `#8a5a12` | 5,91 ; 5,32 |
+
+Écarts assumés par rapport à la référence, tous justifiés par AA : la référence écrit l’action en
+`#06838f` (4,52 sur blanc) et ses pastilles succès/alerte tombent à 4,12 / 4,47 ; le dépôt garde
+**l’intention** (teal d’action, pastilles douces) et corrige **la valeur**. Six teintes de texte de
+la référence échouent AA (relevé : 7 échecs) : aucune n’a été portée.
+
+Balayage de classes : `bg-navy` → `bg-primary` 52, `ring-navy` → `ring-primary` 29,
+`outline-navy` → `outline-primary` 162, `border-navy` → `border-primary` 17, `hover:bg-navy` → 5,
+encre `#e6eff9` → `text-white` 19 ; résidus `bg-navy`/`outline-navy` **0**. `text-navy` (encre
+forte) et `accent-navy` conservés à dessein.
+
+Garde-fou **14** ajouté à `tools/design_system_test.ts` : jeton teal présent, classes d’action
+navy interdites, action principale teal dans ≥ 40 fichiers.
+
+```
+npx tsc --noEmit                 → 0
+npx tsc -p tsconfig.tools.json   → 0
+npm test                         → 95/95
+npm run build                    → ✓ 13,0 s · / 479 kB · First Load 582 kB
+CSS livré                        → .bg-primary 13 · .ring-primary 10 · .outline-primary 2 ·
+                                   .bg-rail 1 · .bg-navy 0 · .outline-navy 0
+```
+
+## 17. Lot P5 — le chrome de l’écran Patients (livré, non poussé)
+
+Le panneau « Mes patients » reprend la **géométrie mesurée** de la référence (voir
+`PIXEL_AUDIT_PARAMETRES_PATIENTS.md`) sans emprunter ses valeurs non conformes.
+
+| Élément | Référence mesurée | Porté | Note |
+|---|---|---|---|
+| En-tête d’écran | icône tuile + titre + sous-titre | idem, tuile 40 px `rounded-[10px]` | le titre seul remplaçait l’en-tête |
+| Cartes de chiffres | 4 × 297 × 87, rayon ≈ 10, gouttière 18 | `grid-cols-4` (lg), rayon **10** (`rounded-card`), gouttière 12 | gouttière réduite : 18 px casse la colonne de contenu à 1 024 px |
+| Carte : chiffre | 20 px / 600 | idem, `tabular-nums` | |
+| Carte : libellé | 12 px atténué | `text-meta` + `text-ink-muted` | |
+| Segments Actifs/Archivés | pilules pleines | pilules **teal douces** `bg-primary-soft` + `text-primary`, bord `primary` | état actif lisible sans fond saturé, AA 5,02 |
+| Barre d’outils | recherche 296 × 38 sous les segments, bouton primaire 135 × 34 à droite | recherche `w-full sm:w-[360px]`, bouton primaire `min-h-[40px]` | **cible tactile 40 px conservée** : la référence est à 34 px, sous le seuil du contrat |
+| En-tête de tableau | 38 px, `#f9fafb` | `h-[38px]`, `bg-[#f9fafb]`, encre `#5c6874` | encre de la référence (`#9eb0b9`, 2,24) refusée |
+| Lignes | 56–57 px | `py-[14px]` sur les cellules (≈ 56 px) | |
+| Chiffres des cartes | inventés par la référence (« nouveaux ce mois ») | **aucun champ de date de création** : les quatre chiffres dérivent du registre réel (actifs, suivis, antécédents, archivés) | pas de donnée fabriquée |
+
+Le vide de 675 px de la barre d’outils de la référence est comblé autrement : segments + action
+primaire sur une ligne, recherche pleine largeur en dessous — la même hiérarchie, sans le trou.
+
+```
+npx tsc --noEmit                 → 0
+npx tsc -p tsconfig.tools.json   → 0
+npm test                         → 95/95
+tools/design_system_test.ts      → OK (14 garde-fous)
+npm run build                    → ✓ · / 480 kB · First Load 582 kB
+CSS livré                        → .bg-primary-soft · .rounded-tile · .rounded-card · .text-success-ink
+```
+
+Limite explicite : **aucun contrôle visuel navigateur** ici (Chromium/axe indisponibles). Les
+gains sont prouvés par le typage, les garde-fous de source, le build et les utilitaires compilés.
+
+Reste ouvert : la copie `doctor-source.zip` du Drive (924 535 octets, id
+`1nY28u_3z-zmvbVTxIHXTyjBtg9275mY8`) n’a **pas pu être extraite** — le bac à sable n’a aucune
+sortie réseau (curl vers `drive.google.com` → 000) et le connecteur ne renvoie que du base64 en
+ligne. Aucune valeur de ce lot n’en dépend : les cibles viennent des captures mesurées.
