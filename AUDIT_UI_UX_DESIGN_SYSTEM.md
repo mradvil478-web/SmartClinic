@@ -863,3 +863,33 @@ Reste ouvert : la copie `doctor-source.zip` du Drive (924 535 octets, id
 `1nY28u_3z-zmvbVTxIHXTyjBtg9275mY8`) n’a **pas pu être extraite** — le bac à sable n’a aucune
 sortie réseau (curl vers `drive.google.com` → 000) et le connecteur ne renvoie que du base64 en
 ligne. Aucune valeur de ce lot n’en dépend : les cibles viennent des captures mesurées.
+
+## 18. Lot P6 — le citron quitte le dépôt (livré, non poussé)
+
+Le citron `#aae009` était la dernière couleur d’identité de l’ancienne charte. Il portait trois
+rôles : pastille de statut positif, remplissage de données (barres, occupance, progression) et
+point « en ligne ».
+
+| Site | Avant | Après |
+|---|---|---|
+| Pastilles de statut (6 fichiers + 2 sélecteurs) | `bg-lime text-[#315610]` | `bg-success-soft text-success-ink` (1,56 → **5,31** sur le fond) |
+| Jetons de statut (`lib/ui-status.ts`) | `#aae009` / `#315610` | `--color-status-success` `#e6f5ee` / `-ink` `#1b7a52` |
+| Barre catégorielle des finances | `bg-lime` (4ᵉ série) | `bg-primary` |
+| Progression de facture, points d’état, occupance d’équipe | `bg-lime` | `bg-success-ink` |
+| Bloc de disponibilité | `bg-lime` + filet vert foncé | `bg-primary-soft` + filet `rgba(5,123,134,.16)` |
+| Point « en ligne » de l’en-tête | `bg-[#aae009]` | `bg-success-ink` |
+
+Jetons `--color-lime` et `--color-lime-ink` **supprimés** ; aucun résidu `bg-lime`, `#aae009`,
+`#315610`, `#c6f067` dans `components/`, `app/`, `lib/`. Garde-fou **15** ajouté à
+`tools/design_system_test.ts` (jeton citron interdit, encre de statut `#1b7a52` exigée, résidus
+bannis fichier par fichier).
+
+```
+npx tsc --noEmit                 → 0
+npx tsc -p tsconfig.tools.json   → 0
+npm test                         → 95/95
+tools/design_system_test.ts      → OK (15 garde-fous)
+npm run build                    → ✓ 10,8 s · / 480 kB · First Load 582 kB
+CSS livré                        → .bg-success-soft 1 · .bg-success-ink 1 · .bg-status-success 1 ·
+                                   .bg-lime 0
+```

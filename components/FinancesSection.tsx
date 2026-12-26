@@ -41,7 +41,7 @@ const KINDS: Record<InvoiceKind, { label: string; bar: string }> = {
   consult: { label: "Consultations", bar: "bg-[#26375f]" },
   imaging: { label: "Imagerie", bar: "bg-[#4f6ca6]" },
   labs: { label: "Analyses", bar: "bg-[#9db4da]" },
-  procedure: { label: "Actes", bar: "bg-lime" },
+  procedure: { label: "Actes", bar: "bg-primary" },
 };
 
 const KIND_ORDER: InvoiceKind[] = ["consult", "imaging", "labs", "procedure"];

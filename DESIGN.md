@@ -22,7 +22,6 @@ Les jetons effectifs sont définis dans `app/globals.css` (`@theme`).
 | Surface secondaire | `#f7f9fb` | cartes et zones secondaires |
 | Gris doux | `#eef1f5`, `#f1f4f8` | fonds et contrôles secondaires |
 | Texte secondaire | `#5c6874` | métadonnées et aide |
-| Citron (en retrait) | `#aae009` | accent historique encore présent dans 17 classes ; à remplacer par `bg-primary-soft` (lot P6) |
 | Succès | fond `#e6f5ee`, encre `#1b7a52` | état positif, texte lisible |
 | Alerte douce | fond `#fcf2df`, filet `#c59e67`, encre `#8a5a12` | état à surveiller |
 | Alerte | fond `#ffe3b0`, texte `#77480a` | état nécessitant attention |

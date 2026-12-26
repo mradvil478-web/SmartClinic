@@ -935,11 +935,11 @@ export function PatientRecord() {
                   {(
                     [
                       ["Facturé", money(billed), "text-navy"],
-                      ["Encaissé", money(collected), "text-[#315610]"],
+                      ["Encaissé", money(collected), "text-success-ink"],
                       [
                         "Reste à payer",
                         money(owed),
-                        owed > 0 ? "text-destructive" : "text-[#315610]",
+                        owed > 0 ? "text-destructive" : "text-success-ink",
                       ],
                     ] as const
                   ).map(([label, value, tone]) => (

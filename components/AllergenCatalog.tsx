@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 
 const categoryStyle: Record<AllergenCategory, { icon: typeof Pill; color: string }> = {
   "Médicaments": { icon: Pill, color: "bg-[#e8eefb] text-[#294878]" },
-  "Aliments": { icon: Apple, color: "bg-[#e8f3e8] text-[#315610]" },
+  "Aliments": { icon: Apple, color: "bg-[#e8f3e8] text-success-ink" },
   "Environnement et matériaux": { icon: Leaf, color: "bg-[#e5f2f1] text-[#225b59]" },
   "Venins et piqûres": { icon: Bug, color: "bg-[#fff0d8] text-[#77480a]" },
   "Vaccins et produits biologiques": { icon: Syringe, color: "bg-[#eee8fa] text-[#543782]" },

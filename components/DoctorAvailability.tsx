@@ -153,11 +153,11 @@ export function DoctorAvailability({ doctorId }: { doctorId: string }) {
                         aria-pressed={day.on}
                         aria-label={`${DAY_NAMES[index]} — ${day.on ? "travaillé" : "non travaillé"}`}
                         onClick={() => update({ on: !day.on })}
-                        className={`flex min-h-[40px] w-[104px] shrink-0 cursor-pointer items-center gap-[5px] rounded-full px-[9px] py-[5px] font-text text-meta font-semibold leading-none tracking-[-0.02em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${day.on ? "bg-lime text-[#315610] hover:bg-[#c6f067]" : "bg-[#eef1f5] text-muted-foreground hover:bg-[#e6eaf0]"}`}
+                        className={`flex min-h-[40px] w-[104px] shrink-0 cursor-pointer items-center gap-[5px] rounded-full px-[9px] py-[5px] font-text text-meta font-semibold leading-none tracking-[-0.02em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${day.on ? "bg-success-soft text-success-ink hover:bg-[#d6ece1]" : "bg-[#eef1f5] text-muted-foreground hover:bg-[#e6eaf0]"}`}
                       >
                         <span
                           aria-hidden="true"
-                          className={`size-[5px] shrink-0 rounded-full ${day.on ? "bg-[#315610] shadow-[0_0_5px_1px_rgba(49,86,16,0.45)]" : "bg-[#c3cad4]"}`}
+                          className={`size-[5px] shrink-0 rounded-full ${day.on ? "bg-success-ink shadow-[0_0_5px_1px_rgba(49,86,16,0.45)]" : "bg-[#c3cad4]"}`}
                         />
                         {DAY_NAMES[index]}
                       </button>
@@ -222,7 +222,7 @@ export function DoctorAvailability({ doctorId }: { doctorId: string }) {
                     <span className="relative block h-[42px] w-[10px] overflow-hidden rounded-[3px] bg-[#e5eaf1]">
                       {day.on && validWeek && (
                         <span
-                          className="absolute inset-x-0 bg-lime shadow-[0_0_0_1px_rgba(49,86,16,0.16)]"
+                          className="absolute inset-x-0 bg-primary-soft shadow-[0_0_0_1px_rgba(5,123,134,0.16)]"
                           style={{
                             top: `${down(day.open)}%`,
                             height: `${down(day.close) - down(day.open)}%`,
@@ -286,7 +286,7 @@ export function DoctorAvailability({ doctorId }: { doctorId: string }) {
           {message && (
             <p
               role="status"
-              className="mt-[9px] font-text text-label text-[#315610]"
+              className="mt-[9px] font-text text-label text-success-ink"
             >
               {message}
             </p>

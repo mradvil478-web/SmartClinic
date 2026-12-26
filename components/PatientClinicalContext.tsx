@@ -148,7 +148,7 @@ export function PatientClinicalContext({
         </summary>
         <div className="absolute right-0 top-full z-50 mt-2 min-w-[240px] max-w-[min(320px,85vw)] rounded-card border border-[#e4e9f0] bg-white p-3 shadow-[0_8px_24px_rgba(27,39,58,0.16)]">
           <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.05em] text-ink-soft">Contexte clinique</p>
-          <ul className="flex flex-col gap-1.5">{pathologies.map(item => <li key={item.id} className="flex items-center justify-between gap-3 text-meta text-[#344054]"><span className="min-w-0 truncate">{item.name}</span><span className={`shrink-0 rounded-full px-2 py-1 text-[10px] font-semibold ${contextPathologyStatus(item) === "active" ? "bg-lime text-[#315610]" : contextPathologyStatus(item) === "unknown" ? "bg-[#fff1d6] text-[#77480a]" : "bg-[#e6eaf0] text-[#3f4652]"}`}>{contextPathologyStatus(item) === "active" ? "Active" : contextPathologyStatus(item) === "unknown" ? "À vérifier" : "Résolue"}</span></li>)}</ul>
+          <ul className="flex flex-col gap-1.5">{pathologies.map(item => <li key={item.id} className="flex items-center justify-between gap-3 text-meta text-[#344054]"><span className="min-w-0 truncate">{item.name}</span><span className={`shrink-0 rounded-full px-2 py-1 text-[10px] font-semibold ${contextPathologyStatus(item) === "active" ? "bg-success-soft text-success-ink" : contextPathologyStatus(item) === "unknown" ? "bg-[#fff1d6] text-[#77480a]" : "bg-[#e6eaf0] text-[#3f4652]"}`}>{contextPathologyStatus(item) === "active" ? "Active" : contextPathologyStatus(item) === "unknown" ? "À vérifier" : "Résolue"}</span></li>)}</ul>
         </div>
       </details>}
       {!compactHeader && active.length > 0 && <PathologyChips

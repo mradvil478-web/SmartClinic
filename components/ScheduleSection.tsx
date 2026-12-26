@@ -423,7 +423,7 @@ export function ScheduleSection() {
                               </Badge>}
                             </>
                           ) : (
-                            <Badge variant="outline" className="border-0 rounded-full bg-lime px-[8px] py-[4px] font-text text-meta font-semibold leading-none tracking-[-0.02em] text-[#315610]">
+                            <Badge variant="outline" className="border-0 rounded-full bg-success-soft px-[8px] py-[4px] font-text text-meta font-semibold leading-none tracking-[-0.02em] text-success-ink">
                               Réserver
                             </Badge>
                           )}

@@ -112,7 +112,7 @@ export const PATHOLOGY_KIND: Record<
   cured: {
     label: "Guéri",
     toast: "Guérison consignée",
-    className: "bg-lime text-[#315610]",
+    className: "bg-success-soft text-success-ink",
   },
   reactivated: {
     label: "Réactivé",
@@ -162,7 +162,7 @@ export const CHRONIC_KIND: Record<
   renewed: {
     label: "Renouvelé",
     toast: "Traitement renouvelé",
-    className: "bg-lime text-[#315610]",
+    className: "bg-success-soft text-success-ink",
   },
   changed: {
     label: "Posologie modifiée",

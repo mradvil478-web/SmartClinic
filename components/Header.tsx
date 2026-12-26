@@ -107,7 +107,7 @@ export function Header() {
           return <Button variant={null} size={null} key={item.label} type="button" aria-current={active ? "page" : undefined} onClick={() => dispatch({type: "nav", index: nav.indexOf(item)})} className={`flex h-[36px] shrink-0 cursor-pointer items-center gap-[6px] rounded-full px-[12px] font-text text-label font-semibold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary ${active ? "bg-primary text-white hover:bg-primary hover:text-white" : "text-[#697586] hover:bg-secondary hover:text-navy"}`}>
             {Icon && <Icon aria-hidden="true" className="size-[16px] shrink-0" strokeWidth={1.75} />}
             {navLabel(item.label)}
-            {item.label === "Waiting" && waitingCount > 0 && <span aria-label={`${waitingCount} en salle d’attente`} className={`flex min-w-[18px] justify-center rounded-full px-[5px] py-[4px] text-[9px] leading-none tabular-nums ${active ? "bg-lime text-[#315610]" : "bg-[#eef2f6] text-[#556274]"}`}>{waitingCount}</span>}
+            {item.label === "Waiting" && waitingCount > 0 && <span aria-label={`${waitingCount} en salle d’attente`} className={`flex min-w-[18px] justify-center rounded-full px-[5px] py-[4px] text-[9px] leading-none tabular-nums ${active ? "bg-success-soft text-success-ink" : "bg-[#eef2f6] text-[#556274]"}`}>{waitingCount}</span>}
           </Button>;
         })}
       </nav>
@@ -151,7 +151,7 @@ export function Header() {
               {(unreadCount > 0 || pendingCall) && (
                 <span
                   aria-hidden="true"
-                  className="absolute z-10 right-[7px] top-[7px] size-[6px] rounded-full bg-[#aae009] ring-[1.5px] ring-white"
+                  className="absolute z-10 right-[7px] top-[7px] size-[6px] rounded-full bg-success-ink ring-[1.5px] ring-white"
                 />
               )}
               <Bell aria-hidden="true" strokeWidth={1.75} className="pointer-events-none size-[18px] text-[#1b1f30]" />

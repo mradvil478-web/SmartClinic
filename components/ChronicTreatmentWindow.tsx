@@ -597,7 +597,7 @@ export function ChronicTreatmentWindow() {
                             className={`shrink-0 rounded-full px-[7px] py-[3px] font-text text-meta font-semibold leading-none tracking-[-0.02em] ${
                               stopped
                                 ? "bg-[#e6eaf0] text-[#3f4652]"
-                                : "bg-lime text-[#315610]"
+                                : "bg-success-soft text-success-ink"
                             }`}
                           >
                             {stopped ? CHRONIC_KIND[line.kind].label : "En cours"}
@@ -892,7 +892,7 @@ export function ChronicTreatmentWindow() {
                               ? "bg-[#c8b0ae]"
                               : entry.kind === "started"
                                 ? "bg-[#1e3d8f]"
-                                : "bg-[#315610]"
+                                : "bg-success-ink"
                           }`}
                         />
                       </span>

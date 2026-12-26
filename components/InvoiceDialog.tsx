@@ -86,7 +86,7 @@ export function InvoiceDialog({
             </Button>
           )}
           <div className="flex w-full flex-col gap-2 sm:ml-auto sm:w-auto sm:flex-row sm:items-center">
-            {owed <= 0 && <span className="font-text text-meta font-semibold text-[#315610]">Réglée {invoice.paidOn ? shortDay(invoice.paidOn) : ""}</span>}
+            {owed <= 0 && <span className="font-text text-meta font-semibold text-success-ink">Réglée {invoice.paidOn ? shortDay(invoice.paidOn) : ""}</span>}
             <Button size={null} variant="secondary" type="button" onClick={onClose}
               className={PILL_SECONDARY}>Fermer</Button>
             {owed > 0 && onPay && <Button size={null} type="button" data-autofocus onClick={onPay}
@@ -146,7 +146,7 @@ export function InvoiceDialog({
           {(invoice.method || invoice.paidOn) && <p className="mt-[6px] font-text text-meta leading-[1.4] text-muted-foreground">Dernier paiement{invoice.method ? ` · ${METHOD[invoice.method]}` : ""}{invoice.paidOn ? ` · ${shortDay(invoice.paidOn)}` : ""}</p>}
           <div className="mt-[7px] flex h-[5px] w-full overflow-hidden rounded-full bg-[#e7ebf1]">
             <span
-              className="h-full rounded-full bg-lime"
+              className="h-full rounded-full bg-success-ink"
               style={{
                 width: `${share === 0 ? 0 : Math.round((received / share) * 100)}%`,
               }}
@@ -155,7 +155,7 @@ export function InvoiceDialog({
           <div className="mt-[7px] flex items-baseline justify-between gap-[8px] font-text text-label leading-none tracking-[-0.01em]">
             <span className="text-ink-soft">Reste à payer</span>
             <span
-              className={`font-semibold tabular-nums ${owed > 0 ? "text-destructive" : "text-[#315610]"}`}
+              className={`font-semibold tabular-nums ${owed > 0 ? "text-destructive" : "text-success-ink"}`}
             >
               {money(owed)}
             </span>

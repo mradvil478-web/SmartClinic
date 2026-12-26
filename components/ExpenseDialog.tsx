@@ -129,7 +129,7 @@ export function ExpenseDialog({ doctors, onClose, onSave }: { doctors: Member[];
           {remainder > 0 && <p className="mt-2 text-meta leading-[1.4] text-muted-foreground">Le montant n’est pas divisible : {remainder} DA supplémentaire{remainder === 1 ? "" : "s"} sera attribué aux premières lignes.</p>}
           <div id="expense-allocation-status" tabIndex={-1} aria-live="polite" className="mt-3 rounded-field bg-secondary px-3 py-2 text-label text-[#344054]">
             <p className="flex flex-wrap justify-between gap-2"><span>Montant réparti</span><strong className="tabular-nums">{money(sum)}</strong></p>
-            {total !== null && total > 0 && <p className={`mt-1 flex flex-wrap justify-between gap-2 ${sum === total ? "text-[#315610]" : sum > total ? "text-destructive" : "text-[#6b4b08]"}`}><span>{sum > total ? "Dépassement" : sum === total ? "Répartition équilibrée" : "Reste à répartir"}</span><strong className="tabular-nums">{money(Math.abs(total - sum))}</strong></p>}
+            {total !== null && total > 0 && <p className={`mt-1 flex flex-wrap justify-between gap-2 ${sum === total ? "text-success-ink" : sum > total ? "text-destructive" : "text-[#6b4b08]"}`}><span>{sum > total ? "Dépassement" : sum === total ? "Répartition équilibrée" : "Reste à répartir"}</span><strong className="tabular-nums">{money(Math.abs(total - sum))}</strong></p>}
             {allocationStarted && errors.allocations && <p className="sr-only">{errors.allocations}</p>}
           </div>
         </fieldset>

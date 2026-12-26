@@ -153,8 +153,6 @@
   /* Surfaces : sections d'écran (12 px) et fenêtres/popovers (14 px), valeurs déjà rendues. */
   --radius-surface: 12px;
   --radius-panel: 14px;
-  --color-lime: #aae009;
-  --color-lime-ink: #042900;
   --color-window: #f3f6f7;
   --color-ink: #000000;
   --color-ink-2: #676a6c;
@@ -173,8 +171,8 @@
   --color-status-warning-ink: #77480a;
   --color-status-danger: #fde2e1;
   --color-status-danger-ink: #9b1c1c;
-  --color-status-success: #aae009;
-  --color-status-success-ink: #315610;
+  --color-status-success: #e6f5ee;
+  --color-status-success-ink: #1b7a52;
   /* Vert de validation de la référence : #1b8e63 sur #e6f5ee échouait (3,66:1 → 4,72:1). */
   --color-success-soft: #e6f5ee;
   --color-success-ink: #1b7a52;

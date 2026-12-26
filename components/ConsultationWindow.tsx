@@ -943,10 +943,10 @@ export function ConsultationWindow() {
           <div className="flex max-w-full flex-wrap items-center justify-end gap-[6px] sm:ml-auto sm:shrink-0 xl:flex-nowrap">
             {!consult.finishedAt && consult.suspendedAtMs !== undefined && <span className="rounded-full bg-[#fff1d6] px-[10px] py-[6px] text-meta font-semibold text-[#77480a]">En attente</span>}
             {consult.finishedAt && (
-              <span className="flex items-center gap-[5px] rounded-full bg-lime px-[10px] py-[5px] font-text text-meta font-semibold leading-none tracking-[-0.02em] text-[#315610]">
+              <span className="flex items-center gap-[5px] rounded-full bg-success-soft px-[10px] py-[5px] font-text text-meta font-semibold leading-none tracking-[-0.02em] text-success-ink">
                 <span
                   aria-hidden="true"
-                  className="size-[4px] rounded-full bg-[#315610]"
+                  className="size-[4px] rounded-full bg-success-ink"
                 />
                 Terminée
               </span>

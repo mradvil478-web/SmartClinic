@@ -217,7 +217,7 @@ export const LEVEL_CLASS: Record<
   normal: {
     field: "bg-white border-input text-navy",
     word: "text-[#4f7c1f]",
-    dot: "bg-lime",
+    dot: "bg-success-ink",
   },
   warning: {
     field: "bg-[#fff2d4] border-[#dda03f] text-[#7a4d06]",

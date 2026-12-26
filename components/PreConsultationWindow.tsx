@@ -224,7 +224,7 @@ export function PreConsultationWindow() {
             <span
               className={`ml-auto rounded-full px-[9px] py-[4px] font-text text-meta font-semibold leading-none ${
                 existing
-                  ? "bg-lime text-[#315610]"
+                  ? "bg-success-soft text-success-ink"
                   : "bg-[#fff4e5] text-[#77480a]"
               }`}
             >
@@ -286,13 +286,13 @@ export function PreConsultationWindow() {
                 </span>
                 <span
                   className={`ml-auto flex items-center gap-[5px] font-text text-meta leading-none ${
-                    !referenceAvailable ? "text-ink-soft" : tallyNow.out.length ? "text-[#8f1d18]" : "text-[#315610]"
+                    !referenceAvailable ? "text-ink-soft" : tallyNow.out.length ? "text-[#8f1d18]" : "text-success-ink"
                   }`}
                 >
                   <span
                     aria-hidden="true"
                     className={`size-[5px] rounded-full ${
-                      !referenceAvailable ? "bg-[#c9ced6]" : tallyNow.out.length ? "bg-[#c9372c]" : "bg-lime"
+                      !referenceAvailable ? "bg-[#c9ced6]" : tallyNow.out.length ? "bg-[#c9372c]" : "bg-success-ink"
                     }`}
                   />
                   {!referenceAvailable

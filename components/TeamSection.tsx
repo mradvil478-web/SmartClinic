@@ -383,7 +383,7 @@ export function TeamSection() {
                           className="mt-[4px] h-[3px] overflow-hidden rounded-full bg-[#eef1f5]"
                         >
                           <div
-                            className={`h-full rounded-full ${full ? "bg-lime" : "bg-primary"}`}
+                            className={`h-full rounded-full ${full ? "bg-success-ink" : "bg-primary"}`}
                             style={{ width: `${(granted / rows.length) * 100}%` }}
                           />
                         </div>

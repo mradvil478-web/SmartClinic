@@ -240,7 +240,7 @@ export function DoctorProfileSection() {
           <span
             className={`rounded-full px-[9px] py-[4px] font-text text-meta font-semibold leading-none ${
               doctor.status === "on-shift"
-                ? "bg-lime text-[#315610]"
+                ? "bg-success-soft text-success-ink"
                 : "bg-[#eef1f5] text-[#5c626b]"
             }`}
           >

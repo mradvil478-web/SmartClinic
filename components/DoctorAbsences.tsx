@@ -51,7 +51,7 @@ export function DoctorAbsences({ doctorId }: { doctorId: string }) {
       <Button type="button" variant={null} size={null} onClick={() => { setOpen(true); setMessage(''); }} className="clinical-touch min-h-[40px] rounded-full bg-primary px-4 text-label font-semibold text-white hover:bg-[#34425f]">Déclarer une indisponibilité</Button>
     </div>
     <p className="mt-1 text-label leading-[1.5] text-ink-soft">Congés, formations ou autres indisponibilités. Données de démonstration en session uniquement ; aucune notification n’est envoyée. Les motifs restent dans votre profil et ne sont pas affichés dans l’Agenda ou la salle d’attente.</p>
-    {message && <p role="status" className="mt-2 text-label text-[#315610]">{message}</p>}
+    {message && <p role="status" className="mt-2 text-label text-success-ink">{message}</p>}
     <h4 className="mt-4 text-meta font-semibold uppercase tracking-wide text-ink-soft">Mes indisponibilités</h4>
     {!own.length
       ? <p className="mt-2 text-label text-ink-soft">Aucune indisponibilité enregistrée dans cette session.</p>

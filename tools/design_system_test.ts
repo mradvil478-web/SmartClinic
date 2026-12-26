@@ -201,4 +201,14 @@ for (const [path, source] of sources) {
 const usesPrimaryToken = [...sources.values()].filter((s) => /bg-primary|outline-primary|ring-primary/.test(s)).length;
 assert.ok(usesPrimaryToken >= 40, `teal employé largement (${usesPrimaryToken} fichiers)`);
 
+/** 15. Plus de citron : l'état positif passe au vert doux de la référence, AA sur son fond. */
+assert.equal(cssTokens.includes('--color-lime'), false, 'jeton citron retiré');
+assert.ok(cssTokens.includes('--color-status-success: #e6f5ee'), 'statut positif : fond vert doux');
+assert.ok(cssTokens.includes('--color-status-success-ink: #1b7a52'), 'statut positif : encre #1b7a52 (AA)');
+for (const [path, source] of sources) {
+  for (const banned of ['bg-lime', 'text-lime', 'border-lime', '#aae009', '#315610', '#c6f067']) {
+    assert.equal(source.includes(banned), false, `${path} : citron résiduel (${banned})`);
+  }
+}
+
 console.log('OK design system : pastille unique, un seul rouge, jetons, tactile et champ 16 px');
