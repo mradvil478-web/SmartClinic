@@ -21,7 +21,7 @@ import {
 import { Modal } from "./Modal";
 import { money, shortDay } from "@/lib/format";
 import { memberDisplayName } from "@/lib/member-display";
-import { PILL_SECONDARY } from "@/components/ui/pill";
+import { PILL_BASE, PILL_SECONDARY, PILL_TONE } from "@/components/ui/pill";
 
 const PILL = INVOICE_STATUS;
 
@@ -90,7 +90,7 @@ export function InvoiceDialog({
             <Button size={null} variant="secondary" type="button" onClick={onClose}
               className={PILL_SECONDARY}>Fermer</Button>
             {owed > 0 && onPay && <Button size={null} type="button" data-autofocus onClick={onPay}
-              className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 font-text text-label font-semibold text-white hover:bg-[#344260] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1020]">
+              className={`${PILL_BASE} ${PILL_TONE.primary} min-h-[40px] px-4 font-text text-label`}>
               <Wallet aria-hidden="true" className="size-[14px]" strokeWidth={1.75} /> Enregistrer un paiement
             </Button>}
           </div>

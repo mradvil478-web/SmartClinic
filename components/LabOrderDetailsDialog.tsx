@@ -6,7 +6,7 @@ import { fileOf, isExpressLabOrder, type Patient, type Result } from "@/lib/mock
 export { isExpressLabOrder } from "@/lib/mock-data";
 import { LabOrderSheet } from "./LabOrderSheet";
 import { Modal } from "./Modal";
-import { PILL_SECONDARY } from "@/components/ui/pill";
+import { PILL_BASE, PILL_SECONDARY, PILL_TONE } from "@/components/ui/pill";
 
 export function LabOrderDetails({ result }: { result: Result }) {
   const order = result.labOrder;
@@ -170,7 +170,7 @@ export function LabOrderDetailsDialog({
         footer={
           <div className="flex w-full flex-col gap-2 sm:flex-row sm:justify-end">
             <button type="button" onClick={onClose} className={PILL_SECONDARY}>Fermer</button>
-            {order && doctor && <button type="button" onClick={() => setPrintJob(job => job + 1)} className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 text-label font-semibold text-white hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Imprimer le bilan</button>}
+            {order && doctor && <button type="button" onClick={() => setPrintJob(job => job + 1)} className={`${PILL_BASE} ${PILL_TONE.primary} min-h-[40px] px-4 text-label`}>Imprimer le bilan</button>}
           </div>
         }
       >

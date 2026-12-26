@@ -19,7 +19,7 @@ import { Modal } from "./Modal";
 import { HeaderPatientSearch } from "./HeaderPatientSearch";
 import { NotificationsDrawer } from "./NotificationsDrawer";
 import { useDoctorCalledPatient } from "./DoctorCalledPatient";
-import { PILL_SECONDARY } from "@/components/ui/pill";
+import { PILL_BASE, PILL_SECONDARY, PILL_TONE } from "@/components/ui/pill";
 
 /** Barre de navigation adaptée aux différentes tailles d’écran. */
 export function Header() {
@@ -204,7 +204,7 @@ export function Header() {
                   items[next]?.focus();
                 }}
                 aria-label={`Connecté en tant que ${tag} · ${ROLE_LABEL[me.role]}`}
-                className="absolute right-0 top-[calc(100%+6px)] z-40 w-[min(280px,calc(100vw-30px))] overflow-hidden rounded-[14px] border border-[#e6eaf0] bg-white shadow-[0_24px_50px_-18px_rgb(16_24_40_/_0.45)]"
+                className="absolute right-0 top-[calc(100%+6px)] z-40 w-[min(280px,calc(100vw-30px))] overflow-hidden rounded-panel border border-[#e6eaf0] bg-white shadow-[0_24px_50px_-18px_rgb(16_24_40_/_0.45)]"
               >
                 <div className="flex items-center gap-[9px] border-b border-[#eef1f5] px-[12px] py-[10px]">
                   {me?.photo ? (
@@ -283,7 +283,7 @@ export function Header() {
           </div>
         </div>
 
-        <Modal open={switchOpen} onClose={() => setSwitchOpen(false)} labelledBy="switch-demo-user-title" title="Changer de profil de test" subtitle="Démonstration sans authentification" footer={<div className="flex w-full flex-wrap justify-end gap-2"><button type="button" onClick={() => setSwitchOpen(false)} className={PILL_SECONDARY}>Annuler</button><button type="button" disabled={!selectedUser || selectedUser === state.signedInId} onClick={() => { setSwitchOpen(false); dispatch({type: "switchDemoUser", id: selectedUser}); }} className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 text-label font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40">Changer de profil</button></div>}>
+        <Modal open={switchOpen} onClose={() => setSwitchOpen(false)} labelledBy="switch-demo-user-title" title="Changer de profil de test" subtitle="Démonstration sans authentification" footer={<div className="flex w-full flex-wrap justify-end gap-2"><button type="button" onClick={() => setSwitchOpen(false)} className={PILL_SECONDARY}>Annuler</button><button type="button" disabled={!selectedUser || selectedUser === state.signedInId} onClick={() => { setSwitchOpen(false); dispatch({type: "switchDemoUser", id: selectedUser}); }} className={`${PILL_BASE} ${PILL_TONE.primary} min-h-[40px] px-4 text-label disabled:opacity-40`}>Changer de profil</button></div>}>
           <div className="space-y-3 px-5 py-4"><p className="text-label leading-[1.5] text-ink-soft">Aucun mot de passe n’est demandé. Ce sélecteur sert uniquement à tester les rôles et autorisations ; il ne sécurise pas l’accès aux données. La vue ouverte sera fermée et les saisies non enregistrées peuvent être perdues.</p><fieldset><legend className="mb-2 text-label font-semibold text-navy">Choisir un membre actif</legend><div className="max-h-[45vh] space-y-2 overflow-y-auto">{state.members.filter(member => !member.archived).map(member => <label key={member.id} className="flex min-h-[48px] cursor-pointer items-center gap-3 rounded-lg bg-[#f7f9fb] p-3 text-label text-navy ring-1 ring-inset ring-[#e4e9f0]"><input type="radio" name="demo-user" value={member.id} checked={selectedUser===member.id} onChange={()=>setSelectedUser(member.id)} className="size-4 accent-navy" /><span className="min-w-0"><span className="block break-words font-semibold">{memberDisplayName(member, state.signedInId)}{member.id === state.signedInId ? " · actuel" : ""}</span><span className="block text-meta text-ink-soft">{ROLE_LABEL[member.role]} · {member.unit}{member.status === "off" ? " · absent aujourd’hui" : member.status === "leave" ? " · en congé" : ""}</span></span></label>)}</div></fieldset></div>
         </Modal>
 

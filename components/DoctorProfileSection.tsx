@@ -38,6 +38,7 @@ import { ClinicalCatalog } from "./ClinicalCatalog";
 import { LabCatalog } from "./LabCatalog";
 import { AllergenCatalog } from "./AllergenCatalog";
 import { MedicineCatalog } from "./MedicineCatalog";
+import { PILL_SEGMENT, PILL_SEGMENT_OFF, PILL_SEGMENT_ON } from "@/components/ui/pill";
 
 const LABEL =
   "font-text text-meta font-semibold uppercase leading-none tracking-[0.05em] text-muted-foreground";
@@ -212,7 +213,7 @@ export function DoctorProfileSection() {
 
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col px-[15px] pb-[15px]">
-      <section aria-label="Contenu du profil" tabIndex={0} className="scroll-thin flex min-h-0 flex-1 flex-col overflow-y-auto rounded-[12px] bg-white px-[22px] py-[20px] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-navy">
+      <section aria-label="Contenu du profil" tabIndex={0} className="scroll-thin flex min-h-0 flex-1 flex-col overflow-y-auto rounded-surface bg-white px-[22px] py-[20px] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-navy">
         <div className="flex flex-wrap items-center gap-[11px]">
           <button
             type="button"
@@ -258,7 +259,7 @@ export function DoctorProfileSection() {
               const Icon = { identity: UserRound, referentials: Files, acts: List, availability: CalendarClock, models: Files, print: Files, learning: BarChart3 }[item.id];
               return (
                 <TabsTrigger unstyled key={item.id} value={item.id} id={`profile-tab-${item.id}`} aria-controls={`profile-panel-${item.id}`}
-                  className={`flex clinical-touch min-h-[40px] cursor-pointer items-center gap-[5px] rounded-full px-[13px] font-text text-label font-semibold leading-none tracking-[-0.02em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${on ? "bg-navy text-[#e6eff9]" : "text-ink-soft hover:bg-white/70 hover:text-[#2c3037]"}`}
+                  className={`${PILL_SEGMENT} flex min-h-[40px] items-center gap-[5px] px-[13px] font-text text-label ${on ? PILL_SEGMENT_ON : PILL_SEGMENT_OFF}`}
                 >
                   <Icon aria-hidden="true" className="size-[13px] shrink-0" strokeWidth={1.75} />
                   {item.label}

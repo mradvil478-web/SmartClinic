@@ -45,9 +45,10 @@ import {
 } from "@/lib/mock-data";
 import { ALLERGEN_KIND, CHRONIC_KIND, useDashboard } from "@/lib/dashboard-context";
 import { casesFromExpressResults, consultBook } from "@/lib/learning";
+import { PILL_BASE, PILL_TONE } from "@/components/ui/pill";
 
 const CONFIRM_BODY = "space-y-3 px-5 py-4 font-text text-label leading-[1.45] text-navy";
-const CONFIRM_SECONDARY = "clinical-touch min-h-[40px] rounded-full bg-secondary px-4 py-2 text-label font-semibold text-navy hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
+const CONFIRM_SECONDARY = `${PILL_BASE} ${PILL_TONE.secondary} min-h-[40px] px-4 py-2 text-label`;
 const CONFIRM_PRIMARY = "clinical-touch min-h-[40px] rounded-full px-4 py-2 text-label font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
 const CONFIRM_TEXTAREA = "min-h-[64px] w-full rounded-lg border border-input bg-white px-3 py-2 font-text text-[16px] leading-[1.4] text-navy shadow-none focus-visible:border-navy focus-visible:ring-2 focus-visible:ring-navy sm:text-label";
 
@@ -494,7 +495,7 @@ export function ChronicTreatmentWindow() {
 
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col px-[15px] pb-[15px]">
-      <section className="flex min-h-0 flex-1 flex-col rounded-[12px] bg-white px-[22px] py-[20px]">
+      <section className="flex min-h-0 flex-1 flex-col rounded-surface bg-white px-[22px] py-[20px]">
         {/* who, and the way out */}
         <div className="flex flex-wrap items-center gap-[8px]">
           <button
@@ -528,7 +529,7 @@ export function ChronicTreatmentWindow() {
                 type="button"
                 onClick={file}
                 disabled={!mayEdit}
-                className="clinical-touch flex min-h-[40px] cursor-pointer disabled:opacity-50 items-center gap-[5px] rounded-full bg-navy px-[13px] py-[7px] font-text text-label font-semibold leading-none text-[#f5fdff] transition-[filter,transform] hover:brightness-125 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1020]"
+                className={`${PILL_BASE} ${PILL_TONE.primary} flex min-h-[40px] disabled:opacity-50 items-center gap-[5px] px-[13px] py-[7px] font-text text-label active:scale-[0.99]`}
               >
                 <Check aria-hidden="true" className="size-[12px] shrink-0" strokeWidth={1.8} />
                 Enregistrer dans le dossier
@@ -727,7 +728,7 @@ export function ChronicTreatmentWindow() {
                                 </button>
                                 <button
                                   type="submit"
-                                  className="clinical-touch min-h-[40px] cursor-pointer rounded-full bg-navy px-[11px] py-[5px] font-text text-meta font-semibold leading-none text-[#f5fdff] transition-[filter,transform] hover:brightness-125 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1020]"
+                                  className={`${PILL_BASE} ${PILL_TONE.primary} min-h-[40px] px-[11px] py-[5px] font-text text-meta active:scale-[0.99]`}
                                 >
                                   Vérifier la modification
                                 </button>
@@ -824,7 +825,7 @@ export function ChronicTreatmentWindow() {
                   />
                   <button
                     type="submit"
-                    className="clinical-touch flex min-h-[40px] w-full cursor-pointer items-center justify-center gap-[5px] rounded-full bg-navy px-[13px] font-text text-label font-semibold leading-none text-[#f5fdff] transition-[filter,transform] hover:brightness-125 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1020] sm:w-auto"
+                    className={`${PILL_BASE} ${PILL_TONE.primary} flex min-h-[40px] w-full items-center justify-center gap-[5px] px-[13px] font-text text-label active:scale-[0.99] sm:w-auto`}
                   >
                     Ajouter au traitement
                   </button>
@@ -1048,7 +1049,7 @@ export function ChronicTreatmentWindow() {
               <button
                 type="button"
                 onClick={() => setReactivateLine(null)}
-                className="clinical-touch min-h-[40px] rounded-full px-4 py-2 text-label font-semibold text-[#5c626b] hover:bg-secondary"
+                className={`${PILL_BASE} ${PILL_TONE.ghost} min-h-[40px] px-4 py-2 text-label`}
               >
                 Annuler
               </button>
@@ -1101,7 +1102,7 @@ export function ChronicTreatmentWindow() {
                   );
                   setReactivateLine(null);
                 }}
-                className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 py-2 text-label font-semibold text-white hover:brightness-125 disabled:cursor-not-allowed disabled:opacity-50"
+                className={`${PILL_BASE} ${PILL_TONE.primary} min-h-[40px] px-4 py-2 text-label disabled:opacity-50`}
               >
                 Confirmer la reprise
               </button>

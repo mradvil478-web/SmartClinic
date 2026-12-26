@@ -57,10 +57,37 @@ for (const fragment of canonical) {
   }
 }
 const pill = read('components/ui/pill.tsx');
-for (const name of ['PILL_PRIMARY', 'PILL_SECONDARY', 'PILL_DANGER', 'PILL_GHOST']) {
+for (const name of ['PILL_PRIMARY', 'PILL_SECONDARY', 'PILL_DANGER', 'PILL_GHOST', 'PILL_BASE', 'PILL_TONE', 'PILL_SEGMENT']) {
   assert.ok(pill.includes(`export const ${name}`), `pill.tsx exporte ${name}`);
 }
 assert.ok(pill.includes('clinical-touch'), 'la pastille porte la cible tactile');
+
+/** 3 bis. Les invariants de pastille ne sont plus recopiés site par site. */
+let composed = 0;
+for (const [path, source] of sources) {
+  if (path.endsWith('ui/pill.tsx')) continue;
+  for (const match of source.matchAll(/className=\{`([^`]*)`\}/g)) {
+    const value = match[1];
+    if (value.includes('PILL_BASE') || value.includes('PILL_SEGMENT')) {
+      composed += 1;
+      for (const invariant of ['rounded-full', 'focus-visible:outline-2', 'clinical-touch']) {
+        assert.equal(
+          value.includes(invariant),
+          false,
+          `${path} recopie un invariant déjà porté par PILL_BASE : ${invariant}`,
+        );
+      }
+    }
+  }
+}
+assert.ok(composed >= 70, `composition base + tonalité attendue sur au moins 70 sites (${composed})`);
+
+/** 3 ter. Rayons : les champs portent --radius-field, les surfaces leurs jetons. */
+const fieldRadius = read('components/form.ts');
+assert.ok(fieldRadius.includes('rounded-field'), 'FIELD : rayon de champ');
+for (const [path, source] of sources) {
+  assert.equal(/rounded-\[14px\]|rounded-\[12px\]/.test(source), false, `${path} : rayon de surface en dur`);
+}
 
 /** 4. Un seul rouge pour un rôle (jetons, plus de valeurs en dur). */
 const forbidden = [

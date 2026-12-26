@@ -22,6 +22,7 @@ import { Button } from "@/components/ui/button";
 import { SearchSelect } from "./SearchSelect";
 import { DatePicker } from "./DatePicker";
 import { FIELD, LABEL, TRACK, TRACK_ITEM, TRACK_OFF, TRACK_ON } from "./form";
+import { PILL_BASE, PILL_TONE } from "@/components/ui/pill";
 
 const ALLERGEN_OPTIONS = filterAllergens("").map(item => ({ id: item.id, label: item.label, meta: `${item.category} · ${item.group}`, keywords: [item.id, item.group, ...item.synonyms].join(" ") }));
 
@@ -142,13 +143,13 @@ export function AddAllergyDialog({
             <Button variant="ghost" size={null}
               type="button"
               onClick={requestClose}
-              className="clinical-touch min-h-[40px] cursor-pointer rounded-full px-[14px] font-text text-label font-semibold leading-none text-[#5c626b] transition-colors hover:bg-secondary hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+              className={`${PILL_BASE} ${PILL_TONE.ghost} min-h-[40px] px-[14px] font-text text-label`}
             >
               Annuler
             </Button>
             <Button size={null}
               type="submit"
-              className="clinical-touch min-h-[40px] cursor-pointer rounded-full bg-navy px-[16px] font-text text-label font-semibold leading-none text-[#f5fdff] transition-[filter,transform] hover:brightness-125 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1020]"
+              className={`${PILL_BASE} ${PILL_TONE.primary} min-h-[40px] px-[16px] font-text text-label active:scale-[0.99]`}
             >
               Enregistrer l’allergie
             </Button>

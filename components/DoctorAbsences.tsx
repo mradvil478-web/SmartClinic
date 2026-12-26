@@ -9,6 +9,7 @@ import { doctorSchedule, resolveAgendaSlot } from '@/lib/agenda-slots';
 import { localAgendaStamp } from '@/lib/record-appointment';
 import { DatePicker } from './DatePicker';
 import { Modal } from './Modal';
+import { PILL_BASE, PILL_TONE } from "@/components/ui/pill";
 
 const REASONS: Record<DoctorAbsence['reason'], string> = { unspecified: 'Non renseigné', leave: 'Congé', training: 'Formation médicale', other: 'Autre indisponibilité' };
 const FIELD = 'clinical-touch min-h-[40px] w-full rounded-field border border-input bg-white px-3 py-2 text-[16px] text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy sm:text-body';
@@ -72,7 +73,7 @@ export function DoctorAbsences({ doctorId }: { doctorId: string }) {
       subtitle="Les champs marqués d’un astérisque sont obligatoires."
       footer={<div className="ml-auto flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
         <Button type="button" variant={null} size={null} onClick={() => setOpen(false)} className="clinical-touch min-h-[40px] w-full rounded-full bg-secondary px-4 text-label font-semibold text-[#34415a] hover:bg-secondary-hover sm:w-auto">Annuler</Button>
-        <Button type="submit" size={null} disabled={!!error || !can('schedule.view')} className="clinical-touch min-h-[40px] w-full rounded-full bg-navy px-4 text-label font-semibold text-white disabled:opacity-40 sm:w-auto">Enregistrer l’indisponibilité</Button>
+        <Button type="submit" size={null} disabled={!!error || !can('schedule.view')} className={`${PILL_BASE} ${PILL_TONE.primary} min-h-[40px] w-full px-4 text-label disabled:opacity-40 sm:w-auto`}>Enregistrer l’indisponibilité</Button>
       </div>}
     >
       <div className="space-y-3 px-5 py-4">

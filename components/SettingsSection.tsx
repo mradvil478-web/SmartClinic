@@ -12,6 +12,7 @@ import { SettingsAbout } from "./SettingsAbout";
 import { NetworkModeSetting } from "./NetworkModeSetting";
 import { useDiscardChanges } from "./DiscardChangesDialog";
 import { useDashboard } from "@/lib/dashboard-context";
+import { PILL_SEGMENT, PILL_SEGMENT_OFF, PILL_SEGMENT_ON } from "@/components/ui/pill";
 
 const TABS = [
   { id: "practice", label: "Cabinet", note: "Renseignez les coordonnées du cabinet." },
@@ -58,7 +59,7 @@ export function SettingsSection() {
 
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col px-[15px] pb-[15px]">
-      <section role="region" aria-label="Contenu des paramètres" tabIndex={0} className="scroll-thin flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain rounded-[12px] bg-white px-[22px] py-[20px] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-navy">
+      <section role="region" aria-label="Contenu des paramètres" tabIndex={0} className="scroll-thin flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain rounded-surface bg-white px-[22px] py-[20px] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-navy">
         <div className="flex flex-wrap items-center gap-[8px]"><h1 className="font-display text-[17px] font-medium leading-none tracking-[-0.004em] text-[#050616]">Paramètres</h1></div>
         <p className="mt-[8px] font-text text-label leading-[1.5] tracking-[-0.01em] text-ink-soft">Gérez les informations du cabinet, les salles de consultation et les ordonnances.</p>
         <Tabs value={active.id} onValueChange={(value) => {
@@ -69,7 +70,7 @@ export function SettingsSection() {
             {tabs.map(item => {
               const on = item.id === active.id;
               const Icon = { practice: Building2, hours: DoorOpen, prescriptions: FileText, about: Info, network: Wifi }[item.id];
-              return <TabsTrigger unstyled key={item.id} value={item.id} id={`settings-tab-${item.id}`} aria-controls={`settings-panel-${item.id}`} className={`clinical-touch flex min-h-[40px] cursor-pointer items-center gap-[5px] rounded-full px-[13px] font-text text-label font-semibold leading-none tracking-[-0.02em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${on ? "bg-navy text-[#e6eff9]" : "text-ink-soft hover:bg-white/70 hover:text-[#2c3037]"}`}><Icon aria-hidden="true" className="size-[13px] shrink-0" strokeWidth={1.75} />{item.label}</TabsTrigger>;
+              return <TabsTrigger unstyled key={item.id} value={item.id} id={`settings-tab-${item.id}`} aria-controls={`settings-panel-${item.id}`} className={`${PILL_SEGMENT} flex min-h-[40px] items-center gap-[5px] px-[13px] font-text text-label ${on ? PILL_SEGMENT_ON : PILL_SEGMENT_OFF}`}><Icon aria-hidden="true" className="size-[13px] shrink-0" strokeWidth={1.75} />{item.label}</TabsTrigger>;
             })}
           </TabsList>
           {tabs.map(item => <m.div key={item.id} initial={false} animate={{ opacity: item.id === active.id ? 1 : 0 }} transition={{ duration: reduceMotion ? 0 : 0.12 }} role="tabpanel" id={`settings-panel-${item.id}`} aria-labelledby={`settings-tab-${item.id}`} aria-describedby={`settings-note-${item.id}`} tabIndex={0} hidden={item.id !== active.id} className={`${item.id === active.id ? "flex" : "hidden"} mt-[12px] shrink-0 flex-col gap-[8px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy`}>

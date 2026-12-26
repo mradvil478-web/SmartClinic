@@ -17,6 +17,7 @@ import { Field, Modal } from "./Modal";
 import { Combobox } from "./Combobox";
 import { SPECIALTIES } from "@/lib/specialties";
 import { FIELD, LABEL, TRACK, TRACK_ITEM, TRACK_OFF, TRACK_ON } from "./form";
+import { PILL_BASE, PILL_TONE } from "@/components/ui/pill";
 
 type Fields = {
   firstName: string;
@@ -186,7 +187,7 @@ export function AddMemberDialog() {
               variant="ghost" size={null}
               type="button"
               onClick={close}
-              className="clinical-touch min-h-[40px] cursor-pointer rounded-full px-[14px] font-text text-label font-semibold leading-none text-[#5c626b] transition-colors hover:bg-secondary hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+              className={`${PILL_BASE} ${PILL_TONE.ghost} min-h-[40px] px-[14px] font-text text-label`}
             >
               Annuler
             </Button>
@@ -194,7 +195,7 @@ export function AddMemberDialog() {
               size={null}
               type="submit"
               disabled={!ready}
-              className="clinical-touch min-h-[40px] cursor-pointer rounded-full bg-navy px-[16px] font-text text-label font-semibold leading-none text-[#f5fdff] transition-[filter,transform] hover:brightness-125 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1020]"
+              className={`${PILL_BASE} ${PILL_TONE.primary} min-h-[40px] px-[16px] font-text text-label active:scale-[0.99]`}
             >
               <UserPlus aria-hidden="true" className="size-[12px]" /> Ajouter membre
             </Button>

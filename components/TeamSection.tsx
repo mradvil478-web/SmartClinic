@@ -32,6 +32,7 @@ import { MemberAvatar } from "./MemberAvatar";
 import { TRACK, TRACK_ITEM, TRACK_OFF, TRACK_ON } from "./form";
 import { Pagination } from "./Pagination";
 import { SearchField } from "./SearchField";
+import { PILL_BASE, PILL_TONE } from "@/components/ui/pill";
 
 const ROLE: Record<MemberRole, { label: string }> = {
   doctor: { label: "Médecin" },
@@ -152,14 +153,14 @@ export function TeamSection() {
         </article>, document.body
       )}
       {editId && state.members.find(m => m.id === editId) && <EditMemberDialog key={editId} member={state.members.find(m => m.id === editId)!} onClose={() => setEditId(null)} />}
-      <section role="region" aria-label="Contenu de l’équipe" tabIndex={0} className="scroll-thin flex min-h-0 flex-1 flex-col overflow-y-auto focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-navy rounded-[12px] bg-white px-[22px] py-[20px]">
+      <section role="region" aria-label="Contenu de l’équipe" tabIndex={0} className="scroll-thin flex min-h-0 flex-1 flex-col overflow-y-auto focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-navy rounded-surface bg-white px-[22px] py-[20px]">
         <div className="flex flex-wrap items-center gap-[8px]">
           <h1 className="font-display text-[17px] font-medium leading-none tracking-[-0.004em] text-[#050616]">
             Équipe
           </h1>
 
           <div className="ml-auto flex max-w-full flex-wrap items-center gap-[8px]">
-            <Button type="button" variant="secondary" size={null} onClick={printRoster} className="clinical-touch min-h-[40px] rounded-full bg-secondary px-3 py-2 text-label font-semibold"><Printer aria-hidden="true" className="size-[12px]" strokeWidth={1.75} />Imprimer l’équipe</Button>
+            <Button type="button" variant="secondary" size={null} onClick={printRoster} className={`${PILL_BASE} ${PILL_TONE.secondary} min-h-[40px] px-3 py-2 text-label`}><Printer aria-hidden="true" className="size-[12px]" strokeWidth={1.75} />Imprimer l’équipe</Button>
             <Tooltip className="inline-flex"><Button
               size={null}
               type="button"
@@ -264,7 +265,7 @@ export function TeamSection() {
           >
             {selected ? (
               <div key={selected.id} className="mx-auto max-w-[760px]">
-                <Button type="button" variant="secondary" size={null} ref={detailBack} onClick={() => { setSelectedId(null); setConfirmId(null); requestAnimationFrame(() => document.querySelector<HTMLButtonElement>(`[data-member-id="${lastSelected.current}"]`)?.focus()); }} className="clinical-touch min-h-[40px] mb-[14px] rounded-full bg-secondary px-[12px] py-[7px] font-text text-label font-semibold text-navy hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-navy"><ArrowLeft aria-hidden="true" className="size-[12px]" strokeWidth={1.75} />Retour à l’équipe</Button>
+                <Button type="button" variant="secondary" size={null} ref={detailBack} onClick={() => { setSelectedId(null); setConfirmId(null); requestAnimationFrame(() => document.querySelector<HTMLButtonElement>(`[data-member-id="${lastSelected.current}"]`)?.focus()); }} className={`${PILL_BASE} ${PILL_TONE.secondary} min-h-[40px] mb-[14px] px-[12px] py-[7px] font-text text-label`}><ArrowLeft aria-hidden="true" className="size-[12px]" strokeWidth={1.75} />Retour à l’équipe</Button>
                 <div className="flex items-center gap-[10px]">
                   <MemberAvatar
                     member={selected}
@@ -395,7 +396,7 @@ export function TeamSection() {
                   <button
                     type="button"
                     onClick={() => openPermissions(selected)}
-                    className="clinical-touch mt-[11px] min-h-[40px] w-full cursor-pointer rounded-full bg-secondary px-[12px] py-[7px] font-text text-meta font-semibold leading-none text-navy transition-colors hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                    className={`${PILL_BASE} ${PILL_TONE.secondary} mt-[11px] min-h-[40px] w-full px-[12px] py-[7px] font-text text-meta`}
                   >
                     Gérer les autorisations
                   </button>
@@ -414,7 +415,7 @@ export function TeamSection() {
                 {mayManage && <details className="mt-3 text-label text-[#5c626b]"><summary className="clinical-touch flex min-h-[40px] cursor-pointer items-center font-semibold focus-visible:outline-2 focus-visible:outline-navy">Historique des autorisations</summary>{state.permissionLog.filter(entry => entry.memberId === selected.id).length === 0 ? <p className="mt-2">Aucun changement pendant cette session.</p> : <ul className="mt-2 space-y-2">{state.permissionLog.filter(entry => entry.memberId === selected.id).map((entry, index) => <li key={index}><span>{new Date(entry.at).toLocaleString("fr-FR")} · {entry.actor}</span>{entry.granted.length > 0 && <p>Accordées : {entry.granted.map(id => PERMISSIONS.find(p => p.id === id)?.label ?? id).join(", ")}</p>}{entry.revoked.length > 0 && <p>Retirées : {entry.revoked.map(id => PERMISSIONS.find(p => p.id === id)?.label ?? id).join(", ")}</p>}</li>)}</ul>}</details>}
 
                 {mayManage && !selected.archived && <button type="button" onClick={() => {  setEditId(selected.id); }} className="clinical-touch min-h-[40px] mt-3 rounded-full bg-[#eef1f5] px-3 py-2 text-label font-semibold">Modifier la fiche</button>}
-                {mayManage && selected.archived && <button type="button" onClick={() => { dispatch({type: "restoreMember", id: selected.id}); setSelectedId(null); }} className="clinical-touch min-h-[40px] mt-3 rounded-full bg-navy px-3 py-2 text-label text-white">Réactiver le membre</button>}
+                {mayManage && selected.archived && <button type="button" onClick={() => { dispatch({type: "restoreMember", id: selected.id}); setSelectedId(null); }} className={`${PILL_BASE} ${PILL_TONE.primary} min-h-[40px] mt-3 px-3 py-2 text-label`}>Réactiver le membre</button>}
                 {mayManage && !selected.archived && !selected.principal && selected.id !== signedInId && (
                   <>
                     <p className="mt-[13px] font-text text-meta font-semibold uppercase leading-none tracking-[0.06em] text-muted-foreground">
@@ -434,7 +435,7 @@ export function TeamSection() {
                         <button
                           type="button"
                           onClick={() => setConfirmId(null)}
-                          className="clinical-touch min-h-[40px] cursor-pointer rounded-full bg-secondary px-[11px] py-[6px] font-text text-meta font-semibold leading-none text-navy transition-colors hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                          className={`${PILL_BASE} ${PILL_TONE.secondary} min-h-[40px] px-[11px] py-[6px] font-text text-meta`}
                         >
                           Annuler
                         </button>

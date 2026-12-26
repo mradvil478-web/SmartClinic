@@ -19,7 +19,7 @@ import { cn } from "@/lib/utils";
  */
 
 const pillVariants = cva(
-  "clinical-touch inline-flex shrink-0 cursor-pointer items-center justify-center gap-[6px] rounded-full font-text font-semibold leading-none transition-[filter,background-color,color] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-40",
+  "clinical-touch inline-flex shrink-0 cursor-pointer items-center justify-center gap-[6px] rounded-full font-text font-semibold leading-none transition-[filter,background-color,color,transform] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-40",
   {
     variants: {
       variant: {
@@ -68,6 +68,34 @@ function Pill({
    Elles reproduisent à l'identique les classes déjà rendues par les écrans : les
    remplacer ne change donc pas un pixel. Les alias de jeton ne changent rien non
    plus : `bg-secondary` = `bg-secondary`, `bg-destructive` = `bg-destructive`. */
+
+/* --- Composition : base + tonalité -------------------------------------------
+   Les écrans de densité variable (tabulateurs, puces de liste, filtres) gardent leur
+   géométrie — `px-[9px]`, `py-[5px]`, `w-full`, `gap-[5px]` — mais partagent tout ce
+   qui doit rester identique : arrondi, graisse, anneau de focus, survol, désactivation.
+   Aucun de ces remplacements ne déplace un pixel de mise en page. */
+
+/** Invariants de toute pastille, quelle que soit sa densité. */
+export const PILL_BASE =
+  "clinical-touch cursor-pointer rounded-full font-semibold leading-none transition-[filter,background-color,color,transform] focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed";
+
+/** Couleurs par rôle : à combiner avec `PILL_BASE`, puis avec la géométrie du site. */
+export const PILL_TONE = {
+  primary: "bg-navy text-white hover:brightness-125 focus-visible:outline-navy",
+  secondary:
+    "bg-secondary text-navy hover:bg-secondary-hover focus-visible:outline-navy",
+  ghost:
+    "text-[#5c626b] hover:bg-secondary hover:text-navy focus-visible:outline-navy",
+  danger:
+    "bg-destructive text-white hover:bg-destructive-hover focus-visible:outline-destructive",
+} as const;
+
+/** Tabulateur segmenté (Mon profil, Paramètres, Dossiers, Finances) : l'état actif est
+    une bascule de tonalité, la géométrie reste au site. */
+export const PILL_SEGMENT =
+  "clinical-touch cursor-pointer rounded-full font-semibold leading-none tracking-[-0.02em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
+export const PILL_SEGMENT_ON = "bg-navy text-[#e6eff9]";
+export const PILL_SEGMENT_OFF = "text-ink-soft hover:bg-white/70 hover:text-[#2c3037]";
 
 /** Action principale : marine, encre blanche (reprend le style exact des pieds de fenêtre). */
 export const PILL_PRIMARY =

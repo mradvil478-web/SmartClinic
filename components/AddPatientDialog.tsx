@@ -10,7 +10,7 @@ import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, 
 import { DatePicker } from "./DatePicker";
 import { SearchSelect } from "./SearchSelect";
 import { FIELD, LABEL, TRACK, TRACK_ITEM, TRACK_OFF, TRACK_ON } from "./form";
-import { PILL_DANGER, PILL_SECONDARY } from "@/components/ui/pill";
+import { PILL_BASE, PILL_DANGER, PILL_SECONDARY, PILL_TONE } from "@/components/ui/pill";
 
 type Fields = {
   firstName: string;
@@ -211,13 +211,13 @@ export function AddPatientDialog() {
             <button
               type="button"
               onClick={close}
-              className="clinical-touch min-h-[40px] cursor-pointer rounded-full px-[14px] font-text text-label font-semibold text-[#5c626b] hover:bg-secondary"
+              className={`${PILL_BASE} ${PILL_TONE.ghost} min-h-[40px] px-[14px] font-text text-label`}
             >
               Annuler
             </button>
             <button
               type="submit"
-              className="disabled:cursor-not-allowed disabled:opacity-50 clinical-touch min-h-[40px] cursor-pointer rounded-full bg-navy px-[16px] font-text text-label font-semibold text-white hover:brightness-125"
+              className={`${PILL_BASE} ${PILL_TONE.primary} disabled:opacity-50 min-h-[40px] px-[16px] font-text text-label`}
             >
               {reviewing ? "Créer quand même" : "Ajouter le patient"}
             </button>

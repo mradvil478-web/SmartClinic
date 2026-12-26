@@ -352,7 +352,7 @@ export function ScheduleSection() {
   if (!selectedDate) return <div className="p-5 text-label text-ink-soft">Chargement de la date locale…</div>;
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col px-[15px] pb-[15px]">
-      <section className="flex min-h-0 flex-1 flex-col rounded-[14px] bg-white px-[14px] py-[16px] sm:px-[22px] sm:py-[20px]">
+      <section className="flex min-h-0 flex-1 flex-col rounded-panel bg-white px-[14px] py-[16px] sm:px-[22px] sm:py-[20px]">
         {appointmentPatient && (
           <div
             className="mb-[12px] flex flex-wrap items-center gap-[10px] rounded-card bg-[#eef4fb] px-[14px] py-[10px] font-text text-[11px] text-navy"
@@ -386,7 +386,7 @@ export function ScheduleSection() {
           </div>
         </div>
         <div className="mt-3 flex min-h-0 min-w-0 flex-1 flex-col gap-3 xl:flex-row">
-          <aside id="agenda-filter-panel" aria-label="Filtres et date de l’agenda" className="flex shrink-0 flex-col gap-4 rounded-[12px] border border-[#e5eaf1] bg-[#f8fafc] p-3 xl:w-[232px] xl:overflow-y-auto">
+          <aside id="agenda-filter-panel" aria-label="Filtres et date de l’agenda" className="flex shrink-0 flex-col gap-4 rounded-surface border border-[#e5eaf1] bg-[#f8fafc] p-3 xl:w-[232px] xl:overflow-y-auto">
             <section aria-labelledby="agenda-date-filter-title">
               <h2 id="agenda-date-filter-title" className="mb-2 font-text text-meta font-semibold uppercase tracking-[0.06em] text-ink-soft">Date</h2>
               <label htmlFor="agenda-date" className="sr-only">Date sélectionnée</label>

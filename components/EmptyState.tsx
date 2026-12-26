@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { CircleAlert, Inbox, SearchX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
+import { PILL_BASE, PILL_TONE } from "@/components/ui/pill";
 
 type EmptyStateProps = {
   kind?: "search" | "empty" | "error";
@@ -21,6 +22,6 @@ export function EmptyState({ kind = "empty", title, description, action, compact
       <EmptyTitle className="break-words font-text text-body font-semibold leading-[1.35] text-navy">{title}</EmptyTitle>
       {description && <EmptyDescription className="break-words font-text text-label leading-[1.5] text-ink-soft">{description}</EmptyDescription>}
     </EmptyHeader>
-    {action && <EmptyContent><Button type="button" variant={null} size={null} onClick={action.onClick} className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 py-2 font-text text-label font-semibold text-white hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">{action.label}</Button></EmptyContent>}
+    {action && <EmptyContent><Button type="button" variant={null} size={null} onClick={action.onClick} className={`${PILL_BASE} ${PILL_TONE.primary} min-h-[40px] px-4 py-2 font-text text-label`}>{action.label}</Button></EmptyContent>}
   </Empty>;
 }

@@ -29,7 +29,7 @@ import {
   SEED_MEDICINES,
   type PrescriptionTemplate,
 } from "@/lib/mock-data";
-import { PILL_SECONDARY } from "@/components/ui/pill";
+import { PILL_BASE, PILL_SECONDARY, PILL_TONE } from "@/components/ui/pill";
 
 const CARD = "rounded-card bg-[#f7f9fb] px-[13px] py-[11px]";
 const INPUT =
@@ -307,7 +307,7 @@ export function PrescriptionModels({ doctorId }: { doctorId: string }) {
         fullScreenMobile
         allowPopovers
         onSubmit={save}
-        footer={<div className="flex w-full flex-wrap justify-end gap-2"><button type="button" onClick={() => { setDraft(null); setProblem(""); }} className={PILL_SECONDARY}>Annuler</button><button type="submit" disabled={readiness.some(Boolean)} className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 text-label font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40">Enregistrer le modèle</button></div>}
+        footer={<div className="flex w-full flex-wrap justify-end gap-2"><button type="button" onClick={() => { setDraft(null); setProblem(""); }} className={PILL_SECONDARY}>Annuler</button><button type="submit" disabled={readiness.some(Boolean)} className={`${PILL_BASE} ${PILL_TONE.primary} min-h-[40px] px-4 text-label disabled:opacity-40`}>Enregistrer le modèle</button></div>}
       >
         {draft && <div aria-label={`Modèle ${draft.name || "sans nom"}`} className="space-y-3 px-5 py-4">
           <div className="flex flex-wrap items-end gap-[6px]">

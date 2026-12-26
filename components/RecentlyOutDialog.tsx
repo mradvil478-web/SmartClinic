@@ -5,6 +5,7 @@ import { PatientReferenceAvatar } from "./PatientReferenceAvatar";
 
 /* Visits marked done on the waiting board, with their scheduled times and record links. */
 import { Modal } from "./Modal";
+import { PILL_BASE, PILL_TONE } from "@/components/ui/pill";
 
 export function RecentlyOutDialog({
   visits,
@@ -43,7 +44,7 @@ export function RecentlyOutDialog({
           <button
             type="button"
             onClick={onClose}
-            className="clinical-touch ml-auto min-h-[40px] rounded-full bg-navy px-[14px] py-[7px] font-text text-meta font-semibold text-white transition-[filter,transform] hover:brightness-125 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+            className={`${PILL_BASE} ${PILL_TONE.primary} ml-auto min-h-[40px] px-[14px] py-[7px] font-text text-meta active:scale-[0.99]`}
           >
             Fermer
           </button>

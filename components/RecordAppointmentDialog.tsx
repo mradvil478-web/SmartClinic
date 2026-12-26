@@ -12,6 +12,7 @@ import { DatePicker } from "./DatePicker";
 import { useDiscardChanges } from "./DiscardChangesDialog";
 import { Combobox } from "./Combobox";
 import { Button } from "@/components/ui/button";
+import { PILL_BASE, PILL_TONE } from "@/components/ui/pill";
 
 function dateLabel(date: string) {
   return new Date(`${date}T00:00:00`).toLocaleDateString("fr-FR", {
@@ -88,8 +89,8 @@ export function RecordAppointmentDialog({
       }
       footer={
         <div className="ml-auto flex w-full flex-col gap-[8px] sm:w-auto sm:flex-row sm:items-center sm:justify-end">
-          <Button type="button" variant="secondary" size={null} onClick={requestClose} className="clinical-touch min-h-[40px] rounded-full bg-secondary px-[16px] text-label font-semibold text-navy hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Fermer</Button>
-          <Button type="button" size={null} onClick={book} disabled={!chosen || !canBook} className="clinical-touch min-h-[40px] rounded-full bg-navy px-[16px] text-label font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Réserver le rendez-vous</Button>
+          <Button type="button" variant="secondary" size={null} onClick={requestClose} className={`${PILL_BASE} ${PILL_TONE.secondary} min-h-[40px] px-[16px] text-label`}>Fermer</Button>
+          <Button type="button" size={null} onClick={book} disabled={!chosen || !canBook} className={`${PILL_BASE} ${PILL_TONE.primary} min-h-[40px] px-[16px] text-label disabled:opacity-40`}>Réserver le rendez-vous</Button>
         </div>
       }
     >

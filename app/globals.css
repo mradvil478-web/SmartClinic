@@ -137,6 +137,9 @@
   --radius-tile: 7px;
   --radius-field: 8px;
   --radius-card: 10px;
+  /* Surfaces : sections d'écran (12 px) et fenêtres/popovers (14 px), valeurs déjà rendues. */
+  --radius-surface: 12px;
+  --radius-panel: 14px;
   --color-lime: #aae009;
   --color-lime-ink: #042900;
   --color-window: #edeff3;

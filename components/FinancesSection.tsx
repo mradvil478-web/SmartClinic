@@ -29,7 +29,7 @@ import { Modal } from "./Modal";
 import { SearchField } from "./SearchField";
 import { Tooltip } from "./Tooltip";
 import { Pagination } from "./Pagination";
-import { PILL_PRIMARY } from "@/components/ui/pill";
+import { PILL_BASE, PILL_PRIMARY, PILL_SEGMENT, PILL_SEGMENT_OFF, PILL_SEGMENT_ON, PILL_TONE } from "@/components/ui/pill";
 
 type Period = FinancePeriod;
 
@@ -217,7 +217,7 @@ export function FinancesSection() {
 
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col px-[15px] pb-[15px]">
-      <section role="region" aria-label="Contenu des finances" tabIndex={0} className="scroll-thin flex min-h-0 flex-1 flex-col overflow-y-auto focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-navy rounded-[12px] bg-white px-[22px] py-[20px]">
+      <section role="region" aria-label="Contenu des finances" tabIndex={0} className="scroll-thin flex min-h-0 flex-1 flex-col overflow-y-auto focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-navy rounded-surface bg-white px-[22px] py-[20px]">
         <div className="flex flex-wrap items-center gap-[8px]">
           <h1 className="font-display text-[17px] font-medium leading-none tracking-[-0.004em] text-[#050616]">
             Finances
@@ -228,12 +228,12 @@ export function FinancesSection() {
               type="button"
               onClick={() => setPayId(unpaid[0]?.id ?? null)}
               disabled={unpaid.length === 0 || !can("billing.collect")}
-              className="clinical-touch flex min-h-[40px] cursor-pointer items-center gap-[5px] rounded-full bg-navy px-[14px] py-[7px] font-text text-label font-semibold leading-none text-[#f5fdff] transition-[filter,transform] hover:brightness-125 active:scale-[0.99] disabled:cursor-default disabled:brightness-100 disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1020]"
+              className={`${PILL_BASE} ${PILL_TONE.primary} flex min-h-[40px] items-center gap-[5px] px-[14px] py-[7px] font-text text-label active:scale-[0.99] disabled:cursor-default disabled:brightness-100 disabled:opacity-60`}
             >
               <Wallet aria-hidden="true" className="size-[12px] shrink-0" strokeWidth={1.75} />
               Enregistrer un paiement
             </Button>
-            <Button variant="secondary" size={null} type="button" disabled aria-describedby="finance-export-info" className="clinical-touch min-h-[40px] rounded-full bg-secondary px-[13px] py-[7px] font-text text-label font-semibold text-muted-foreground disabled:opacity-100">
+            <Button variant="secondary" size={null} type="button" disabled aria-describedby="finance-export-info" className={`${PILL_BASE} ${PILL_TONE.secondary} min-h-[40px] px-[13px] py-[7px] font-text text-label disabled:opacity-100`}>
               <FileDown aria-hidden="true" className="size-[14px] shrink-0" strokeWidth={1.75} /> Export indisponible
             </Button>
           </div>}
@@ -241,7 +241,7 @@ export function FinancesSection() {
 
         <Tabs value={activeTab ?? ""} onValueChange={value => { if (tabs.some(item => item.id === value)) setTab(value as "billing" | "expenses"); }} className="mt-[12px] gap-0">
           <TabsList unstyled aria-label="Finances" className="flex w-fit max-w-full flex-wrap gap-[2px] rounded-full bg-[#eef1f5] p-[3px]">
-            {tabs.map(item => { const Icon = item.icon; return <TabsTrigger unstyled key={item.id} value={item.id} id={`finance-tab-${item.id}`} aria-controls={`finance-panel-${item.id}`} className={`clinical-touch flex min-h-[40px] cursor-pointer items-center gap-[5px] rounded-full px-[13px] text-label font-semibold leading-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${activeTab === item.id ? "bg-navy text-[#e6eff9]" : "text-ink-soft hover:bg-white/70 hover:text-[#2c3037]"}`}><Icon aria-hidden="true" className="size-[13px] shrink-0" strokeWidth={1.75} />{item.label}</TabsTrigger>; })}
+            {tabs.map(item => { const Icon = item.icon; return <TabsTrigger unstyled key={item.id} value={item.id} id={`finance-tab-${item.id}`} aria-controls={`finance-panel-${item.id}`} className={`${PILL_SEGMENT} flex min-h-[40px] items-center gap-[5px] px-[13px] text-label ${activeTab === item.id ? PILL_SEGMENT_ON : PILL_SEGMENT_OFF}`}><Icon aria-hidden="true" className="size-[13px] shrink-0" strokeWidth={1.75} />{item.label}</TabsTrigger>; })}
           </TabsList>
           {can("billing.view") && <div role="tabpanel" id="finance-panel-billing" aria-labelledby="finance-tab-billing" tabIndex={0} hidden={activeTab !== "billing"} className={`${activeTab === "billing" ? "flex" : "hidden"} mt-[12px] min-w-0 flex-col focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy`}>
           {activeTab === "billing" && <>
@@ -290,11 +290,7 @@ export function FinancesSection() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setPeriod(option.id)}
-                  className={`clinical-touch flex min-h-[40px] cursor-pointer items-center gap-[5px] rounded-full px-[11px] font-text text-label font-semibold leading-none tracking-[-0.02em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${
-                    active
-                      ? "bg-navy text-[#e6eff9]"
-                      : "text-ink-soft hover:bg-white/70 hover:text-[#2c3037]"
-                  }`}
+                  className={`${PILL_SEGMENT} flex min-h-[40px] items-center gap-[5px] px-[11px] font-text text-label ${ active ? PILL_SEGMENT_ON : PILL_SEGMENT_OFF }`}
                 >
                   {option.label}
                   <span

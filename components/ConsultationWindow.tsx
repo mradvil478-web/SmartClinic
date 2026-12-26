@@ -73,7 +73,7 @@ import { PatientClinicalContext } from "./PatientClinicalContext";
 import { Modal } from "./Modal";
 import { ConsultationBilling } from "./ConsultationBilling";
 import { EditConsultationReason } from "./EditConsultationReason";
-import { PILL_PRIMARY, PILL_SECONDARY } from "@/components/ui/pill";
+import { PILL_BASE, PILL_PRIMARY, PILL_SECONDARY, PILL_TONE } from "@/components/ui/pill";
 
 /** The tabs of a visit, in the order a visit is written. */
 const TABS: { id: "consultation" | ConsultTab | "billing"; label: string }[] = [
@@ -847,13 +847,13 @@ export function ConsultationWindow() {
 
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col px-[15px] pb-[15px]">
-      <section className="flex min-h-0 flex-1 flex-col rounded-[12px] bg-white px-[22px] py-[20px]">
+      <section className="flex min-h-0 flex-1 flex-col rounded-surface bg-white px-[22px] py-[20px]">
         <h1 className="sr-only">
           Consultation avec {patient.name}, commencée à {consult.time}
         </h1>
 
-        <Modal open={confirmSuspend} onClose={() => setConfirmSuspend(false)} labelledBy="suspend-consult-title" title="Mettre la consultation en attente ?" subtitle={`${patient.name} · ${patient.mrn}`} footer={<div className="flex w-full flex-wrap justify-end gap-2"><button type="button" data-autofocus onClick={() => setConfirmSuspend(false)} className={PILL_SECONDARY}>Annuler</button><button type="button" onClick={() => {setConfirmSuspend(false); dispatch({type:"consultSuspend",id:consult.id,atMs:Date.now()});}} className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 text-label font-semibold text-white">Confirmer : patient sorti de la salle de consultation</button></div>}><div className="space-y-2 px-5 py-4 text-label leading-[1.5] text-[#344054]"><p>Confirmez que le patient a quitté la salle de consultation. Celle-ci sera libérée pour un autre patient ; la consultation restera ouverte et non terminée.</p><p>Les données déjà enregistrées restent disponibles pendant cette session. Ajoutez d’abord tout résultat ou médicament encore en cours de saisie : les formulaires non validés ne seront pas conservés.</p></div></Modal>
-        <Modal open={confirmResume} onClose={() => setConfirmResume(false)} labelledBy="resume-consult-title" title="Reprendre en salle de consultation ?" subtitle={`${patient.name} · ${patient.mrn}`} footer={<div className="flex w-full flex-wrap justify-end gap-2"><button type="button" data-autofocus onClick={() => setConfirmResume(false)} className={PILL_SECONDARY}>Annuler</button><button type="button" onClick={() => {setConfirmResume(false); dispatch({type:"consultResume",id:consult.id,atMs:Date.now()});}} className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 text-label font-semibold text-white">Confirmer la reprise en salle de consultation</button></div>}><p className="px-5 py-4 text-label leading-[1.5] text-[#344054]">Confirmez que le patient est de retour en salle de consultation. La reprise est possible si le médecin et la salle de consultation partagée sont libres. Vous pouvez aussi compléter la saisie sans reprendre en salle de consultation.</p></Modal>
+        <Modal open={confirmSuspend} onClose={() => setConfirmSuspend(false)} labelledBy="suspend-consult-title" title="Mettre la consultation en attente ?" subtitle={`${patient.name} · ${patient.mrn}`} footer={<div className="flex w-full flex-wrap justify-end gap-2"><button type="button" data-autofocus onClick={() => setConfirmSuspend(false)} className={PILL_SECONDARY}>Annuler</button><button type="button" onClick={() => {setConfirmSuspend(false); dispatch({type:"consultSuspend",id:consult.id,atMs:Date.now()});}} className={`${PILL_BASE} ${PILL_TONE.primary} min-h-[40px] px-4 text-label`}>Confirmer : patient sorti de la salle de consultation</button></div>}><div className="space-y-2 px-5 py-4 text-label leading-[1.5] text-[#344054]"><p>Confirmez que le patient a quitté la salle de consultation. Celle-ci sera libérée pour un autre patient ; la consultation restera ouverte et non terminée.</p><p>Les données déjà enregistrées restent disponibles pendant cette session. Ajoutez d’abord tout résultat ou médicament encore en cours de saisie : les formulaires non validés ne seront pas conservés.</p></div></Modal>
+        <Modal open={confirmResume} onClose={() => setConfirmResume(false)} labelledBy="resume-consult-title" title="Reprendre en salle de consultation ?" subtitle={`${patient.name} · ${patient.mrn}`} footer={<div className="flex w-full flex-wrap justify-end gap-2"><button type="button" data-autofocus onClick={() => setConfirmResume(false)} className={PILL_SECONDARY}>Annuler</button><button type="button" onClick={() => {setConfirmResume(false); dispatch({type:"consultResume",id:consult.id,atMs:Date.now()});}} className={`${PILL_BASE} ${PILL_TONE.primary} min-h-[40px] px-4 text-label`}>Confirmer la reprise en salle de consultation</button></div>}><p className="px-5 py-4 text-label leading-[1.5] text-[#344054]">Confirmez que le patient est de retour en salle de consultation. La reprise est possible si le médecin et la salle de consultation partagée sont libres. Vous pouvez aussi compléter la saisie sans reprendre en salle de consultation.</p></Modal>
         {!consult.finishedAt && consult.suspendedAtMs !== undefined && <p role="status" className="mt-2 text-meta leading-[1.4] text-[#77480a]">Consultation en attente : la saisie reste possible sans occuper la salle de consultation.</p>}
 
         <Modal
@@ -867,7 +867,7 @@ export function ConsultationWindow() {
               <button
                 type="button"
                 onClick={() => setConfirmFinish(false)}
-                className="clinical-touch min-h-[40px] rounded-full bg-secondary px-[14px] py-[8px] font-text text-label font-semibold text-navy hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2"
+                className={`${PILL_BASE} ${PILL_TONE.secondary} min-h-[40px] px-[14px] py-[8px] font-text text-label`}
               >
                 Continuer la modification
               </button>
@@ -967,7 +967,7 @@ export function ConsultationWindow() {
               <button
                 type="button"
                 onClick={() => {  setConfirmFinish(true); }}
-                className="clinical-touch flex min-h-[40px] items-center gap-[6px] rounded-full bg-navy px-[14px] py-[8px] font-text text-label font-semibold leading-none text-[#f5fdff] transition-[filter,transform] hover:brightness-125 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1020]"
+                className={`${PILL_BASE} ${PILL_TONE.primary} flex min-h-[40px] items-center gap-[6px] px-[14px] py-[8px] font-text text-label active:scale-[0.99]`}
               >
                 <Check aria-hidden="true" className="size-[12px] shrink-0" strokeWidth={1.75} />
                 Terminer

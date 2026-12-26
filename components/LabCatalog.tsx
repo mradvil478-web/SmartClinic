@@ -6,6 +6,7 @@ import { SearchField } from "./SearchField";
 import { EmptyState } from "./EmptyState";
 import { Pagination } from "./Pagination";
 import { useDashboard } from "@/lib/dashboard-context";
+import { PILL_BASE, PILL_TONE } from "@/components/ui/pill";
 
 /** Consultation et Référentiels partagent strictement le fichier importé. */
 export function LabCatalog() {
@@ -23,7 +24,7 @@ export function LabCatalog() {
   return <section aria-label="Catalogue des analyses biologiques" className="rounded-card bg-[#f7f9fb] p-3 sm:p-4">
     <div className="flex flex-wrap items-center justify-between gap-2">
       <h3 className="text-[15px] font-semibold text-[#0b1020]">Catalogue des analyses</h3>
-      <a href="/api/catalogue-analyses" download="catalogue-analyses.csv" className="clinical-touch inline-flex min-h-[40px] items-center justify-center rounded-full bg-navy px-4 text-center text-label font-semibold text-white hover:bg-[#39445f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Télécharger le catalogue complet (CSV)</a>
+      <a href="/api/catalogue-analyses" download="catalogue-analyses.csv" className={`${PILL_BASE} ${PILL_TONE.primary} inline-flex min-h-[40px] items-center justify-center px-4 text-center text-label`}>Télécharger le catalogue complet (CSV)</a>
     </div>
     <p className="mt-1 text-meta text-ink-soft">Catalogue importé · {LAB_CATALOGUE.length} analyses · téléchargement complet, sans données de patients ni modèles personnels.</p>
     <p className="mt-2 rounded-lg border border-[#d6c59f] bg-[#fff9ea] p-3 text-label leading-[1.5] text-[#463514]">Catalogue importé non validé cliniquement. Les identifiants et abréviations ne sont pas des codes médicaux officiels. Confirmez les analyses, la disponibilité et les conditions de prélèvement auprès du laboratoire.</p>

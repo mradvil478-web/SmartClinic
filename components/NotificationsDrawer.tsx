@@ -6,6 +6,7 @@ import { useDashboard } from "@/lib/dashboard-context";
 import { Modal } from "./Modal";
 import { EmptyState } from "./EmptyState";
 import { DoctorCalledPatient, useDoctorCalledPatient } from "./DoctorCalledPatient";
+import { PILL_BASE, PILL_TONE } from "@/components/ui/pill";
 
 /** Notifications de démonstration ; ouvrir le tiroir conserve le comportement de lecture existant. */
 export function NotificationsDrawer({ onClose }: { onClose: () => void }) {
@@ -16,7 +17,7 @@ export function NotificationsDrawer({ onClose }: { onClose: () => void }) {
 
   return <Modal open id="header-notifications" sideDrawer containedScroll touchClose onClose={onClose} labelledBy="notifications-title" title="Notifications" subtitle="Exemples de cette session : aucune notification réelle n’est envoyée." footer={<>
     <span aria-live="polite" className="font-text text-meta leading-none text-muted-foreground">{count === 0 ? (calledPatient ? "Aucune autre notification" : "Aucune notification") : `${count} notification${count === 1 ? "" : "s"}${calledPatient ? " · patient appelé" : ""}`}</span>
-    <button ref={closeButton} type="button" onClick={onClose} className="clinical-touch ml-auto min-h-[40px] rounded-full bg-navy px-[14px] py-[7px] font-text text-meta font-semibold text-white hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Fermer</button>
+    <button ref={closeButton} type="button" onClick={onClose} className={`${PILL_BASE} ${PILL_TONE.primary} ml-auto min-h-[40px] px-[14px] py-[7px] font-text text-meta`}>Fermer</button>
   </>}>
     <div className="px-[20px] py-[16px]">
       <DoctorCalledPatient />

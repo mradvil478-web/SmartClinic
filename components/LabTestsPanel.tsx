@@ -16,7 +16,7 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Modal } from "./Modal";
 
 import { LAB_CATALOGUE, matchesLabSearch } from "@/lib/lab-catalog";
-import { PILL_SECONDARY } from "@/components/ui/pill";
+import { PILL_BASE, PILL_SECONDARY, PILL_TONE } from "@/components/ui/pill";
 
 const CARD = "min-w-0 rounded-xl border border-[#dce5ee] bg-[#f8fafc] px-[14px] py-[12px]";
 const HEADING =
@@ -359,7 +359,7 @@ export function LabTestsPanel({
         }}
         footer={<div className="flex w-full flex-wrap justify-end gap-2">
           <button type="button" onClick={() => { setSavingModel(false); setModelTitle(""); }} className={PILL_SECONDARY}>Annuler</button>
-          <button type="submit" disabled={!modelTitle.trim() || picked.length === 0 || unavailablePicked.length > 0} className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 text-label font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40">Enregistrer le modèle</button>
+          <button type="submit" disabled={!modelTitle.trim() || picked.length === 0 || unavailablePicked.length > 0} className={`${PILL_BASE} ${PILL_TONE.primary} min-h-[40px] px-4 text-label disabled:opacity-40`}>Enregistrer le modèle</button>
         </div>}
       >
         <div className="space-y-3 px-5 py-4">

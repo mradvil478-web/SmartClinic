@@ -8,6 +8,7 @@ import { SearchField } from "./SearchField";
 import { matchesSearchFields } from "@/lib/search-normalization";
 import { Pagination } from "./Pagination";
 import { useDashboard } from "@/lib/dashboard-context";
+import { PILL_BASE, PILL_TONE } from "@/components/ui/pill";
 
 const control = "clinical-touch min-h-[40px] w-full rounded-lg border border-input bg-white px-3 py-2 text-[16px] text-[#0b1020] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy sm:text-body";
 
@@ -32,7 +33,7 @@ export function ClinicalCatalog() {
   return <section aria-label="Catalogue clinique de démonstration" className="rounded-card bg-[#f7f9fb] p-3 sm:p-4">
     <div className="flex flex-wrap items-center justify-between gap-2">
       <h3 className="text-[15px] font-semibold text-[#0b1020]">Catalogue clinique</h3>
-      <a href="/api/catalogue-clinique" download="catalogue-clinique-motifs-diagnostics.csv" className="clinical-touch inline-flex min-h-[40px] items-center justify-center rounded-full bg-navy px-4 text-center text-label font-semibold text-white hover:bg-[#39445f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Télécharger le catalogue complet (CSV)</a>
+      <a href="/api/catalogue-clinique" download="catalogue-clinique-motifs-diagnostics.csv" className={`${PILL_BASE} ${PILL_TONE.primary} inline-flex min-h-[40px] items-center justify-center px-4 text-center text-label`}>Télécharger le catalogue complet (CSV)</a>
     </div>
     <p className="mt-1 text-meta text-ink-soft">Le CSV contient tous les motifs et diagnostics du catalogue commun, sans les données des patients ni les termes personnels. Les filtres ci-dessous ne modifient pas le téléchargement.</p>
     <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">

@@ -149,9 +149,9 @@ export function Modal({
         role="dialog"
         aria-modal="true"
         aria-labelledby={labelledBy}
-        className={`relative ${touchClose ? "scroll-thin" : "no-scrollbar"} w-full ${allowPopovers ? (containedScroll ? "flex flex-col overflow-visible" : "overflow-visible") : containedScroll ? "flex flex-col overflow-hidden" : "overflow-y-auto"} bg-white shadow-[0_30px_80px_-24px_rgba(11,16,32,0.55)] ${sideDrawer ? "h-[100dvh] max-h-[100dvh] max-w-[520px] rounded-none sm:rounded-l-[14px]" : `${fullScreenMobile ? "h-[100dvh] max-h-[100dvh] rounded-none sm:h-auto sm:max-h-[calc(100dvh-32px)] sm:rounded-[14px]" : "max-h-[calc(100dvh-32px)] rounded-[14px]"} ${wide ? "max-w-[760px]" : compact ? "max-w-[440px]" : "max-w-[580px]"}`}`}
+        className={`relative ${touchClose ? "scroll-thin" : "no-scrollbar"} w-full ${allowPopovers ? (containedScroll ? "flex flex-col overflow-visible" : "overflow-visible") : containedScroll ? "flex flex-col overflow-hidden" : "overflow-y-auto"} bg-white shadow-[0_30px_80px_-24px_rgba(11,16,32,0.55)] ${sideDrawer ? "h-[100dvh] max-h-[100dvh] max-w-[520px] rounded-none sm:rounded-l-[14px]" : `${fullScreenMobile ? "h-[100dvh] max-h-[100dvh] rounded-none sm:h-auto sm:max-h-[calc(100dvh-32px)] sm:rounded-panel" : "max-h-[calc(100dvh-32px)] rounded-panel"} ${wide ? "max-w-[760px]" : compact ? "max-w-[440px]" : "max-w-[580px]"}`}`}
       >
-        <div className={allowPopovers && !containedScroll ? "max-h-[calc(100dvh-32px)] overflow-y-auto rounded-[14px]" : "contents"}>
+        <div className={allowPopovers && !containedScroll ? "max-h-[calc(100dvh-32px)] overflow-y-auto rounded-panel" : "contents"}>
         <div data-modal-header className="flex shrink-0 items-start gap-[10px] border-b border-[#eef1f5] px-[20px] pb-[13px] pt-[16px]">
           <div>
             <h2

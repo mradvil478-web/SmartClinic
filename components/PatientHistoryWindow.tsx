@@ -36,7 +36,7 @@ import {
   PATHOLOGY_KIND,
   useDashboard,
 } from "@/lib/dashboard-context";
-import { PILL_SECONDARY } from "@/components/ui/pill";
+import { PILL_BASE, PILL_SECONDARY, PILL_TONE } from "@/components/ui/pill";
 
 const CARD =
   "rounded-card bg-[#f7f9fb] px-[14px] py-[12px] ring-inset ring-1 ring-[#eef2f7]";
@@ -212,7 +212,7 @@ export function PatientHistoryWindow() {
 
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col px-[15px] pb-[15px]">
-      <section role="region" aria-label="Allergies et antécédents" className="flex min-h-0 min-w-0 flex-1 flex-col rounded-[12px] bg-white px-[22px] py-[20px]">
+      <section role="region" aria-label="Allergies et antécédents" className="flex min-h-0 min-w-0 flex-1 flex-col rounded-surface bg-white px-[22px] py-[20px]">
         {/* who, and the way out */}
         <div className="flex flex-wrap items-center gap-[8px]">
           <button
@@ -345,7 +345,7 @@ export function PatientHistoryWindow() {
       <Modal open={!!pendingAction} touchClose draft onClose={() => setPendingAction(null)} onSubmit={submitAction} labelledBy="history-action-title"
         title={pendingAction?.kind === 'remove' ? 'Retirer cette allergie ou intolérance ?' : 'Modifier le statut clinique'}
         subtitle={`${patient.name} · ${patient.mrn}`}
-        footer={<div className="ml-auto flex w-full flex-col gap-2 sm:w-auto sm:flex-row"><Button type="button" variant="secondary" size={null} onClick={() => setPendingAction(null)} className={PILL_SECONDARY}>Annuler</Button><Button type="submit" size={null} className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 text-label font-semibold text-white">{pendingAction?.kind === 'remove' ? 'Confirmer le retrait' : 'Enregistrer le statut'}</Button></div>}>
+        footer={<div className="ml-auto flex w-full flex-col gap-2 sm:w-auto sm:flex-row"><Button type="button" variant="secondary" size={null} onClick={() => setPendingAction(null)} className={PILL_SECONDARY}>Annuler</Button><Button type="submit" size={null} className={`${PILL_BASE} ${PILL_TONE.primary} min-h-[40px] px-4 text-label`}>{pendingAction?.kind === 'remove' ? 'Confirmer le retrait' : 'Enregistrer le statut'}</Button></div>}>
         {pendingAction && <div className="space-y-3 px-5 py-4 text-label leading-[1.45] text-navy">
           <p className="font-semibold break-words">{pendingAction.item.name}</p>
           {pendingAction.kind === 'remove' ? <><p>Cette information sera signalée comme saisie erronée et masquée des allergies actives. Ce retrait n’indique pas que l’allergie a disparu.</p><label htmlFor="allergy-error-reason" className="block font-semibold">Motif de la correction *</label><Textarea id="allergy-error-reason" value={statusNote} onChange={e=>setStatusNote(e.target.value)} rows={2} className="bg-white" /></> : <>

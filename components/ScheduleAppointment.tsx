@@ -19,6 +19,7 @@ import type { Member, Patient, ScheduleSlot } from "@/lib/mock-data";
 import { Modal } from "./Modal";
 import { PatientPicker } from "./PatientPicker";
 import { DatePicker } from "./DatePicker";
+import { PILL_BASE, PILL_TONE } from "@/components/ui/pill";
 
 /** "2026-10-20" -> "Tue 20 Oct" */
 function dayLabel(iso: string) {
@@ -202,8 +203,8 @@ export function ScheduleAppointment({
         <>
           {confirmCancel ? (
             <div className="flex w-full flex-col gap-[8px] sm:flex-row sm:justify-end">
-              <button ref={keepAppointment} type="button" onClick={() => setConfirmCancel(false)} className="clinical-touch min-h-[40px] cursor-pointer rounded-full bg-secondary px-[12px] py-[7px] font-text text-label font-semibold text-navy focus-visible:outline-2 focus-visible:outline-navy">Conserver le rendez-vous</button>
-              <button type="button" onClick={onCancel} className="clinical-touch min-h-[40px] cursor-pointer rounded-full bg-destructive px-[12px] py-[7px] font-text text-label font-semibold text-white hover:bg-destructive-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-destructive">Confirmer l’annulation</button>
+              <button ref={keepAppointment} type="button" onClick={() => setConfirmCancel(false)} className={`${PILL_BASE} ${PILL_TONE.secondary} min-h-[40px] px-[12px] py-[7px] font-text text-label`}>Conserver le rendez-vous</button>
+              <button type="button" onClick={onCancel} className={`${PILL_BASE} ${PILL_TONE.danger} min-h-[40px] px-[12px] py-[7px] font-text text-label`}>Confirmer l’annulation</button>
             </div>
           ) : <>
           {patient && editable && (
@@ -216,9 +217,9 @@ export function ScheduleAppointment({
             </button>
           )}
           <div className="ml-auto flex w-full flex-col gap-[8px] sm:w-auto sm:flex-row sm:items-center sm:justify-end">
-            <Button variant={null} size={null} type="button" onClick={requestClose} className="clinical-touch min-h-[40px] cursor-pointer rounded-full bg-secondary px-[16px] font-text text-label font-semibold text-navy transition-colors hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Fermer</Button>
+            <Button variant={null} size={null} type="button" onClick={requestClose} className={`${PILL_BASE} ${PILL_TONE.secondary} min-h-[40px] px-[16px] font-text text-label`}>Fermer</Button>
             {!patient && (
-              <Button variant={null} size={null} type="button" onClick={() => onBook(picked, chosenDoctor)} disabled={!picked || !doctors.some((member) => member.id === chosenDoctor) || !!(isAvailable && !isAvailable(picked, chosenDoctor))} className="clinical-touch min-h-[40px] cursor-pointer rounded-full bg-navy px-[16px] font-text text-label font-semibold text-[#f5fdff] transition-[filter,transform] hover:brightness-125 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1020] disabled:cursor-not-allowed disabled:opacity-40">Réserver le rendez-vous</Button>
+              <Button variant={null} size={null} type="button" onClick={() => onBook(picked, chosenDoctor)} disabled={!picked || !doctors.some((member) => member.id === chosenDoctor) || !!(isAvailable && !isAvailable(picked, chosenDoctor))} className={`${PILL_BASE} ${PILL_TONE.primary} min-h-[40px] px-[16px] font-text text-label active:scale-[0.99] disabled:opacity-40`}>Réserver le rendez-vous</Button>
             )}
           </div>
           </>}
@@ -232,7 +233,7 @@ export function ScheduleAppointment({
           <>
             <section aria-label="Rendez-vous actuel">
               <dl className="grid grid-cols-3 gap-[7px]">
-                {facts.slice(0, 3).map(([label, value]) => <div key={label} className="min-w-0 rounded-[12px] border border-[#e8edf3] bg-[#f8fafc] px-[12px] py-[10px]">
+                {facts.slice(0, 3).map(([label, value]) => <div key={label} className="min-w-0 rounded-surface border border-[#e8edf3] bg-[#f8fafc] px-[12px] py-[10px]">
                   <dt className="font-text text-meta font-semibold uppercase leading-none tracking-[0.05em] text-muted-foreground">{label}</dt>
                   <dd className="mt-[5px] break-words font-text text-label font-semibold leading-[1.3] text-navy">{value}</dd>
                 </div>)}
@@ -278,7 +279,7 @@ export function ScheduleAppointment({
                 </section>
               </>
             ) : (
-              <div className="mt-[12px] rounded-[12px] border border-[#e8edf3] bg-[#f8fafc] px-[14px] py-[12px] font-text text-label text-navy">
+              <div className="mt-[12px] rounded-surface border border-[#e8edf3] bg-[#f8fafc] px-[14px] py-[12px] font-text text-label text-navy">
                 <span className="block text-meta font-semibold uppercase tracking-[0.05em] text-ink-soft">Médecin et salle de consultation</span>
                 <span className="mt-[6px] block font-semibold">{patient ? doctor : nameOf(who)} · {room}</span>
               </div>
@@ -287,7 +288,7 @@ export function ScheduleAppointment({
         ) : (
           <>
             {/* Un résumé de créneau clairement distinct des choix de réservation. */}
-            <section aria-label="Créneau choisi" className="overflow-hidden rounded-[14px] border border-[#e3eaf2] bg-[#f8fafc]">
+            <section aria-label="Créneau choisi" className="overflow-hidden rounded-panel border border-[#e3eaf2] bg-[#f8fafc]">
               <div className="flex items-center gap-[7px] border-b border-[#e8edf3] px-[13px] py-[9px]">
                 <CalendarDays aria-hidden="true" className="size-[15px] text-[#41617f]" />
                 <h3 className="font-text text-[11px] font-semibold uppercase tracking-[0.07em] text-ink-soft">Créneau choisi</h3>
@@ -327,7 +328,7 @@ export function ScheduleAppointment({
                   </span>
                 </div>
               ) : (
-                <section aria-labelledby="appointment-patient-heading" className="rounded-[14px] border border-[#e3eaf2] bg-white p-[13px] sm:p-[15px]">
+                <section aria-labelledby="appointment-patient-heading" className="rounded-panel border border-[#e3eaf2] bg-white p-[13px] sm:p-[15px]">
                   <div className="mb-[10px]">
                     <h3 id="appointment-patient-heading" className="font-text text-label font-semibold text-[#1d2b43]">Patient <span className="font-normal text-[#9aa4b2]">· obligatoire</span></h3>
                     <p className="mt-[3px] font-text text-meta leading-[1.4] text-[#697586]">Recherchez par nom ou numéro de dossier.</p>

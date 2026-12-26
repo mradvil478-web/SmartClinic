@@ -61,7 +61,7 @@ import { SearchField } from "./SearchField";
 
 import { DOCUMENT_KIND, DOCUMENT_STATUS, INVOICE_STATUS, STATUS_TONE_CLASS } from "@/lib/ui-status";
 import { StatusBadge } from "./StatusBadge";
-import { PILL_SECONDARY } from "@/components/ui/pill";
+import { PILL_BASE, PILL_SECONDARY, PILL_SEGMENT, PILL_SEGMENT_OFF, PILL_SEGMENT_ON, PILL_TONE } from "@/components/ui/pill";
 
 /** The record's two subjects: what has happened to this patient, and what it costs. */
 const PANES = [
@@ -495,7 +495,7 @@ export function PatientRecord() {
 
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col px-[15px] pb-[15px]">
-      <section role="region" aria-label="Contenu du dossier patient" tabIndex={0} className="scroll-thin flex min-h-0 flex-1 flex-col overflow-y-auto focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-navy rounded-[12px] bg-white px-[22px] py-[20px]">
+      <section role="region" aria-label="Contenu du dossier patient" tabIndex={0} className="scroll-thin flex min-h-0 flex-1 flex-col overflow-y-auto focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-navy rounded-surface bg-white px-[22px] py-[20px]">
         {/* Patient navigation, identity, status and actions share one row on wide screens. */}
         <div className="flex min-w-0 flex-wrap items-center gap-[8px] xl:flex-nowrap">
           <div className="order-1 flex shrink-0 items-center gap-[8px]">
@@ -532,7 +532,7 @@ export function PatientRecord() {
               <button
                 type="button"
                 onClick={() => setAppointmentOpen(true)}
-                className="clinical-touch min-h-[40px] rounded-full bg-secondary px-[12px] py-[7px] font-text text-label font-semibold leading-none text-navy hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                className={`${PILL_BASE} ${PILL_TONE.secondary} min-h-[40px] px-[12px] py-[7px] font-text text-label`}
               >
                 Nouveau rendez-vous
               </button>
@@ -553,7 +553,7 @@ export function PatientRecord() {
               {expressMenuOpen && (
                 <div
                   id="express-orders-menu"
-                  className="absolute right-0 top-full z-20 mt-2 w-[200px] max-w-[calc(100vw-32px)] rounded-[12px] bg-white p-[5px] shadow-lg ring-1 ring-[#dbe2ec]"
+                  className="absolute right-0 top-full z-20 mt-2 w-[200px] max-w-[calc(100vw-32px)] rounded-surface bg-white p-[5px] shadow-lg ring-1 ring-[#dbe2ec]"
                 >
                   <button
                     type="button"
@@ -774,7 +774,7 @@ export function PatientRecord() {
                         value={item.id}
                         id={`record-tab-${item.id}`}
                         aria-controls={`record-panel-${item.id}`}
-                        className={`clinical-touch flex min-h-[40px] cursor-pointer items-center rounded-full px-[12px] font-text text-meta font-semibold leading-none tracking-[-0.02em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${on ? "bg-navy text-[#e6eff9]" : "text-ink-soft hover:bg-white/70 hover:text-[#2c3037]"}`}
+                        className={`${PILL_SEGMENT} flex min-h-[40px] items-center px-[12px] font-text text-meta ${on ? PILL_SEGMENT_ON : PILL_SEGMENT_OFF}`}
                       >
                         {item.label}
                       </TabsTrigger>
@@ -1036,7 +1036,7 @@ export function PatientRecord() {
             }} />;
         })()}
         {consultOpen && <ConsultationDialog patient={patient} doctors={state.members.filter((m) => m.role === "doctor" && !m.archived)} defaultDoctorId={file.doctorId} onClose={() => setConsultOpen(false)} onSubmit={(reason, doctorId) => { setConsultOpen(false); dispatch({ type: "startConsult", startedAtMs: Date.now(), patientId: patient.id, reason, doctorId }); }} />}
-        {archiveDialog && mayConsult && <Modal open compact labelledBy="patient-archive-title" title={patient.archived ? "Réactiver ce dossier ?" : "Archiver ce dossier ?"} subtitle={`${patient.name} · ${patient.mrn} · session de démonstration`} onClose={() => { setArchiveDialog(false); if (archiveFromDetails) setDetailsOpen(true); }} footer={<div className="flex w-full flex-col gap-2 sm:flex-row sm:justify-end"><button type="button" data-autofocus onClick={() => { setArchiveDialog(false); if (archiveFromDetails) setDetailsOpen(true); }} className={PILL_SECONDARY}>Annuler</button><button type="button" onClick={() => { dispatch({type:"patientArchive", patientId:patient.id, archived:!patient.archived}); setArchiveDialog(false); }} className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 text-label font-semibold text-white">{patient.archived ? "Réactiver le dossier" : "Confirmer l’archivage"}</button></div>}><p className="px-5 py-4 text-label leading-[1.5] text-[#344054]">{patient.archived ? "Le dossier réapparaîtra parmi les patients actifs. Les informations et rendez-vous conservés ne sont pas modifiés." : "Le dossier sera masqué des listes actives, sans suppression. Les rendez-vous existants restent réservés ; réactivez le dossier avant toute nouvelle consultation, réservation ou arrivée. Un passage ou une consultation en cours empêche l’archivage."}</p></Modal>}
+        {archiveDialog && mayConsult && <Modal open compact labelledBy="patient-archive-title" title={patient.archived ? "Réactiver ce dossier ?" : "Archiver ce dossier ?"} subtitle={`${patient.name} · ${patient.mrn} · session de démonstration`} onClose={() => { setArchiveDialog(false); if (archiveFromDetails) setDetailsOpen(true); }} footer={<div className="flex w-full flex-col gap-2 sm:flex-row sm:justify-end"><button type="button" data-autofocus onClick={() => { setArchiveDialog(false); if (archiveFromDetails) setDetailsOpen(true); }} className={PILL_SECONDARY}>Annuler</button><button type="button" onClick={() => { dispatch({type:"patientArchive", patientId:patient.id, archived:!patient.archived}); setArchiveDialog(false); }} className={`${PILL_BASE} ${PILL_TONE.primary} min-h-[40px] px-4 text-label`}>{patient.archived ? "Réactiver le dossier" : "Confirmer l’archivage"}</button></div>}><p className="px-5 py-4 text-label leading-[1.5] text-[#344054]">{patient.archived ? "Le dossier réapparaîtra parmi les patients actifs. Les informations et rendez-vous conservés ne sont pas modifiés." : "Le dossier sera masqué des listes actives, sans suppression. Les rendez-vous existants restent réservés ; réactivez le dossier avant toute nouvelle consultation, réservation ou arrivée. Un passage ou une consultation en cours empêche l’archivage."}</p></Modal>}
         {detailsOpen && mayConsult && <EditPatientDetailsDialog key={patient.id} patient={patient} onClose={() => setDetailsOpen(false)} onArchive={() => { setDetailsOpen(false); setArchiveFromDetails(true); setArchiveDialog(true); }} />}
         <Modal
           open={memoOpen && Boolean(signedInDoctor) && mayConsult}
@@ -1059,14 +1059,14 @@ export function PatientRecord() {
               <button
                 type="button"
                 onClick={closeMemo}
-                className="clinical-touch min-h-[40px] rounded-full bg-secondary px-4 py-2 font-text text-label font-semibold text-navy hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                className={`${PILL_BASE} ${PILL_TONE.secondary} min-h-[40px] px-4 py-2 font-text text-label`}
               >
                 Annuler
               </button>
               <button
                 type="submit"
                 disabled={memoDraft.trim() === savedMemo}
-                className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 py-2 font-text text-label font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:bg-[#eef1f5] disabled:text-muted-foreground"
+                className={`${PILL_BASE} ${PILL_TONE.primary} min-h-[40px] px-4 py-2 font-text text-label disabled:bg-[#eef1f5] disabled:text-muted-foreground`}
               >
                 Enregistrer la note
               </button>
@@ -1108,7 +1108,7 @@ export function PatientRecord() {
             <button
               type="button"
               onClick={() => setPastConsult(null)}
-              className="clinical-touch ml-auto min-h-[40px] cursor-pointer rounded-full bg-secondary px-[12px] py-[7px] font-text text-label font-semibold text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+              className={`${PILL_BASE} ${PILL_TONE.secondary} ml-auto min-h-[40px] px-[12px] py-[7px] font-text text-label`}
             >
               Fermer
             </button>

@@ -202,7 +202,7 @@ export function PreConsultationWindow() {
   return (
     <>
     <div className="flex min-h-0 min-w-0 flex-1 flex-col px-[15px] pb-[15px]">
-      <section aria-label="Fiche de préconsultation" className="flex min-h-0 flex-1 flex-col rounded-[12px] bg-white px-[22px] py-[20px]">
+      <section aria-label="Fiche de préconsultation" className="flex min-h-0 flex-1 flex-col rounded-surface bg-white px-[22px] py-[20px]">
         {/* the sheet scrolls under the action strip: Save is on screen at any height */}
         <div className="no-scrollbar flex min-h-0 flex-1 flex-col overflow-y-auto pr-[2px]">
           {/* who, and the way out */}

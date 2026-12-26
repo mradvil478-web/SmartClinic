@@ -28,7 +28,7 @@ import { RecentlyOutDialog } from "./RecentlyOutDialog";
 import { Modal } from "./Modal";
 
 import { MEMBER_STATUS_TONE, STATUS_TONE_CLASS, WAITING_STATUS } from "@/lib/ui-status";
-import { PILL_SECONDARY, PILL_DANGER } from "@/components/ui/pill";
+import { PILL_BASE, PILL_DANGER, PILL_SECONDARY, PILL_TONE } from "@/components/ui/pill";
 
 const STATE = WAITING_STATUS;
 
@@ -68,7 +68,7 @@ function Panel({
     <div
       role="group"
       aria-label={title}
-      className="flex min-w-0 flex-col rounded-[14px] bg-[#f5f7fa] px-[12px] py-[14px] ring-1 ring-inset ring-[#e7ebf1] md:min-h-0"
+      className="flex min-w-0 flex-col rounded-panel bg-[#f5f7fa] px-[12px] py-[14px] ring-1 ring-inset ring-[#e7ebf1] md:min-h-0"
     >
       <div className="flex shrink-0 flex-wrap items-center gap-[6px]">
         <h2 className="font-text text-meta font-bold uppercase leading-[1.3] tracking-[0.06em] text-[#46566a]">
@@ -260,7 +260,7 @@ export function WaitingSection() {
             </div>
           </div>
           <div className="ml-auto flex shrink-0 flex-wrap items-center gap-[8px]">
-            <button type="button" data-sound-toggle aria-label={sound ? "Son activé — annonces vocales" : "Son coupé — annonces vocales"} aria-pressed={sound} onClick={() => setSound(on => { if (on) window.speechSynthesis?.cancel(); return !on; })} className="clinical-touch flex min-h-[40px] cursor-pointer items-center gap-[6px] rounded-full bg-secondary px-[13px] font-text text-label font-semibold text-navy hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
+            <button type="button" data-sound-toggle aria-label={sound ? "Son activé — annonces vocales" : "Son coupé — annonces vocales"} aria-pressed={sound} onClick={() => setSound(on => { if (on) window.speechSynthesis?.cancel(); return !on; })} className={`${PILL_BASE} ${PILL_TONE.secondary} flex min-h-[40px] items-center gap-[6px] px-[13px] font-text text-label`}>
               {sound ? <Volume2 aria-hidden="true" className="size-[15px] shrink-0" strokeWidth={1.75} /> : <VolumeX aria-hidden="true" className="size-[15px] shrink-0" strokeWidth={1.75} />}
               {sound ? "Son activé" : "Son coupé"}
             </button>
@@ -268,7 +268,7 @@ export function WaitingSection() {
               type="button"
               aria-haspopup="dialog"
               onClick={() => setOutOpen(true)}
-              className="clinical-touch flex min-h-[40px] cursor-pointer items-center gap-[5px] rounded-full bg-secondary px-[13px] py-[7px] font-text text-label font-semibold leading-none text-navy transition-colors hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+              className={`${PILL_BASE} ${PILL_TONE.secondary} flex min-h-[40px] items-center gap-[5px] px-[13px] py-[7px] font-text text-label`}
             >
               <LogOut aria-hidden="true" className="size-[11px] shrink-0" strokeWidth={1.75} />
               Récemment sortis
@@ -497,7 +497,7 @@ export function WaitingSection() {
                               !canCallEntry(nextInLine)
                             }
                             onClick={() => nextInLine && call(nextInLine)}
-                            className="clinical-touch min-h-[40px] max-w-full cursor-pointer rounded-full bg-secondary px-[12px] py-[5px] text-left font-text text-meta font-semibold leading-[1.35] text-navy transition-colors hover:bg-secondary-hover disabled:cursor-not-allowed disabled:bg-secondary disabled:text-ink-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                            className={`${PILL_BASE} ${PILL_TONE.secondary} min-h-[40px] max-w-full px-[12px] py-[5px] text-left font-text text-meta leading-[1.35] disabled:bg-secondary disabled:text-ink-soft`}
                           >
                             Appeler {nextInLine.patient}
                           </button>
@@ -519,7 +519,7 @@ export function WaitingSection() {
       {selectedPatient && <Modal open onClose={() => setSelectedPatient(null)} labelledBy="waiting-patient-detail-title" title="Détails du patient" subtitle={selectedPatient.kind === "waiting" ? "Salle d’attente" : "Patient attendu"} footer={<div className="flex w-full flex-col gap-2 sm:flex-row sm:justify-end">
         <button type="button" data-autofocus onClick={() => setSelectedPatient(null)} className={`${PILL_SECONDARY} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy`}>Fermer</button>
         {detailPatient && can("records.view") && <button type="button" onClick={() => { setSelectedPatient(null); dispatch({ type: "record", id: detailPatient.id }); }} className="clinical-touch min-h-[40px] rounded-full bg-[#eef1f5] px-4 text-label font-semibold text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Voir le dossier</button>}
-        {mayOpenPreconsult && detailPatient && <button type="button" onClick={() => { setSelectedPatient(null); dispatch({ type: "preconsult", patient: detailPatient.id }); }} className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 text-label font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">{detailPreconsult ? "Voir la préconsultation" : "Démarrer la préconsultation"}</button>}
+        {mayOpenPreconsult && detailPatient && <button type="button" onClick={() => { setSelectedPatient(null); dispatch({ type: "preconsult", patient: detailPatient.id }); }} className={`${PILL_BASE} ${PILL_TONE.primary} min-h-[40px] px-4 text-label`}>{detailPreconsult ? "Voir la préconsultation" : "Démarrer la préconsultation"}</button>}
       </div>}>
         <div className="space-y-4 px-5 py-4 font-text text-label leading-[1.5] text-navy">
           <div><p className="break-words text-[16px] font-semibold text-[#050616]">{detailName}</p>{selectedPatient.kind === "waiting" && <p className="text-ink-soft">Passage n° {selectedPatient.entry.number}</p>}{detailPatient && can("records.view") && <p className="text-ink-soft">{detailPatient.mrn}</p>}</div>
@@ -534,7 +534,7 @@ export function WaitingSection() {
           {!detailPatient && <p className="text-ink-soft">Dossier indisponible ou identité ambiguë : les actions liées au dossier ne sont pas proposées.</p>}
         </div>
       </Modal>}
-      {returnPassageId && <Modal open compact onClose={() => setReturnPassageId(null)} labelledBy="return-passage-title" title="Remettre en attente ?" subtitle="Correction de l’appel dans cette session de démonstration." footer={<div className="flex w-full flex-col gap-2 sm:flex-row sm:justify-end"><button type="button" data-autofocus onClick={() => setReturnPassageId(null)} className={PILL_SECONDARY}>Conserver l’appel</button><button type="button" onClick={() => { if (lastAnnouncedPassage.current === returnPassageId) { window.speechSynthesis?.cancel(); lastAnnouncedPassage.current = null; } dispatch({ type: "queueReturn", passageId: returnPassageId }); setReturnPassageId(null); }} className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 text-label font-semibold text-white">Remettre en attente</button></div>}><p className="px-5 py-4 text-label leading-[1.5] text-[#344054]">Le passage retrouvera sa place initiale et son numéro. Cette correction est possible uniquement si aucune consultation liée n’a commencé ; elle ne signifie pas que le patient est sorti.</p></Modal>}
+      {returnPassageId && <Modal open compact onClose={() => setReturnPassageId(null)} labelledBy="return-passage-title" title="Remettre en attente ?" subtitle="Correction de l’appel dans cette session de démonstration." footer={<div className="flex w-full flex-col gap-2 sm:flex-row sm:justify-end"><button type="button" data-autofocus onClick={() => setReturnPassageId(null)} className={PILL_SECONDARY}>Conserver l’appel</button><button type="button" onClick={() => { if (lastAnnouncedPassage.current === returnPassageId) { window.speechSynthesis?.cancel(); lastAnnouncedPassage.current = null; } dispatch({ type: "queueReturn", passageId: returnPassageId }); setReturnPassageId(null); }} className={`${PILL_BASE} ${PILL_TONE.primary} min-h-[40px] px-4 text-label`}>Remettre en attente</button></div>}><p className="px-5 py-4 text-label leading-[1.5] text-[#344054]">Le passage retrouvera sa place initiale et son numéro. Cette correction est possible uniquement si aucune consultation liée n’a commencé ; elle ne signifie pas que le patient est sorti.</p></Modal>}
       {removeEntry && <Modal open compact onClose={() => setRemoveEntry(null)} labelledBy="remove-arrival-title" title="Retirer cette arrivée ?" subtitle="Correction limitée à cette session de démonstration." footer={<div className="flex w-full flex-col gap-2 sm:flex-row sm:justify-end"><button type="button" data-autofocus onClick={() => setRemoveEntry(null)} className={PILL_SECONDARY}>Conserver</button><button type="button" onClick={() => { dispatch({ type: "queueRemove", passageId: removeEntry.id }); setRemoveEntry(null); }} className={PILL_DANGER}>Retirer l’arrivée</button></div>}><p className="px-5 py-4 text-label leading-[1.5] text-[#344054]">{removeEntry.patient} sera retiré de la file. Un rendez-vous associé reste dans l’agenda et pourra être enregistré à nouveau. Cette action ne signifie pas que le patient a été pris en charge.</p></Modal>}
 
       {outOpen && (

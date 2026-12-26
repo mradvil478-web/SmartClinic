@@ -59,7 +59,7 @@ export function MedicalActs({ doctorId, registerTabGuard }: { doctorId: string; 
   };
   const shown = acts.filter(act => matchesSearchFields(query, [act.name, String(act.price), money(act.price)]));
 
-  return <section className="min-w-0 rounded-[12px] border border-[#e2e8f0] bg-[#f7f9fb] p-3 sm:p-5" aria-label="Actes médicaux et tarifs">
+  return <section className="min-w-0 rounded-surface border border-[#e2e8f0] bg-[#f7f9fb] p-3 sm:p-5" aria-label="Actes médicaux et tarifs">
     <div className="flex flex-wrap items-center justify-between gap-3">
       <div className="flex min-w-0 items-center gap-3"><span className="flex size-10 shrink-0 items-center justify-center rounded-card bg-[#e8eef8] text-[#29435f]"><ListPlus aria-hidden="true" className="size-5" strokeWidth={1.8} /></span><div className="min-w-0"><h3 className="text-[16px] font-semibold leading-tight text-[#152238]">Actes médicaux et tarifs</h3><p className="mt-1 text-label text-ink-soft">Catalogue personnel · {acts.length} acte{acts.length === 1 ? "" : "s"}</p></div></div>
       {editable && !draft && <Button type="button" variant={null} size={null} onClick={() => start()} className={`${ACTION} w-full bg-navy text-white hover:bg-[#34425f] sm:w-auto`}><Plus aria-hidden="true" className="size-4" />Ajouter un acte</Button>}

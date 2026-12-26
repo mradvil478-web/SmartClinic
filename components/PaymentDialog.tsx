@@ -16,6 +16,7 @@ import { Combobox } from "./Combobox";
 import { FIELD, LABEL } from "./form";
 import { Modal } from "./Modal";
 import { money } from "@/lib/format";
+import { PILL_BASE, PILL_TONE } from "@/components/ui/pill";
 
 const METHODS: { id: PaymentMethod; label: string; hint: string }[] = [
   { id: "card", label: "Carte", hint: "Payé par carte à l’accueil" },
@@ -96,8 +97,8 @@ export function PaymentDialog({
       subtitle="Paiement de démonstration partiel ou total, enregistré uniquement pendant cette session."
       footer={
         <div className="flex w-full flex-col gap-[8px] sm:flex-row sm:justify-end">
-          <Button variant="secondary" size={null} type="button" onClick={onClose} className="clinical-touch min-h-[40px] rounded-full bg-secondary px-[14px] font-text text-label font-semibold text-navy hover:bg-secondary-hover">Annuler</Button>
-          <Button size={null} type="submit" disabled={!!amountIssue} className="clinical-touch min-h-[40px] rounded-full bg-navy px-[14px] font-text text-label font-semibold text-[#f5fdff] hover:bg-[#344260] disabled:opacity-60">
+          <Button variant="secondary" size={null} type="button" onClick={onClose} className={`${PILL_BASE} ${PILL_TONE.secondary} min-h-[40px] px-[14px] font-text text-label`}>Annuler</Button>
+          <Button size={null} type="submit" disabled={!!amountIssue} className={`${PILL_BASE} ${PILL_TONE.primary} min-h-[40px] px-[14px] font-text text-label disabled:opacity-60`}>
             <Wallet aria-hidden="true" className="size-[14px]" strokeWidth={1.75} /> Enregistrer le paiement
           </Button>
         </div>

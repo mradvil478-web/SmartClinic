@@ -452,3 +452,86 @@ vise un alias exact de jeton (`#f1f4f8` → `bg-secondary`, `#9b1c1c` →
 - **61 pastilles d'action** dans **31 fichiers** encore en classes littérales (chacune dévie par le padding, la police, l'anneau de focus ou une largeur `w-full`) : `PatientRecord` 8, `ChronicTreatmentWindow` 6, `PermissionsDialog` 4, `ConsultationPrescriptionPanel` 3, `FinancesSection` 3, `TeamSection` 3, `WaitingSection` 3… Chaque site demande une décision visuelle courte (padding commun, icône, largeur) : c'est le prochain lot mécanique.
 - **9 boutons-icônes ronds** (`size-[40px]`) à faire passer sur un futur `IconPill` (même contrat de focus, `aria-label` obligatoire).
 - `FIELD` reste en `rounded-[14px]` alors que `--radius-field` vaut 8 px : décision **visuelle** (P1), volontairement hors P0 pour ne pas changer l'aspect des formulaires sans validation.
+
+---
+
+## 12. Journal du P1 (livré, non poussé)
+
+### Pastilles : composition au lieu de recopie
+
+Le P0 avait ramené les chaînes canoniques à `pill.tsx`. Restaient **58 pastilles d'action** en
+classes littérales, avec des densités toutes différentes (`px-[9px]` → `px-[16px]`, `py-[5px]` →
+`py-2`, `text-meta` ou `text-label`) : impossible de les uniformiser sans casser des mises en page
+calées au pixel.
+
+Décision : **séparer le comportement de la géométrie**. `PILL_BASE` porte les invariants (arrondi
+complet, graisse, `leading-none`, transition, anneau de focus, curseur de désactivation),
+`PILL_TONE.primary|secondary|ghost|danger` porte la couleur et le survol, et chaque site conserve
+sa densité :
+
+```tsx
+className={`${PILL_BASE} ${PILL_TONE.secondary} min-h-[40px] px-[12px] py-[7px] font-text text-label`}
+```
+
+Résultat mesuré :
+
+| Indicateur | Avant P1 | Après P1 |
+| --- | --- | --- |
+| Sites partageant la primitive | 26 | **90** (dans 45 fichiers) |
+| Pastilles d'action en classes littérales | 58 | **10**, toutes justifiées |
+| Tabulateurs segmentés dupliqués | 5 | **0** (`PILL_SEGMENT` + `_ON`/`_OFF`) |
+| `rounded-[14px]` / `rounded-[12px]` | 12 / 20 | **0** (`rounded-panel` / `rounded-surface`) |
+
+Les 10 exceptions, volontaires : `Header:275` (survol + `focus-visible:bg`), `PatientRecord:548`
+et `WaitingSection:341` (pastille **contour** `bg-white ring-1`, une variante qui n'existe pas
+encore), `PatientRecord:824/966`, `MedicineManagement:40`, `PrescriptionPrintPreferences:11`,
+`PermissionsDialog:120`, `PatientLookup`-like conditionnels, `PatientPhotoDialog` et
+`ChronicTreatmentWindow` (constantes de module désormais recomposées). Chacune demande une
+variante nommée (`outline`, `soft-ink`, `toggle`) : c'est le lot suivant.
+
+### Rayons : la hiérarchie est rétablie
+
+| Élément | Avant | Après |
+| --- | --- | --- |
+| `FIELD` (tous les champs cliniques) | `rounded-[14px]` | **`rounded-field` 8 px** |
+| `ui/input`, `ui/textarea` | `rounded-card` 10 px | **`rounded-field` 8 px** |
+| Sections d'écran | `rounded-[12px]` (20 sites) | `rounded-surface` 12 px (jeton) |
+| Fenêtres, popovers, toasts | `rounded-[14px]` (12 sites) | `rounded-panel` 14 px (jeton) |
+
+Un champ (8 px) est désormais **moins arrondi** que la carte qui le porte (10–12 px) : la forme
+redevient le signal de la fonction. Deux jetons remplacent 32 valeurs arbitraires **sans déplacer
+un pixel** sur les surfaces ; seul le rayon des champs change, et c'est la décision demandée.
+
+### Garde-fous ajoutés au test
+
+`tools/design_system_test.ts` vérifie maintenant en plus :
+
+- ≥ 70 sites composés, et **aucun** ne recopie `rounded-full`, `clinical-touch` ou
+  `focus-visible:outline-2` (invariants portés par `PILL_BASE`) ;
+- `FIELD` en `rounded-field`, et l'absence de `rounded-[14px]` / `rounded-[12px]` ;
+- l'export de `PILL_BASE`, `PILL_TONE`, `PILL_SEGMENT`.
+
+### Vérifications
+
+```
+npx tsc --noEmit                → 0 erreur
+npx tsc -p tsconfig.tools.json  → 0 erreur
+npm test                        → 94/94
+npm run build                   → ✓ 8,8 s · 479 kB · First Load 581 kB
+GET /                           → 200 · 0 interpolation inerte
+Classes livrées (CSS)           → .rounded-field / .rounded-panel / .rounded-surface
+                                  = var(--radius-field | --radius-panel | --radius-surface)
+Hex en dur dans les .tsx        → 1 640 → 1 302 (P0) → 1 257 (P1)
+```
+
+### Incidents de la migration (et ce qu'ils apprennent)
+
+1. **P0** : interpolation dans une chaîne à guillemets doubles → classe littérale `${…}` rendue à
+   l'écran, invisible pour `tsc` et pour le build. Corrigé, puis interdit par test.
+2. **P1** : un ternaire `${on ? … : …}` déjà présent a été re-ternarisé par un remplacement trop
+   naïf (4 fichiers cassés, `tsc` a parlé immédiatement). Restauration par `git checkout`, puis
+   remplacement des **littéraux d'état** (`"bg-navy text-[#e6eff9]"` → `PILL_SEGMENT_ON`) sans
+   toucher au ternaire.
+   Leçon : sur du JSX, remplacer des *valeurs* (jetons, littéraux) est sûr ; réécrire des
+   *structures* (ternaires, préfixes) doit être fait expression par expression, pas par regex
+   globale.

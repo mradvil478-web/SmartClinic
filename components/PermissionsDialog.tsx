@@ -22,6 +22,7 @@ import {
 import type { Member, PermissionId } from "@/lib/mock-data";
 import { MemberAvatar } from "./MemberAvatar";
 import { Modal } from "./Modal";
+import { PILL_BASE, PILL_TONE } from "@/components/ui/pill";
 
 const roleLabel = (role: Member["role"]) =>
   role === "doctor" ? "Médecin" : "Infirmier";
@@ -96,7 +97,7 @@ export function PermissionsDialog() {
               variant="ghost" size={null}
               type="button"
               onClick={close}
-              className="clinical-touch ml-auto min-h-[40px] cursor-pointer rounded-full bg-navy px-[14px] py-[7px] font-text text-meta font-semibold leading-none text-[#f5fdff] transition-[filter,transform] hover:brightness-125 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1020]"
+              className={`${PILL_BASE} ${PILL_TONE.primary} ml-auto min-h-[40px] px-[14px] py-[7px] font-text text-meta active:scale-[0.99]`}
             >
               Fermer
             </Button>
@@ -108,7 +109,7 @@ export function PermissionsDialog() {
               type="button"
               disabled={sameSet(draft, defaults)}
               onClick={() => setDraft(defaults)}
-              className="clinical-touch min-h-[40px] whitespace-normal text-left cursor-pointer rounded-full bg-secondary px-[12px] py-[7px] font-text text-meta font-semibold leading-none text-navy transition-colors hover:bg-secondary-hover disabled:cursor-default disabled:opacity-45 disabled:hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+              className={`${PILL_BASE} ${PILL_TONE.secondary} min-h-[40px] whitespace-normal text-left px-[12px] py-[7px] font-text text-meta disabled:cursor-default disabled:opacity-45 disabled:hover:bg-secondary`}
             >
               <RotateCcw aria-hidden="true" className="size-[12px]" /> Rétablir les autorisations par défaut du profil {role.toLowerCase()}
             </Button>
@@ -132,7 +133,7 @@ export function PermissionsDialog() {
                   permissions: draft,
                 })
               }
-              className="clinical-touch min-h-[40px] whitespace-normal text-left cursor-pointer rounded-full bg-navy px-[14px] py-[7px] font-text text-meta font-semibold leading-none text-[#f5fdff] transition-[filter,transform] hover:brightness-125 disabled:cursor-default disabled:brightness-90 disabled:opacity-60 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1020]"
+              className={`${PILL_BASE} ${PILL_TONE.primary} min-h-[40px] whitespace-normal text-left px-[14px] py-[7px] font-text text-meta disabled:cursor-default disabled:brightness-90 disabled:opacity-60 active:scale-[0.99]`}
             >
               <Save aria-hidden="true" className="size-[12px]" /> Enregistrer les autorisations
             </Button>
