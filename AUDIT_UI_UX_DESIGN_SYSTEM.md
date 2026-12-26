@@ -1073,3 +1073,39 @@ npm test                         → 95/95
 tools/design_system_test.ts      → OK (15 garde-fous)
 npm run build                    → ✓ 12,0 s · / 484 kB · First Load 587 kB
 ```
+
+## 22. Lot P9 — les primitives d’action prennent la forme de la source (livré, non poussé)
+
+Jusqu’ici le dépôt arrondissait **toutes** ses actions en pastille (`rounded-full`). La source ne
+fait pas cela : `doctor/src/index.css` `.ui-btn` est un rectangle à **rayon 8 px**, bordure 1 px
+transparente, graisse 600, chasse 0,005 em, `active` qui descend d’un pixel, ombre
+`0 1px 2px #055a6433` et survol `--color-primary-dark`. C’était l’écart de forme le plus visible
+de toute l’application.
+
+| Primitive | Avant | Après (recette de la source) |
+|---|---|---|
+| `PILL_BASE`, `PILL_TONE`, `PILL_PRIMARY_ON`, `PILL_PRIMARY`, `PILL_SECONDARY`, `PILL_DANGER`, `PILL_GHOST` | `rounded-full`, survol par `brightness-125`, `active:scale-[0.99]` | `rounded-field` (8 px), survol **`bg-primary-hover`** `#056d77`, ombre `0 1px 2px #055a6433` → `0 2px 8px #055a6442`, `active:translate-y-px`, chasse 0,005 em |
+| `PILL_TONE.secondary` / `PILL_SECONDARY` | gris `bg-secondary` | **blanc + filet `--color-border`**, encre `#47606f`, survol `bg-surface` + filet fort + encre forte |
+| `PILL_TONE.ghost` / `PILL_GHOST` | encre `#5c626b` | encre `#47606f`, survol `bg-surface-hover` + encre forte |
+| `Button` (shadcn) | `rounded-card` 12, `text-sm` 16, anneau `ring-ring/50`, `h-9` | `rounded-field`, `text-label` 13, anneau teal `ring-primary/20`, `h-10` (cible tactile), ombre primaire |
+| `Input` | filet `#75808f`, anneau `ring-ring/50` | filet `#dbe3e9`, focus `border-primary` + anneau teal 3 px |
+| `Badge` | `text-xs` 16, graisse 500, `px-2 py-0.5` | `10,5 px / 700`, `px-[8px] py-[3px]`, chasse 0,03 em, filets par variante (`primary`, `line`) |
+| `Pagination` | tuiles `24 px rounded-full` | tuiles **30 px `rounded-field`**, chiffres 12,5 tabulaires, actif teal plein — la géométrie de la source |
+
+Ce qui **reste** en pastille, et pourquoi : les bascules segmentées (`PILL_TOGGLE`,
+`PILL_SEGMENT` — la source a bien un `.tab-bar__item--pill` rond), les badges de compte, les
+puces de statut et les filtres. Le disque est réservé aux étiquettes et aux filtres ; le
+rectangle à 8 px aux **actions**, exactement la distinction de la source.
+
+Écart maintenu : les hauteurs restent à 40 px (source 34 px, `--btn-h-md`), la cible tactile du
+contrat l’emportant sur la copie au pixel.
+
+```
+npx tsc --noEmit                 → 0
+npx tsc -p tsconfig.tools.json   → 0
+npm test                         → 95/95
+tools/design_system_test.ts      → OK (15 garde-fous)
+npm run build                    → ✓ 11,0 s · / 484 kB · First Load 587 kB
+CSS livré                        → .rounded-field · .bg-primary-hover · .border-line ·
+                                   .text-text-secondary · .hover\:shadow-[0_2px_8px_…]
+```

@@ -26,7 +26,7 @@ function pageList(page: number, pages: number): (number | "gap")[] {
 }
 
 const CONTROL =
-  "flex size-[24px] cursor-pointer items-center justify-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+  "flex size-[30px] cursor-pointer items-center justify-center rounded-field font-text text-[12.5px] font-semibold tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 /**
  * Page browser: a summary on the left, a segmented control on the right. Numbered pages carry
