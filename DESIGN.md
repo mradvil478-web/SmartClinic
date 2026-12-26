@@ -15,13 +15,16 @@ Les jetons effectifs sont définis dans `app/globals.css` (`@theme`).
 
 | Rôle | Couleur | Usage |
 | --- | --- | --- |
-| Marine / primaire | `#232c44` | actions principales, texte fort, focus |
+| Teal / primaire | `#057b86` (survol `#056d77`, doux `#e6f5f6`) | actions principales, focus, segment actif |
+| Marine / chrome | `#10253b` | rail, en-têtes forts ; `text-navy` pour le texte fort |
 | Blanc | `#ffffff` | surfaces principales |
-| Fond application | `#edeff3` | fond autour des panneaux |
+| Fond application | `#f3f6f7` | fond autour des panneaux |
 | Surface secondaire | `#f7f9fb` | cartes et zones secondaires |
 | Gris doux | `#eef1f5`, `#f1f4f8` | fonds et contrôles secondaires |
-| Texte secondaire | `#5c6571` | métadonnées et aide |
-| Citron | `#aae009` | accent et état positif avec texte foncé |
+| Texte secondaire | `#5c6874` | métadonnées et aide |
+| Citron (en retrait) | `#aae009` | accent historique encore présent dans 17 classes ; à remplacer par `bg-primary-soft` (lot P6) |
+| Succès | fond `#e6f5ee`, encre `#1b7a52` | état positif, texte lisible |
+| Alerte douce | fond `#fcf2df`, filet `#c59e67`, encre `#8a5a12` | état à surveiller |
 | Alerte | fond `#ffe3b0`, texte `#77480a` | état nécessitant attention |
 | Erreur | jeton `--color-destructive` `#9b1c1c` (survol `--color-destructive-hover` `#7f1d1d`, fond `#fde2e1`) | actions destructives, erreurs de champ, bordures invalides — **un seul rouge pour un seul rôle** |
 | Encre désactivée | `#c3cad4` | uniquement sur un contrôle `disabled` (exempté de contraste) ; jamais du texte lisible |
