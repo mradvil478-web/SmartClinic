@@ -643,7 +643,7 @@ export function ConsultationPrescriptionPanel({ consultationId }: { consultation
                           hasIncompleteLines
                         }
                         onClick={() => print("plain")}
-                        className="clinical-touch min-h-[40px] flex cursor-pointer items-center gap-[4px] rounded-full bg-white px-[9px] py-[4px] font-text text-meta font-semibold leading-none text-navy ring-inset ring-1 ring-[#e4e9f0] transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:cursor-not-allowed disabled:text-[#c3cad4]"
+                        className={`${PILL_BASE} ${PILL_TONE.outline} min-h-[40px] flex items-center gap-[4px] px-[9px] py-[4px] font-text text-meta disabled:text-[#c3cad4]`}
                       >
                         <Printer aria-hidden="true" className="size-[12px] shrink-0" strokeWidth={1.75} />
                         Imprimer
@@ -657,7 +657,7 @@ export function ConsultationPrescriptionPanel({ consultationId }: { consultation
                         }
                         onClick={() => print("souches")}
                         aria-label="Imprimer 3 souches"
-                        className="clinical-touch min-h-[40px] flex cursor-pointer items-center gap-[4px] rounded-full bg-white px-[9px] py-[4px] font-text text-meta font-semibold leading-none text-navy ring-inset ring-1 ring-[#e4e9f0] transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:cursor-not-allowed disabled:text-[#c3cad4]"
+                        className={`${PILL_BASE} ${PILL_TONE.outline} min-h-[40px] flex items-center gap-[4px] px-[9px] py-[4px] font-text text-meta disabled:text-[#c3cad4]`}
                       >
                         <Printer aria-hidden="true" className="size-[12px] shrink-0" strokeWidth={1.75} />
                         Imprimer 3 souches
@@ -743,7 +743,7 @@ export function ConsultationPrescriptionPanel({ consultationId }: { consultation
                     {medicineFile.loading && <p role="status" className="text-meta">Chargement du fichier médicaments…</p>}
                     {medicineFile.error && <p role="alert" className="text-meta text-destructive">Fichier médicaments indisponible. Rouvrez la consultation pour réessayer.</p>}
                       </div>
-                    {canEdit && <button type="button" onClick={() => setPersonalDialogOpen(true)} className="clinical-touch min-h-[40px] shrink-0 rounded-full bg-white px-3 text-meta font-semibold text-navy ring-1 ring-inset ring-[#ccd7e3] hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Ajouter un médicament personnel</button>}
+                    {canEdit && <button type="button" onClick={() => setPersonalDialogOpen(true)} className={`${PILL_BASE} ${PILL_TONE.outline} min-h-[40px] shrink-0 px-3 text-meta`}>Ajouter un médicament personnel</button>}
                     </div>
                     {canEdit && (searchChoiceId.startsWith("medicine:") || searchChoiceId.startsWith("create:")) && <div className="mt-3 border-t border-[#e4e9f0] pt-3">{searchDetailPanel}</div>}
                   </div>
@@ -862,7 +862,7 @@ export function ConsultationPrescriptionPanel({ consultationId }: { consultation
                       type="button"
                       disabled={!canEdit}
                       onClick={() => { setSelectedRunning([]); setPendingRunning(true); }}
-                      className="mt-[8px] clinical-touch min-h-[40px] cursor-pointer disabled:cursor-not-allowed disabled:opacity-40 rounded-full bg-white px-[10px] py-[5px] font-text text-meta font-semibold leading-none text-navy ring-inset ring-1 ring-[#e4e9f0] transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                      className={`${PILL_BASE} ${PILL_TONE.outline} mt-[8px] min-h-[40px] disabled:opacity-40 px-[10px] py-[5px] font-text text-meta`}
                     >
                       Renouveler le traitement chronique
                     </button>

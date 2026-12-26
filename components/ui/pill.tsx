@@ -86,9 +86,24 @@ export const PILL_TONE = {
     "bg-secondary text-navy hover:bg-secondary-hover focus-visible:outline-navy",
   ghost:
     "text-[#5c626b] hover:bg-secondary hover:text-navy focus-visible:outline-navy",
+  /** Action tertiaire posée sur une surface déjà teintée : pas de fond, encre douce. */
+  soft:
+    "text-ink-soft hover:bg-white hover:text-navy focus-visible:outline-navy",
+  /** Action bordée sur surface blanche : le contour porte la forme, pas le fond. */
+  outline:
+    "bg-white text-navy ring-1 ring-inset ring-[#dbe2ec] hover:bg-secondary focus-visible:outline-navy",
   danger:
     "bg-destructive text-white hover:bg-destructive-hover focus-visible:outline-destructive",
 } as const;
+
+/** Bascule d'état (filtres de barre d'outils, préférences) : une seule variante de
+    forme, deux tonalités — la couleur ne porte jamais seule l'état, l'`aria-pressed`
+    ou le libellé doivent l'accompagner. */
+export const PILL_TOGGLE =
+  "clinical-touch cursor-pointer rounded-full font-semibold leading-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
+export const PILL_TOGGLE_ON = "bg-navy text-white ring-navy";
+export const PILL_TOGGLE_OFF =
+  "bg-white text-[#5c626b] ring-1 ring-inset ring-[#e4e9f0] hover:bg-accent";
 
 /** Tabulateur segmenté (Mon profil, Paramètres, Dossiers, Finances) : l'état actif est
     une bascule de tonalité, la géométrie reste au site. */

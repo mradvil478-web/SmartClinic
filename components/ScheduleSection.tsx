@@ -32,6 +32,7 @@ import { ScheduleAppointment } from "./ScheduleAppointment";
 import { DatePicker } from "./DatePicker";
 import { EmptyState } from "./EmptyState";
 import { SearchField } from "./SearchField";
+import { PILL_BASE, PILL_TONE } from "@/components/ui/pill";
 
 type View = "day" | "week";
 
@@ -381,20 +382,20 @@ export function ScheduleSection() {
               </Button>;
             })}
           </div>
-          <div className="w-full min-w-0 sm:ml-auto sm:w-[260px] xl:shrink-0">
+          <div className="w-full min-w-0 sm:ml-auto sm:w-[260px] lg:shrink-0">
             <SearchField value={patientQuery} onChange={setPatientQuery} label="Rechercher un patient dans l’agenda" placeholder="Nom ou numéro de dossier…" clearLabel="Effacer la recherche de patient" width="w-full" touchFriendly />
           </div>
         </div>
-        <div className="mt-3 flex min-h-0 min-w-0 flex-1 flex-col gap-3 xl:flex-row">
-          <aside id="agenda-filter-panel" aria-label="Filtres et date de l’agenda" className="flex shrink-0 flex-col gap-4 rounded-surface border border-[#e5eaf1] bg-[#f8fafc] p-3 xl:w-[232px] xl:overflow-y-auto">
+        <div className="mt-3 flex min-h-0 min-w-0 flex-1 flex-col gap-3 lg:flex-row">
+          <aside id="agenda-filter-panel" aria-label="Filtres et date de l’agenda" className="flex shrink-0 flex-col gap-4 rounded-surface border border-[#e5eaf1] bg-[#f8fafc] p-3 lg:w-[232px] lg:overflow-y-auto">
             <section aria-labelledby="agenda-date-filter-title">
               <h2 id="agenda-date-filter-title" className="mb-2 font-text text-meta font-semibold uppercase tracking-[0.06em] text-ink-soft">Date</h2>
               <label htmlFor="agenda-date" className="sr-only">Date sélectionnée</label>
               <DatePicker id="agenda-date" label="la date de l’agenda" value={selectedDate} onChange={setSelectedDate} min="1900-01-01" max="2100-12-31" />
               <div className="mt-2 grid grid-cols-[40px_40px_1fr] gap-1.5">
-                <button type="button" aria-label={view === "day" ? "Jour précédent" : "Semaine précédente"} onClick={() => setSelectedDate(shiftDate(selectedDate, view === "day" ? -1 : -7))} className="clinical-touch grid min-h-[40px] min-w-[40px] place-items-center rounded-full bg-white text-navy ring-1 ring-inset ring-[#e1e7ef] transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-navy"><ChevronLeft aria-hidden="true" className="size-4" /></button>
-                <button type="button" aria-label={view === "day" ? "Jour suivant" : "Semaine suivante"} onClick={() => setSelectedDate(shiftDate(selectedDate, view === "day" ? 1 : 7))} className="clinical-touch grid min-h-[40px] min-w-[40px] place-items-center rounded-full bg-white text-navy ring-1 ring-inset ring-[#e1e7ef] transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-navy"><ChevronRight aria-hidden="true" className="size-4" /></button>
-                <button type="button" onClick={() => setSelectedDate(localAgendaStamp().slice(0, 10))} className="clinical-touch min-h-[40px] whitespace-nowrap rounded-full bg-white px-2 text-meta font-semibold text-navy ring-1 ring-inset ring-[#e1e7ef] transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-navy">Aujourd’hui</button>
+                <button type="button" aria-label={view === "day" ? "Jour précédent" : "Semaine précédente"} onClick={() => setSelectedDate(shiftDate(selectedDate, view === "day" ? -1 : -7))} className={`${PILL_BASE} ${PILL_TONE.outline} grid min-h-[40px] min-w-[40px] place-items-center`}><ChevronLeft aria-hidden="true" className="size-4" /></button>
+                <button type="button" aria-label={view === "day" ? "Jour suivant" : "Semaine suivante"} onClick={() => setSelectedDate(shiftDate(selectedDate, view === "day" ? 1 : 7))} className={`${PILL_BASE} ${PILL_TONE.outline} grid min-h-[40px] min-w-[40px] place-items-center`}><ChevronRight aria-hidden="true" className="size-4" /></button>
+                <button type="button" onClick={() => setSelectedDate(localAgendaStamp().slice(0, 10))} className={`${PILL_BASE} ${PILL_TONE.outline} min-h-[40px] whitespace-nowrap px-2 text-meta`}>Aujourd’hui</button>
               </div>
               {view === "week" && <p className="mt-2 text-[11px] leading-[1.4] text-ink-soft">{weekRangeLabel(days[0].date, days[6].date)}</p>}
             </section>

@@ -960,7 +960,7 @@ export function ConsultationWindow() {
               {elapsedLabel}
             </span>
 
-            {!consult.finishedAt && !readOnly && (consult.suspendedAtMs === undefined ? <button type="button" aria-label="Mettre en attente" title="Mettre en attente" onClick={() => setConfirmSuspend(true)} className="clinical-touch inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-white px-[14px] text-label font-semibold text-navy ring-1 ring-inset ring-[#cdd7e3] hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy xl:px-[10px]"><Pause aria-hidden="true" className="size-[13px]" /><span className="xl:hidden">Mettre en attente</span><span className="hidden xl:inline">Attente</span></button> : <button type="button" aria-label="Reprendre en salle de consultation" title="Reprendre en salle de consultation" onClick={() => setConfirmResume(true)} className="clinical-touch inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-white px-[14px] text-label font-semibold text-navy ring-1 ring-inset ring-[#cdd7e3] hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy xl:px-[10px]"><Pause aria-hidden="true" className="size-[13px]" /><span className="xl:hidden">Reprendre en salle de consultation</span><span className="hidden xl:inline">Reprendre</span></button>)}
+            {!consult.finishedAt && !readOnly && (consult.suspendedAtMs === undefined ? <button type="button" aria-label="Mettre en attente" title="Mettre en attente" onClick={() => setConfirmSuspend(true)} className={`${PILL_BASE} ${PILL_TONE.outline} inline-flex min-h-[40px] items-center gap-1.5 px-[14px] text-label xl:px-[10px]`}><Pause aria-hidden="true" className="size-[13px]" /><span className="xl:hidden">Mettre en attente</span><span className="hidden xl:inline">Attente</span></button> : <button type="button" aria-label="Reprendre en salle de consultation" title="Reprendre en salle de consultation" onClick={() => setConfirmResume(true)} className={`${PILL_BASE} ${PILL_TONE.outline} inline-flex min-h-[40px] items-center gap-1.5 px-[14px] text-label xl:px-[10px]`}><Pause aria-hidden="true" className="size-[13px]" /><span className="xl:hidden">Reprendre en salle de consultation</span><span className="hidden xl:inline">Reprendre</span></button>)}
             {!consult.finishedAt && (readOnly ? (
               <span className="rounded-full bg-[#eef1f5] px-[10px] py-[6px] font-text text-meta font-semibold text-muted-foreground">Lecture seule</span>
             ) : (
@@ -981,9 +981,9 @@ export function ConsultationWindow() {
             role="tabpanel"
             id="panel-consultation"
             aria-labelledby="tab-consultation"
-            className="mt-[12px] flex min-h-0 min-w-0 flex-1 flex-col gap-3 overflow-y-auto xl:flex-row xl:overflow-hidden"
+            className="mt-[12px] flex min-h-0 min-w-0 flex-1 flex-col gap-3 overflow-y-auto lg:flex-row lg:overflow-hidden"
           >
-            <fieldset disabled={readOnly} aria-label="Formulaire de consultation" className="no-scrollbar flex min-w-0 flex-col gap-[8px] xl:min-h-0 xl:flex-[2_1_0%] xl:overflow-y-auto">
+            <fieldset disabled={readOnly} aria-label="Formulaire de consultation" className="no-scrollbar flex min-w-0 flex-col gap-[8px] lg:min-h-0 lg:flex-[2_1_0%] lg:overflow-y-auto">
             <div className="flex flex-wrap items-center gap-x-[12px] gap-y-[7px] rounded-card bg-[#f7f9fb] px-[14px] py-[10px] ring-inset ring-1 ring-[#eef2f7]">
               <div className="min-w-0 basis-full sm:basis-0 sm:flex-1">
                 <p className={HEADING}>Motif de consultation</p>
@@ -1242,7 +1242,7 @@ export function ConsultationWindow() {
 
             </div>
             </fieldset>
-            <aside aria-label="Historique des consultations" className="min-w-0 xl:min-h-0 xl:flex-[1_1_0%] xl:overflow-y-auto">
+            <aside aria-label="Historique des consultations" className="min-w-0 lg:min-h-0 lg:flex-[1_1_0%] lg:overflow-y-auto">
               <ConsultationHistoryPanel current={consult} />
             </aside>
           </div>

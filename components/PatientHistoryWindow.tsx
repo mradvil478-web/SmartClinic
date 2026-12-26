@@ -260,7 +260,7 @@ export function PatientHistoryWindow() {
               </span>
             </div>
 
-            {mayEdit && <Button type="button" variant="secondary" size={null} onClick={() => setAllergyDialog(true)} className="clinical-touch mt-3 min-h-[40px] w-fit max-w-full whitespace-normal rounded-full bg-white px-3 py-2 text-left text-label font-semibold leading-[1.35] text-navy ring-1 ring-inset ring-[#e4e9f0]"><Plus aria-hidden="true" className="size-4" /> Ajouter une allergie ou intolérance</Button>}
+            {mayEdit && <Button type="button" variant="secondary" size={null} onClick={() => setAllergyDialog(true)} className={`${PILL_BASE} ${PILL_TONE.outline} mt-3 min-h-[40px] w-fit max-w-full whitespace-normal px-3 py-2 text-left text-label leading-[1.35]`}><Plus aria-hidden="true" className="size-4" /> Ajouter une allergie ou intolérance</Button>}
 
             {allergies.length === 0 ? (
               <p className="mt-[9px] rounded-field bg-white px-[10px] py-[9px] font-text text-meta leading-[1.45] tracking-[-0.01em] text-muted-foreground ring-inset ring-1 ring-[#eef2f7]">
@@ -322,7 +322,7 @@ export function PatientHistoryWindow() {
               <p className={HEADING}>Pathologies</p>
               <span className="ml-auto font-text text-meta text-muted-foreground">{pathologies.length} {pathologies.length === 1 ? "pathologie" : "pathologies"}</span>
             </div>
-            {mayEdit && <Button type="button" variant="secondary" size={null} onClick={() => setPathologyDialog(true)} className="clinical-touch mt-3 min-h-[40px] w-fit max-w-full whitespace-normal rounded-full bg-white px-3 py-2 text-left text-label font-semibold leading-[1.35] text-navy ring-1 ring-inset ring-[#e4e9f0]"><Plus aria-hidden="true" className="size-4" /> Ajouter une pathologie</Button>}
+            {mayEdit && <Button type="button" variant="secondary" size={null} onClick={() => setPathologyDialog(true)} className={`${PILL_BASE} ${PILL_TONE.outline} mt-3 min-h-[40px] w-fit max-w-full whitespace-normal px-3 py-2 text-left text-label leading-[1.35]`}><Plus aria-hidden="true" className="size-4" /> Ajouter une pathologie</Button>}
             {([['Actives', active], ['Autres statuts', other]] as const).map(([title, items]) => <div key={title}>
               <p className="mt-[12px] font-text text-meta font-semibold uppercase tracking-[0.05em] text-ink-soft">{title} · {items.length}</p>
               {items.length === 0 ? <p className="mt-[6px] text-meta text-muted-foreground">{title === 'Actives' ? 'Aucune pathologie active renseignée.' : 'Aucune pathologie avec un autre statut.'}</p> : <ul className="mt-[6px] flex flex-col gap-[5px]">{items.map(item => {

@@ -535,3 +535,66 @@ Hex en dur dans les .tsx        → 1 640 → 1 302 (P0) → 1 257 (P1)
    Leçon : sur du JSX, remplacer des *valeurs* (jetons, littéraux) est sûr ; réécrire des
    *structures* (ternaires, préfixes) doit être fait expression par expression, pas par regex
    globale.
+
+---
+
+## 13. Journal P1-bis : variantes et seuil `lg` (livré, non poussé)
+
+### Variantes de pastille
+
+| Variante | Rôle | Sites |
+| --- | --- | --- |
+| `PILL_TONE.outline` | action bordée sur blanc, anneau neutre unique | **18** dans 10 fichiers |
+| `PILL_TONE.soft` | action tertiaire sur surface teintée | 1 (RoomsSetting) |
+| `PILL_TOGGLE` + `_ON`/`_OFF` | bascule à deux états (`aria-pressed` exigé) | 2 (filtres d'historique du dossier, « À jeun ») |
+| `PILL_SEGMENT` + `_ON`/`_OFF` | tabulateurs segmentés | 5 |
+
+Le gain le plus concret est `outline` : **dix couleurs d'anneau** différentes
+(`#dbe2ec`, `#d5dde7`, `#ccd7e3`, `#cdd7e3`, `#aebccc`, `#e1e7ef`, `#cbd3dd`, `#cbd4df`,
+`#cbd9ed`, `#e4e9f0`) décrivaient le même geste. Il n'en reste qu'une.
+
+### État réel du parc de pastilles
+
+| Famille | Nombre |
+| --- | --- |
+| Sites employant la primitive | **282** dans 47 fichiers |
+| Bascules conditionnelles à état propre | 25 |
+| Autres densités / encres spécifiques | 25 |
+| Pastilles sémantiques (alerte, danger atténué, information) | 10 |
+| Contours à anneau non neutre | 4 |
+| Contour par `border` plutôt que `ring` | 1 |
+
+Les 65 sites restants ne sont **pas** des oublis : ce sont des états que la
+primitive ne nomme pas encore (bascules à trois états, alertes) ou des densités
+volontairement différentes. La règle appliquée : on ne normalise pas un site dont
+la sémantique diffère ; on ajoute une variante nommée quand le besoin est partagé.
+
+### Seuil de mise en page : `lg` (1024) au lieu de `xl` (1280)
+
+| Vue | Avant | Après |
+| --- | --- | --- |
+| Consultation | formulaire + historique empilés jusqu'à 1280 | **deux panneaux dès 1024** (`lg:flex-row`, colonnes `2fr / 1fr`) |
+| Agenda | rail de filtres au-dessus de la grille jusqu'à 1280 | **rail 232 px à côté de la grille dès 1024** |
+
+Motif : l'iPad en paysage (1024–1180) et un portable 1280 à 125 % de zoom
+(1024 px effectifs) sont des configurations de cabinet courantes ; à ces largeurs,
+le médecin perdait la colonne d'historique — c'est-à-dire précisément la fonction
+qui justifie l'écran à deux panneaux. `xl` reste le seuil du **troisième** panneau.
+
+### Vérifications
+
+```
+npx tsc --noEmit                → 0
+npx tsc -p tsconfig.tools.json  → 0
+npm test                        → 94/94 (garde-fous étendus : tons, bascules, seuil lg)
+npm run build                   → ✓ 12,3 s · 479 kB · First Load 581 kB
+CSS livré                       → .lg\:flex-row, .lg\:w-\[232px\], .lg\:flex-\[2_1_0%\]
+```
+
+### Incident
+
+`RoomsSetting` : un remplacement de préfixe a laissé une chaîne non refermée
+(`…outline-navy"` en fin de littéral). `tsc` a échoué immédiatement, correction
+en une passe. Leçon identique à la précédente : sur des attributs `className`,
+remplacer la **valeur entière** de l'attribut, jamais un préfixe au milieu d'un
+littéral.

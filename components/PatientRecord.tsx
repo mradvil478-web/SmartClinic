@@ -61,7 +61,7 @@ import { SearchField } from "./SearchField";
 
 import { DOCUMENT_KIND, DOCUMENT_STATUS, INVOICE_STATUS, STATUS_TONE_CLASS } from "@/lib/ui-status";
 import { StatusBadge } from "./StatusBadge";
-import { PILL_BASE, PILL_SECONDARY, PILL_SEGMENT, PILL_SEGMENT_OFF, PILL_SEGMENT_ON, PILL_TONE } from "@/components/ui/pill";
+import { PILL_BASE, PILL_SECONDARY, PILL_SEGMENT, PILL_SEGMENT_OFF, PILL_SEGMENT_ON, PILL_TOGGLE, PILL_TOGGLE_OFF, PILL_TOGGLE_ON, PILL_TONE } from "@/components/ui/pill";
 
 /** The record's two subjects: what has happened to this patient, and what it costs. */
 const PANES = [
@@ -545,7 +545,7 @@ export function PatientRecord() {
                 aria-expanded={expressMenuOpen}
                 aria-controls="express-orders-menu"
                 onClick={() => setExpressMenuOpen((open) => !open)}
-                className="clinical-touch flex min-h-[40px] shrink-0 items-center justify-center gap-[6px] rounded-full bg-white px-[12px] font-text text-label font-semibold leading-none text-navy ring-1 ring-inset ring-[#dbe2ec] hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                className={`${PILL_BASE} ${PILL_TONE.outline} flex min-h-[40px] shrink-0 items-center justify-center gap-[6px] px-[12px] font-text text-label`}
               >
                 <Plus className="size-[14px]" strokeWidth={1.75} aria-hidden="true" />
                 Actions
@@ -630,7 +630,7 @@ export function PatientRecord() {
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
               <h2 className="text-label font-semibold uppercase tracking-[0.05em] text-[#3f4652]">Préconsultation</h2>
               <p className="text-label text-[#4a5565]">{recordedLocalDay(preconsult.recordedAt) ? new Date(preconsult.recordedAt!).toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" }) : "Date non renseignée"} · {preconsult.at || "Heure non renseignée"} · {preconsultTaker(preconsult) ? memberDisplayName(preconsultTaker(preconsult)!, state.signedInId) : "Auteur non identifié"}</p>
-              <button type="button" onClick={() => dispatch({ type: "preconsult", patient: patient.id })} className="clinical-touch ml-auto min-h-[40px] rounded-full bg-white px-[14px] py-[8px] text-label font-semibold text-navy ring-inset ring-1 ring-[#cbd3dd] hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Voir la fiche</button>
+              <button type="button" onClick={() => dispatch({ type: "preconsult", patient: patient.id })} className={`${PILL_BASE} ${PILL_TONE.outline} ml-auto min-h-[40px] px-[14px] py-[8px] text-label`}>Voir la fiche</button>
             </div>
             <dl aria-label="Constantes de préconsultation" className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-4 xl:grid-cols-8">
               {VITAL_FIELDS.filter(vital => (preconsult.vitals[vital.key] ?? "").trim()).map(vital => {
@@ -821,7 +821,7 @@ export function PatientRecord() {
                     key={filter.id}
                     aria-pressed={activeHistoryFilter === filter.id}
                     onClick={() => setHistoryFilter(filter.id)}
-                    className={`clinical-touch min-h-[40px] shrink-0 cursor-pointer whitespace-nowrap rounded-full px-[9px] py-[6px] font-text text-meta font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${activeHistoryFilter === filter.id ? "bg-navy text-white" : "bg-white text-[#5c626b] ring-1 ring-inset ring-[#e4e9f0] hover:bg-accent"}`}
+                    className={`${PILL_TOGGLE} min-h-[40px] shrink-0 whitespace-nowrap px-[9px] py-[6px] font-text text-meta ${activeHistoryFilter === filter.id ? PILL_TOGGLE_ON : PILL_TOGGLE_OFF}`}
                   >
                     {filter.label}{" "}
                     {historyCounts[filter.id] > 0 && <span className={`ml-1 inline-flex min-w-[21px] items-center justify-center rounded-full px-1.5 py-0.5 tabular-nums ${activeHistoryFilter === filter.id ? "bg-white/20 text-white" : "bg-[#eef1f5] text-[#344054]"}`}>

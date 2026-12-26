@@ -12,6 +12,7 @@ import { useDashboard, roomKey } from "@/lib/dashboard-context";
 import { DOCTOR_ROOMS } from "@/lib/mock-data";
 import { ROOM_NAME_LIMIT } from "@/lib/cabinet-settings";
 import { MemberAvatar } from "./MemberAvatar";
+import { PILL_BASE, PILL_TONE } from "@/components/ui/pill";
 
 const FIELD =
   "clinical-touch h-[40px] w-full max-w-full sm:w-[180px] sm:max-w-[48%] rounded-[6px] bg-white px-[7px] font-text text-[16px] sm:text-body font-semibold leading-none tracking-[-0.01em] text-navy border border-input transition-colors placeholder:font-normal placeholder:text-muted-foreground hover:border-[#596579] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
@@ -60,7 +61,7 @@ export function RoomsSetting() {
           onClick={() => {
             dispatch({ type: "roomsReset" });
           }}
-          className="clinical-touch ml-auto min-h-[40px] cursor-pointer rounded-full px-[12px] py-[6px] font-text text-meta font-semibold leading-none text-ink-soft transition-colors hover:bg-white hover:text-navy disabled:cursor-default disabled:text-[#737c89] disabled:opacity-100 disabled:hover:bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+          className={`${PILL_BASE} ${PILL_TONE.soft} ml-auto min-h-[40px] px-[12px] py-[6px] font-text text-meta disabled:text-[#737c89] disabled:opacity-100 disabled:hover:bg-transparent`}
         >
           <RotateCcw aria-hidden="true" className="mr-1 inline size-[12px]" /> Rétablir les salles de consultation
         </Button>

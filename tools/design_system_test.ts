@@ -129,4 +129,28 @@ const field = read('components/form.ts');
 assert.ok(field.includes('text-[16px] sm:text-body'), 'FIELD : 16 px au mobile');
 assert.ok(field.includes('aria-[invalid=true]:border-destructive'), 'FIELD : rouge unique');
 
+/** 8. Variantes de pastille disponibles et employées. */
+for (const name of ['PILL_TOGGLE', 'PILL_TOGGLE_ON', 'PILL_TOGGLE_OFF']) {
+  assert.ok(pill.includes(`export const ${name}`), `pill.tsx exporte ${name}`);
+}
+for (const tone of ['primary', 'secondary', 'ghost', 'soft', 'outline', 'danger']) {
+  assert.ok(pill.includes(`${tone}:`), `PILL_TONE.${tone} existe`);
+}
+const usesOutline = [...sources.values()].filter((s) => s.includes('PILL_TONE.outline')).length;
+const usesToggle = [...sources.values()].filter((s) => s.includes('PILL_TOGGLE')).length;
+assert.ok(usesOutline >= 8, `pastilles contour composées (${usesOutline} fichiers)`);
+assert.ok(usesToggle >= 1, `bascules composées (${usesToggle} fichiers)`);
+
+/** 9. Deux panneaux dès lg (1024) sur la Consultation et l'Agenda, pas à xl (1280). */
+const consult = read('components/ConsultationWindow.tsx');
+assert.ok(consult.includes('lg:flex-row'), 'Consultation : deux panneaux dès lg');
+assert.equal(/xl:flex-row/.test(consult), false, 'Consultation : plus de seuil xl pour les panneaux');
+assert.ok(consult.includes('lg:flex-[2_1_0%]') && consult.includes('lg:flex-[1_1_0%]'),
+  'Consultation : colonnes 2fr / 1fr dès lg');
+const agenda = read('components/ScheduleSection.tsx');
+assert.ok(agenda.includes('lg:w-[232px]'), 'Agenda : rail de filtres dès lg');
+assert.equal(/xl:w-\[232px\]/.test(agenda), false, 'Agenda : plus de rail à xl seulement');
+assert.ok(/className="mt-3 flex min-h-0 min-w-0 flex-1 flex-col gap-3 lg:flex-row"/.test(agenda),
+  'Agenda : rangée rail + grille dès lg');
+
 console.log('OK design system : pastille unique, un seul rouge, jetons, tactile et champ 16 px');

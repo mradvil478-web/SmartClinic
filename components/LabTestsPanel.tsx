@@ -16,7 +16,7 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Modal } from "./Modal";
 
 import { LAB_CATALOGUE, matchesLabSearch } from "@/lib/lab-catalog";
-import { PILL_BASE, PILL_SECONDARY, PILL_TONE } from "@/components/ui/pill";
+import { PILL_BASE, PILL_SECONDARY, PILL_TOGGLE, PILL_TOGGLE_OFF, PILL_TOGGLE_ON, PILL_TONE } from "@/components/ui/pill";
 
 const CARD = "min-w-0 rounded-xl border border-[#dce5ee] bg-[#f8fafc] px-[14px] py-[12px]";
 const HEADING =
@@ -285,10 +285,8 @@ export function LabTestsPanel({
               type="button"
               aria-pressed={fasting}
               onClick={() => setFasting((f) => !f)}
-              className={`clinical-touch min-h-[40px] cursor-pointer rounded-full px-[10px] py-[5px] font-text text-meta font-semibold leading-none ring-inset ring-1 transition-colors ${
-                fasting
-                  ? "bg-navy text-white ring-navy"
-                  : "bg-white text-[#5c626b] ring-[#e4e9f0] hover:bg-accent"
+              className={`${PILL_TOGGLE} min-h-[40px] px-[10px] py-[5px] font-text text-meta ring-1 ring-inset ${
+                fasting ? PILL_TOGGLE_ON : PILL_TOGGLE_OFF
               }`}
             >
               À jeun
@@ -315,7 +313,7 @@ export function LabTestsPanel({
               size={null}
               onClick={() => { setModelTitle(""); setSavingModel(true); }}
               disabled={picked.length === 0 || unavailablePicked.length > 0}
-              className="clinical-touch min-h-[40px] min-w-0 disabled:cursor-not-allowed disabled:opacity-50 w-full cursor-pointer rounded-full bg-white py-[7px] font-text text-meta font-semibold leading-none text-navy ring-inset ring-1 ring-[#dbe2ec] transition-colors hover:bg-accent"
+              className={`${PILL_BASE} ${PILL_TONE.outline} min-h-[40px] min-w-0 disabled:opacity-50 w-full py-[7px] font-text text-meta`}
             >
               <Save aria-hidden="true" className="size-[12px]" strokeWidth={1.75} />
               Enregistrer modèle
