@@ -61,6 +61,7 @@ import { SearchField } from "./SearchField";
 
 import { DOCUMENT_KIND, DOCUMENT_STATUS, INVOICE_STATUS, STATUS_TONE_CLASS } from "@/lib/ui-status";
 import { StatusBadge } from "./StatusBadge";
+import { PILL_BASE, PILL_PRIMARY_OFF, PILL_SECONDARY, PILL_SEGMENT, PILL_SEGMENT_OFF, PILL_SEGMENT_ON, PILL_TOGGLE, PILL_TOGGLE_OFF, PILL_TOGGLE_ON, PILL_TONE } from "@/components/ui/pill";
 
 /** The record's two subjects: what has happened to this patient, and what it costs. */
 const PANES = [
@@ -492,9 +493,21 @@ export function PatientRecord() {
     ["Suivi depuis", file.since ?? DASH],
   ];
 
+  /* Une consultation mise en attente est le prochain geste de ce dossier : reprendre prime sur
+     créer, et une seule action du bandeau porte la tonalité primaire. */
+  const suspendedConsults = state.consults.filter(
+    (item) => item.patientId === patient.id && !item.finishedAt && item.suspendedAtMs !== undefined,
+  );
+  const mayStartConsult = mayConsult && !patient.archived;
+  const newConsultTone = mayStartConsult
+    ? suspendedConsults.length
+      ? PILL_TONE.secondary
+      : PILL_TONE.primary
+    : PILL_PRIMARY_OFF;
+
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col px-[15px] pb-[15px]">
-      <section role="region" aria-label="Contenu du dossier patient" tabIndex={0} className="scroll-thin flex min-h-0 flex-1 flex-col overflow-y-auto focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-navy rounded-[12px] bg-white px-[22px] py-[20px]">
+      <section role="region" aria-label="Contenu du dossier patient" tabIndex={0} className="scroll-thin flex min-h-0 flex-1 flex-col overflow-y-auto focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary rounded-surface bg-white px-[22px] py-[20px]">
         {/* Patient navigation, identity, status and actions share one row on wide screens. */}
         <div className="flex min-w-0 flex-wrap items-center gap-[8px] xl:flex-nowrap">
           <div className="order-1 flex shrink-0 items-center gap-[8px]">
@@ -502,7 +515,7 @@ export function PatientRecord() {
             type="button"
             aria-label={`Retour à ${section}`}
             onClick={back}
-            className="clinical-touch flex size-[40px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#f1f4f8] text-navy transition-colors hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+            className={`${PILL_BASE} ${PILL_TONE.secondary} grid size-[40px] shrink-0 place-items-center`}
           >
             <ArrowLeft className="size-[18px]" aria-hidden="true" />
           </button>
@@ -510,8 +523,8 @@ export function PatientRecord() {
           <div className="order-2 flex min-w-[min(100%,210px)] flex-1 flex-nowrap items-center gap-[12px]">
           <div className="relative h-[46px] w-[46px] shrink-0">
             <PatientAvatar patient={patient} size={46} />
-            {mayConsult && <button type="button" aria-label={`${patient.photo ? "Gérer" : "Ajouter"} la photo de ${patient.name}`} onClick={() => setPhotoOpen(true)} className="absolute inset-0 cursor-pointer rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
-              <span aria-hidden="true" className="absolute bottom-0 right-0 flex size-[20px] items-center justify-center rounded-full border border-white bg-navy text-white"><Camera className="size-[12px]" strokeWidth={2} /></span>
+            {mayConsult && <button type="button" aria-label={`${patient.photo ? "Gérer" : "Ajouter"} la photo de ${patient.name}`} onClick={() => setPhotoOpen(true)} className="absolute inset-0 cursor-pointer rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              <span aria-hidden="true" className="absolute bottom-0 right-0 flex size-[20px] items-center justify-center rounded-full border border-white bg-primary text-white"><Camera className="size-[12px]" strokeWidth={2} /></span>
             </button>}
           </div>
           <div className="min-w-0">
@@ -531,7 +544,7 @@ export function PatientRecord() {
               <button
                 type="button"
                 onClick={() => setAppointmentOpen(true)}
-                className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-[12px] py-[7px] font-text text-label font-semibold leading-none text-navy hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                className={`${PILL_BASE} ${PILL_TONE.secondary} min-h-[40px] px-[12px] py-[7px] font-text text-label`}
               >
                 Nouveau rendez-vous
               </button>
@@ -544,7 +557,7 @@ export function PatientRecord() {
                 aria-expanded={expressMenuOpen}
                 aria-controls="express-orders-menu"
                 onClick={() => setExpressMenuOpen((open) => !open)}
-                className="clinical-touch flex min-h-[40px] shrink-0 items-center justify-center gap-[6px] rounded-full bg-white px-[12px] font-text text-label font-semibold leading-none text-navy ring-1 ring-inset ring-[#dbe2ec] hover:bg-[#f1f4f8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                className={`${PILL_BASE} ${PILL_TONE.outline} flex min-h-[40px] shrink-0 items-center justify-center gap-[6px] px-[12px] font-text text-label`}
               >
                 <Plus className="size-[14px]" strokeWidth={1.75} aria-hidden="true" />
                 Actions
@@ -552,7 +565,7 @@ export function PatientRecord() {
               {expressMenuOpen && (
                 <div
                   id="express-orders-menu"
-                  className="absolute right-0 top-full z-20 mt-2 w-[200px] max-w-[calc(100vw-32px)] rounded-[12px] bg-white p-[5px] shadow-lg ring-1 ring-[#dbe2ec]"
+                  className="absolute right-0 top-full z-20 mt-2 w-[200px] max-w-[calc(100vw-32px)] rounded-surface bg-white p-[5px] shadow-lg ring-1 ring-[#dbe2ec]"
                 >
                   <button
                     type="button"
@@ -571,7 +584,7 @@ export function PatientRecord() {
                         expressTriggerRef.current?.focus();
                       }
                     }}
-                    className={`block w-full rounded-field px-[10px] py-[9px] text-left font-text text-meta font-semibold leading-[1.3] focus-visible:outline-2 focus-visible:outline-navy ${treatments.length || mayPrescribe ? "text-navy hover:bg-[#f1f4f8]" : "text-muted-foreground"}`}
+                    className={`block w-full rounded-field px-[10px] py-[9px] text-left font-text text-meta font-semibold leading-[1.3] focus-visible:outline-2 focus-visible:outline-primary ${treatments.length || mayPrescribe ? "text-navy hover:bg-secondary" : "text-muted-foreground"}`}
                   >
                     <span className="block whitespace-nowrap">
                       Traitement chronique
@@ -588,7 +601,7 @@ export function PatientRecord() {
                       setExpressMenuOpen(false);
                       dispatch({ type: "history", patientId: patient.id });
                     }}
-                    className="block w-full rounded-field px-[10px] py-[9px] text-left font-text text-meta font-semibold leading-[1.3] text-navy hover:bg-[#f1f4f8] focus-visible:outline-2 focus-visible:outline-navy"
+                    className="block w-full rounded-field px-[10px] py-[9px] text-left font-text text-meta font-semibold leading-[1.3] text-navy hover:bg-secondary focus-visible:outline-2 focus-visible:outline-primary"
                   >
                     <span className="block">Allergies et antécédents</span>
                     <span className="mt-[3px] block text-meta font-normal text-ink-soft">Allergies, pathologies et antécédents gynéco-obstétricaux</span>
@@ -596,7 +609,7 @@ export function PatientRecord() {
                 </div>
               )}
             </div>
-            {state.consults.filter(item => item.patientId === patient.id && !item.finishedAt && item.suspendedAtMs !== undefined).map(item => <button key={item.id} type="button" onClick={() => dispatch({type:"consult",id:item.id})} className="clinical-touch min-h-[40px] rounded-full bg-[#fff1d6] px-[14px] text-label font-semibold text-[#704a0a] ring-1 ring-inset ring-[#e7c88f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Reprendre la saisie</button>)}
+            {suspendedConsults.map(item => <button key={item.id} type="button" onClick={() => dispatch({type:"consult",id:item.id})} className={`${PILL_BASE} ${PILL_TONE.primary} min-h-[40px] px-[14px] text-label`}>Reprendre la saisie</button>)}
             <button
               type="button"
               aria-disabled={!mayConsult || !!patient.archived}
@@ -609,11 +622,7 @@ export function PatientRecord() {
                       text: "L’ouverture d’une consultation est réservée au médecin. Vous pouvez consulter le dossier.",
                     })
               }
-              className={`clinical-touch flex min-h-[40px] items-center gap-[5px] rounded-full px-[14px] py-[7px] font-text text-label font-semibold leading-none transition-[filter,transform] focus-visible:outline-2 focus-visible:outline-offset-2 ${
-                mayConsult && !patient.archived
-                  ? "cursor-pointer bg-navy text-[#f5fdff] hover:brightness-125 active:scale-[0.99] focus-visible:outline-[#0b1020]"
-                  : "cursor-default bg-[#eef1f5] text-muted-foreground focus-visible:outline-navy"
-              }`}
+              className={`${PILL_BASE} ${newConsultTone} flex min-h-[40px] items-center gap-[5px] px-[14px] py-[7px] text-label`}
             >
               <Plus aria-hidden="true" className="size-[12px] shrink-0" strokeWidth={1.8} />
               Nouvelle consultation
@@ -629,17 +638,17 @@ export function PatientRecord() {
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
               <h2 className="text-label font-semibold uppercase tracking-[0.05em] text-[#3f4652]">Préconsultation</h2>
               <p className="text-label text-[#4a5565]">{recordedLocalDay(preconsult.recordedAt) ? new Date(preconsult.recordedAt!).toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" }) : "Date non renseignée"} · {preconsult.at || "Heure non renseignée"} · {preconsultTaker(preconsult) ? memberDisplayName(preconsultTaker(preconsult)!, state.signedInId) : "Auteur non identifié"}</p>
-              <button type="button" onClick={() => dispatch({ type: "preconsult", patient: patient.id })} className="clinical-touch ml-auto min-h-[40px] rounded-full bg-white px-[14px] py-[8px] text-label font-semibold text-navy ring-inset ring-1 ring-[#cbd3dd] hover:bg-[#eef2f7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Voir la fiche</button>
+              <button type="button" onClick={() => dispatch({ type: "preconsult", patient: patient.id })} className={`${PILL_BASE} ${PILL_TONE.outline} ml-auto min-h-[40px] px-[14px] py-[8px] text-label`}>Voir la fiche</button>
             </div>
             <dl aria-label="Constantes de préconsultation" className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-4 xl:grid-cols-8">
               {VITAL_FIELDS.filter(vital => (preconsult.vitals[vital.key] ?? "").trim()).map(vital => {
                 const read = preconsultRead(preconsult).readings[vital.key];
                 const out = read.level === "warning" || read.level === "danger";
-                return <div key={vital.key} className="min-w-0"><dt className="break-words text-meta leading-[1.3] text-[#4a5565]">{vital.label}</dt><dd className={`mt-1 break-words text-label font-semibold leading-[1.3] ${out ? "text-[#9b1c1c]" : "text-navy"}`}>{preconsult.vitals[vital.key]} {vital.unit}{out && <> · {read.word} <CircleAlert role="img" aria-label="Hors plage de démonstration" className="inline-block size-[14px] align-[-2px]" strokeWidth={2} /></>}</dd></div>;
+                return <div key={vital.key} className="min-w-0"><dt className="break-words text-meta leading-[1.3] text-[#4a5565]">{vital.label}</dt><dd className={`mt-1 break-words text-label font-semibold leading-[1.3] ${out ? "text-destructive" : "text-navy"}`}>{preconsult.vitals[vital.key]} {vital.unit}{out && <> · {read.word} <CircleAlert role="img" aria-label="Hors plage de démonstration" className="inline-block size-[14px] align-[-2px]" strokeWidth={2} /></>}</dd></div>;
               })}
             </dl>
             {!preconsultRead(preconsult).referenceAvailable && <p className="mt-3 text-label text-[#4a5565]">Comparaison aux références indisponible : {unavailableAdultReferenceReason(patient, preconsult.recordedAt)}.</p>}
-            {preconsultRead(preconsult).out.length > 0 && <p className="mt-3 text-label font-semibold text-[#9b1c1c]"><CircleAlert aria-hidden="true" className="mr-1 inline-block size-[14px] align-[-2px]" />{preconsultRead(preconsult).out.length} valeur(s) hors des plages de démonstration non validées</p>}
+            {preconsultRead(preconsult).out.length > 0 && <p className="mt-3 text-label font-semibold text-destructive"><CircleAlert aria-hidden="true" className="mr-1 inline-block size-[14px] align-[-2px]" />{preconsultRead(preconsult).out.length} valeur(s) hors des plages de démonstration non validées</p>}
             {preconsult.note?.trim() && <div className="mt-3 min-w-0 border-t border-[#f2d99a] pt-3 text-label leading-[1.5] text-navy" aria-label="Note de préconsultation pour le médecin"><span className="font-semibold">Note pour le médecin :</span>{" "}<span className="whitespace-pre-wrap break-words">{preconsult.note}</span></div>}
           </section>
         )}
@@ -649,7 +658,7 @@ export function PatientRecord() {
           <section className="self-start rounded-card bg-[#f7f9fb] px-[14px] py-[13px]">
             <div className="flex items-center justify-between gap-2">
               <h2 className="font-text text-meta font-semibold uppercase leading-none tracking-[0.06em] text-muted-foreground">Détails</h2>
-              {mayConsult && <button type="button" onClick={() => {  setDetailsOpen(true); }} aria-label={`Modifier les détails de ${patient.name}`} aria-haspopup="dialog" className="clinical-touch grid size-[40px] shrink-0 place-items-center rounded-full bg-white text-navy ring-1 ring-inset ring-[#dbe2ec] hover:bg-[#eef2f7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"><Pencil aria-hidden="true" className="size-[16px]" strokeWidth={1.8} /></button>}
+              {mayConsult && <button type="button" onClick={() => {  setDetailsOpen(true); }} aria-label={`Modifier les détails de ${patient.name}`} aria-haspopup="dialog" className={`${PILL_BASE} ${PILL_TONE.outline} grid size-[40px] shrink-0 place-items-center`}><Pencil aria-hidden="true" className="size-[16px]" strokeWidth={1.8} /></button>}
             </div>
             <dl className="mt-[10px] flex flex-col gap-[8px]">
               {details.map(([label, value]) => (
@@ -660,7 +669,7 @@ export function PatientRecord() {
                   <dt className="shrink-0 font-text text-label leading-[1.3] tracking-[-0.01em] text-muted-foreground">
                     {label}
                   </dt>
-                  <dd className="min-w-0 break-all text-right font-text text-label font-semibold leading-[1.4] tracking-[-0.02em] text-navy">{label === "Téléphone" && file.phone ? <a className="rounded-field underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-navy" href={`tel:${file.phone.replace(/[^+\d]/g, "")}`}>{value}</a> : label === "E-mail" && file.email ? <a className="rounded-field underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-navy" href={`mailto:${file.email}`}>{value}</a> : value}</dd>
+                  <dd className="min-w-0 break-all text-right font-text text-label font-semibold leading-[1.4] tracking-[-0.02em] text-navy">{label === "Téléphone" && file.phone ? <a className="rounded-field underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-primary" href={`tel:${file.phone.replace(/[^+\d]/g, "")}`}>{value}</a> : label === "E-mail" && file.email ? <a className="rounded-field underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-primary" href={`mailto:${file.email}`}>{value}</a> : value}</dd>
                 </div>
               ))}
             </dl>
@@ -741,7 +750,7 @@ export function PatientRecord() {
                   }}
                   aria-haspopup="dialog"
                   data-memo-trigger
-                  className="block w-full rounded-field border border-[#dbe2ec] bg-white px-[9px] py-[8px] text-left font-text text-label leading-[1.5] text-navy hover:bg-[#f1f4f8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                  className="block w-full rounded-field border border-[#dbe2ec] bg-white px-[9px] py-[8px] text-left font-text text-label leading-[1.5] text-navy hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   <span className="block font-text text-meta font-semibold uppercase leading-none tracking-[0.06em] text-ink-soft">Ma note</span>
                   <span className="mt-[7px] block whitespace-pre-wrap break-words">{savedMemo || "Aucune note pour le moment. Cliquez pour en ajouter une."}</span>
@@ -773,7 +782,7 @@ export function PatientRecord() {
                         value={item.id}
                         id={`record-tab-${item.id}`}
                         aria-controls={`record-panel-${item.id}`}
-                        className={`clinical-touch flex min-h-[40px] cursor-pointer items-center rounded-full px-[12px] font-text text-meta font-semibold leading-none tracking-[-0.02em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${on ? "bg-navy text-[#e6eff9]" : "text-ink-soft hover:bg-white/70 hover:text-[#2c3037]"}`}
+                        className={`${PILL_SEGMENT} flex min-h-[40px] items-center px-[12px] font-text text-meta ${on ? PILL_SEGMENT_ON : PILL_SEGMENT_OFF}`}
                       >
                         {item.label}
                       </TabsTrigger>
@@ -820,7 +829,7 @@ export function PatientRecord() {
                     key={filter.id}
                     aria-pressed={activeHistoryFilter === filter.id}
                     onClick={() => setHistoryFilter(filter.id)}
-                    className={`clinical-touch min-h-[40px] shrink-0 cursor-pointer whitespace-nowrap rounded-full px-[9px] py-[6px] font-text text-meta font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${activeHistoryFilter === filter.id ? "bg-navy text-white" : "bg-white text-[#5c626b] ring-1 ring-inset ring-[#e4e9f0] hover:bg-[#eef2f7]"}`}
+                    className={`${PILL_TOGGLE} min-h-[40px] shrink-0 whitespace-nowrap px-[9px] py-[6px] font-text text-meta ${activeHistoryFilter === filter.id ? PILL_TOGGLE_ON : PILL_TOGGLE_OFF}`}
                   >
                     {filter.label}{" "}
                     {historyCounts[filter.id] > 0 && <span className={`ml-1 inline-flex min-w-[21px] items-center justify-center rounded-full px-1.5 py-0.5 tabular-nums ${activeHistoryFilter === filter.id ? "bg-white/20 text-white" : "bg-[#eef1f5] text-[#344054]"}`}>
@@ -886,7 +895,7 @@ export function PatientRecord() {
                     {consult && <>
                       {consult.exam?.trim() && <p className="whitespace-pre-wrap break-words"><strong>Examen clinique :</strong> {consult.exam}</p>}
                       {consult.diagnoses.length > 0 && <p className="break-words"><strong>Diagnostics :</strong> {consult.diagnoses.map(diagnosisDisplayLabel).join(", ")}</p>}
-                      {vitals.length > 0 && <p className="break-words"><strong>Constantes enregistrées :</strong> {vitalReferences.map((v, index) => <span key={v.key}>{index > 0 && " · "}<span className={v.flag ? "font-semibold text-[#9b1c1c]" : undefined}>{v.label} : {consult.vitals[v.key]} {v.unit}{v.flag && ` · ${v.flag}`}</span></span>)} {entry.type === "past" ? "· dates des mesures non affichées" : entry.type === "consult" && entry.consult.vitalsFromPreconsult ? "· issues de la préconsultation" : "· saisie en consultation"}{vitalReferences.some(v => v.flag) && <> · <a href="https://medlineplus.gov/ency/article/002341.htm" target="_blank" rel="noreferrer" className="underline">Repères adultes au repos (MedlinePlus)</a>, à interpréter selon le contexte</>}</p>}
+                      {vitals.length > 0 && <p className="break-words"><strong>Constantes enregistrées :</strong> {vitalReferences.map((v, index) => <span key={v.key}>{index > 0 && " · "}<span className={v.flag ? "font-semibold text-destructive" : undefined}>{v.label} : {consult.vitals[v.key]} {v.unit}{v.flag && ` · ${v.flag}`}</span></span>)} {entry.type === "past" ? "· dates des mesures non affichées" : entry.type === "consult" && entry.consult.vitalsFromPreconsult ? "· issues de la préconsultation" : "· saisie en consultation"}{vitalReferences.some(v => v.flag) && <> · <a href="https://medlineplus.gov/ency/article/002341.htm" target="_blank" rel="noreferrer" className="underline">Repères adultes au repos (MedlinePlus)</a>, à interpréter selon le contexte</>}</p>}
 
                     </>}
                     {entry.type === "pastPrescription" && <PrescriptionHistoryLines lines={entry.prescription.lines} label="Médicaments de l’ordonnance fictive" />}
@@ -896,13 +905,13 @@ export function PatientRecord() {
                     {entry.type === "result" && <>
                       {entry.result.medications?.length ? <PrescriptionHistoryLines label="Médicaments du document" lines={entry.result.medications.map(med => ({name: med.medicineName || [med.drug, med.strength].filter(Boolean).join(" "), medicineId: med.medicineId, posology: med.directions, quantity: med.duration}))} /> : null}
                       {entry.result.labOrder?.tests.length ? <p className="break-words"><strong>Analyses prescrites :</strong> {entry.result.labOrder.tests.map(test => test.name).join(", ")}</p> : null}
-                      {entry.result.values?.length ? <ul className="space-y-1" aria-label="Valeurs du document">{entry.result.values.map((v,index)=><li key={index} className={v.flag ? "break-words font-semibold text-[#9b1c1c]" : "break-words"}>{v.label} : {v.value}{v.range ? ` · référence indiquée : ${v.range}` : ""}{v.flag ? ` · ${v.flag === "high" ? "élevé" : "bas"}` : ""}</li>)}</ul> : null}
+                      {entry.result.values?.length ? <ul className="space-y-1" aria-label="Valeurs du document">{entry.result.values.map((v,index)=><li key={index} className={v.flag ? "break-words font-semibold text-destructive" : "break-words"}>{v.label} : {v.value}{v.range ? ` · référence indiquée : ${v.range}` : ""}{v.flag ? ` · ${v.flag === "high" ? "élevé" : "bas"}` : ""}</li>)}</ul> : null}
                       {entry.result.impression && <p className="whitespace-pre-wrap break-words"><strong>Conclusion :</strong> {entry.result.impression}</p>}
                       {entry.result.kind !== "prescription" && entry.result.excerpt && <p className="whitespace-pre-wrap break-words"><strong>Compte rendu :</strong> {entry.result.excerpt}</p>}
                     </>}
                   </div>;
                   const hasDetail = Boolean((consult && (consult.exam?.trim() || consult.diagnoses.length || vitals.length)) || entry.type === "pastPrescription" || entry.type === "consultArtifact" || (entry.type === "result" && (entry.result.medications?.length || entry.result.labOrder?.tests.length || entry.result.values?.length || entry.result.impression || entry.result.excerpt)));
-                  return <li key={entry.key} className={`min-w-0 ${group.parent && entry.key !== group.parent.key ? "mt-[10px] border-l-2 border-[#dfe6f2] pl-3" : ""}`}>{onOpen ? <button type="button" aria-haspopup={dialog ? "dialog" : undefined} onClick={onOpen} className={`${cls} cursor-pointer hover:text-[#315477] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy`}>{body}</button> : <div className={cls}>{body}</div>}{detail && <p className="mt-[3px] break-words text-meta leading-[1.4] text-muted-foreground">{detail}</p>}{hasDetail && detailContent}{author && <p className="mt-[3px] break-words text-meta leading-[1.4] text-muted-foreground">{author}</p>}</li>;
+                  return <li key={entry.key} className={`min-w-0 ${group.parent && entry.key !== group.parent.key ? "mt-[10px] border-l-2 border-[#dfe6f2] pl-3" : ""}`}>{onOpen ? <button type="button" aria-haspopup={dialog ? "dialog" : undefined} onClick={onOpen} className={`${cls} cursor-pointer hover:text-[#315477] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`}>{body}</button> : <div className={cls}>{body}</div>}{detail && <p className="mt-[3px] break-words text-meta leading-[1.4] text-muted-foreground">{detail}</p>}{hasDetail && detailContent}{author && <p className="mt-[3px] break-words text-meta leading-[1.4] text-muted-foreground">{author}</p>}</li>;
                 })}
                   </ul></li>;
                 })}
@@ -926,11 +935,11 @@ export function PatientRecord() {
                   {(
                     [
                       ["Facturé", money(billed), "text-navy"],
-                      ["Encaissé", money(collected), "text-[#315610]"],
+                      ["Encaissé", money(collected), "text-success-ink"],
                       [
                         "Reste à payer",
                         money(owed),
-                        owed > 0 ? "text-[#9b1c1c]" : "text-[#315610]",
+                        owed > 0 ? "text-destructive" : "text-success-ink",
                       ],
                     ] as const
                   ).map(([label, value, tone]) => (
@@ -962,7 +971,7 @@ export function PatientRecord() {
                     onClick={() =>
                       dispatch({ type: "nav", index: financesIndex })
                     }
-                    className={`${invoices.length > 0 ? "" : "ml-auto "}clinical-touch min-h-[40px] cursor-pointer rounded-full bg-[#f1f4f8] px-[11px] py-[5px] font-text text-meta font-semibold leading-none text-navy transition-colors hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy`}
+                    className={`${invoices.length > 0 ? "" : "ml-auto "}clinical-touch min-h-[40px] cursor-pointer rounded-full bg-secondary px-[11px] py-[5px] font-text text-meta font-semibold leading-none text-navy transition-colors hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`}
                   >
                     Ouvrir dans Finances
                   </button>
@@ -980,7 +989,7 @@ export function PatientRecord() {
                           <button
                             type="button"
                             onClick={(event) => { invoiceTrigger.current = event.currentTarget; setInvoiceId(invoice.id); }}
-                            className="clinical-touch flex min-h-[40px] w-full flex-wrap cursor-pointer items-center gap-[8px] rounded-tile bg-white px-[10px] py-[8px] text-left ring-inset ring-1 ring-[#dfe6f2] transition-colors hover:ring-[#c7d3e6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                            className="clinical-touch flex min-h-[40px] w-full flex-wrap cursor-pointer items-center gap-[8px] rounded-tile bg-white px-[10px] py-[8px] text-left ring-inset ring-1 ring-[#dfe6f2] transition-colors hover:ring-[#c7d3e6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                           >
                             <span className="sr-only">Afficher les détails de la facture : </span>
                             <StatusBadge tone={pill.tone} className="shrink-0">{pill.label}</StatusBadge>
@@ -1035,7 +1044,7 @@ export function PatientRecord() {
             }} />;
         })()}
         {consultOpen && <ConsultationDialog patient={patient} doctors={state.members.filter((m) => m.role === "doctor" && !m.archived)} defaultDoctorId={file.doctorId} onClose={() => setConsultOpen(false)} onSubmit={(reason, doctorId) => { setConsultOpen(false); dispatch({ type: "startConsult", startedAtMs: Date.now(), patientId: patient.id, reason, doctorId }); }} />}
-        {archiveDialog && mayConsult && <Modal open compact labelledBy="patient-archive-title" title={patient.archived ? "Réactiver ce dossier ?" : "Archiver ce dossier ?"} subtitle={`${patient.name} · ${patient.mrn} · session de démonstration`} onClose={() => { setArchiveDialog(false); if (archiveFromDetails) setDetailsOpen(true); }} footer={<div className="flex w-full flex-col gap-2 sm:flex-row sm:justify-end"><button type="button" data-autofocus onClick={() => { setArchiveDialog(false); if (archiveFromDetails) setDetailsOpen(true); }} className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-4 text-label font-semibold text-navy">Annuler</button><button type="button" onClick={() => { dispatch({type:"patientArchive", patientId:patient.id, archived:!patient.archived}); setArchiveDialog(false); }} className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 text-label font-semibold text-white">{patient.archived ? "Réactiver le dossier" : "Confirmer l’archivage"}</button></div>}><p className="px-5 py-4 text-label leading-[1.5] text-[#344054]">{patient.archived ? "Le dossier réapparaîtra parmi les patients actifs. Les informations et rendez-vous conservés ne sont pas modifiés." : "Le dossier sera masqué des listes actives, sans suppression. Les rendez-vous existants restent réservés ; réactivez le dossier avant toute nouvelle consultation, réservation ou arrivée. Un passage ou une consultation en cours empêche l’archivage."}</p></Modal>}
+        {archiveDialog && mayConsult && <Modal open compact labelledBy="patient-archive-title" title={patient.archived ? "Réactiver ce dossier ?" : "Archiver ce dossier ?"} subtitle={`${patient.name} · ${patient.mrn} · session de démonstration`} onClose={() => { setArchiveDialog(false); if (archiveFromDetails) setDetailsOpen(true); }} footer={<div className="flex w-full flex-col gap-2 sm:flex-row sm:justify-end"><button type="button" data-autofocus onClick={() => { setArchiveDialog(false); if (archiveFromDetails) setDetailsOpen(true); }} className={PILL_SECONDARY}>Annuler</button><button type="button" onClick={() => { dispatch({type:"patientArchive", patientId:patient.id, archived:!patient.archived}); setArchiveDialog(false); }} className={`${PILL_BASE} ${PILL_TONE.primary} min-h-[40px] px-4 text-label`}>{patient.archived ? "Réactiver le dossier" : "Confirmer l’archivage"}</button></div>}><p className="px-5 py-4 text-label leading-[1.5] text-[#344054]">{patient.archived ? "Le dossier réapparaîtra parmi les patients actifs. Les informations et rendez-vous conservés ne sont pas modifiés." : "Le dossier sera masqué des listes actives, sans suppression. Les rendez-vous existants restent réservés ; réactivez le dossier avant toute nouvelle consultation, réservation ou arrivée. Un passage ou une consultation en cours empêche l’archivage."}</p></Modal>}
         {detailsOpen && mayConsult && <EditPatientDetailsDialog key={patient.id} patient={patient} onClose={() => setDetailsOpen(false)} onArchive={() => { setDetailsOpen(false); setArchiveFromDetails(true); setArchiveDialog(true); }} />}
         <Modal
           open={memoOpen && Boolean(signedInDoctor) && mayConsult}
@@ -1058,14 +1067,14 @@ export function PatientRecord() {
               <button
                 type="button"
                 onClick={closeMemo}
-                className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-4 py-2 font-text text-label font-semibold text-navy hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                className={`${PILL_BASE} ${PILL_TONE.secondary} min-h-[40px] px-4 py-2 font-text text-label`}
               >
                 Annuler
               </button>
               <button
                 type="submit"
                 disabled={memoDraft.trim() === savedMemo}
-                className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 py-2 font-text text-label font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:bg-[#eef1f5] disabled:text-muted-foreground"
+                className={`${PILL_BASE} ${PILL_TONE.primary} min-h-[40px] px-4 py-2 font-text text-label disabled:bg-[#eef1f5] disabled:text-muted-foreground`}
               >
                 Enregistrer la note
               </button>
@@ -1107,7 +1116,7 @@ export function PatientRecord() {
             <button
               type="button"
               onClick={() => setPastConsult(null)}
-              className="clinical-touch ml-auto min-h-[40px] cursor-pointer rounded-full bg-[#f1f4f8] px-[12px] py-[7px] font-text text-label font-semibold text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+              className={`${PILL_BASE} ${PILL_TONE.secondary} ml-auto min-h-[40px] px-[12px] py-[7px] font-text text-label`}
             >
               Fermer
             </button>

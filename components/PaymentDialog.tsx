@@ -16,6 +16,7 @@ import { Combobox } from "./Combobox";
 import { FIELD, LABEL } from "./form";
 import { Modal } from "./Modal";
 import { money } from "@/lib/format";
+import { PILL_BASE, PILL_TONE } from "@/components/ui/pill";
 
 const METHODS: { id: PaymentMethod; label: string; hint: string }[] = [
   { id: "card", label: "Carte", hint: "Payé par carte à l’accueil" },
@@ -96,8 +97,8 @@ export function PaymentDialog({
       subtitle="Paiement de démonstration partiel ou total, enregistré uniquement pendant cette session."
       footer={
         <div className="flex w-full flex-col gap-[8px] sm:flex-row sm:justify-end">
-          <Button variant="secondary" size={null} type="button" onClick={onClose} className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-[14px] font-text text-label font-semibold text-navy hover:bg-[#e6ebf2]">Annuler</Button>
-          <Button size={null} type="submit" disabled={!!amountIssue} className="clinical-touch min-h-[40px] rounded-full bg-navy px-[14px] font-text text-label font-semibold text-[#f5fdff] hover:bg-[#344260] disabled:opacity-60">
+          <Button variant="secondary" size={null} type="button" onClick={onClose} className={`${PILL_BASE} ${PILL_TONE.secondary} min-h-[40px] px-[14px] font-text text-label`}>Annuler</Button>
+          <Button size={null} type="submit" disabled={!!amountIssue} className={`${PILL_BASE} ${PILL_TONE.primary} min-h-[40px] px-[14px] font-text text-label disabled:opacity-60`}>
             <Wallet aria-hidden="true" className="size-[14px]" strokeWidth={1.75} /> Enregistrer le paiement
           </Button>
         </div>
@@ -136,13 +137,13 @@ export function PaymentDialog({
             }}
             aria-invalid={error || amountIssue ? true : undefined}
             aria-describedby="payment-error"
-            className={`${FIELD} clinical-touch min-w-0 text-[16px] sm:text-body shadow-none focus-visible:ring-2 focus-visible:ring-navy`}
+            className={`${FIELD} clinical-touch min-w-0 text-[16px] sm:text-body shadow-none focus-visible:ring-2 focus-visible:ring-primary`}
           />
           <p
             id="payment-error"
             role={error || amountIssue ? "alert" : undefined}
             className={`mt-[6px] font-text text-meta leading-[1.4] tracking-[-0.01em] ${
-              error || amountIssue ? "text-[#9b1c1c]" : "text-muted-foreground"
+              error || amountIssue ? "text-destructive" : "text-muted-foreground"
             }`}
           >
             {error || amountIssue ||
@@ -167,9 +168,9 @@ export function PaymentDialog({
                   aria-pressed={active}
                   title={option.hint}
                   onClick={() => setMethod(option.id)}
-                  className={`clinical-touch min-h-[40px] cursor-pointer rounded-full px-[11px] py-[6px] font-text text-meta font-semibold leading-none tracking-[-0.02em] ring-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${
+                  className={`clinical-touch min-h-[40px] cursor-pointer rounded-full px-[11px] py-[6px] font-text text-meta font-semibold leading-none tracking-[-0.02em] ring-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                     active
-                      ? "bg-navy text-[#f5fdff] ring-navy"
+                      ? "bg-primary text-[#f5fdff] ring-primary"
                       : "bg-white text-muted-foreground ring-[#e4e9f0] hover:bg-[#f7f9fb] hover:text-[#3a4049]"
                   }`}
                 >

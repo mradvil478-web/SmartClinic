@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogTitle } from "@/components/ui/alert-dialog";
 
 import { FIELD, LABEL } from "./form";
+import { PILL_DANGER, PILL_SECONDARY } from "@/components/ui/pill";
 
 /**
  * A centred dialog over a dimmed app. Everything the two forms need lives here so the panel chrome
@@ -148,9 +149,9 @@ export function Modal({
         role="dialog"
         aria-modal="true"
         aria-labelledby={labelledBy}
-        className={`relative ${touchClose ? "scroll-thin" : "no-scrollbar"} w-full ${allowPopovers ? (containedScroll ? "flex flex-col overflow-visible" : "overflow-visible") : containedScroll ? "flex flex-col overflow-hidden" : "overflow-y-auto"} bg-white shadow-[0_30px_80px_-24px_rgba(11,16,32,0.55)] ${sideDrawer ? "h-[100dvh] max-h-[100dvh] max-w-[520px] rounded-none sm:rounded-l-[14px]" : `${fullScreenMobile ? "h-[100dvh] max-h-[100dvh] rounded-none sm:h-auto sm:max-h-[calc(100dvh-32px)] sm:rounded-[14px]" : "max-h-[calc(100dvh-32px)] rounded-[14px]"} ${wide ? "max-w-[760px]" : compact ? "max-w-[440px]" : "max-w-[580px]"}`}`}
+        className={`relative ${touchClose ? "scroll-thin" : "no-scrollbar"} w-full ${allowPopovers ? (containedScroll ? "flex flex-col overflow-visible" : "overflow-visible") : containedScroll ? "flex flex-col overflow-hidden" : "overflow-y-auto"} bg-white shadow-[0_30px_80px_-24px_rgba(11,16,32,0.55)] ${sideDrawer ? "h-[100dvh] max-h-[100dvh] max-w-[520px] rounded-none sm:rounded-l-[14px]" : `${fullScreenMobile ? "h-[100dvh] max-h-[100dvh] rounded-none sm:h-auto sm:max-h-[calc(100dvh-32px)] sm:rounded-panel" : "max-h-[calc(100dvh-32px)] rounded-panel"} ${wide ? "max-w-[760px]" : compact ? "max-w-[440px]" : "max-w-[580px]"}`}`}
       >
-        <div className={allowPopovers && !containedScroll ? "max-h-[calc(100dvh-32px)] overflow-y-auto rounded-[14px]" : "contents"}>
+        <div className={allowPopovers && !containedScroll ? "max-h-[calc(100dvh-32px)] overflow-y-auto rounded-panel" : "contents"}>
         <div data-modal-header className="flex shrink-0 items-start gap-[10px] border-b border-[#eef1f5] px-[20px] pb-[13px] pt-[16px]">
           <div>
             <h2
@@ -169,7 +170,7 @@ export function Modal({
             size="icon"
             aria-label="Fermer"
             onClick={requestClose}
-            className={`clinical-touch header-icon-action !size-[40px] min-w-[40px] ml-auto flex shrink-0 cursor-pointer items-center justify-center rounded-full text-ink-soft transition-colors hover:bg-[#f1f4f8] hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy`}
+            className={`clinical-touch header-icon-action !size-[40px] min-w-[40px] ml-auto flex shrink-0 cursor-pointer items-center justify-center rounded-full text-ink-soft transition-colors hover:bg-secondary hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`}
           >
             <X aria-hidden="true" className="size-[13px]" strokeWidth={1.75} />
           </Button>
@@ -182,7 +183,7 @@ export function Modal({
             className={containedScroll ? "flex min-h-0 flex-col" : undefined}
           >
             {containedScroll ? (
-              <div data-modal-body role="region" aria-label="Contenu de la fenêtre" tabIndex={0} className="scroll-thin min-h-0 flex-1 overflow-y-auto overscroll-contain focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-navy">{children}</div>
+              <div data-modal-body role="region" aria-label="Contenu de la fenêtre" tabIndex={0} className="scroll-thin min-h-0 flex-1 overflow-y-auto overscroll-contain focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary">{children}</div>
             ) : (
               children
             )}
@@ -193,7 +194,7 @@ export function Modal({
         ) : (
           <>
             {containedScroll ? (
-              <div data-modal-body role="region" aria-label="Contenu de la fenêtre" tabIndex={0} className="scroll-thin min-h-0 flex-1 overflow-y-auto overscroll-contain focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-navy">{children}</div>
+              <div data-modal-body role="region" aria-label="Contenu de la fenêtre" tabIndex={0} className="scroll-thin min-h-0 flex-1 overflow-y-auto overscroll-contain focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary">{children}</div>
             ) : (
               children
             )}
@@ -209,8 +210,8 @@ export function Modal({
             <div className="shrink-0 border-b border-[#eef1f5] px-5 pb-[13px] pt-4"><AlertDialogTitle>Abandonner la saisie ?</AlertDialogTitle></div>
             <div className="min-h-0 overflow-y-auto px-5 py-4"><AlertDialogDescription>Les valeurs saisies dans cette fenêtre seront perdues. Les informations déjà enregistrées restent inchangées.</AlertDialogDescription></div>
             <div className="flex shrink-0 flex-col items-end gap-2 border-t border-[#eef1f5] px-5 py-[13px] sm:flex-row sm:justify-end">
-              <AlertDialogCancel className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-4 text-label font-semibold text-navy hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Continuer la saisie</AlertDialogCancel>
-              <AlertDialogAction onClick={discard} className="clinical-touch min-h-[40px] rounded-full bg-[#9b1c1c] px-4 text-label font-semibold text-white hover:bg-[#7f1d1d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9b1c1c]">Abandonner la saisie</AlertDialogAction>
+              <AlertDialogCancel className={PILL_SECONDARY}>Continuer la saisie</AlertDialogCancel>
+              <AlertDialogAction onClick={discard} className={PILL_DANGER}>Abandonner la saisie</AlertDialogAction>
             </div>
           </AlertDialogContent>
         </AlertDialog>}
@@ -247,7 +248,7 @@ export function Field({
       {error && (
         <p
           id={`err-${id}`}
-          className="mt-[4px] font-text text-meta leading-none text-[#b42318]"
+          className="mt-[4px] font-text text-meta leading-none text-destructive"
         >
           {error}
         </p>

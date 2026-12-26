@@ -38,6 +38,7 @@ import { ClinicalCatalog } from "./ClinicalCatalog";
 import { LabCatalog } from "./LabCatalog";
 import { AllergenCatalog } from "./AllergenCatalog";
 import { MedicineCatalog } from "./MedicineCatalog";
+import { PILL_SEGMENT, PILL_SEGMENT_OFF, PILL_SEGMENT_ON } from "@/components/ui/pill";
 
 const LABEL =
   "font-text text-meta font-semibold uppercase leading-none tracking-[0.05em] text-muted-foreground";
@@ -212,13 +213,13 @@ export function DoctorProfileSection() {
 
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col px-[15px] pb-[15px]">
-      <section aria-label="Contenu du profil" tabIndex={0} className="scroll-thin flex min-h-0 flex-1 flex-col overflow-y-auto rounded-[12px] bg-white px-[22px] py-[20px] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-navy">
+      <section aria-label="Contenu du profil" tabIndex={0} className="scroll-thin flex min-h-0 flex-1 flex-col overflow-y-auto rounded-surface bg-white px-[22px] py-[20px] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary">
         <div className="flex flex-wrap items-center gap-[11px]">
           <button
             type="button"
             onClick={() => dispatch({ type: "profile", id: null })}
             aria-label={`Retour à ${section}`}
-            className="clinical-touch flex size-[40px] shrink-0 items-center justify-center rounded-full bg-[#f1f4f8] text-navy transition-colors hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+            className="clinical-touch flex size-[40px] shrink-0 items-center justify-center rounded-full bg-secondary text-navy transition-colors hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             <ArrowLeft aria-hidden="true" className="size-[16px]" strokeWidth={1.75} />
           </button>
@@ -227,7 +228,7 @@ export function DoctorProfileSection() {
             <h1 className="font-display text-[17px] font-medium leading-[1.3] tracking-[-0.004em] text-[#050616]">
               {memberDisplayName(doctor, state.signedInId)}{" "}
               {doctor.principal && (
-                <span className="ml-[7px] rounded-full bg-navy px-[7px] py-[3px] align-middle font-text text-meta font-semibold uppercase leading-none tracking-[0.04em] text-[#e6eff9]">
+                <span className="ml-[7px] rounded-full bg-primary px-[7px] py-[3px] align-middle font-text text-meta font-semibold uppercase leading-none tracking-[0.04em] text-white">
                   Responsable
                 </span>
               )}
@@ -239,7 +240,7 @@ export function DoctorProfileSection() {
           <span
             className={`rounded-full px-[9px] py-[4px] font-text text-meta font-semibold leading-none ${
               doctor.status === "on-shift"
-                ? "bg-lime text-[#315610]"
+                ? "bg-success-soft text-success-ink"
                 : "bg-[#eef1f5] text-[#5c626b]"
             }`}
           >
@@ -258,11 +259,11 @@ export function DoctorProfileSection() {
               const Icon = { identity: UserRound, referentials: Files, acts: List, availability: CalendarClock, models: Files, print: Files, learning: BarChart3 }[item.id];
               return (
                 <TabsTrigger unstyled key={item.id} value={item.id} id={`profile-tab-${item.id}`} aria-controls={`profile-panel-${item.id}`}
-                  className={`flex clinical-touch min-h-[40px] cursor-pointer items-center gap-[5px] rounded-full px-[13px] font-text text-label font-semibold leading-none tracking-[-0.02em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${on ? "bg-navy text-[#e6eff9]" : "text-ink-soft hover:bg-white/70 hover:text-[#2c3037]"}`}
+                  className={`${PILL_SEGMENT} flex min-h-[40px] items-center gap-[5px] px-[13px] font-text text-label ${on ? PILL_SEGMENT_ON : PILL_SEGMENT_OFF}`}
                 >
                   <Icon aria-hidden="true" className="size-[13px] shrink-0" strokeWidth={1.75} />
                   {item.label}
-                  {item.id === "models" && <span className={`rounded-full px-[5px] py-[2px] font-text text-meta font-semibold leading-none tabular-nums ${on ? "bg-white/20 text-[#e6eff9]" : "bg-white text-[#5c626b]"}`}>{models}</span>}
+                  {item.id === "models" && <span className={`rounded-full px-[5px] py-[2px] font-text text-meta font-semibold leading-none tabular-nums ${on ? "bg-white/20 text-white" : "bg-white text-[#5c626b]"}`}>{models}</span>}
                 </TabsTrigger>
               );
             })}
@@ -276,7 +277,7 @@ export function DoctorProfileSection() {
           {active.id === "referentials" && <Tabs value={catalogTab} onValueChange={value => { if (isCatalogTab(value)) setCatalogTab(value); }} className="min-w-0 gap-3">
             <div ref={catalogTabsScroll} className="scroll-thin max-w-full overflow-x-auto rounded-full">
             <TabsList unstyled aria-label="Référentiels" className="flex w-max gap-1 rounded-full bg-[#eef1f5] p-1">
-              {CATALOG_TABS.map(item => <TabsTrigger unstyled key={item.id} value={item.id} id={`profile-tab-${item.id}`} aria-controls={`profile-panel-${item.id}`} className={`clinical-touch min-h-[40px] shrink-0 whitespace-nowrap rounded-full px-3 text-left text-label font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${catalogTab === item.id ? "bg-white text-[#172b4d] shadow-sm" : "text-ink-soft hover:bg-white/70"}`}>{item.label}</TabsTrigger>)}
+              {CATALOG_TABS.map(item => <TabsTrigger unstyled key={item.id} value={item.id} id={`profile-tab-${item.id}`} aria-controls={`profile-panel-${item.id}`} className={`clinical-touch min-h-[40px] shrink-0 whitespace-nowrap rounded-full px-3 text-left text-label font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${catalogTab === item.id ? "bg-white text-[#172b4d] shadow-sm" : "text-ink-soft hover:bg-white/70"}`}>{item.label}</TabsTrigger>)}
             </TabsList>
             </div>
             <div role="tabpanel" id={`profile-panel-${catalogTab}`} aria-labelledby={`profile-tab-${catalogTab}`} className="min-w-0">
@@ -312,7 +313,7 @@ export function DoctorProfileSection() {
                             keys: DEFAULT_VITAL_KEYS,
                           })
                         }
-                        className="ml-auto rounded-full bg-white px-[10px] py-[6px] font-text text-meta font-semibold text-navy ring-1 ring-inset ring-[#e4e9f0] hover:bg-[#eef2f7]"
+                        className="ml-auto rounded-full bg-white px-[10px] py-[6px] font-text text-meta font-semibold text-navy ring-1 ring-inset ring-[#e4e9f0] hover:bg-accent"
                       >
                         <RotateCcw aria-hidden="true" className="size-[12px]" strokeWidth={1.75} />
                         Rétablir les valeurs par défaut
@@ -355,7 +356,7 @@ export function DoctorProfileSection() {
                                   : [...selected, vital.key],
                               })
                             }
-                            className="size-[15px] rounded-[3px] border-[#8c99a9] shadow-none focus-visible:ring-2 focus-visible:ring-navy/50"
+                            className="size-[15px] rounded-[3px] border-[#8c99a9] shadow-none focus-visible:ring-2 focus-visible:ring-primary/50"
                           />
                           <span className="min-w-0 font-text text-label font-semibold text-navy">
                             {vital.label}{" "}
@@ -512,7 +513,7 @@ export function DoctorProfileSection() {
             <Tabs value={modelTab} onValueChange={value => { if (value === "prescription" || value === "lab") setModelTab(value); }} className="min-w-0 gap-3">
               <div ref={modelTabsScroll} className="scroll-thin max-w-full overflow-x-auto rounded-full">
                 <TabsList unstyled aria-label="Types de modèles" className="flex w-max gap-1 rounded-full bg-[#eef1f5] p-1">
-                  {([{id:"prescription", label:"Ordonnances"}, {id:"lab", label:"Analyses biologiques"}] as const).map(item => <TabsTrigger unstyled key={item.id} value={item.id} id={`model-tab-${item.id}`} aria-controls={`model-panel-${item.id}`} className={`clinical-touch min-h-[40px] shrink-0 whitespace-nowrap rounded-full px-3 text-left text-label font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${modelTab === item.id ? "bg-white text-[#172b4d] shadow-sm" : "text-ink-soft hover:bg-white/70"}`}>{item.label}</TabsTrigger>)}
+                  {([{id:"prescription", label:"Ordonnances"}, {id:"lab", label:"Analyses biologiques"}] as const).map(item => <TabsTrigger unstyled key={item.id} value={item.id} id={`model-tab-${item.id}`} aria-controls={`model-panel-${item.id}`} className={`clinical-touch min-h-[40px] shrink-0 whitespace-nowrap rounded-full px-3 text-left text-label font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${modelTab === item.id ? "bg-white text-[#172b4d] shadow-sm" : "text-ink-soft hover:bg-white/70"}`}>{item.label}</TabsTrigger>)}
                 </TabsList>
               </div>
               <div role="tabpanel" id="model-panel-prescription" aria-labelledby="model-tab-prescription" hidden={modelTab !== "prescription"}><PrescriptionModels doctorId={doctor.id} /></div>
@@ -554,7 +555,7 @@ export function DoctorProfileSection() {
                           onClick={() =>
                             dispatch({ type: "labTemplateRemove", id: item.id })
                           }
-                          className="shrink-0 cursor-pointer rounded-full px-[8px] py-[4px] font-text text-meta font-semibold text-[#9b1c1c] hover:bg-[#fdf0ee]"
+                          className="shrink-0 cursor-pointer rounded-full px-[8px] py-[4px] font-text text-meta font-semibold text-destructive hover:bg-[#fdf0ee]"
                         >
                           Retirer
                         </button>

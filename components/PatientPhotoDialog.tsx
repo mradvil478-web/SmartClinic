@@ -7,9 +7,10 @@ import { Modal } from "./Modal";
 import { useDiscardChanges } from "./DiscardChangesDialog";
 import { PHOTO_LIMIT, readPhoto } from "./MemberAvatar";
 import { PatientAvatar } from "./PatientAvatar";
+import { PILL_BASE, PILL_TONE } from "@/components/ui/pill";
 
 const button =
-  "clinical-touch min-h-[40px] cursor-pointer rounded-full bg-[#f1f4f8] px-[12px] py-[7px] font-text text-label font-semibold text-navy hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
+  `${PILL_BASE} ${PILL_TONE.secondary} min-h-[40px] px-[12px] py-[7px] font-text text-label`;
 export function PatientPhotoDialog({
   patient,
   onClose,
@@ -76,7 +77,7 @@ export function PatientPhotoDialog({
           <button
             type="button"
             disabled={!changed || busy}
-            className="clinical-touch min-h-[40px] cursor-pointer rounded-full bg-navy px-[12px] py-[7px] font-text text-label font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:cursor-not-allowed disabled:opacity-40"
+            className={`${PILL_BASE} ${PILL_TONE.primary} min-h-[40px] px-[12px] py-[7px] font-text text-label disabled:opacity-40`}
             onClick={() => {
               if (!changed || busy) return;
               dispatch({ type: "patientPhoto", patientId: patient.id, photo });
@@ -104,7 +105,7 @@ export function PatientPhotoDialog({
           <label
             className={
               button +
-              " inline-flex focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-navy"
+              " inline-flex focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary"
             }
           >
             {photo ? "Choisir une autre photo" : "Choisir une photo"}

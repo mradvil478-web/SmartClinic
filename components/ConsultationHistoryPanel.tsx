@@ -47,7 +47,7 @@ export function ConsultationHistoryPanel({ current }: { current: Consult }) {
       const vitals = VITAL_FIELDS.filter(vital => (item.vitals[vital.key] ?? "").trim());
       const prescriptions = entry.kind === "demo" ? (PAST_PRESCRIPTIONS[current.patientId] ?? []).filter(p => p.consultId === item.id) : [];
       return <li key={`${entry.kind}-${item.id}`}><details className="group rounded-lg bg-white ring-1 ring-inset ring-[#dfe6ef]">
-        <summary className="clinical-touch cursor-pointer list-none rounded-lg px-3 py-2 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy [&::-webkit-details-marker]:hidden">
+        <summary className="clinical-touch cursor-pointer list-none rounded-lg px-3 py-2 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary [&::-webkit-details-marker]:hidden">
           <span className="flex items-center justify-between gap-2 text-meta font-semibold text-[#40536d]"><span>{entry.kind === "demo" ? item.date : sessionDay(item.date)}{` · ${item.time}`}</span><Plus aria-hidden="true" className="size-[16px] shrink-0 transition-transform group-open:rotate-45" /></span>
           <span className="mt-1 block break-words text-label font-semibold text-[#17233b]">{item.reason || "Motif non renseigné"}</span>
           <span className="mt-1 block text-meta text-ink-soft">{entry.kind === "demo" && !state.members.some(member => member.id === item.doctorId) ? entry.item.authorSnapshot || "Médecin non attribué" : doctorName(item.doctorId)}{entry.kind === "demo" ? " · Données de démonstration" : " · Consultation terminée"}</span>

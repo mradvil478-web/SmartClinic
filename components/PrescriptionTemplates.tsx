@@ -9,6 +9,7 @@ import {
   SEED_MEDICINES,
   type PrescriptionTemplate,
 } from "@/lib/mock-data";
+import { PILL_BASE, PILL_TONE } from "@/components/ui/pill";
 
 const CARD = "rounded-card bg-[#f7f9fb] px-[14px] py-[12px]";
 const HEADING =
@@ -87,7 +88,7 @@ export function PrescriptionTemplates({
             onClick={() =>
               dispatch({ type: "profile", id: doctorId, tab: "models" })
             }
-            className="mt-[7px] cursor-pointer rounded-full bg-navy px-[10px] py-[5px] font-text text-meta font-semibold leading-none text-[#f5fdff] transition-[filter] hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1020]"
+            className={`${PILL_BASE} ${PILL_TONE.primary} mt-[7px] px-[10px] py-[5px] text-meta`}
           >
             {expanded ? "Créer un modèle" : "Créer le premier modèle"}
           </button>
@@ -106,7 +107,7 @@ export function PrescriptionTemplates({
                     ? `Utiliser le modèle ${template.name} — ${template.lines.length} ${template.lines.length === 1 ? "médicament" : "médicaments"}`
                     : `Utiliser le modèle ${template.name} — ${template.lines.length} médicament${template.lines.length === 1 ? "" : "s"}`
                 }
-                className="flex w-full cursor-pointer items-center gap-[8px] rounded-tile bg-white px-[9px] py-[7px] text-left ring-inset ring-1 ring-[#e4e9f0] transition-colors hover:bg-[#fbfcfe] hover:ring-[#c7d3e6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                className="flex w-full cursor-pointer items-center gap-[8px] rounded-tile bg-white px-[9px] py-[7px] text-left ring-inset ring-1 ring-[#e4e9f0] transition-colors hover:bg-[#fbfcfe] hover:ring-[#c7d3e6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 <span className="flex size-[16px] shrink-0 items-center justify-center rounded-[4px] bg-[#eef1f5] font-text text-meta font-bold uppercase leading-none tracking-[0.02em] text-[#5c626b]">
                   <span aria-hidden="true">℞</span>
@@ -134,7 +135,7 @@ export function PrescriptionTemplates({
                     · {template.note}
                   </span>
                 </span>
-                <span className="shrink-0 rounded-full bg-[#f1f4f8] px-[6px] py-[2px] font-text text-meta font-semibold leading-none tabular-nums text-[#5c626b]">
+                <span className="shrink-0 rounded-full bg-secondary px-[6px] py-[2px] font-text text-meta font-semibold leading-none tabular-nums text-[#5c626b]">
                   {template.lines.length}
                 </span>
               </button>

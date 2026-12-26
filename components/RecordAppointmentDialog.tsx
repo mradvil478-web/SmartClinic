@@ -12,6 +12,7 @@ import { DatePicker } from "./DatePicker";
 import { useDiscardChanges } from "./DiscardChangesDialog";
 import { Combobox } from "./Combobox";
 import { Button } from "@/components/ui/button";
+import { PILL_BASE, PILL_TONE } from "@/components/ui/pill";
 
 function dateLabel(date: string) {
   return new Date(`${date}T00:00:00`).toLocaleDateString("fr-FR", {
@@ -88,8 +89,8 @@ export function RecordAppointmentDialog({
       }
       footer={
         <div className="ml-auto flex w-full flex-col gap-[8px] sm:w-auto sm:flex-row sm:items-center sm:justify-end">
-          <Button type="button" variant="secondary" size={null} onClick={requestClose} className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-[16px] text-label font-semibold text-navy hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Fermer</Button>
-          <Button type="button" size={null} onClick={book} disabled={!chosen || !canBook} className="clinical-touch min-h-[40px] rounded-full bg-navy px-[16px] text-label font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Réserver le rendez-vous</Button>
+          <Button type="button" variant="secondary" size={null} onClick={requestClose} className={`${PILL_BASE} ${PILL_TONE.secondary} min-h-[40px] px-[16px] text-label`}>Fermer</Button>
+          <Button type="button" size={null} onClick={book} disabled={!chosen || !canBook} className={`${PILL_BASE} ${PILL_TONE.primary} min-h-[40px] px-[16px] text-label disabled:opacity-40`}>Réserver le rendez-vous</Button>
         </div>
       }
     >
@@ -151,7 +152,7 @@ export function RecordAppointmentDialog({
         </Field>
         <section aria-labelledby="record-appointment-slots-title" aria-live="polite">
           <p id="record-appointment-slots-title" className="font-text text-meta font-semibold uppercase tracking-[0.05em] text-muted-foreground">Créneau disponible <span aria-hidden="true">*</span></p>
-          {!doctorId ? <p className="mt-2 text-label text-ink-soft">Choisissez d’abord un médecin.</p> : !selectedDate ? <p className="mt-2 text-label text-ink-soft">Choisissez une date pour voir les créneaux disponibles.</p> : slots.length ? <div role="group" aria-label={`Créneaux disponibles du ${dateLabel(selectedDate)}`} className="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-4">{slots.map(slot => <button key={slot.id} type="button" aria-pressed={slot.id === slotId} onClick={() => setSlotId(slot.id)} className={`clinical-touch min-h-[40px] rounded-field px-2 text-label font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${slot.id === slotId ? "bg-navy text-white" : "bg-white text-navy ring-1 ring-inset ring-[#cbd7e4] hover:bg-[#eef4fb]"}`}>{clock(slot.time)}</button>)}</div> : <p className="mt-2 text-label leading-[1.5] text-ink-soft">Aucun créneau disponible à cette date pour ce médecin et ce patient. Choisissez une autre date ou un autre médecin.</p>}
+          {!doctorId ? <p className="mt-2 text-label text-ink-soft">Choisissez d’abord un médecin.</p> : !selectedDate ? <p className="mt-2 text-label text-ink-soft">Choisissez une date pour voir les créneaux disponibles.</p> : slots.length ? <div role="group" aria-label={`Créneaux disponibles du ${dateLabel(selectedDate)}`} className="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-4">{slots.map(slot => <button key={slot.id} type="button" aria-pressed={slot.id === slotId} onClick={() => setSlotId(slot.id)} className={`clinical-touch min-h-[40px] rounded-field px-2 text-label font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${slot.id === slotId ? "bg-primary text-white" : "bg-white text-navy ring-1 ring-inset ring-[#cbd7e4] hover:bg-[#eef4fb]"}`}>{clock(slot.time)}</button>)}</div> : <p className="mt-2 text-label leading-[1.5] text-ink-soft">Aucun créneau disponible à cette date pour ce médecin et ce patient. Choisissez une autre date ou un autre médecin.</p>}
         </section>
       </div>
     </Modal>{discardDialog}</>

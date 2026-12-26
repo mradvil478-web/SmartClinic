@@ -5,6 +5,7 @@ import { PatientReferenceAvatar } from "./PatientReferenceAvatar";
 
 /* Visits marked done on the waiting board, with their scheduled times and record links. */
 import { Modal } from "./Modal";
+import { PILL_BASE, PILL_TONE } from "@/components/ui/pill";
 
 export function RecentlyOutDialog({
   visits,
@@ -43,7 +44,7 @@ export function RecentlyOutDialog({
           <button
             type="button"
             onClick={onClose}
-            className="clinical-touch ml-auto min-h-[40px] rounded-full bg-navy px-[14px] py-[7px] font-text text-meta font-semibold text-white transition-[filter,transform] hover:brightness-125 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+            className={`${PILL_BASE} ${PILL_TONE.primary} ml-auto min-h-[40px] px-[14px] py-[7px] font-text text-meta active:scale-[0.99]`}
           >
             Fermer
           </button>
@@ -83,7 +84,7 @@ export function RecentlyOutDialog({
                       type="button"
                       onClick={() => onOpenRecord(visit.patientId)}
                       disabled={!canOpenRecord(visit.patientId)}
-                      className="cursor-pointer rounded-full bg-white px-[8px] py-[4px] font-text text-meta font-semibold leading-none text-navy ring-inset ring-1 ring-[#e4e9f0] transition-colors hover:bg-[#eef2f7] disabled:cursor-not-allowed disabled:text-muted-foreground disabled:hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                      className="cursor-pointer rounded-full bg-white px-[8px] py-[4px] font-text text-meta font-semibold leading-none text-navy ring-inset ring-1 ring-[#e4e9f0] transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:text-muted-foreground disabled:hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                     >
                       Dossier patient
                     </button>

@@ -45,16 +45,17 @@ import {
 } from "@/lib/mock-data";
 import { ALLERGEN_KIND, CHRONIC_KIND, useDashboard } from "@/lib/dashboard-context";
 import { casesFromExpressResults, consultBook } from "@/lib/learning";
+import { PILL_BASE, PILL_TONE } from "@/components/ui/pill";
 
 const CONFIRM_BODY = "space-y-3 px-5 py-4 font-text text-label leading-[1.45] text-navy";
-const CONFIRM_SECONDARY = "clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-4 py-2 text-label font-semibold text-navy hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
-const CONFIRM_PRIMARY = "clinical-touch min-h-[40px] rounded-full px-4 py-2 text-label font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
-const CONFIRM_TEXTAREA = "min-h-[64px] w-full rounded-lg border border-[#75808f] bg-white px-3 py-2 font-text text-[16px] leading-[1.4] text-navy shadow-none focus-visible:border-navy focus-visible:ring-2 focus-visible:ring-navy sm:text-label";
+const CONFIRM_SECONDARY = `${PILL_BASE} ${PILL_TONE.secondary} min-h-[40px] px-4 py-2 text-label`;
+const CONFIRM_PRIMARY = "clinical-touch min-h-[40px] rounded-full px-4 py-2 text-label font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+const CONFIRM_TEXTAREA = "min-h-[64px] w-full rounded-lg border border-input bg-white px-3 py-2 font-text text-[16px] leading-[1.4] text-navy shadow-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary sm:text-label";
 
 const CARD =
   "rounded-card bg-[#f7f9fb] px-[14px] py-[12px] ring-inset ring-1 ring-[#eef2f7]";
 const FIELD =
-  "clinical-touch h-[40px] w-full rounded-field border border-[#75808f] bg-white px-[9px] font-text text-label leading-none text-[#0b1020] outline-none transition-colors focus:border-navy focus:ring-1 focus:ring-navy";
+  "clinical-touch h-[40px] w-full rounded-field border border-input bg-white px-[9px] font-text text-label leading-none text-[#0b1020] outline-none transition-colors focus:border-primary focus:ring-1 focus:ring-primary";
 const HEADING =
   "font-text text-meta font-semibold uppercase leading-none tracking-[0.06em] text-muted-foreground";
 const LABEL =
@@ -494,14 +495,14 @@ export function ChronicTreatmentWindow() {
 
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col px-[15px] pb-[15px]">
-      <section className="flex min-h-0 flex-1 flex-col rounded-[12px] bg-white px-[22px] py-[20px]">
+      <section className="flex min-h-0 flex-1 flex-col rounded-surface bg-white px-[22px] py-[20px]">
         {/* who, and the way out */}
         <div className="flex flex-wrap items-center gap-[8px]">
           <button
             type="button"
             aria-label="Retour au dossier patient"
             onClick={() => dispatch({ type: "record", id: patient.id })}
-            className="clinical-touch flex size-[40px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#f1f4f8] text-navy transition-colors hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+            className="clinical-touch flex size-[40px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-secondary text-navy transition-colors hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             <ArrowLeft aria-hidden="true" className="size-[18px]" />
           </button>
@@ -528,7 +529,7 @@ export function ChronicTreatmentWindow() {
                 type="button"
                 onClick={file}
                 disabled={!mayEdit}
-                className="clinical-touch flex min-h-[40px] cursor-pointer disabled:opacity-50 items-center gap-[5px] rounded-full bg-navy px-[13px] py-[7px] font-text text-label font-semibold leading-none text-[#f5fdff] transition-[filter,transform] hover:brightness-125 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1020]"
+                className={`${PILL_BASE} ${PILL_TONE.primary} flex min-h-[40px] disabled:opacity-50 items-center gap-[5px] px-[13px] py-[7px] font-text text-label active:scale-[0.99]`}
               >
                 <Check aria-hidden="true" className="size-[12px] shrink-0" strokeWidth={1.8} />
                 Enregistrer dans le dossier
@@ -540,7 +541,7 @@ export function ChronicTreatmentWindow() {
         {/* Treatment and its editor stay together on the left; history remains a separate panel.
             On narrow screens they stack in reading order without clipping the timeline. */}
         <div role="region" aria-label="Contenu du traitement chronique" tabIndex={0} className="scroll-thin mt-[14px] grid min-h-0 flex-1 content-start grid-cols-1 items-start gap-[10px] overflow-y-auto pb-24 [scroll-padding-bottom:100px] md:grid-cols-[minmax(0,1.5fr)_minmax(250px,1fr)] xl:grid-cols-[minmax(0,1fr)_340px] xl:grid-rows-[minmax(0,1fr)] xl:items-stretch xl:overflow-hidden xl:pb-0">
-          <div role="region" aria-label="Traitement et ajout de médicament" tabIndex={0} className="scroll-thin flex min-w-0 flex-col gap-[10px] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-navy xl:min-h-0 xl:overflow-y-auto xl:overscroll-contain xl:pr-[6px] xl:pb-4">
+          <div role="region" aria-label="Traitement et ajout de médicament" tabIndex={0} className="scroll-thin flex min-w-0 flex-col gap-[10px] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary xl:min-h-0 xl:overflow-y-auto xl:overscroll-contain xl:pr-[6px] xl:pb-4">
             {/* Current treatment and the form to add another medicine. */}
             <div className={`${CARD} min-w-0 flex flex-col`}>
               <div className="flex items-baseline gap-[6px]">
@@ -596,7 +597,7 @@ export function ChronicTreatmentWindow() {
                             className={`shrink-0 rounded-full px-[7px] py-[3px] font-text text-meta font-semibold leading-none tracking-[-0.02em] ${
                               stopped
                                 ? "bg-[#e6eaf0] text-[#3f4652]"
-                                : "bg-lime text-[#315610]"
+                                : "bg-success-soft text-success-ink"
                             }`}
                           >
                             {stopped ? CHRONIC_KIND[line.kind].label : "En cours"}
@@ -642,10 +643,10 @@ export function ChronicTreatmentWindow() {
                                   });
                                 }}
                                 aria-label={`Modifier la posologie, la durée ou la quantité de ${medicineDisplayName(line.name, line.medicineId)}`}
-                                className={`clinical-touch min-h-[40px] cursor-pointer rounded-full px-[8px] py-[4px] font-text text-meta font-semibold leading-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${
+                                className={`clinical-touch min-h-[40px] cursor-pointer rounded-full px-[8px] py-[4px] font-text text-meta font-semibold leading-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                                   adjust?.lineId === chronicLineKey(line)
-                                    ? "bg-navy text-[#f5fdff]"
-                                    : "bg-white text-navy ring-inset ring-1 ring-[#e4e9f0] hover:bg-[#eef2f7]"
+                                    ? "bg-primary text-[#f5fdff]"
+                                    : "bg-white text-navy ring-inset ring-1 ring-[#e4e9f0] hover:bg-accent"
                                 }`}
                               >
                                 Modifier
@@ -658,7 +659,7 @@ export function ChronicTreatmentWindow() {
                                   setStopLine(line);
                                 }}
                                 aria-label={`Arrêter ${medicineDisplayName(line.name, line.medicineId)}`}
-                                className="clinical-touch min-h-[40px] cursor-pointer rounded-full bg-white px-[8px] py-[4px] font-text text-meta font-semibold leading-none text-[#9b1c1c] ring-inset ring-1 ring-[#f0d6d4] transition-colors hover:bg-[#fdf2f1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9b1c1c]"
+                                className="clinical-touch min-h-[40px] cursor-pointer rounded-full bg-white px-[8px] py-[4px] font-text text-meta font-semibold leading-none text-destructive ring-inset ring-1 ring-[#f0d6d4] transition-colors hover:bg-[#fdf2f1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-destructive"
                               >
                                 Arrêter
                               </button>
@@ -721,13 +722,13 @@ export function ChronicTreatmentWindow() {
                                     setAdjust(null);
                                     setAdjustError("");
                                   }}
-                                  className="clinical-touch min-h-[40px] cursor-pointer rounded-full px-[9px] py-[5px] font-text text-meta font-semibold leading-none text-ink-soft transition-colors hover:bg-[#eef2f7] hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                                  className="clinical-touch min-h-[40px] cursor-pointer rounded-full px-[9px] py-[5px] font-text text-meta font-semibold leading-none text-ink-soft transition-colors hover:bg-accent hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                                 >
                                   Annuler
                                 </button>
                                 <button
                                   type="submit"
-                                  className="clinical-touch min-h-[40px] cursor-pointer rounded-full bg-navy px-[11px] py-[5px] font-text text-meta font-semibold leading-none text-[#f5fdff] transition-[filter,transform] hover:brightness-125 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1020]"
+                                  className={`${PILL_BASE} ${PILL_TONE.primary} min-h-[40px] px-[11px] py-[5px] font-text text-meta active:scale-[0.99]`}
                                 >
                                   Vérifier la modification
                                 </button>
@@ -736,7 +737,7 @@ export function ChronicTreatmentWindow() {
                               {adjustError && (
                                 <p
                                   role="alert"
-                                  className="mt-[6px] font-text text-meta font-semibold leading-none tracking-[-0.01em] text-[#9b1c1c]"
+                                  className="mt-[6px] font-text text-meta font-semibold leading-none tracking-[-0.01em] text-destructive"
                                 >
                                   {adjustError}
                                 </p>
@@ -769,7 +770,7 @@ export function ChronicTreatmentWindow() {
                     <span id="chronic-medicine-label" className={LABEL}>Médicament</span>
                     <Popover open={medicineOpen} onOpenChange={(open) => { setMedicineOpen(open); if (!open) { setMedicineQuery(""); setProtocolMedicine(null); } }}>
                       <PopoverTrigger asChild>
-                        <Button id="chronic-medicine" disabled={medicineFile.loading || medicineFile.error} type="button" variant="outline" role="combobox" aria-labelledby="chronic-medicine-label chronic-medicine-value" aria-expanded={medicineOpen} className="clinical-touch !h-auto min-h-[40px] w-full justify-between border-[#75808f] bg-white px-[9px] text-left text-label font-normal text-[#0b1020] shadow-none hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
+                        <Button id="chronic-medicine" disabled={medicineFile.loading || medicineFile.error} type="button" variant="outline" role="combobox" aria-labelledby="chronic-medicine-label chronic-medicine-value" aria-expanded={medicineOpen} className="clinical-touch !h-auto min-h-[40px] w-full justify-between border-input bg-white px-[9px] text-left text-label font-normal text-[#0b1020] shadow-none hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
                           <span id="chronic-medicine-value" className="min-w-0 whitespace-normal break-words">{name ? medicineDisplayName(medicineCatalog.find((item) => item.id === name)?.name ?? name, name) : "Choisir un médicament…"}</span>
                           <ChevronsUpDown aria-hidden="true" className="size-4 shrink-0 text-ink-soft" />
                         </Button>
@@ -808,7 +809,7 @@ export function ChronicTreatmentWindow() {
                   />
                 </label>
                 {name && <div className="mt-2" aria-label="Suggestions de posologie">
-                  {posologySuggestions.length > 0 ? <><p className="text-meta font-semibold text-[#40536e]">Vos posologies précédentes · session en cours</p><p className="mt-1 text-meta leading-[1.4] text-ink-soft">La plus fréquente est préremplie à la sélection du médicament. Vérifiez et adaptez au patient.</p><ul className="mt-1.5 flex flex-wrap gap-1.5">{posologySuggestions.map(suggestion => <li key={suggestion.text}><button type="button" onClick={() => { setPosology(suggestion.text); setAutoPosology(true); setPosologyChecked(false); posologyInput.current?.focus(); }} className="clinical-touch min-h-[40px] max-w-full rounded-field bg-white px-3 py-2 text-left text-meta leading-[1.4] text-navy ring-1 ring-inset ring-[#cbd7e4] hover:bg-[#eef4fb] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"><span className="break-words font-semibold">{suggestion.text}</span><span className="ml-2 whitespace-nowrap text-ink-soft">{suggestion.count} fois</span></button></li>)}</ul></> : <p className="text-meta leading-[1.4] text-ink-soft">Aucune posologie précédente pour ce produit dans cette session. Saisie libre.</p>}
+                  {posologySuggestions.length > 0 ? <><p className="text-meta font-semibold text-[#40536e]">Vos posologies précédentes · session en cours</p><p className="mt-1 text-meta leading-[1.4] text-ink-soft">La plus fréquente est préremplie à la sélection du médicament. Vérifiez et adaptez au patient.</p><ul className="mt-1.5 flex flex-wrap gap-1.5">{posologySuggestions.map(suggestion => <li key={suggestion.text}><button type="button" onClick={() => { setPosology(suggestion.text); setAutoPosology(true); setPosologyChecked(false); posologyInput.current?.focus(); }} className="clinical-touch min-h-[40px] max-w-full rounded-field bg-white px-3 py-2 text-left text-meta leading-[1.4] text-navy ring-1 ring-inset ring-[#cbd7e4] hover:bg-[#eef4fb] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"><span className="break-words font-semibold">{suggestion.text}</span><span className="ml-2 whitespace-nowrap text-ink-soft">{suggestion.count} fois</span></button></li>)}</ul></> : <p className="text-meta leading-[1.4] text-ink-soft">Aucune posologie précédente pour ce produit dans cette session. Saisie libre.</p>}
                 </div>}
                 {autoPosology && <label className="mt-3 flex items-start gap-2 text-meta leading-[1.45] text-[#593c30]"><input type="checkbox" checked={posologyChecked} onChange={event => setPosologyChecked(event.target.checked)} className="mt-0.5 size-4 shrink-0" /><span>J’ai vérifié et adapté la posologie proposée à ce patient.</span></label>}
                 <div className="mt-[8px] flex flex-wrap items-end gap-[6px]">
@@ -824,14 +825,14 @@ export function ChronicTreatmentWindow() {
                   />
                   <button
                     type="submit"
-                    className="clinical-touch flex min-h-[40px] w-full cursor-pointer items-center justify-center gap-[5px] rounded-full bg-navy px-[13px] font-text text-label font-semibold leading-none text-[#f5fdff] transition-[filter,transform] hover:brightness-125 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1020] sm:w-auto"
+                    className={`${PILL_BASE} ${PILL_TONE.primary} flex min-h-[40px] w-full items-center justify-center gap-[5px] px-[13px] font-text text-label active:scale-[0.99] sm:w-auto`}
                   >
                     Ajouter au traitement
                   </button>
                   {error && (
                     <p
                       role="alert"
-                      className="font-text text-meta font-semibold leading-none tracking-[-0.01em] text-[#9b1c1c]"
+                      className="font-text text-meta font-semibold leading-none tracking-[-0.01em] text-destructive"
                     >
                       {error}
                     </p>
@@ -846,7 +847,7 @@ export function ChronicTreatmentWindow() {
           </div>
 
           {/* L’historique reste intact ; les actions récentes sont présentées en premier. */}
-          <div role="region" aria-label="Historique du traitement" tabIndex={0} className={`${CARD} scroll-thin flex min-w-0 flex-col focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-navy xl:min-h-0 xl:overflow-y-auto xl:overscroll-contain`}>
+          <div role="region" aria-label="Historique du traitement" tabIndex={0} className={`${CARD} scroll-thin flex min-w-0 flex-col focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary xl:min-h-0 xl:overflow-y-auto xl:overscroll-contain`}>
             <div className="flex items-baseline gap-[6px]">
               <p className={HEADING}>Historique</p>
               <span className="ml-auto font-text text-meta leading-none tabular-nums tracking-[-0.01em] text-muted-foreground">
@@ -891,7 +892,7 @@ export function ChronicTreatmentWindow() {
                               ? "bg-[#c8b0ae]"
                               : entry.kind === "started"
                                 ? "bg-[#1e3d8f]"
-                                : "bg-[#315610]"
+                                : "bg-success-ink"
                           }`}
                         />
                       </span>
@@ -943,7 +944,7 @@ export function ChronicTreatmentWindow() {
             <div className="px-5 py-4"><AlertDialogDescription>Les modifications non enregistrées seront perdues. Les informations déjà enregistrées dans le dossier restent inchangées.</AlertDialogDescription></div>
             <div className="flex flex-col items-end gap-2 border-t border-[#eef1f5] px-5 py-[13px] sm:flex-row sm:justify-end">
               <AlertDialogCancel className={CONFIRM_SECONDARY}>Continuer la saisie</AlertDialogCancel>
-              <AlertDialogAction onClick={() => { const proceed = pendingLeave.current; pendingLeave.current = null; proceed?.(); }} className={`${CONFIRM_PRIMARY} bg-[#9b1c1c] hover:bg-[#7f1d1d]`}>Quitter sans enregistrer</AlertDialogAction>
+              <AlertDialogAction onClick={() => { const proceed = pendingLeave.current; pendingLeave.current = null; proceed?.(); }} className={`${CONFIRM_PRIMARY} bg-destructive hover:bg-destructive-hover`}>Quitter sans enregistrer</AlertDialogAction>
             </div>
           </AlertDialogContent>
         </AlertDialog>
@@ -996,7 +997,7 @@ export function ChronicTreatmentWindow() {
                   setAdjust(null);
                   setAdjustError("");
                 }}
-                className={`${CONFIRM_PRIMARY} bg-navy hover:brightness-125`}
+                className={`${CONFIRM_PRIMARY} bg-primary hover:brightness-125`}
               >
                 Confirmer la modification
               </Button>
@@ -1048,7 +1049,7 @@ export function ChronicTreatmentWindow() {
               <button
                 type="button"
                 onClick={() => setReactivateLine(null)}
-                className="clinical-touch min-h-[40px] rounded-full px-4 py-2 text-label font-semibold text-[#5c626b] hover:bg-[#f1f4f8]"
+                className={`${PILL_BASE} ${PILL_TONE.ghost} min-h-[40px] px-4 py-2 text-label`}
               >
                 Annuler
               </button>
@@ -1101,7 +1102,7 @@ export function ChronicTreatmentWindow() {
                   );
                   setReactivateLine(null);
                 }}
-                className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 py-2 text-label font-semibold text-white hover:brightness-125 disabled:cursor-not-allowed disabled:opacity-50"
+                className={`${PILL_BASE} ${PILL_TONE.primary} min-h-[40px] px-4 py-2 text-label disabled:opacity-50`}
               >
                 Confirmer la reprise
               </button>
@@ -1117,7 +1118,7 @@ export function ChronicTreatmentWindow() {
                   {nameOfDoctor(reactivateLine.doctorId, reactivateLine.doctorNameSnapshot)}
                 </p>
                 {reactivateLine.reason && (
-                  <p className="mt-1 text-[#9b1c1c]">
+                  <p className="mt-1 text-destructive">
                     Motif de l’arrêt : {reactivateLine.reason}
                   </p>
                 )}
@@ -1169,7 +1170,7 @@ export function ChronicTreatmentWindow() {
                 </span>
               </label>
               {reactivateError && (
-                <p role="alert" className="text-[#9b1c1c]">
+                <p role="alert" className="text-destructive">
                   {reactivateError}
                 </p>
               )}
@@ -1236,7 +1237,7 @@ export function ChronicTreatmentWindow() {
                     );
                   setStopLine(null);
                 }}
-                className={`${CONFIRM_PRIMARY} bg-[#9b1c1c] hover:bg-[#7f1d1d]`}
+                className={`${CONFIRM_PRIMARY} bg-destructive hover:bg-destructive-hover`}
               >
                 Confirmer l’arrêt
               </Button>

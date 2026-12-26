@@ -10,6 +10,8 @@ export const dashboard: DashboardData = {
     { label: "Schedule", href: "#" },
     { label: "Waiting", href: "#" },
     { label: "My patients", href: "#" },
+    { label: "Lists", href: "#" },
+    { label: "Workspace", href: "#" },
     { label: "Team", href: "#" },
     { label: "Finances", href: "#" },
     { label: "Settings", href: "#" },

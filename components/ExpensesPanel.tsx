@@ -18,7 +18,7 @@ import { matchesSearchFields } from "@/lib/search-normalization";
 import { localCalendarDay } from "@/lib/patient-age";
 import type { Member } from "@/lib/mock-data";
 
-const ACTION = "clinical-touch min-h-[40px] rounded-full px-[14px] font-text text-label font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
+const ACTION = "clinical-touch min-h-[40px] rounded-full px-[14px] font-text text-label font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 function day(date: string): string {
   return new Date(`${date}T00:00:00`).toLocaleDateString("fr-FR", { day: "2-digit", month: "short", year: "numeric" });
@@ -26,7 +26,7 @@ function day(date: string): string {
 
 function ExpenseDetails({ expense, members, signedInId, onClose }: { expense: Expense; members: Member[]; signedInId: string | null; onClose: () => void }) {
   const creator = expenseDoctorName(expense.createdById, members, signedInId, expense.createdByNameSnapshot);
-  return <Modal open touchClose onClose={onClose} labelledBy="expense-detail-title" title="Détail de la dépense" subtitle={`${expenseReference(expense.id)} · ${day(expense.date)}`} footer={<Button type="button" variant="secondary" size={null} onClick={onClose} className={`${ACTION} bg-[#f1f4f8] text-navy hover:bg-[#e6ebf2]`}>Fermer</Button>}>
+  return <Modal open touchClose onClose={onClose} labelledBy="expense-detail-title" title="Détail de la dépense" subtitle={`${expenseReference(expense.id)} · ${day(expense.date)}`} footer={<Button type="button" variant="secondary" size={null} onClick={onClose} className={`${ACTION} bg-secondary text-navy hover:bg-secondary-hover`}>Fermer</Button>}>
     <div className="space-y-3 px-5 py-4">
       <div className="rounded-card bg-[#f7f9fb] p-3"><h3 className="break-words text-[15px] font-semibold text-[#050616]">{expense.title}</h3><p className="mt-1 text-label text-ink-soft">Créée par {creator}</p></div>
       <dl className="grid grid-cols-1 gap-2 min-[380px]:grid-cols-2">
@@ -92,13 +92,13 @@ export function ExpensesPanel() {
   return <>
     <div className="flex flex-wrap items-start justify-between gap-3">
       <div><h2 className="font-text text-[15px] font-semibold text-[#050616]">Dépenses du cabinet</h2><p className="mt-1 text-label leading-[1.5] text-ink-soft">Les dépenses et leurs répartitions sont partagées avec les médecins autorisés.{can("billing.expenses.create") ? " Vous pouvez en créer et attribuer un montant à un ou plusieurs médecins." : " La création est réservée aux membres autorisés."}</p></div>
-      {can("billing.expenses.create") && <Button id="expense-add" type="button" size={null} onClick={() => setAdding(true)} className={`${ACTION} bg-navy text-white hover:bg-[#344260]`}><Plus aria-hidden="true" className="size-4" />Ajouter une dépense</Button>}
+      {can("billing.expenses.create") && <Button id="expense-add" type="button" size={null} onClick={() => setAdding(true)} className={`${ACTION} bg-primary text-white hover:bg-[#344260]`}><Plus aria-hidden="true" className="size-4" />Ajouter une dépense</Button>}
     </div>
     <p className="mt-2 text-meta leading-[1.45] text-muted-foreground">Les charges sont distinctes des revenus individuels des factures. Les données sont conservées uniquement pendant cette session.</p>
 
     <div className="mt-3 flex flex-wrap items-end gap-[10px]">
       <div role="group" aria-label="Période des dépenses" className="flex w-fit max-w-full flex-wrap gap-[2px] rounded-full bg-[#eef1f5] p-[3px]">
-        {FINANCE_PERIODS.map(option => <button key={option.id} type="button" aria-pressed={period === option.id} onClick={() => setPeriod(option.id)} className={`clinical-touch flex min-h-[40px] cursor-pointer items-center gap-[5px] rounded-full px-[11px] text-label font-semibold leading-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${period === option.id ? "bg-navy text-[#e6eff9]" : "text-ink-soft hover:bg-white/70 hover:text-[#2c3037]"}`}>{option.label}<span className="text-meta font-medium tabular-nums">{state.expenses.filter(expense => inFinancePeriod(expense.date, option.id, today)).length}</span></button>)}
+        {FINANCE_PERIODS.map(option => <button key={option.id} type="button" aria-pressed={period === option.id} onClick={() => setPeriod(option.id)} className={`clinical-touch flex min-h-[40px] cursor-pointer items-center gap-[5px] rounded-full px-[11px] text-label font-semibold leading-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${period === option.id ? "bg-primary text-white" : "text-ink-soft hover:bg-white/70 hover:text-[#2c3037]"}`}>{option.label}<span className="text-meta font-medium tabular-nums">{state.expenses.filter(expense => inFinancePeriod(expense.date, option.id, today)).length}</span></button>)}
       </div>
       <div className="w-full min-w-0 sm:w-[220px]"><label htmlFor="expense-filter-doctor" className={LABEL}>Médecin</label><SearchSelect id="expense-filter-doctor" aria-label="Filtrer les dépenses par médecin" value={doctorFilter} onChange={event => setDoctorFilter(event.target.value)} className={FIELD}><option value="all">Tous les médecins</option>{[...filterDoctors.entries()].map(([id, label]) => <option key={id} value={id}>{label}</option>)}</SearchSelect></div>
       <div className="w-full min-w-0 sm:ml-auto sm:w-auto"><SearchField value={query} onChange={setQuery} label="Rechercher dans les dépenses" placeholder="Rechercher une dépense ou un médecin" clearLabel="Effacer la recherche de dépenses" width="w-full sm:w-[260px]" touchFriendly /></div>
@@ -116,7 +116,7 @@ export function ExpensesPanel() {
       <section aria-label="Journal des dépenses" className="min-w-0">
         <div className="mb-2 flex flex-wrap items-center justify-between gap-2"><h3 className="text-label font-semibold text-[#152238]">Journal des dépenses</h3><span aria-live="polite" className="text-meta text-muted-foreground">{shown.length} dépense{shown.length === 1 ? "" : "s"} affichée{shown.length === 1 ? "" : "s"}</span></div>
         {shown.length ? <ul className="space-y-2">{rows.map(expense => <li key={expense.id}>
-          <button type="button" aria-haspopup="dialog" onClick={() => setDetailId(expense.id)} className="clinical-touch grid min-h-[64px] w-full cursor-pointer grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3 gap-y-2 rounded-[9px] bg-[#f7f9fb] p-3 text-left transition-colors hover:bg-[#eef2f7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy sm:flex sm:items-center">
+          <button type="button" aria-haspopup="dialog" onClick={() => setDetailId(expense.id)} className="clinical-touch grid min-h-[64px] w-full cursor-pointer grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3 gap-y-2 rounded-[9px] bg-[#f7f9fb] p-3 text-left transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:flex sm:items-center">
             <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white text-[#344b70] ring-1 ring-inset ring-[#e1e7ef]"><Wallet aria-hidden="true" className="size-4" strokeWidth={1.75} /></span>
             <span className="min-w-0 flex-1"><span className="block break-words text-label font-semibold leading-[1.4] text-[#050515]">{expense.title}</span><span className="mt-1 block break-words text-meta leading-[1.4] text-muted-foreground">{expenseReference(expense.id)} · <time dateTime={expense.date}>{day(expense.date)}</time> · Créée par {expenseDoctorName(expense.createdById, state.members, state.signedInId, expense.createdByNameSnapshot)}</span><span className="mt-2 flex flex-wrap gap-1">{expense.allocations.map(row => <span key={row.doctorId} className="max-w-full break-words rounded-full bg-white px-2 py-1 text-meta leading-[1.35] text-[#344054]">{expenseDoctorName(row.doctorId, state.members, state.signedInId, row.doctorNameSnapshot)} · <strong className="tabular-nums">{money(row.amount)}</strong></span>)}</span></span>
             <strong className="col-start-2 shrink-0 text-label font-semibold tabular-nums text-[#050515] sm:ml-auto">{money(expense.amount)}</strong>

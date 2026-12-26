@@ -2,6 +2,7 @@
 import { doctorUnavailable } from "@/lib/doctor-absence";
 import { localAgendaStamp, slotIsFuture, recordSlotAvailable } from "@/lib/record-appointment";
 import { agendaSlotsForDates, doctorSchedule, withinDoctorHours } from "@/lib/agenda-slots";
+import { dayListItems, isSummarisedRun, type FreeRun } from "@/lib/agenda-free-runs";
 import { matchesSearchFields, normalizeSearchTerm } from "@/lib/search-normalization";
 import { memberDisplayName } from "@/lib/member-display";
 import { Tooltip } from "./Tooltip";
@@ -32,6 +33,7 @@ import { ScheduleAppointment } from "./ScheduleAppointment";
 import { DatePicker } from "./DatePicker";
 import { EmptyState } from "./EmptyState";
 import { SearchField } from "./SearchField";
+import { PILL_BASE, PILL_TONE } from "@/components/ui/pill";
 
 type View = "day" | "week";
 
@@ -349,109 +351,11 @@ export function ScheduleSection() {
   const editedBooking = editor ? bookingOf(editor) : undefined;
   const editedPatient = patientOf(editedBooking?.patientId);
 
-  if (!selectedDate) return <div className="p-5 text-label text-ink-soft">Chargement de la date locale…</div>;
-  return (
-    <div className="flex min-h-0 min-w-0 flex-1 flex-col px-[15px] pb-[15px]">
-      <section className="flex min-h-0 flex-1 flex-col rounded-[14px] bg-white px-[14px] py-[16px] sm:px-[22px] sm:py-[20px]">
-        {appointmentPatient && (
-          <div
-            className="mb-[12px] flex flex-wrap items-center gap-[10px] rounded-card bg-[#eef4fb] px-[14px] py-[10px] font-text text-[11px] text-navy"
-            role="status"
-          >
-            <span>
-              <strong>Rendez-vous pour {appointmentPatient.name}</strong> · Choisissez un créneau libre dans l’agenda.
-            </span>
-            <button
-              type="button"
-              onClick={() => dispatch({ type: "clearPatientAppointment" })}
-              className="ml-auto rounded-full bg-white px-[10px] py-[6px] text-label font-semibold"
-            >
-              Annuler la réservation
-            </button>
-          </div>
-        )}
-        <div className="flex flex-wrap items-center gap-[8px] xl:flex-nowrap">
-          <h1 className="shrink-0 font-display text-[18px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#10192b]">Agenda</h1>
-          <div role="group" aria-label="Vue de l’agenda" className="flex w-fit max-w-full gap-[2px] rounded-full bg-[#eef1f5] p-[3px]">
-            {VIEWS.map((option) => {
-              const active = view === option.id;
-              return <Button variant={null} size={null} key={option.id} type="button" aria-pressed={active} onClick={() => setView(option.id)} className={`flex min-h-[40px] shrink-0 cursor-pointer items-center gap-[6px] whitespace-nowrap rounded-full px-[14px] font-text text-label font-semibold leading-none tracking-[-0.02em] transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#62718a] ${active ? "bg-navy text-white shadow-[0_2px_5px_rgba(16,24,40,0.16)] hover:bg-navy hover:text-white" : "text-ink-soft hover:bg-white/70 hover:text-[#2c3037]"}`}>
-                {option.id === "day" ? <CalendarDays aria-hidden="true" className="size-[13px]" strokeWidth={1.75} /> : <CalendarRange aria-hidden="true" className="size-[13px]" strokeWidth={1.75} />}
-                {option.label}
-              </Button>;
-            })}
-          </div>
-          <div className="w-full min-w-0 sm:ml-auto sm:w-[260px] xl:shrink-0">
-            <SearchField value={patientQuery} onChange={setPatientQuery} label="Rechercher un patient dans l’agenda" placeholder="Nom ou numéro de dossier…" clearLabel="Effacer la recherche de patient" width="w-full" touchFriendly />
-          </div>
-        </div>
-        <div className="mt-3 flex min-h-0 min-w-0 flex-1 flex-col gap-3 xl:flex-row">
-          <aside id="agenda-filter-panel" aria-label="Filtres et date de l’agenda" className="flex shrink-0 flex-col gap-4 rounded-[12px] border border-[#e5eaf1] bg-[#f8fafc] p-3 xl:w-[232px] xl:overflow-y-auto">
-            <section aria-labelledby="agenda-date-filter-title">
-              <h2 id="agenda-date-filter-title" className="mb-2 font-text text-meta font-semibold uppercase tracking-[0.06em] text-ink-soft">Date</h2>
-              <label htmlFor="agenda-date" className="sr-only">Date sélectionnée</label>
-              <DatePicker id="agenda-date" label="la date de l’agenda" value={selectedDate} onChange={setSelectedDate} min="1900-01-01" max="2100-12-31" />
-              <div className="mt-2 grid grid-cols-[40px_40px_1fr] gap-1.5">
-                <button type="button" aria-label={view === "day" ? "Jour précédent" : "Semaine précédente"} onClick={() => setSelectedDate(shiftDate(selectedDate, view === "day" ? -1 : -7))} className="clinical-touch grid min-h-[40px] min-w-[40px] place-items-center rounded-full bg-white text-navy ring-1 ring-inset ring-[#e1e7ef] transition-colors hover:bg-[#eef2f7] focus-visible:outline-2 focus-visible:outline-navy"><ChevronLeft aria-hidden="true" className="size-4" /></button>
-                <button type="button" aria-label={view === "day" ? "Jour suivant" : "Semaine suivante"} onClick={() => setSelectedDate(shiftDate(selectedDate, view === "day" ? 1 : 7))} className="clinical-touch grid min-h-[40px] min-w-[40px] place-items-center rounded-full bg-white text-navy ring-1 ring-inset ring-[#e1e7ef] transition-colors hover:bg-[#eef2f7] focus-visible:outline-2 focus-visible:outline-navy"><ChevronRight aria-hidden="true" className="size-4" /></button>
-                <button type="button" onClick={() => setSelectedDate(localAgendaStamp().slice(0, 10))} className="clinical-touch min-h-[40px] whitespace-nowrap rounded-full bg-white px-2 text-meta font-semibold text-navy ring-1 ring-inset ring-[#e1e7ef] transition-colors hover:bg-[#eef2f7] focus-visible:outline-2 focus-visible:outline-navy">Aujourd’hui</button>
-              </div>
-              {view === "week" && <p className="mt-2 text-[11px] leading-[1.4] text-ink-soft">{weekRangeLabel(days[0].date, days[6].date)}</p>}
-            </section>
-            {doctors.length > 1 && <section aria-labelledby="agenda-doctor-filter-title">
-              <h2 id="agenda-doctor-filter-title" className="mb-2 font-text text-meta font-semibold uppercase tracking-[0.06em] text-ink-soft">Médecins</h2>
-              <div role="group" aria-label="Filtrer par médecin" className="flex flex-col gap-1.5">
-                {doctors.map(doctor => {
-                  const active = doctorFilter === doctor.id;
-                  return <Button variant={null} size={null} key={doctor.id} type="button" aria-pressed={active} onClick={() => setDoctorSelection({ actor: state.signedInId, id: doctor.id })} className={`flex min-h-[42px] w-full justify-start gap-2 rounded-[9px] px-2.5 text-left font-text text-meta font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${active ? "bg-navy text-white shadow-sm" : "bg-white text-ink-soft ring-1 ring-inset ring-[#e4e9f0] hover:bg-[#eef2f7]"}`}>
-                    <span aria-hidden="true"><MemberAvatar member={doctor} size={24} /></span>
-                    <span className="min-w-0 truncate">{memberDisplayName(doctor, state.signedInId)}{doctor.archived ? " (archivé)" : ""}</span>
-                  </Button>;
-                })}
-              </div>
-            </section>}
-          </aside>
-          <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-        {searchingPatient && searchResults > 0 ? <p role="status" className="mt-2 text-meta leading-[1.4] text-ink-soft">{searchResults === 0 ? "Aucun rendez-vous ne correspond aux filtres pour cette période." : `${searchResults} rendez-vous correspondant${searchResults > 1 ? "s" : ""} pour cette période.`} Les créneaux libres sont masqués pendant la recherche ; les autres rendez-vous restent réservés.</p> : null}
-
-        {searchingPatient && searchResults === 0 ? (
-          <EmptyState kind="search" className="mt-3" title="Aucun rendez-vous trouvé" description={<>Aucun résultat ne correspond à « {patientQuery.trim()} » pour la période et les filtres sélectionnés. Les autres rendez-vous restent réservés.</>} action={{ label: "Effacer la recherche", onClick: () => setPatientQuery("") }} />
-        ) : view === "day" ? (
-          <div className="mt-[12px] flex min-h-0 flex-1 flex-col">
-            {/* today itself: who is in, hour by hour, and the slots still open in it */}
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-[#e8edf3] pb-3">
-              <span className="rounded-full bg-navy px-[10px] py-[5px] font-text text-meta font-semibold uppercase leading-none tracking-[0.06em] text-[#e6eff9]">
-                {dayLabel(todayIso)}
-              </span>
-              <span className="font-text text-label font-semibold leading-none tracking-[-0.02em] tabular-nums text-navy">
-                {searchingPatient
-                  ? `${todayBooked.length} rendez-vous affiché${todayBooked.length === 1 ? "" : "s"}`
-                  : pastAppointments > 0
-                    ? `${pastAppointments} rendez-vous passé${pastAppointments === 1 ? "" : "s"}${upcomingAppointments ? ` · ${upcomingAppointments} à venir` : ""}${todayFree.length ? ` · ${todayFree.length} créneaux libres` : upcomingAppointments ? " · aucun créneau libre" : " · aucun créneau à venir"}`
-                    : `${todayBooked.length} rendez-vous · ${todayFree.length} créneaux libres`}
-              </span>
-              <span className="ml-auto font-text text-meta leading-none tracking-[-0.01em] text-muted-foreground">
-                {todayClinic?.on
-                  ? `${todayClinic.open}–${todayClinic.close}`
-                  : "Le cabinet est fermé ce jour"}
-              </span>
-            </div>
-
-            <div className="mt-[12px] min-h-0 flex-1 overflow-y-auto pr-[2px] lg:overflow-hidden">
-              <div className={`grid grid-cols-1 gap-[12px] lg:h-full lg:min-h-0 lg:gap-[16px] ${dayPeriodsGridClass}`}>
-                {dayPeriods.map((period) => (
-                  <section key={period.id} aria-labelledby={`agenda-${period.id}`} className={`min-w-0 lg:flex lg:min-h-0 lg:flex-col ${onePeriodHasAppointments && period.slots.length === 0 ? "lg:pt-[1px]" : ""}`}>
-                    <div className="mb-2 flex items-baseline gap-2 pb-1">
-                      <h2 id={`agenda-${period.id}`} className="font-text text-body font-semibold text-[#17233b]">{period.label}</h2>
-                      <span className="font-text text-meta text-muted-foreground">{period.range}</span>
-                      <span className="ml-auto font-text text-meta font-medium tabular-nums text-muted-foreground">{period.slots.length} {period.slots.length === 1 ? "créneau" : "créneaux"}</span>
-                    </div>
-                    <div role="region" aria-label={`Créneaux ${period.label.toLocaleLowerCase("fr")}`} tabIndex={0} className={`min-h-0 rounded-field focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-navy ${period.slots.length === 0 && onePeriodHasAppointments ? "lg:flex-none" : "lg:flex-1 lg:overflow-y-auto lg:overscroll-contain lg:pr-[4px]"}`}>
-                    {period.slots.length === 0 ? (
-                      <p className={`rounded-card border border-dashed border-[#d9e1eb] bg-[#f8fafc] px-[14px] py-[16px] font-text text-label leading-[1.45] text-muted-foreground ${onePeriodHasAppointments ? "lg:border-0 lg:bg-transparent lg:px-1 lg:py-2 lg:text-meta" : ""}`}>{searchingPatient ? "Aucun rendez-vous correspondant pour cette période." : "Aucun rendez-vous ni créneau disponible pour cette période."}</p>
-                    ) : (
-                      <ol className="flex flex-col gap-[6px]">
-                {period.slots.map((slot) => {
+  /**
+   * Une ligne du jour : un rendez-vous, ou un créneau libre resté seul. Les plages libres de
+   * trois créneaux et plus sont résumées par `freeRunBand`, qui garde chaque heure cliquable.
+   */
+  const daySlotRow = (slot: ScheduleSlot) => {
                   const booking = bookingOf(slot.id);
                   const patient = patientOf(booking?.patientId);
                   /* a free slot outside the clinic's hours is not offered, the way the grid hides it */
@@ -474,7 +378,7 @@ export function ScheduleSection() {
                             : "La réservation n’est pas autorisée pour votre profil"
                         }
                         onClick={() => openSlot(slot.id)}
-                        className={`flex w-full cursor-pointer flex-wrap items-center gap-[8px] rounded-card px-[12px] py-[10px] text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy active:scale-[0.997] ${
+                        className={`flex w-full cursor-pointer flex-wrap items-center gap-[8px] rounded-card px-[12px] py-[10px] text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.997] ${
                           patient
                             ? late
                               ? "bg-[#fbf4e6] ring-inset ring-1 ring-[#ecd9b6] hover:bg-[#fdf8ee]"
@@ -519,7 +423,7 @@ export function ScheduleSection() {
                               </Badge>}
                             </>
                           ) : (
-                            <Badge variant="outline" className="border-0 rounded-full bg-lime px-[8px] py-[4px] font-text text-meta font-semibold leading-none tracking-[-0.02em] text-[#315610]">
+                            <Badge variant="outline" className="border-0 rounded-full bg-success-soft px-[8px] py-[4px] font-text text-meta font-semibold leading-none tracking-[-0.02em] text-success-ink">
                               Réserver
                             </Badge>
                           )}
@@ -528,7 +432,172 @@ export function ScheduleSection() {
                       </button></Tooltip>
                     </m.li>
                   );
+  };
+
+  /** La plage libre : une ligne de résumé, puis une pastille par heure disponible. */
+  const freeRunBand = (run: FreeRun) => {
+    const first = run.slots[0];
+    const last = run.slots[run.slots.length - 1];
+    const doctor = doctorName(doctorOf(first));
+    const room = roomOf(doctorOf(first));
+    return (
+      <m.li
+        key={run.key}
+        initial={reduceMotion ? false : { opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: reduceMotion ? 0 : 0.12 }}
+      >
+        <div className="rounded-card border border-dashed border-[#ccd4de] bg-white/50 px-[12px] py-[10px]">
+          <div className="flex flex-wrap items-center gap-[8px]">
+            <span className="w-[44px] shrink-0 font-text text-label font-semibold leading-none tabular-nums tracking-[-0.02em] text-[#4f7a14] sm:w-[58px]">
+              {clock(first.time)}
+            </span>
+            <span className="min-w-[120px] flex-1">
+              <span className="block break-words font-text text-label font-semibold leading-[1.3] tracking-[-0.02em] text-[#4f7a14]">
+                {run.slots.length} créneaux libres · {clock(first.time)} – {clock(last.time)}
+              </span>
+              <span className="mt-[4px] block break-words font-text text-meta leading-[1.35] tracking-[-0.02em] text-muted-foreground">
+                {doctor} · {room} · choisissez l’heure
+              </span>
+            </span>
+          </div>
+          <ul className="mt-[8px] flex flex-wrap gap-[6px]">
+            {run.slots.map((free) => (
+              <li key={free.id}>
+                <button
+                  type="button"
+                  data-agenda-booked="false"
+                  aria-haspopup={mayBook ? "dialog" : undefined}
+                  aria-disabled={!mayBook}
+                  aria-label={`Réserver le créneau de ${clock(free.time)} · ${dayLabel(free.date)} · ${doctor} · ${room}`}
+                  onClick={() => openSlot(free.id)}
+                  className={`${PILL_BASE} min-h-[36px] bg-white px-[10px] py-[5px] font-text text-meta font-semibold tabular-nums leading-none text-[#3f6310] ring-1 ring-inset ring-[#ccd4de] hover:bg-[#f5f8fc] hover:ring-[#aabbd0] aria-disabled:cursor-not-allowed aria-disabled:opacity-50`}
+                >
+                  {clock(free.time)}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </m.li>
+    );
+  };
+
+  if (!selectedDate) return <div className="p-5 text-label text-ink-soft">Chargement de la date locale…</div>;
+  return (
+    <div className="flex min-h-0 min-w-0 flex-1 flex-col px-[15px] pb-[15px]">
+      <section className="flex min-h-0 flex-1 flex-col rounded-panel bg-white px-[14px] py-[16px] sm:px-[22px] sm:py-[20px]">
+        {appointmentPatient && (
+          <div
+            className="mb-[12px] flex flex-wrap items-center gap-[10px] rounded-card bg-[#eef4fb] px-[14px] py-[10px] font-text text-[11px] text-navy"
+            role="status"
+          >
+            <span>
+              <strong>Rendez-vous pour {appointmentPatient.name}</strong> · Choisissez un créneau libre dans l’agenda.
+            </span>
+            <button
+              type="button"
+              onClick={() => dispatch({ type: "clearPatientAppointment" })}
+              className="ml-auto rounded-full bg-white px-[10px] py-[6px] text-label font-semibold"
+            >
+              Annuler la réservation
+            </button>
+          </div>
+        )}
+        <div className="flex flex-wrap items-center gap-[8px] xl:flex-nowrap">
+          <h1 className="shrink-0 font-display text-[18px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#10192b]">Agenda</h1>
+          <div role="group" aria-label="Vue de l’agenda" className="flex w-fit max-w-full gap-[2px] rounded-full bg-[#eef1f5] p-[3px]">
+            {VIEWS.map((option) => {
+              const active = view === option.id;
+              return <Button variant={null} size={null} key={option.id} type="button" aria-pressed={active} onClick={() => setView(option.id)} className={`flex min-h-[40px] shrink-0 cursor-pointer items-center gap-[6px] whitespace-nowrap rounded-full px-[14px] font-text text-label font-semibold leading-none tracking-[-0.02em] transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#62718a] ${active ? "bg-primary text-white shadow-[0_2px_5px_rgba(16,24,40,0.16)] hover:bg-primary hover:text-white" : "text-ink-soft hover:bg-white/70 hover:text-[#2c3037]"}`}>
+                {option.id === "day" ? <CalendarDays aria-hidden="true" className="size-[13px]" strokeWidth={1.75} /> : <CalendarRange aria-hidden="true" className="size-[13px]" strokeWidth={1.75} />}
+                {option.label}
+              </Button>;
+            })}
+          </div>
+          <div className="w-full min-w-0 sm:ml-auto sm:w-[260px] lg:shrink-0">
+            <SearchField value={patientQuery} onChange={setPatientQuery} label="Rechercher un patient dans l’agenda" placeholder="Nom ou numéro de dossier…" clearLabel="Effacer la recherche de patient" width="w-full" touchFriendly />
+          </div>
+        </div>
+        <div className="mt-3 flex min-h-0 min-w-0 flex-1 flex-col gap-3 lg:flex-row">
+          <aside id="agenda-filter-panel" aria-label="Filtres et date de l’agenda" className="flex shrink-0 flex-col gap-4 rounded-surface border border-[#e5eaf1] bg-[#f8fafc] p-3 lg:w-[232px] lg:overflow-y-auto">
+            <section aria-labelledby="agenda-date-filter-title">
+              <h2 id="agenda-date-filter-title" className="mb-2 font-text text-meta font-semibold uppercase tracking-[0.06em] text-ink-soft">Date</h2>
+              <label htmlFor="agenda-date" className="sr-only">Date sélectionnée</label>
+              <DatePicker id="agenda-date" label="la date de l’agenda" value={selectedDate} onChange={setSelectedDate} min="1900-01-01" max="2100-12-31" />
+              <div className="mt-2 grid grid-cols-[40px_40px_1fr] gap-1.5">
+                <button type="button" aria-label={view === "day" ? "Jour précédent" : "Semaine précédente"} onClick={() => setSelectedDate(shiftDate(selectedDate, view === "day" ? -1 : -7))} className={`${PILL_BASE} ${PILL_TONE.outline} grid min-h-[40px] min-w-[40px] place-items-center`}><ChevronLeft aria-hidden="true" className="size-4" /></button>
+                <button type="button" aria-label={view === "day" ? "Jour suivant" : "Semaine suivante"} onClick={() => setSelectedDate(shiftDate(selectedDate, view === "day" ? 1 : 7))} className={`${PILL_BASE} ${PILL_TONE.outline} grid min-h-[40px] min-w-[40px] place-items-center`}><ChevronRight aria-hidden="true" className="size-4" /></button>
+                <button type="button" onClick={() => setSelectedDate(localAgendaStamp().slice(0, 10))} className={`${PILL_BASE} ${PILL_TONE.outline} min-h-[40px] whitespace-nowrap px-2 text-meta`}>Aujourd’hui</button>
+              </div>
+              {view === "week" && <p className="mt-2 text-[11px] leading-[1.4] text-ink-soft">{weekRangeLabel(days[0].date, days[6].date)}</p>}
+            </section>
+            {doctors.length > 1 && <section aria-labelledby="agenda-doctor-filter-title">
+              <h2 id="agenda-doctor-filter-title" className="mb-2 font-text text-meta font-semibold uppercase tracking-[0.06em] text-ink-soft">Médecins</h2>
+              <div role="group" aria-label="Filtrer par médecin" className="flex flex-col gap-1.5">
+                {doctors.map(doctor => {
+                  const active = doctorFilter === doctor.id;
+                  return <Button variant={null} size={null} key={doctor.id} type="button" aria-pressed={active} onClick={() => setDoctorSelection({ actor: state.signedInId, id: doctor.id })} className={`flex min-h-[42px] w-full justify-start gap-2 rounded-[9px] px-2.5 text-left font-text text-meta font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${active ? "bg-primary text-white shadow-sm" : "bg-white text-ink-soft ring-1 ring-inset ring-[#e4e9f0] hover:bg-accent"}`}>
+                    <span aria-hidden="true"><MemberAvatar member={doctor} size={24} /></span>
+                    <span className="min-w-0 truncate">{memberDisplayName(doctor, state.signedInId)}{doctor.archived ? " (archivé)" : ""}</span>
+                  </Button>;
                 })}
+              </div>
+            </section>}
+          </aside>
+          <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+        {searchingPatient && searchResults > 0 ? <p role="status" className="mt-2 text-meta leading-[1.4] text-ink-soft">{searchResults === 0 ? "Aucun rendez-vous ne correspond aux filtres pour cette période." : `${searchResults} rendez-vous correspondant${searchResults > 1 ? "s" : ""} pour cette période.`} Les créneaux libres sont masqués pendant la recherche ; les autres rendez-vous restent réservés.</p> : null}
+
+        {searchingPatient && searchResults === 0 ? (
+          <EmptyState kind="search" className="mt-3" title="Aucun rendez-vous trouvé" description={<>Aucun résultat ne correspond à « {patientQuery.trim()} » pour la période et les filtres sélectionnés. Les autres rendez-vous restent réservés.</>} action={{ label: "Effacer la recherche", onClick: () => setPatientQuery("") }} />
+        ) : view === "day" ? (
+          <div className="mt-[12px] flex min-h-0 flex-1 flex-col">
+            {/* today itself: who is in, hour by hour, and the slots still open in it */}
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-[#e8edf3] pb-3">
+              <span className="rounded-full bg-primary px-[10px] py-[5px] font-text text-meta font-semibold uppercase leading-none tracking-[0.06em] text-white">
+                {dayLabel(todayIso)}
+              </span>
+              <span className="font-text text-label font-semibold leading-none tracking-[-0.02em] tabular-nums text-navy">
+                {searchingPatient
+                  ? `${todayBooked.length} rendez-vous affiché${todayBooked.length === 1 ? "" : "s"}`
+                  : pastAppointments > 0
+                    ? `${pastAppointments} rendez-vous passé${pastAppointments === 1 ? "" : "s"}${upcomingAppointments ? ` · ${upcomingAppointments} à venir` : ""}${todayFree.length ? ` · ${todayFree.length} créneaux libres` : upcomingAppointments ? " · aucun créneau libre" : " · aucun créneau à venir"}`
+                    : `${todayBooked.length} rendez-vous · ${todayFree.length} créneaux libres`}
+              </span>
+              <span className="ml-auto font-text text-meta leading-none tracking-[-0.01em] text-muted-foreground">
+                {todayClinic?.on
+                  ? `${todayClinic.open}–${todayClinic.close}`
+                  : "Le cabinet est fermé ce jour"}
+              </span>
+            </div>
+
+            <div className="scroll-thin mt-[12px] min-h-0 flex-1 overflow-y-auto pr-[2px] lg:overflow-hidden">
+              <div className={`grid grid-cols-1 gap-[12px] lg:h-full lg:min-h-0 lg:gap-[16px] ${dayPeriodsGridClass}`}>
+                {dayPeriods.map((period) => (
+                  <section key={period.id} aria-labelledby={`agenda-${period.id}`} className={`min-w-0 lg:flex lg:min-h-0 lg:flex-col ${onePeriodHasAppointments && period.slots.length === 0 ? "lg:pt-[1px]" : ""}`}>
+                    <div className="mb-2 flex items-baseline gap-2 pb-1">
+                      <h2 id={`agenda-${period.id}`} className="font-text text-body font-semibold text-[#17233b]">{period.label}</h2>
+                      <span className="font-text text-meta text-muted-foreground">{period.range}</span>
+                      <span className="ml-auto font-text text-meta font-medium tabular-nums text-muted-foreground">{period.slots.length} {period.slots.length === 1 ? "créneau" : "créneaux"}</span>
+                    </div>
+                    <div role="region" aria-label={`Créneaux ${period.label.toLocaleLowerCase("fr")}`} tabIndex={0} className={`min-h-0 rounded-field focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary ${period.slots.length === 0 && onePeriodHasAppointments ? "lg:flex-none" : "scroll-thin lg:flex-1 lg:overflow-y-auto lg:overscroll-contain lg:pr-[4px]"}`}>
+                    {period.slots.length === 0 ? (
+                      <p className={`rounded-card border border-dashed border-[#d9e1eb] bg-[#f8fafc] px-[14px] py-[16px] font-text text-label leading-[1.45] text-muted-foreground ${onePeriodHasAppointments ? "lg:border-0 lg:bg-transparent lg:px-1 lg:py-2 lg:text-meta" : ""}`}>{searchingPatient ? "Aucun rendez-vous correspondant pour cette période." : "Aucun rendez-vous ni créneau disponible pour cette période."}</p>
+                    ) : (
+                      <ol className="flex flex-col gap-[6px]">
+                {dayListItems(
+                  period.slots,
+                  period.id,
+                  (slot) => Boolean(bookingOf(slot.id)),
+                  bookable,
+                  doctorOf,
+                ).map((item) =>
+                  item.kind === "slot"
+                    ? daySlotRow(item.slot)
+                    : isSummarisedRun(item.run)
+                      ? freeRunBand(item.run)
+                      : item.run.slots.map((slot) => daySlotRow(slot)),
+                )}
                       </ol>
                     )}
                     </div>
@@ -586,7 +655,7 @@ export function ScheduleSection() {
                       className={`flex min-w-0 flex-1 flex-col overflow-hidden rounded-card px-[6px] pb-[6px] ${
                         working
                           ? today
-                            ? "bg-[#eef2f8] ring-1 ring-navy/15"
+                            ? "bg-[#eef2f8] ring-1 ring-primary/15"
                             : "bg-[#f7f9fb]"
                           : "bg-[repeating-linear-gradient(135deg,#eff2f6_0px,#eff2f6_7px,#f7f9fb_7px,#f7f9fb_14px)] ring-inset ring-1 ring-[#dfe4ec]"
                       }`}
@@ -666,7 +735,7 @@ export function ScheduleSection() {
                                 data-late={late ? "true" : undefined}
                                 onClick={() => openSlot(slot.id)}
                                 style={{ top: `${offset(slot.time)}%`, left: `${(column / simultaneous.length) * 100}%`, width: `${100 / simultaneous.length}%` }}
-                                className={`absolute flex h-[28px] flex-col justify-center gap-[2px] overflow-hidden rounded-[5px] px-[5px] text-left transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-navy ${
+                                className={`absolute flex h-[28px] flex-col justify-center gap-[2px] overflow-hidden rounded-[5px] px-[5px] text-left transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary ${
                                   !patient
                                     ? "cursor-pointer border border-dashed border-[#ccd4de] bg-white/40 hover:bg-white"
                                     : late

@@ -4,7 +4,9 @@
    ledger, settings. */
 import { availableNavIndex, dashboard } from "@/lib/mock-data";
 import { useDashboard } from "@/lib/dashboard-context";
+import { ListsSection } from "./ListsSection";
 import { PatientsSection } from "./PatientsSection";
+import { WorkspaceSection } from "./WorkspaceSection";
 import { ScheduleSection } from "./ScheduleSection";
 import { PatientRecord } from "./PatientRecord";
 import { PreConsultationWindow } from "./PreConsultationWindow";
@@ -41,6 +43,8 @@ export function Screen() {
   if (can("records.view") && state.recordId) return <PatientRecord />;
   if (label === "My patients" && can("records.view"))
     return <PatientsSection />;
+  if (label === "Lists" && can("records.view")) return <ListsSection />;
+  if (label === "Workspace") return <WorkspaceSection />;
   if (label === "Team") return me.principal ? <TeamSection /> : null;
   if (label === "Waiting") return <WaitingSection />;
   if (label === "Schedule") return <ScheduleSection />;
@@ -48,7 +52,7 @@ export function Screen() {
   if (label === "Settings") return <SettingsSection />;
 
   return (
-    <section aria-label="Aucune section disponible" className="mx-[15px] mb-[15px] flex min-h-0 flex-1 flex-col items-center justify-center rounded-[12px] bg-white px-5 py-8 text-center">
+    <section aria-label="Aucune section disponible" className="mx-[15px] mb-[15px] flex min-h-0 flex-1 flex-col items-center justify-center rounded-surface bg-white px-5 py-8 text-center">
       <h1 className="font-display text-[17px] font-semibold text-[#10192b]">Aucune section disponible</h1>
       <p className="mt-2 max-w-md text-label leading-[1.5] text-ink-soft">Votre profil n’a accès à aucune section. Contactez le médecin responsable pour vérifier vos autorisations.</p>
     </section>

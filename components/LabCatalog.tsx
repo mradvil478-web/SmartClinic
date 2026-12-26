@@ -6,6 +6,7 @@ import { SearchField } from "./SearchField";
 import { EmptyState } from "./EmptyState";
 import { Pagination } from "./Pagination";
 import { useDashboard } from "@/lib/dashboard-context";
+import { PILL_BASE, PILL_TONE } from "@/components/ui/pill";
 
 /** Consultation et Référentiels partagent strictement le fichier importé. */
 export function LabCatalog() {
@@ -23,15 +24,15 @@ export function LabCatalog() {
   return <section aria-label="Catalogue des analyses biologiques" className="rounded-card bg-[#f7f9fb] p-3 sm:p-4">
     <div className="flex flex-wrap items-center justify-between gap-2">
       <h3 className="text-[15px] font-semibold text-[#0b1020]">Catalogue des analyses</h3>
-      <a href="/api/catalogue-analyses" download="catalogue-analyses.csv" className="clinical-touch inline-flex min-h-[40px] items-center justify-center rounded-full bg-navy px-4 text-center text-label font-semibold text-white hover:bg-[#39445f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Télécharger le catalogue complet (CSV)</a>
+      <a href="/api/catalogue-analyses" download="catalogue-analyses.csv" className={`${PILL_BASE} ${PILL_TONE.primary} inline-flex min-h-[40px] items-center justify-center px-4 text-center text-label`}>Télécharger le catalogue complet (CSV)</a>
     </div>
     <p className="mt-1 text-meta text-ink-soft">Catalogue importé · {LAB_CATALOGUE.length} analyses · téléchargement complet, sans données de patients ni modèles personnels.</p>
     <p className="mt-2 rounded-lg border border-[#d6c59f] bg-[#fff9ea] p-3 text-label leading-[1.5] text-[#463514]">Catalogue importé non validé cliniquement. Les identifiants et abréviations ne sont pas des codes médicaux officiels. Confirmez les analyses, la disponibilité et les conditions de prélèvement auprès du laboratoire.</p>
     <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
       <div className="min-w-0"><span className="mb-1 block text-meta font-semibold uppercase tracking-[0.05em] text-muted-foreground">Recherche</span><SearchField value={query} onChange={value => { setQuery(value); setPage(1); }} label="Rechercher dans le catalogue des analyses" placeholder="Analyse, identifiant ou synonyme…" width="w-full" touchFriendly stopEscapePropagation /></div>
-      <label className="min-w-0 text-meta font-semibold uppercase tracking-[0.05em] text-muted-foreground">Catégorie<SearchSelect aria-label="Catégorie des analyses" value={category} onChange={e => { setCategory(e.target.value); setPage(1); }} className="clinical-touch mt-1 min-h-[40px] w-full rounded-lg border border-[#75808f] bg-white px-3 py-2 text-[16px] font-normal normal-case tracking-normal text-[#0b1020] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy sm:text-body">{LAB_CATEGORIES.map(item => <option key={item} value={item}>{item === "Tous" ? "Toutes les catégories" : item}</option>)}</SearchSelect></label>
+      <label className="min-w-0 text-meta font-semibold uppercase tracking-[0.05em] text-muted-foreground">Catégorie<SearchSelect aria-label="Catégorie des analyses" value={category} onChange={e => { setCategory(e.target.value); setPage(1); }} className="clinical-touch mt-1 min-h-[40px] w-full rounded-lg border border-input bg-white px-3 py-2 text-[16px] font-normal normal-case tracking-normal text-[#0b1020] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:text-body">{LAB_CATEGORIES.map(item => <option key={item} value={item}>{item === "Tous" ? "Toutes les catégories" : item}</option>)}</SearchSelect></label>
     </div>
-    <div className="mt-4 flex flex-wrap items-center gap-2"><p aria-live="polite" className="text-label font-semibold text-[#3f4652]">{results.length} {results.length === 1 ? "résultat" : "résultats"}</p>{(query || category !== "Tous") && <button type="button" onClick={reset} className="clinical-touch min-h-[40px] rounded-full bg-white px-3 text-label font-semibold text-navy ring-1 ring-inset ring-[#d5dde7] hover:bg-[#eef2f7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Réinitialiser les filtres</button>}</div>
+    <div className="mt-4 flex flex-wrap items-center gap-2"><p aria-live="polite" className="text-label font-semibold text-[#3f4652]">{results.length} {results.length === 1 ? "résultat" : "résultats"}</p>{(query || category !== "Tous") && <button type="button" onClick={reset} className={`${PILL_BASE} ${PILL_TONE.outline} min-h-[40px] px-3 text-label`}>Réinitialiser les filtres</button>}</div>
     {results.length ? <><ul aria-label="Résultats des analyses" className="mt-2 grid grid-cols-1 gap-2 lg:grid-cols-2">{results.slice(start, start + pageSize).map(item => <li key={item.id} className="min-w-0 rounded-lg bg-white p-3 ring-1 ring-inset ring-[#e4e9f0]">
       <p className="break-words text-label font-semibold leading-[1.4] text-[#0b1020]">{item.name}</p>
       <p className="mt-1 break-words text-meta leading-[1.5] text-ink-soft">{item.category} · Identifiant du fichier : {item.id}{item.abbreviation ? ` · Abréviation non officielle : ${item.abbreviation}` : ""}</p>

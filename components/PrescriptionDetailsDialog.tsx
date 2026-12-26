@@ -4,6 +4,7 @@ import { PrescriptionHistoryLines } from "./PrescriptionHistoryLines";
 import type { Consult } from "@/lib/dashboard-context";
 import type { Result } from "@/lib/mock-data";
 import { Modal } from "./Modal";
+import { PILL_BASE, PILL_SECONDARY, PILL_TONE } from "@/components/ui/pill";
 
 export function PrescriptionDetailsDialog({ result, consult, patientName, doctorName, onClose, onOpenConsult }: {
   result?: Result;
@@ -27,8 +28,8 @@ export function PrescriptionDetailsDialog({ result, consult, patientName, doctor
     <Modal open touchClose onClose={onClose} labelledBy="prescription-details-title" title="Détails de l’ordonnance"
       subtitle={`${dateLabel}${time ? ` · ${time}` : ""} · ${doctorName || "Auteur non renseigné"}`}
       footer={<div className="flex w-full flex-wrap justify-end gap-2">
-        <button type="button" onClick={onClose} className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-4 text-label font-semibold text-navy hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Fermer</button>
-        {onOpenConsult && <button type="button" onClick={onOpenConsult} className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 text-label font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Ouvrir la consultation</button>}
+        <button type="button" onClick={onClose} className={PILL_SECONDARY}>Fermer</button>
+        {onOpenConsult && <button type="button" onClick={onOpenConsult} className={`${PILL_BASE} ${PILL_TONE.primary} min-h-[40px] px-4 text-label`}>Ouvrir la consultation</button>}
       </div>}>
       <div className="space-y-4 px-5 py-4 text-navy">
         <div className="break-words text-label leading-[1.5]"><p><strong>Patient :</strong> {patientName}</p>{result?.title && <p className="mt-1"><strong>Document :</strong> {result.title}</p>}</div>

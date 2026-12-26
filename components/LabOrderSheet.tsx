@@ -93,7 +93,7 @@ export function LabOrderSheet({
             </p>
             <div className="flex items-center gap-[6px]">
               {urgency === "urgent" && (
-                <span className="rounded-full border border-[#9b1c1c] px-[7px] py-[1px] text-[7.5pt] font-bold uppercase text-[#9b1c1c]">
+                <span className="rounded-full border border-[#9b1c1c] px-[7px] py-[1px] text-[7.5pt] font-bold uppercase text-destructive">
                   URGENT
                 </span>
               )}

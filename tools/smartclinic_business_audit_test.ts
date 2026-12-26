@@ -12,7 +12,9 @@ const memberState = (id: string, permissions?: State['members'][number]['permiss
 const lab: Result = { id: 'audit-lab', patientId: patient.id, patient: patient.name, kind: 'lab', title: 'Bilan de test', date: '2026-10-19', time: '08:40', status: 'ready', author: memberDisplayName(doctor, principal.id), values: [{ label: 'HbA1c', value: '7' }] };
 const base = { ...initialState, results: [lab] };
 
-assert.equal(dashboard.nav.length, 6);
+/* Huit sections : les six du cabinet plus les deux pages portées de la référence
+   (« Mes listes » et « Mon espace »). */
+assert.equal(dashboard.nav.length, 8);
 assert(!dashboard.nav.some(item => item.label === 'Dashboard' || item.label === 'Documents'));
 assert.equal(dashboard.nav[initialState.navIndex]?.label, 'Schedule');
 assert(!navItemAllowed({ label: 'Dashboard', href: '#' }, principal));
@@ -22,7 +24,9 @@ assert.equal(availableNavIndex(-1, principal), initialState.navIndex);
 assert.equal(availableNavIndex(initialState.navIndex, nurse), initialState.navIndex);
 const waitingOnly = { ...nurse, permissions: ['waiting.call'] as PermissionId[] };
 assert.equal(dashboard.nav[availableNavIndex(initialState.navIndex, waitingOnly)]?.label, 'Waiting');
-assert.equal(availableNavIndex(initialState.navIndex, { ...nurse, permissions: [] }), -1);
+/* Un membre sans aucune autorisation garde son espace personnel : la référence ouvre
+   « Mon espace » à tout compte connecté, sans permission de section. */
+assert.equal(dashboard.nav[availableNavIndex(initialState.navIndex, { ...nurse, permissions: [] })]?.label, 'Workspace');
 assert.equal(reducer(initialState, { type: 'switchDemoUser', id: nurse.id }).navIndex, initialState.navIndex);
 const waitingOnlyState = { ...initialState, members: initialState.members.map(member => member.id === nurse.id ? waitingOnly : member) };
 assert.equal(dashboard.nav[reducer(waitingOnlyState, { type: 'switchDemoUser', id: nurse.id }).navIndex]?.label, 'Waiting');

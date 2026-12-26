@@ -6,6 +6,7 @@ export type NavItem = {
 
 export const NAV_LABELS: Record<string, string> = {
   Schedule: "Agenda", Waiting: "Salle d’attente", "My patients": "Mes patients",
+  Lists: "Mes listes", Workspace: "Mon espace",
   Team: "Équipe", Finances: "Finances", Settings: "Paramètres",
 };
 

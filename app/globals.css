@@ -111,31 +111,64 @@
   --color-popover: #ffffff;
   --color-popover-foreground: #232c44;
   --color-muted-foreground: #5c6571;
-  --color-primary: #232c44;
+  /* Action et état actif : teal de la référence, assombri d'un cran (#06838f → #057b86) pour
+     que l'encre blanche passe AA avec de la marge (4,52:1 → 5,02:1 sur blanc). */
+  --color-primary: #057b86;
+  --color-primary-hover: #056d77;
+  /* Fond d'un état actif discret (onglet, carte, pastille) : jamais l'encre, jamais l'action. */
+  --color-primary-soft: #e6f5f6;
   --color-primary-foreground: #ffffff;
   --color-secondary: #f1f4f8;
   --color-secondary-foreground: #232c44;
+  /* Survol du contrôle secondaire : #e6ebf2 était recopié 49 fois en dur. */
+  --color-secondary-hover: #e6ebf2;
   --color-accent: #eef2f7;
   --color-accent-foreground: #232c44;
   --color-destructive: #9b1c1c;
+  /* Survol du destructif : #7f1d1d était recopié 10 fois. */
+  --color-destructive-hover: #7f1d1d;
   --color-input: #75808f;
-  --color-ring: #232c44;
+  --color-ring: #057b86;
 
   /* palette taken from the reference */
-  --color-navy: #232c44;
+  /* Chrome sombre et encre forte (rail, bandeaux) : le navy n'est plus la couleur d'action. */
+  --color-navy: #0b1d2e;
+  --color-rail: #0b1d2e;
+  /* Chrome : le rail de la référence (#0b1d2e) et son onglet actif teal vif. */
+  --color-rail-light: #122840;
+  --color-rail-active: #0aa3ae;
+  --color-ink-strong: #14212c;
+  /* Encre secondaire lisible : #63808f de la référence échouait AA (4,19:1). */
+  --color-ink-muted: #5c6874;
+  /* Frontières mesurées sur la référence. */
+  --color-line: #dbe3e9;
+  --color-line-soft: #ecf1f4;
   /* Texte secondaire des libellés et métadonnées. */
   --color-ink-soft: #59626e;
+  /* Encre secondaire de la référence (#47606f, 6,4:1), et surfaces de la source. */
+  --color-text-secondary: #47606f;
+  --color-surface: #f4f7f8;
+  --color-surface-raised: #f9fafb;
+  --color-surface-hover: #eef3f5;
+  --color-border-strong: #c3d0d7;
+  /* Teal de la référence : dégradé d'en-tête et cerclage de la pastille d'icône. */
+  --color-primary-light: #e7f5f6;
+  --color-primary-xl: #cdebee;
+  --color-primary-mid: #0aa3ae;
+  --color-primary-dark: #056774;
 
   /* Échelle typographique et rayons réellement utilisés par les écrans. */
   --text-meta: 12px;
   --text-label: 13px;
   --text-body: 14px;
-  --radius-tile: 7px;
+  /* Échelle alignée sur la source : sm 6 · md 8 · lg 12 · xl 16 · 2xl 20. */
+  --radius-tile: 6px;
   --radius-field: 8px;
-  --radius-card: 10px;
-  --color-lime: #aae009;
-  --color-lime-ink: #042900;
-  --color-window: #edeff3;
+  --radius-card: 12px;
+  /* Surfaces : cartes d'écran (16 px, `.page-card` de la source) et fenêtres/popovers (20 px). */
+  --radius-surface: 16px;
+  --radius-panel: 20px;
+  --color-window: #f4f7f8;
   --color-ink: #000000;
   --color-ink-2: #676a6c;
   --color-ink-3: #7a7c7e;
@@ -153,8 +186,15 @@
   --color-status-warning-ink: #77480a;
   --color-status-danger: #fde2e1;
   --color-status-danger-ink: #9b1c1c;
-  --color-status-success: #aae009;
-  --color-status-success-ink: #315610;
+  --color-status-success: #e6f5ee;
+  --color-status-success-ink: #1b7a52;
+  /* Vert de validation de la référence : #1b8e63 sur #e6f5ee échouait (3,66:1 → 4,72:1). */
+  --color-success-soft: #e6f5ee;
+  --color-success-ink: #1b7a52;
+  /* Ambre d'alerte de la référence : #a66a16 sur #fcf2df échouait (4,03:1 → 5,32:1). */
+  --color-warning-soft: #fcf2df;
+  --color-warning-line: #c59e67;
+  --color-warning-ink: #8a5a12;
 }
 
 @layer base {
@@ -319,11 +359,22 @@
 }
 
 /* Touch targets on clinical actions, without inflating desktop pointer layouts. */
-@media (pointer: coarse) {
+@media (pointer: coarse), (any-pointer: coarse) {
   .clinical-touch, .touch-navigation button { min-height: 44px; }
   .header-icon-action { min-width: 44px; }
   .touch-combobox-clear { width: 36px; height: 36px; }
   .touch-combobox-input { padding-right: 64px; }
+
+  /* Filet de sécurité tactile : tout contrôle SANS hauteur explicite ni positionnement
+     absolu atteint 44 px. Les éléments dimensionnés à la main (créneaux d'agenda,
+     pastilles d'icône, lignes de cases à cocher) sont exclus : agrandir leur min-height
+     déformerait des grilles calées au pixel. `compact-touch` reste l'échappatoire. */
+  :is(button, [role="button"], a[href], summary):not([class*="h-["]):not([class*="size-["]):not([class*="absolute"]):not(.compact-touch),
+  [data-touch-target] {
+    min-height: 44px;
+  }
+  /* Échappatoire documentée pour les puces et liens de densité (listes cliniques). */
+  .compact-touch { min-height: 32px; }
 }
 
 /* Un message en cours de disparition ne doit pas bloquer les commandes en dessous. */

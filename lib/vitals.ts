@@ -210,14 +210,14 @@ export const LEVEL_CLASS: Record<
   { field: string; word: string; dot: string }
 > = {
   none: {
-    field: "bg-white border-[#75808f] text-navy",
+    field: "bg-white border-input text-navy",
     word: "text-muted-foreground",
     dot: "bg-[#c9ced6]",
   },
   normal: {
-    field: "bg-white border-[#75808f] text-navy",
+    field: "bg-white border-input text-navy",
     word: "text-[#4f7c1f]",
-    dot: "bg-lime",
+    dot: "bg-success-ink",
   },
   warning: {
     field: "bg-[#fff2d4] border-[#dda03f] text-[#7a4d06]",
@@ -225,8 +225,8 @@ export const LEVEL_CLASS: Record<
     dot: "bg-[#d9a13a]",
   },
   danger: {
-    field: "bg-[#fdf0ee] border-[#d98a83] text-[#9b1c1c]",
-    word: "text-[#9b1c1c]",
+    field: "bg-[#fdf0ee] border-[#d98a83] text-destructive",
+    word: "text-destructive",
     dot: "bg-[#b4433c]",
   },
 };

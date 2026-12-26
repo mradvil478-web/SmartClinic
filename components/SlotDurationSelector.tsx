@@ -28,7 +28,7 @@ export function SlotDurationSelector({
           aria-label={`${option} min — rendez-vous de ${option} minutes`}
           onClick={() => onChange(option)}
           disabled={disabled}
-          className={`clinical-touch flex min-h-[40px] cursor-pointer items-center justify-center rounded-full px-[9px] font-text text-meta font-semibold leading-none tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${minutes === option ? "bg-navy text-[#e6eff9] hover:bg-navy hover:text-[#e6eff9] shadow-[0_1px_2px_rgba(11,16,32,0.25)]" : "text-[#5c626b] hover:bg-[#f1f4f8] hover:text-navy"}`}
+          className={`clinical-touch flex min-h-[40px] cursor-pointer items-center justify-center rounded-full px-[9px] font-text text-meta font-semibold leading-none tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${minutes === option ? "bg-primary text-white hover:bg-primary hover:text-white shadow-[0_1px_2px_rgba(11,16,32,0.25)]" : "text-[#5c626b] hover:bg-secondary hover:text-navy"}`}
         >
           {option} min
         </Button>

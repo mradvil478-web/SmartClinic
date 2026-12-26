@@ -9,9 +9,10 @@ import { doctorSchedule, resolveAgendaSlot } from '@/lib/agenda-slots';
 import { localAgendaStamp } from '@/lib/record-appointment';
 import { DatePicker } from './DatePicker';
 import { Modal } from './Modal';
+import { PILL_BASE, PILL_TONE } from "@/components/ui/pill";
 
 const REASONS: Record<DoctorAbsence['reason'], string> = { unspecified: 'Non renseigné', leave: 'Congé', training: 'Formation médicale', other: 'Autre indisponibilité' };
-const FIELD = 'clinical-touch min-h-[40px] w-full rounded-field border border-[#75808f] bg-white px-3 py-2 text-[16px] text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy sm:text-body';
+const FIELD = 'clinical-touch min-h-[40px] w-full rounded-field border border-input bg-white px-3 py-2 text-[16px] text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:text-body';
 const displayDate = (value: string) => new Date(`${value}T12:00:00`).toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' });
 
 export function DoctorAbsences({ doctorId }: { doctorId: string }) {
@@ -47,10 +48,10 @@ export function DoctorAbsences({ doctorId }: { doctorId: string }) {
   return <section aria-label="Absences et indisponibilités" className="rounded-card bg-[#f7f9fb] p-3 sm:p-4">
     <div className="flex flex-wrap items-start justify-between gap-2">
       <h3 className="font-text text-body font-semibold text-[#050515]">Absences et indisponibilités</h3>
-      <Button type="button" variant={null} size={null} onClick={() => { setOpen(true); setMessage(''); }} className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 text-label font-semibold text-white hover:bg-[#34425f]">Déclarer une indisponibilité</Button>
+      <Button type="button" variant={null} size={null} onClick={() => { setOpen(true); setMessage(''); }} className="clinical-touch min-h-[40px] rounded-full bg-primary px-4 text-label font-semibold text-white hover:bg-[#34425f]">Déclarer une indisponibilité</Button>
     </div>
     <p className="mt-1 text-label leading-[1.5] text-ink-soft">Congés, formations ou autres indisponibilités. Données de démonstration en session uniquement ; aucune notification n’est envoyée. Les motifs restent dans votre profil et ne sont pas affichés dans l’Agenda ou la salle d’attente.</p>
-    {message && <p role="status" className="mt-2 text-label text-[#315610]">{message}</p>}
+    {message && <p role="status" className="mt-2 text-label text-success-ink">{message}</p>}
     <h4 className="mt-4 text-meta font-semibold uppercase tracking-wide text-ink-soft">Mes indisponibilités</h4>
     {!own.length
       ? <p className="mt-2 text-label text-ink-soft">Aucune indisponibilité enregistrée dans cette session.</p>
@@ -71,8 +72,8 @@ export function DoctorAbsences({ doctorId }: { doctorId: string }) {
       title="Déclarer une indisponibilité"
       subtitle="Les champs marqués d’un astérisque sont obligatoires."
       footer={<div className="ml-auto flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
-        <Button type="button" variant={null} size={null} onClick={() => setOpen(false)} className="clinical-touch min-h-[40px] w-full rounded-full bg-[#f1f4f8] px-4 text-label font-semibold text-[#34415a] hover:bg-[#e6ebf2] sm:w-auto">Annuler</Button>
-        <Button type="submit" size={null} disabled={!!error || !can('schedule.view')} className="clinical-touch min-h-[40px] w-full rounded-full bg-navy px-4 text-label font-semibold text-white disabled:opacity-40 sm:w-auto">Enregistrer l’indisponibilité</Button>
+        <Button type="button" variant={null} size={null} onClick={() => setOpen(false)} className="clinical-touch min-h-[40px] w-full rounded-full bg-secondary px-4 text-label font-semibold text-[#34415a] hover:bg-secondary-hover sm:w-auto">Annuler</Button>
+        <Button type="submit" size={null} disabled={!!error || !can('schedule.view')} className={`${PILL_BASE} ${PILL_TONE.primary} min-h-[40px] w-full px-4 text-label disabled:opacity-40 sm:w-auto`}>Enregistrer l’indisponibilité</Button>
       </div>}
     >
       <div className="space-y-3 px-5 py-4">
@@ -91,7 +92,7 @@ export function DoctorAbsences({ doctorId }: { doctorId: string }) {
         </>}
         <label className="block text-meta font-semibold text-[#344054]">Motif facultatif<SearchSelect aria-label="Motif de l’indisponibilité" value={reason} onChange={event => { setReason(event.target.value as DoctorAbsence['reason']); setMessage(''); }} className={`${FIELD} mt-1`}>{Object.entries(REASONS).map(([id,label]) => <option key={id} value={id}>{label}</option>)}</SearchSelect></label>
         {error
-          ? <p role="status" className="text-label text-[#9b1c1c]">{error}</p>
+          ? <p role="status" className="text-label text-destructive">{error}</p>
           : can('schedule.view') && <p role="status" className="rounded-field bg-[#fff8e9] p-3 text-label leading-[1.45] text-[#705018]"><strong>{affected} rendez-vous concerné{affected === 1 ? '' : 's'}.</strong> Ils resteront réservés et seront signalés à vérifier. Aucun déplacement ni annulation automatique.</p>}
       </div>
     </Modal>

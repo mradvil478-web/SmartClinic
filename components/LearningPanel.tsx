@@ -45,7 +45,7 @@ function Bar({ share }: { share: number }) {
       className="mt-[3px] block h-[3px] w-full overflow-hidden rounded-full bg-[#e8edf4]"
     >
       <span
-        className="block h-full rounded-full bg-navy"
+        className="block h-full rounded-full bg-primary"
         style={{ width: `${Math.max(4, Math.round(share * 100))}%` }}
       />
     </span>
@@ -127,10 +127,10 @@ export function LearningPanel({
               type="button"
               aria-pressed={limit === depth}
               onClick={() => setLimit(depth)}
-              className={`min-h-[40px] cursor-pointer rounded-full px-[8px] font-text text-meta font-semibold leading-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${
+              className={`min-h-[40px] cursor-pointer rounded-full px-[8px] font-text text-meta font-semibold leading-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                 limit === depth
-                  ? "bg-navy text-[#e6eff9]"
-                  : "text-ink-soft hover:bg-[#f1f4f8]"
+                  ? "bg-primary text-white"
+                  : "text-ink-soft hover:bg-secondary"
               }`}
             >
               Les {depth} premiers
@@ -226,7 +226,7 @@ export function LearningPanel({
             Les protocoles apparaîtront ici lorsque des ordonnances complètes auront été enregistrées.
           </p>
         ) : (
-          <div role="region" aria-label="Protocoles les plus prescrits" tabIndex={0} className="scroll-thin mt-[8px] max-h-[190px] overflow-y-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
+          <div role="region" aria-label="Protocoles les plus prescrits" tabIndex={0} className="scroll-thin mt-[8px] max-h-[190px] overflow-y-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
             <table className="w-full min-w-[650px] border-collapse text-left">
               <thead>
                 <tr className="font-text text-meta font-semibold uppercase leading-none tracking-[0.05em] text-muted-foreground">
@@ -278,7 +278,7 @@ export function LearningPanel({
             · à partir des consultations terminées
           </span>
         </div>
-        {summary.doses.length === 0 ? <p className="mt-2 text-meta text-muted-foreground">Aucune association médicament–diagnostic disponible pour cette session.</p> : <div role="region" aria-label="Posologies habituelles" tabIndex={0} className="scroll-thin mt-[8px] max-h-[230px] overflow-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
+        {summary.doses.length === 0 ? <p className="mt-2 text-meta text-muted-foreground">Aucune association médicament–diagnostic disponible pour cette session.</p> : <div role="region" aria-label="Posologies habituelles" tabIndex={0} className="scroll-thin mt-[8px] max-h-[230px] overflow-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
           <table className="w-full min-w-[650px] border-collapse text-left">
             <thead>
               <tr className="font-text text-meta font-semibold uppercase leading-none tracking-[0.05em] text-muted-foreground">

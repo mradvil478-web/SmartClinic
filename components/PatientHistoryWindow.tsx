@@ -36,13 +36,14 @@ import {
   PATHOLOGY_KIND,
   useDashboard,
 } from "@/lib/dashboard-context";
+import { PILL_BASE, PILL_SECONDARY, PILL_TONE } from "@/components/ui/pill";
 
 const CARD =
   "rounded-card bg-[#f7f9fb] px-[14px] py-[12px] ring-inset ring-1 ring-[#eef2f7]";
 const HEADING =
   "font-text text-meta font-semibold uppercase leading-none tracking-[0.06em] text-muted-foreground";
 const SMALL_BUTTON =
-  "clinical-touch min-h-[40px] cursor-pointer rounded-full bg-white px-[8px] py-[4px] font-text text-meta font-semibold leading-none text-navy ring-inset ring-1 ring-[#e4e9f0] transition-colors hover:bg-[#eef2f7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
+  "clinical-touch min-h-[40px] cursor-pointer rounded-full bg-white px-[8px] py-[4px] font-text text-meta font-semibold leading-none text-navy ring-inset ring-1 ring-[#e4e9f0] transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 /** Formate une date complète selon les usages français. */
 function dayLong(iso: string) {
@@ -211,14 +212,14 @@ export function PatientHistoryWindow() {
 
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col px-[15px] pb-[15px]">
-      <section role="region" aria-label="Allergies et antécédents" className="flex min-h-0 min-w-0 flex-1 flex-col rounded-[12px] bg-white px-[22px] py-[20px]">
+      <section role="region" aria-label="Allergies et antécédents" className="flex min-h-0 min-w-0 flex-1 flex-col rounded-surface bg-white px-[22px] py-[20px]">
         {/* who, and the way out */}
         <div className="flex flex-wrap items-center gap-[8px]">
           <button
             type="button"
             aria-label="Retour au dossier patient"
             onClick={() => { dispatch({ type: "record", id: patient.id }); requestAnimationFrame(() => document.querySelector<HTMLButtonElement>('[aria-label="Actions du patient"]')?.focus({ preventScroll: true })); }}
-            className="clinical-touch flex size-[40px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#f1f4f8] text-navy transition-colors hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+            className="clinical-touch flex size-[40px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-secondary text-navy transition-colors hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             <ArrowLeft aria-hidden="true" className="size-[16px] shrink-0" strokeWidth={1.75} />
           </button>
@@ -259,7 +260,7 @@ export function PatientHistoryWindow() {
               </span>
             </div>
 
-            {mayEdit && <Button type="button" variant="secondary" size={null} onClick={() => setAllergyDialog(true)} className="clinical-touch mt-3 min-h-[40px] w-fit max-w-full whitespace-normal rounded-full bg-white px-3 py-2 text-left text-label font-semibold leading-[1.35] text-navy ring-1 ring-inset ring-[#e4e9f0]"><Plus aria-hidden="true" className="size-4" /> Ajouter une allergie ou intolérance</Button>}
+            {mayEdit && <Button type="button" variant="secondary" size={null} onClick={() => setAllergyDialog(true)} className={`${PILL_BASE} ${PILL_TONE.outline} mt-3 min-h-[40px] w-fit max-w-full whitespace-normal px-3 py-2 text-left text-label leading-[1.35]`}><Plus aria-hidden="true" className="size-4" /> Ajouter une allergie ou intolérance</Button>}
 
             {allergies.length === 0 ? (
               <p className="mt-[9px] rounded-field bg-white px-[10px] py-[9px] font-text text-meta leading-[1.45] tracking-[-0.01em] text-muted-foreground ring-inset ring-1 ring-[#eef2f7]">
@@ -302,7 +303,7 @@ export function PatientHistoryWindow() {
                         type="button"
                         onClick={() => askAction({ kind: "remove", item })}
                         aria-label={`Retirer ${item.name} du dossier`}
-                        className="clinical-touch min-h-[40px] shrink-0 cursor-pointer rounded-full bg-white px-[8px] py-[4px] font-text text-meta font-semibold leading-none text-[#9b1c1c] ring-inset ring-1 ring-[#f0d6d4] transition-colors hover:bg-[#fdf2f1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9b1c1c]"
+                        className="clinical-touch min-h-[40px] shrink-0 cursor-pointer rounded-full bg-white px-[8px] py-[4px] font-text text-meta font-semibold leading-none text-destructive ring-inset ring-1 ring-[#f0d6d4] transition-colors hover:bg-[#fdf2f1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-destructive"
                       >
                         <Trash2 aria-hidden="true" className="mr-[4px] inline size-[10px]" strokeWidth={1.75} />Retirer (erreur)
                       </button>}
@@ -321,7 +322,7 @@ export function PatientHistoryWindow() {
               <p className={HEADING}>Pathologies</p>
               <span className="ml-auto font-text text-meta text-muted-foreground">{pathologies.length} {pathologies.length === 1 ? "pathologie" : "pathologies"}</span>
             </div>
-            {mayEdit && <Button type="button" variant="secondary" size={null} onClick={() => setPathologyDialog(true)} className="clinical-touch mt-3 min-h-[40px] w-fit max-w-full whitespace-normal rounded-full bg-white px-3 py-2 text-left text-label font-semibold leading-[1.35] text-navy ring-1 ring-inset ring-[#e4e9f0]"><Plus aria-hidden="true" className="size-4" /> Ajouter une pathologie</Button>}
+            {mayEdit && <Button type="button" variant="secondary" size={null} onClick={() => setPathologyDialog(true)} className={`${PILL_BASE} ${PILL_TONE.outline} mt-3 min-h-[40px] w-fit max-w-full whitespace-normal px-3 py-2 text-left text-label leading-[1.35]`}><Plus aria-hidden="true" className="size-4" /> Ajouter une pathologie</Button>}
             {([['Actives', active], ['Autres statuts', other]] as const).map(([title, items]) => <div key={title}>
               <p className="mt-[12px] font-text text-meta font-semibold uppercase tracking-[0.05em] text-ink-soft">{title} · {items.length}</p>
               {items.length === 0 ? <p className="mt-[6px] text-meta text-muted-foreground">{title === 'Actives' ? 'Aucune pathologie active renseignée.' : 'Aucune pathologie avec un autre statut.'}</p> : <ul className="mt-[6px] flex flex-col gap-[5px]">{items.map(item => {
@@ -329,7 +330,7 @@ export function PatientHistoryWindow() {
                 return <li key={item.id} className="rounded-field bg-white px-[10px] py-[8px] ring-inset ring-1 ring-[#eef2f7]">
                   <div className="flex flex-wrap items-center gap-[8px]">
                     <span className="min-w-0 flex-1 basis-full sm:basis-0">
-                      <span className="flex flex-wrap items-baseline gap-[5px]"><span className="break-words font-text text-label font-semibold leading-[1.35] text-[#050515]">{item.name}</span><span className={`rounded-full px-[6px] py-[2px] text-meta font-semibold ${isActiveClinicalStatus(status) ? 'bg-lime text-[#315610]' : 'bg-[#e6eaf0] text-[#3f4652]'}`}>{CLINICAL_STATUS_LABELS[status]}</span></span>
+                      <span className="flex flex-wrap items-baseline gap-[5px]"><span className="break-words font-text text-label font-semibold leading-[1.35] text-[#050515]">{item.name}</span><span className={`rounded-full px-[6px] py-[2px] text-meta font-semibold ${isActiveClinicalStatus(status) ? 'bg-success-soft text-success-ink' : 'bg-[#e6eaf0] text-[#3f4652]'}`}>{CLINICAL_STATUS_LABELS[status]}</span></span>
                       <span className="mt-[4px] block break-words text-meta leading-[1.4] text-muted-foreground">{item.events[0]?.date && !item.events[0].clinicalDateUnknown ? `Diagnostic initial du ${dayLong(item.events[0].date)}` : 'Date du diagnostic non renseignée'} · {nameOfDoctor(item.events[0]?.doctorId ?? '')} · {item.events.length} {item.events.length === 1 ? 'événement' : 'événements'}</span>
                     </span>
                     {mayEdit && <span className="flex flex-wrap gap-[4px]">{doctor?.role === 'doctor' && <button type="button" aria-label={`Modifier ${item.name}`} onClick={() => setCorrection({kind:'pathology', item})} className={SMALL_BUTTON}><Pencil aria-hidden="true" className="mr-1 inline size-[13px]" />Modifier</button>}<button type="button" aria-label={`Modifier le statut de ${item.name}`} onClick={() => askAction({kind:'status', item, previous:status})} className={SMALL_BUTTON}>Modifier le statut</button></span>}
@@ -344,7 +345,7 @@ export function PatientHistoryWindow() {
       <Modal open={!!pendingAction} touchClose draft onClose={() => setPendingAction(null)} onSubmit={submitAction} labelledBy="history-action-title"
         title={pendingAction?.kind === 'remove' ? 'Retirer cette allergie ou intolérance ?' : 'Modifier le statut clinique'}
         subtitle={`${patient.name} · ${patient.mrn}`}
-        footer={<div className="ml-auto flex w-full flex-col gap-2 sm:w-auto sm:flex-row"><Button type="button" variant="secondary" size={null} onClick={() => setPendingAction(null)} className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-4 text-label font-semibold text-navy">Annuler</Button><Button type="submit" size={null} className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 text-label font-semibold text-white">{pendingAction?.kind === 'remove' ? 'Confirmer le retrait' : 'Enregistrer le statut'}</Button></div>}>
+        footer={<div className="ml-auto flex w-full flex-col gap-2 sm:w-auto sm:flex-row"><Button type="button" variant="secondary" size={null} onClick={() => setPendingAction(null)} className={PILL_SECONDARY}>Annuler</Button><Button type="submit" size={null} className={`${PILL_BASE} ${PILL_TONE.primary} min-h-[40px] px-4 text-label`}>{pendingAction?.kind === 'remove' ? 'Confirmer le retrait' : 'Enregistrer le statut'}</Button></div>}>
         {pendingAction && <div className="space-y-3 px-5 py-4 text-label leading-[1.45] text-navy">
           <p className="font-semibold break-words">{pendingAction.item.name}</p>
           {pendingAction.kind === 'remove' ? <><p>Cette information sera signalée comme saisie erronée et masquée des allergies actives. Ce retrait n’indique pas que l’allergie a disparu.</p><label htmlFor="allergy-error-reason" className="block font-semibold">Motif de la correction *</label><Textarea id="allergy-error-reason" value={statusNote} onChange={e=>setStatusNote(e.target.value)} rows={2} className="bg-white" /></> : <>
@@ -354,7 +355,7 @@ export function PatientHistoryWindow() {
             <div><label htmlFor="pathology-status-note" className="block font-semibold">Précisions <span className="font-normal">· facultatif</span></label><Textarea id="pathology-status-note" value={statusNote} onChange={event => setStatusNote(event.target.value)} rows={2} className="mt-1 bg-white" /></div>
             <p className="text-muted-foreground">Choisissez selon votre évaluation clinique. Le statut clinique et l’inclusion dans les suivis sont distincts. Une rémission peut nécessiter un suivi.</p>
           </>}
-          {actionError && <p role="alert" className="font-semibold text-[#9b1c1c]">{actionError}</p>}
+          {actionError && <p role="alert" className="font-semibold text-destructive">{actionError}</p>}
           <p className="text-muted-foreground">Les modifications sont conservées uniquement pendant cette session de démonstration.</p>
         </div>}
       </Modal>

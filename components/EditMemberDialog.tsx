@@ -9,6 +9,7 @@ import type { Member } from "@/lib/mock-data";
 import { Modal, Field } from "./Modal";
 import { SearchSelect } from "./SearchSelect";
 import { FIELD } from "./form";
+import { PILL_BASE, PILL_TONE } from "@/components/ui/pill";
 
 export function EditMemberDialog({ member, onClose }: { member: Member; onClose: () => void }) {
   const { state, dispatch } = useDashboard();
@@ -26,7 +27,7 @@ export function EditMemberDialog({ member, onClose }: { member: Member; onClose:
     }
     dispatch({ type: "editMember", id: member.id, ...draft }); onClose();
   }
-  return <Modal open touchClose draft onClose={onClose} onSubmit={save} labelledBy="edit-member-title" title="Modifier la fiche" subtitle="" footer={<div className="ml-auto flex w-full flex-col gap-2 sm:w-auto sm:flex-row"><Button variant="ghost" size={null} type="button" onClick={onClose} className="clinical-touch min-h-[40px] rounded-full px-4 py-2 text-label">Annuler</Button><Button size={null} type="submit" className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 py-2 text-label text-white"><Save aria-hidden="true" className="size-[12px]" />Enregistrer</Button></div>}>
+  return <Modal open touchClose draft onClose={onClose} onSubmit={save} labelledBy="edit-member-title" title="Modifier la fiche" subtitle="" footer={<div className="ml-auto flex w-full flex-col gap-2 sm:w-auto sm:flex-row"><Button variant="ghost" size={null} type="button" onClick={onClose} className="clinical-touch min-h-[40px] rounded-full px-4 py-2 text-label">Annuler</Button><Button size={null} type="submit" className={`${PILL_BASE} ${PILL_TONE.primary} min-h-[40px] px-4 py-2 text-label`}><Save aria-hidden="true" className="size-[12px]" />Enregistrer</Button></div>}>
     <div className="grid gap-3 px-5 py-4 sm:grid-cols-2">
       {([{ key: "name", label: "Nom complet" }, { key: "unit", label: member.role === "doctor" ? "Spécialité" : "Service" }, { key: "email", label: "E-mail professionnel" }, { key: "phone", label: "Téléphone" }] as const).map(({key,label}) => <Field key={key} id={`edit-${key}`} label={label} required><Input id={`edit-${key}`} required type={key === "phone" ? "tel" : "text"} inputMode={key === "email" ? "email" : undefined} className={`${FIELD} clinical-touch text-[16px] sm:text-body`} value={draft[key]} onChange={e => { setDraft({...draft,[key]:e.target.value}); setError(""); }} /></Field>)}
       {member.role === "doctor" && <Field id="edit-ordre" label="N° d’ordre" required><Input id="edit-ordre" required aria-invalid={Boolean(error && !draft.ordre.trim())} maxLength={60} className={`${FIELD} clinical-touch text-[16px] sm:text-body`} value={draft.ordre} onChange={e => { setDraft({...draft, ordre:e.target.value}); setError(""); }} /></Field>}

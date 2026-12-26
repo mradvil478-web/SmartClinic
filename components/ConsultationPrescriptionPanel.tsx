@@ -40,11 +40,12 @@ import { useMedicineFile } from "@/lib/use-medicine-file";
 import { isLocalDiagnosis } from "@/lib/clinical-catalog-extra";
 import { diagnosisOptions } from "@/lib/clinical-catalog";
 import { Modal } from "./Modal";
+import { PILL_BASE, PILL_PRIMARY, PILL_SECONDARY, PILL_TONE } from "@/components/ui/pill";
 
 const CARD =
   "rounded-card bg-[#f7f9fb] px-[14px] py-[12px] ring-inset ring-1 ring-[#eef2f7]";
 const FIELD =
-  "h-[40px] w-full rounded-field border border-[#75808f] bg-white px-[9px] font-text text-body leading-none text-[#0b1020] outline-none transition-colors focus:border-navy focus:ring-1 focus:ring-navy";
+  "h-[40px] w-full rounded-field border border-input bg-white px-[9px] font-text text-body leading-none text-[#0b1020] outline-none transition-colors focus:border-primary focus:ring-1 focus:ring-primary";
 const HEADING =
   "font-text text-meta font-semibold uppercase leading-none tracking-[0.06em] text-muted-foreground";
 const LABEL =
@@ -588,14 +589,14 @@ export function ConsultationPrescriptionPanel({ consultationId }: { consultation
         </div>
       </div>
       {problem && (
-        <p role="alert" className="font-text text-meta font-semibold text-[#9b1c1c]">
+        <p role="alert" className="font-text text-meta font-semibold text-destructive">
           {problem}
         </p>
       )}
       <button
         type="submit"
         disabled={medicineReadiness.some(Boolean)}
-        className="clinical-touch min-h-[40px] cursor-pointer self-end rounded-full bg-navy px-[14px] font-text text-meta font-semibold leading-none text-[#f5fdff] hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1020] disabled:cursor-not-allowed disabled:opacity-50"
+        className={`${PILL_BASE} ${PILL_TONE.primary} min-h-[40px] self-end px-[14px] font-text text-meta disabled:opacity-50`}
       >
         Insérer
       </button>
@@ -605,7 +606,7 @@ export function ConsultationPrescriptionPanel({ consultationId }: { consultation
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col">
       {canEdit && <PersonalMedicineDialog open={personalDialogOpen} onClose={() => setPersonalDialogOpen(false)} doctorId={consultation.doctorId} fileProducts={medicineFile.fileProducts} onSaved={medicine => {setSearchChoiceId(`medicine:${medicine.id}`); selectSearchMedicine(medicine.id, personalMedicineName(medicine));}} />}
-      <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[12px] bg-white">
+      <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-surface bg-white">
         {!canEdit && <p className="py-[8px] font-text text-label text-muted-foreground">Ordonnance en lecture seule.</p>}
         <div className="flex min-h-0 flex-1 flex-col">
 
@@ -614,7 +615,7 @@ export function ConsultationPrescriptionPanel({ consultationId }: { consultation
           role="region"
           aria-label="Contenu de l’ordonnance"
           tabIndex={0}
-          className="scroll-thin min-h-0 flex-1 overflow-y-auto overscroll-contain py-[14px] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-navy md:overflow-hidden"
+          className="scroll-thin min-h-0 flex-1 overflow-y-auto overscroll-contain py-[14px] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary md:overflow-hidden"
         >
           <div className="grid min-h-full gap-[12px] md:h-full md:min-h-0 md:grid-rows-[minmax(0,1fr)] md:grid-cols-[minmax(0,2fr)_minmax(250px,1fr)]">
             {/* the pad */}
@@ -622,7 +623,7 @@ export function ConsultationPrescriptionPanel({ consultationId }: { consultation
               role="region"
               aria-label="Ordonnance et ajout de médicament"
               tabIndex={0}
-              className="subtle-scroll min-w-0 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-navy md:min-h-0 md:overflow-y-auto md:overscroll-contain"
+              className="subtle-scroll min-w-0 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary md:min-h-0 md:overflow-y-auto md:overscroll-contain"
             >
               <div className="flex flex-col gap-[10px]">
                 <div className="rounded-card bg-[#f7f9fb] px-[14px] py-[12px] ring-inset ring-1 ring-[#eef2f7]">
@@ -642,7 +643,7 @@ export function ConsultationPrescriptionPanel({ consultationId }: { consultation
                           hasIncompleteLines
                         }
                         onClick={() => print("plain")}
-                        className="clinical-touch min-h-[40px] flex cursor-pointer items-center gap-[4px] rounded-full bg-white px-[9px] py-[4px] font-text text-meta font-semibold leading-none text-navy ring-inset ring-1 ring-[#e4e9f0] transition-colors hover:bg-[#eef2f7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:cursor-not-allowed disabled:text-[#c3cad4]"
+                        className={`${PILL_BASE} ${PILL_TONE.outline} min-h-[40px] flex items-center gap-[4px] px-[9px] py-[4px] font-text text-meta disabled:text-[#c3cad4]`}
                       >
                         <Printer aria-hidden="true" className="size-[12px] shrink-0" strokeWidth={1.75} />
                         Imprimer
@@ -656,7 +657,7 @@ export function ConsultationPrescriptionPanel({ consultationId }: { consultation
                         }
                         onClick={() => print("souches")}
                         aria-label="Imprimer 3 souches"
-                        className="clinical-touch min-h-[40px] flex cursor-pointer items-center gap-[4px] rounded-full bg-white px-[9px] py-[4px] font-text text-meta font-semibold leading-none text-navy ring-inset ring-1 ring-[#e4e9f0] transition-colors hover:bg-[#eef2f7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:cursor-not-allowed disabled:text-[#c3cad4]"
+                        className={`${PILL_BASE} ${PILL_TONE.outline} min-h-[40px] flex items-center gap-[4px] px-[9px] py-[4px] font-text text-meta disabled:text-[#c3cad4]`}
                       >
                         <Printer aria-hidden="true" className="size-[12px] shrink-0" strokeWidth={1.75} />
                         Imprimer 3 souches
@@ -675,7 +676,7 @@ export function ConsultationPrescriptionPanel({ consultationId }: { consultation
                         aria-expanded={!!modelDraft}
                         aria-controls="consult-prescription-model-form"
                         onClick={openModelDraft}
-                        className={`clinical-touch min-h-[40px] flex cursor-pointer items-center gap-[4px] rounded-full px-[9px] py-[4px] font-text text-meta font-semibold leading-none ring-inset ring-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:cursor-not-allowed disabled:text-[#c3cad4] ${modelDraft ? "bg-navy text-white ring-navy" : "bg-white text-navy ring-[#e4e9f0] hover:bg-[#eef2f7]"}`}
+                        className={`clinical-touch min-h-[40px] flex cursor-pointer items-center gap-[4px] rounded-full px-[9px] py-[4px] font-text text-meta font-semibold leading-none ring-inset ring-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:text-[#c3cad4] ${modelDraft ? "bg-primary text-white ring-primary" : "bg-white text-navy ring-[#e4e9f0] hover:bg-accent"}`}
                       >
                         <Save aria-hidden="true" className="size-[12px] shrink-0" strokeWidth={1.75} />
                         Enregistrer modèle
@@ -685,7 +686,7 @@ export function ConsultationPrescriptionPanel({ consultationId }: { consultation
                         disabled={!canEdit || lines.length === 0}
                         onClick={() => {  setConfirmClear(true); }}
                         aria-label="Effacer l’ordonnance"
-                        className="clinical-touch min-h-[40px] flex cursor-pointer items-center gap-[4px] rounded-full bg-white px-[9px] py-[4px] font-text text-meta font-semibold leading-none text-navy ring-inset ring-1 ring-[#e4e9f0] transition-colors hover:bg-[#fde8e8] hover:text-[#9b1c1c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:cursor-not-allowed disabled:text-[#c3cad4] disabled:hover:bg-white disabled:hover:text-[#c3cad4]"
+                        className="clinical-touch min-h-[40px] flex cursor-pointer items-center gap-[4px] rounded-full bg-white px-[9px] py-[4px] font-text text-meta font-semibold leading-none text-navy ring-inset ring-1 ring-[#e4e9f0] transition-colors hover:bg-[#fde8e8] hover:text-destructive focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:text-[#c3cad4] disabled:hover:bg-white disabled:hover:text-[#c3cad4]"
                       >
                         <Trash2 aria-hidden="true" className="size-[12px] shrink-0" strokeWidth={1.75} />
                         Effacer
@@ -704,7 +705,7 @@ export function ConsultationPrescriptionPanel({ consultationId }: { consultation
                     wide
                     allowPopovers
                     onSubmit={saveAsModel}
-                    footer={<div className="flex w-full flex-wrap justify-end gap-2"><button type="button" onClick={() => setModelDraft(null)} className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-4 text-label font-semibold text-navy">Annuler</button><button type="submit" disabled={!modelDraft?.name.trim() || hasIncompleteLines || !doctor} className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 text-label font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40">Enregistrer le modèle</button></div>}
+                    footer={<div className="flex w-full flex-wrap justify-end gap-2"><button type="button" onClick={() => setModelDraft(null)} className={PILL_SECONDARY}>Annuler</button><button type="submit" disabled={!modelDraft?.name.trim() || hasIncompleteLines || !doctor} className={`${PILL_BASE} ${PILL_TONE.primary} min-h-[40px] px-4 text-label disabled:opacity-40`}>Enregistrer le modèle</button></div>}
                   >
                     {canEdit && modelDraft && <div className="space-y-3 px-5 py-4">
                       <label className="block min-w-0">
@@ -730,7 +731,7 @@ export function ConsultationPrescriptionPanel({ consultationId }: { consultation
                           onSelect={(diagnosis) => setModelDraft({ ...modelDraft, diagnosis, problem: "" })}
                         />
                       </div>
-                      {modelDraft.problem && <p role="alert" className="font-text text-meta font-semibold leading-[1.4] text-[#9b1c1c]">{modelDraft.problem}</p>}
+                      {modelDraft.problem && <p role="alert" className="font-text text-meta font-semibold leading-[1.4] text-destructive">{modelDraft.problem}</p>}
                     </div>}
                   </Modal>
 
@@ -740,9 +741,9 @@ export function ConsultationPrescriptionPanel({ consultationId }: { consultation
                     <label htmlFor="consult-prescription-medicine" className={`${LABEL} block`}>Médicament ou modèle</label>
                     <div className="mt-[4px]"><SearchableSelect id="consult-prescription-medicine" label="Rechercher un médicament ou modèle" placeholder="Rechercher un médicament ou modèle…" options={prescriptionSearchOptions} onSelect={selectSearchChoice} protocolChoices={choice => { if (!choice.startsWith("medicine:")) return []; const id = choice.slice("medicine:".length); return doctorProtocols.map((protocol, index) => ({protocol,index})).filter(({protocol}) => protocol.medicineId === id && !!protocolSupply(protocol.supply)).map(({protocol,index}) => ({id:String(index),label:`${protocol.posology} · ${prescriptionSupply(protocol.supply)}`,meta:`${protocol.source === "demo" ? "Exemple fictif" : "Session"} · ${protocol.support} prescription${protocol.support === 1 ? "" : "s"}`})); }} onProtocol={(choice, index) => { const id = choice.slice("medicine:".length); const protocol = doctorProtocols[Number(index)]; const medicine = medicineCatalog.find(item => item.id === id); if (!canEdit || !protocol || protocol.medicineId !== id || !protocolSupply(protocol.supply) || !medicine || !(isActiveFileMedicine(id) || personalAllowed(id))) return; if (lines.some(item => item.medicineId === id)) {dispatch({type:"toast",text:"Ce médicament figure déjà sur l’ordonnance."});return;} addLine({medicineId:id,name:medicine.name,posology:protocol.posology,quantity:protocol.supply}); dispatch({type:"toast",text:`Protocole ajouté · ${protocol.source === "demo" ? "exemple fictif" : "session"} · vérifiez et adaptez au patient.`}); }} valueLabel={searchChoiceId && selectedMedicineName ? prescriptionMedicineDisplayName(selectedMedicineName, seedId) : undefined} searchOnly maxResults={50} disabled={!canEdit || medicineFile.loading || medicineFile.error} /></div>
                     {medicineFile.loading && <p role="status" className="text-meta">Chargement du fichier médicaments…</p>}
-                    {medicineFile.error && <p role="alert" className="text-meta text-[#9b1c1c]">Fichier médicaments indisponible. Rouvrez la consultation pour réessayer.</p>}
+                    {medicineFile.error && <p role="alert" className="text-meta text-destructive">Fichier médicaments indisponible. Rouvrez la consultation pour réessayer.</p>}
                       </div>
-                    {canEdit && <button type="button" onClick={() => setPersonalDialogOpen(true)} className="clinical-touch min-h-[40px] shrink-0 rounded-full bg-white px-3 text-meta font-semibold text-navy ring-1 ring-inset ring-[#ccd7e3] hover:bg-[#eef2f7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Ajouter un médicament personnel</button>}
+                    {canEdit && <button type="button" onClick={() => setPersonalDialogOpen(true)} className={`${PILL_BASE} ${PILL_TONE.outline} min-h-[40px] shrink-0 px-3 text-meta`}>Ajouter un médicament personnel</button>}
                     </div>
                     {canEdit && (searchChoiceId.startsWith("medicine:") || searchChoiceId.startsWith("create:")) && <div className="mt-3 border-t border-[#e4e9f0] pt-3">{searchDetailPanel}</div>}
                   </div>
@@ -757,7 +758,7 @@ export function ConsultationPrescriptionPanel({ consultationId }: { consultation
                       <ol
                         aria-label="Médicaments prescrits"
                         tabIndex={0}
-                        className="subtle-scroll mt-[8px] flex flex-col gap-[4px] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-navy "
+                        className="subtle-scroll mt-[8px] flex flex-col gap-[4px] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary "
                       >
                         {lines.map((line, index) => (
                           <li
@@ -782,7 +783,7 @@ export function ConsultationPrescriptionPanel({ consultationId }: { consultation
                                   ? `${isDurationQuantity(line.quantity) ? "Qsp " : ""}${displayDuration(line.quantity)}`
                                   : "Durée / quantité non renseignée"}
                               </span>
-                              <button type="button" disabled={!canEdit} aria-label={`Modifier ${prescriptionMedicineDisplayName(line.name, line.medicineId)} sur l’ordonnance`} onClick={() => setEditLine({id:line.id,posology:line.posology,quantity:line.quantity})} className="clinical-touch min-h-[40px] rounded-full px-2 text-meta font-semibold text-navy hover:bg-[#eef2f7] disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2">Modifier</button>
+                              <button type="button" disabled={!canEdit} aria-label={`Modifier ${prescriptionMedicineDisplayName(line.name, line.medicineId)} sur l’ordonnance`} onClick={() => setEditLine({id:line.id,posology:line.posology,quantity:line.quantity})} className="clinical-touch min-h-[40px] rounded-full px-2 text-meta font-semibold text-navy hover:bg-accent disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2">Modifier</button>
                               <button
                                 type="button"
                                 disabled={!canEdit}
@@ -792,7 +793,7 @@ export function ConsultationPrescriptionPanel({ consultationId }: { consultation
                                     held.filter((item) => item.id !== line.id),
                                   );
                                 }}
-                                className="clinical-touch grid min-h-[40px] min-w-[40px] shrink-0 cursor-pointer place-items-center rounded-full text-muted-foreground transition-colors disabled:cursor-not-allowed disabled:opacity-40 hover:bg-[#fde2e1] hover:text-[#9b1c1c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                                className="clinical-touch grid min-h-[40px] min-w-[40px] shrink-0 cursor-pointer place-items-center rounded-full text-muted-foreground transition-colors disabled:cursor-not-allowed disabled:opacity-40 hover:bg-[#fde2e1] hover:text-destructive focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                               >
                                 <X aria-hidden="true" className="size-[12px] shrink-0" strokeWidth={1.8} />
                               </button>
@@ -810,7 +811,7 @@ export function ConsultationPrescriptionPanel({ consultationId }: { consultation
               role="region"
               aria-label="Traitement chronique et modèles d’ordonnance"
               tabIndex={0}
-              className="subtle-scroll min-w-0 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-navy md:min-h-0 md:overflow-y-auto md:overscroll-contain"
+              className="subtle-scroll min-w-0 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary md:min-h-0 md:overflow-y-auto md:overscroll-contain"
             >
               <div className="flex flex-col gap-[8px]">
                 {running.length > 0 && (
@@ -861,7 +862,7 @@ export function ConsultationPrescriptionPanel({ consultationId }: { consultation
                       type="button"
                       disabled={!canEdit}
                       onClick={() => { setSelectedRunning([]); setPendingRunning(true); }}
-                      className="mt-[8px] clinical-touch min-h-[40px] cursor-pointer disabled:cursor-not-allowed disabled:opacity-40 rounded-full bg-white px-[10px] py-[5px] font-text text-meta font-semibold leading-none text-navy ring-inset ring-1 ring-[#e4e9f0] transition-colors hover:bg-[#eef2f7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                      className={`${PILL_BASE} ${PILL_TONE.outline} mt-[8px] min-h-[40px] disabled:opacity-40 px-[10px] py-[5px] font-text text-meta`}
                     >
                       Renouveler le traitement chronique
                     </button>
@@ -883,21 +884,21 @@ export function ConsultationPrescriptionPanel({ consultationId }: { consultation
         </div>
       </section>
 
-      <Modal open={!!editLine} draft onClose={() => setEditLine(null)} labelledBy="edit-prescription-line-title" title="Modifier les consignes" subtitle="Vérifiez et adaptez les consignes au patient." onSubmit={event => {event.preventDefault(); if (!editLine || !canEdit || !editLine.posology.trim() || !protocolSupply(editLine.quantity)) return; setLines(held => held.map(line => line.id === editLine.id ? {...line,posology:editLine.posology.trim(),quantity:editLine.quantity.trim().replace(/^qsp\s+/i, "")} : line)); setEditLine(null);}} footer={<div className="flex flex-wrap justify-end gap-2"><button type="button" onClick={() => setEditLine(null)} className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-4 text-label font-semibold text-navy">Annuler</button><button type="submit" disabled={!editLine?.posology.trim() || !protocolSupply(editLine?.quantity ?? "")} className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 text-label font-semibold text-white disabled:opacity-40">Enregistrer</button></div>}><div className="space-y-3 px-5 py-4"><label className="block text-label font-semibold text-navy">Posologie<input data-autofocus value={editLine?.posology ?? ""} onChange={e => setEditLine(current => current && {...current,posology:e.target.value})} className={`${FIELD} mt-1 w-full`} /></label><label className="block text-label font-semibold text-navy">Durée ou quantité<input value={editLine?.quantity ?? ""} onChange={e => setEditLine(current => current && {...current,quantity:e.target.value})} className={`${FIELD} mt-1 w-full`} /></label><p className="text-meta text-ink-soft">Indiquez un nombre entier et une unité : jours, mois, boîtes, flacons, tubes ou ampoules.</p></div></Modal>
-      <Modal open={pendingRunning} onClose={() => setPendingRunning(false)} labelledBy="confirm-running-medicines" title="Renouveler le traitement chronique" subtitle="Choisissez les traitements à renouveler. Vérifiez le produit, sa disponibilité et sa posologie avant ajout." footer={<div className="flex flex-wrap justify-end gap-2"><button type="button" onClick={() => setPendingRunning(false)} className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-4 text-label font-semibold text-navy">Annuler</button><button type="button" disabled={!selectedRunning.some(id => selectableRunning.some(event => event.id === id))} onClick={() => { bringRunning(); setPendingRunning(false); }} className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 text-label font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40">J’ai vérifié, ajouter la sélection</button></div>}>
+      <Modal open={!!editLine} draft onClose={() => setEditLine(null)} labelledBy="edit-prescription-line-title" title="Modifier les consignes" subtitle="Vérifiez et adaptez les consignes au patient." onSubmit={event => {event.preventDefault(); if (!editLine || !canEdit || !editLine.posology.trim() || !protocolSupply(editLine.quantity)) return; setLines(held => held.map(line => line.id === editLine.id ? {...line,posology:editLine.posology.trim(),quantity:editLine.quantity.trim().replace(/^qsp\s+/i, "")} : line)); setEditLine(null);}} footer={<div className="flex flex-wrap justify-end gap-2"><button type="button" onClick={() => setEditLine(null)} className={PILL_SECONDARY}>Annuler</button><button type="submit" disabled={!editLine?.posology.trim() || !protocolSupply(editLine?.quantity ?? "")} className={PILL_PRIMARY}>Enregistrer</button></div>}><div className="space-y-3 px-5 py-4"><label className="block text-label font-semibold text-navy">Posologie<input data-autofocus value={editLine?.posology ?? ""} onChange={e => setEditLine(current => current && {...current,posology:e.target.value})} className={`${FIELD} mt-1 w-full`} /></label><label className="block text-label font-semibold text-navy">Durée ou quantité<input value={editLine?.quantity ?? ""} onChange={e => setEditLine(current => current && {...current,quantity:e.target.value})} className={`${FIELD} mt-1 w-full`} /></label><p className="text-meta text-ink-soft">Indiquez un nombre entier et une unité : jours, mois, boîtes, flacons, tubes ou ampoules.</p></div></Modal>
+      <Modal open={pendingRunning} onClose={() => setPendingRunning(false)} labelledBy="confirm-running-medicines" title="Renouveler le traitement chronique" subtitle="Choisissez les traitements à renouveler. Vérifiez le produit, sa disponibilité et sa posologie avant ajout." footer={<div className="flex flex-wrap justify-end gap-2"><button type="button" onClick={() => setPendingRunning(false)} className={PILL_SECONDARY}>Annuler</button><button type="button" disabled={!selectedRunning.some(id => selectableRunning.some(event => event.id === id))} onClick={() => { bringRunning(); setPendingRunning(false); }} className={`${PILL_BASE} ${PILL_TONE.primary} min-h-[40px] px-4 text-label disabled:opacity-40`}>J’ai vérifié, ajouter la sélection</button></div>}>
         <div className="px-5 py-4 text-label leading-[1.5] text-navy">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2"><p role="status" aria-live="polite" className="rounded-full bg-[#f1f4f8] px-3 py-[7px] text-meta font-semibold text-[#344054]">{selectedRunning.length} sélectionné{selectedRunning.length === 1 ? "" : "s"}</p><button type="button" disabled={!selectableRunning.length} onClick={() => { if (allRunningSelected) { setSelectedRunning([]); return; } setSelectedRunning(selectableUnique.map(event => event.id)); }} className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-3 font-semibold text-navy disabled:opacity-40">{allRunningSelected ? "Tout désélectionner" : "Tout sélectionner"}</button></div>
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2"><p role="status" aria-live="polite" className="rounded-full bg-secondary px-3 py-[7px] text-meta font-semibold text-[#344054]">{selectedRunning.length} sélectionné{selectedRunning.length === 1 ? "" : "s"}</p><button type="button" disabled={!selectableRunning.length} onClick={() => { if (allRunningSelected) { setSelectedRunning([]); return; } setSelectedRunning(selectableUnique.map(event => event.id)); }} className={`${PILL_BASE} ${PILL_TONE.secondary} min-h-[40px] px-3 disabled:opacity-40`}>{allRunningSelected ? "Tout désélectionner" : "Tout sélectionner"}</button></div>
           <fieldset><legend className="sr-only">Traitements à ajouter à l’ordonnance</legend><ul className="space-y-2">{running.map(event => {
             const eligible = runningEligible(event);
             const already = lines.some(line => line.medicineId === event.medicineId);
             const duplicate = selectedRunning.some(id => id !== event.id && running.some(other => other.id === id && other.medicineId === event.medicineId));
             const disabled = !eligible || already || duplicate;
             const selected = selectedRunning.includes(event.id);
-            return <li key={event.id}><label className={`flex items-start gap-3 rounded-[9px] border border-transparent p-3 ring-1 ring-inset ring-[#e4e9f0] transition-colors ${disabled ? "bg-[#f5f6f8] text-ink-soft" : selected ? "cursor-pointer bg-[#f2f5fa] ring-[#8190a5]" : "cursor-pointer bg-white hover:bg-[#f8fafc]"}`}><input type="checkbox" checked={selected} disabled={disabled} onChange={e => setSelectedRunning(current => e.target.checked ? [...current,event.id] : current.filter(id => id !== event.id))} className="mt-1 size-4 shrink-0 accent-[#172b4d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"/><span className="min-w-0 flex-1 break-words"><span className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1"><strong className="min-w-0 break-words">{prescriptionMedicineDisplayName(event.name,event.medicineId)}</strong><strong className="break-words">{prescriptionSupply(event.duration) || "Durée ou quantité non renseignée"}</strong></span><strong className="mt-1 block whitespace-pre-wrap break-words">{event.posology || "Posologie non renseignée"}</strong>{!eligible ? <span className="block mt-1 font-semibold text-[#805827]">Non actif, retiré ou non reconnu : exclu</span> : already ? <span className="block mt-1 font-semibold text-ink-soft">Déjà sur l’ordonnance</span> : duplicate ? <span className="block mt-1 font-semibold text-ink-soft">Ce médicament est déjà sélectionné</span> : event.medicineId.startsWith("personal:") ? <span className="block mt-1 font-semibold text-[#805827]">Ajout personnel · non vérifié</span> : null}</span></label></li>;
+            return <li key={event.id}><label className={`flex items-start gap-3 rounded-[9px] border border-transparent p-3 ring-1 ring-inset ring-[#e4e9f0] transition-colors ${disabled ? "bg-[#f5f6f8] text-ink-soft" : selected ? "cursor-pointer bg-[#f2f5fa] ring-[#8190a5]" : "cursor-pointer bg-white hover:bg-[#f8fafc]"}`}><input type="checkbox" checked={selected} disabled={disabled} onChange={e => setSelectedRunning(current => e.target.checked ? [...current,event.id] : current.filter(id => id !== event.id))} className="mt-1 size-4 shrink-0 accent-[#172b4d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"/><span className="min-w-0 flex-1 break-words"><span className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1"><strong className="min-w-0 break-words">{prescriptionMedicineDisplayName(event.name,event.medicineId)}</strong><strong className="break-words">{prescriptionSupply(event.duration) || "Durée ou quantité non renseignée"}</strong></span><strong className="mt-1 block whitespace-pre-wrap break-words">{event.posology || "Posologie non renseignée"}</strong>{!eligible ? <span className="block mt-1 font-semibold text-[#805827]">Non actif, retiré ou non reconnu : exclu</span> : already ? <span className="block mt-1 font-semibold text-ink-soft">Déjà sur l’ordonnance</span> : duplicate ? <span className="block mt-1 font-semibold text-ink-soft">Ce médicament est déjà sélectionné</span> : event.medicineId.startsWith("personal:") ? <span className="block mt-1 font-semibold text-[#805827]">Ajout personnel · non vérifié</span> : null}</span></label></li>;
           })}</ul></fieldset>
         </div>
       </Modal>
-      <Modal open={!!pendingModel} onClose={() => setPendingModel(null)} labelledBy="confirm-model-medicines" title="Vérifier les médicaments du modèle" subtitle="Seuls les médicaments actifs selon le fichier seront ajoutés. Vérifiez chaque produit, sa disponibilité et sa posologie." footer={<div className="flex flex-wrap justify-end gap-2"><button type="button" onClick={() => setPendingModel(null)} className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-4 text-label font-semibold text-navy">Annuler</button><button type="button" onClick={() => { if (pendingModel) addPrescriptionModel(pendingModel); setPendingModel(null); }} className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 text-label font-semibold text-white">J’ai vérifié, ajouter le modèle</button></div>}>
+      <Modal open={!!pendingModel} onClose={() => setPendingModel(null)} labelledBy="confirm-model-medicines" title="Vérifier les médicaments du modèle" subtitle="Seuls les médicaments actifs selon le fichier seront ajoutés. Vérifiez chaque produit, sa disponibilité et sa posologie." footer={<div className="flex flex-wrap justify-end gap-2"><button type="button" onClick={() => setPendingModel(null)} className={PILL_SECONDARY}>Annuler</button><button type="button" onClick={() => { if (pendingModel) addPrescriptionModel(pendingModel); setPendingModel(null); }} className={`${PILL_BASE} ${PILL_TONE.primary} min-h-[40px] px-4 text-label`}>J’ai vérifié, ajouter le modèle</button></div>}>
         <div className="px-5 py-4 text-label leading-[1.5] text-navy">Vérifiez chaque ligne et ses indications avant d’ajouter ce modèle :<ul className="mt-2 list-disc pl-5">{state.templates.find(item => item.id === pendingModel && item.doctorId === doctor?.id)?.lines.map((line, index) => <li key={index}>{prescriptionMedicineDisplayName(line.medicineName ?? SEED_MEDICINES.find(item => item.id === line.medicineId)?.name ?? line.medicineId, line.medicineId)} · {line.posology} · {line.quantity}{!isActiveFileMedicine(line.medicineId) && <strong> · non actif ou non reconnu : exclu</strong>}</li>)}</ul></div>
       </Modal>
       <Modal
@@ -912,7 +913,7 @@ export function ConsultationPrescriptionPanel({ consultationId }: { consultation
               type="button"
               data-autofocus
               onClick={() => setConfirmClear(false)}
-              className="clinical-touch min-h-[40px] cursor-pointer rounded-full bg-[#f1f4f8] px-[14px] py-[8px] font-text text-label font-semibold text-navy hover:bg-[#e6ebf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+              className={`${PILL_BASE} ${PILL_TONE.secondary} min-h-[40px] px-[14px] py-[8px] font-text text-label`}
             >
               Annuler
             </button>
@@ -924,7 +925,7 @@ export function ConsultationPrescriptionPanel({ consultationId }: { consultation
                 setModelDraft(null);
                 setConfirmClear(false);
               }}
-              className="clinical-touch min-h-[40px] cursor-pointer rounded-full bg-[#9b1c1c] px-[14px] py-[8px] font-text text-label font-semibold text-white hover:bg-[#7f1717] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9b1c1c]"
+              className={`${PILL_BASE} ${PILL_TONE.danger} min-h-[40px] px-[14px] py-[8px] font-text text-label`}
             >
               Effacer les médicaments
             </button>

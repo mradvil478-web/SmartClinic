@@ -15,15 +15,19 @@ Les jetons effectifs sont définis dans `app/globals.css` (`@theme`).
 
 | Rôle | Couleur | Usage |
 | --- | --- | --- |
-| Marine / primaire | `#232c44` | actions principales, texte fort, focus |
+| Teal / primaire | `#057b86` (survol `#056d77`, doux `#e6f5f6`) | actions principales, focus, segment actif |
+| Marine / chrome | `#10253b` | rail, en-têtes forts ; `text-navy` pour le texte fort |
 | Blanc | `#ffffff` | surfaces principales |
-| Fond application | `#edeff3` | fond autour des panneaux |
+| Fond application | `#f3f6f7` | fond autour des panneaux |
 | Surface secondaire | `#f7f9fb` | cartes et zones secondaires |
 | Gris doux | `#eef1f5`, `#f1f4f8` | fonds et contrôles secondaires |
-| Texte secondaire | `#5c6571` | métadonnées et aide |
-| Citron | `#aae009` | accent et état positif avec texte foncé |
+| Texte secondaire | `#5c6874` | métadonnées et aide |
+| Succès | fond `#e6f5ee`, encre `#1b7a52` | état positif, texte lisible |
+| Alerte douce | fond `#fcf2df`, filet `#c59e67`, encre `#8a5a12` | état à surveiller |
 | Alerte | fond `#ffe3b0`, texte `#77480a` | état nécessitant attention |
-| Erreur | `#b4232a` ou jeton destructif `#9b1c1c` | actions destructives et erreurs |
+| Erreur | jeton `--color-destructive` `#9b1c1c` (survol `--color-destructive-hover` `#7f1d1d`, fond `#fde2e1`) | actions destructives, erreurs de champ, bordures invalides — **un seul rouge pour un seul rôle** |
+| Encre désactivée | `#c3cad4` | uniquement sur un contrôle `disabled` (exempté de contraste) ; jamais du texte lisible |
+| Survol secondaire | `--color-secondary-hover` `#e6ebf2` | survol des contrôles gris ; ne plus recopier la valeur |
 | Bordure de champ | `#75808f` | contours des champs |
 
 Contrôler les contrastes réels selon le contexte (WCAG AA : texte normal 4,5:1, grand texte 3:1 ; éléments et focus généralement 3:1). Ne jamais communiquer un état uniquement par sa couleur.
@@ -31,13 +35,20 @@ Contrôler les contrastes réels selon le contexte (WCAG AA : texte normal 4,5:1
 ## Typographie et espacement
 
 - `font-display` : SF Pro Display ; `font-text` : SF Pro Text, avec repli Inter et polices système. Les licences et conditions d’utilisation des polices doivent être vérifiées avant diffusion (voir `README.md`). Arimo sert de repli métrique pour certains documents imprimés.
+- **Échelle des rayons** (jetons, à employer au lieu de valeurs arbitraires) : champ `--radius-field` 8 px · tuile `--radius-tile` 7 px · carte `--radius-card` 10 px · section d'écran `--radius-surface` 12 px · fenêtre et popover `--radius-panel` 14 px · pastille et bouton d'action `rounded-full`. Règle de hiérarchie : **un champ est toujours moins arrondi que la surface qui le contient** (8 px dans une carte à 10–12 px), sinon la forme suggère une pastille et l'affordance de saisie se perd. Un champ de 14 px dans une carte de 10 px — la situation antérieure — inversait cette lecture.
 - Hiérarchie courante : titre de section 17 px, titre de dialogue 16 px, contenu et contrôles 13–14 px, aide et métadonnées 12 px. Sur mobile, 16 px pour les champs de saisie évite le zoom automatique de certains navigateurs.
 - Éviter les libellés essentiels tronqués et les corps inférieurs à 12 px. Favoriser une hauteur de ligne de 1,4–1,5 pour les textes descriptifs.
 - Échelle pratique : 4, 8, 12, 16, 20 et 24 px. Gouttières des panneaux généralement 15–22 px, rayons de carte 9–12 px, boutons arrondis. Ajuster plutôt que forcer une grille si le contenu médical doit rester lisible.
 
 ## Composants
 
-- **Boutons** : primaire marine, secondaire gris clair, destructif explicitement nommé. États survol, focus visible et désactivé distincts. Cible visée : au moins 40 px au pointeur et 44 × 44 px au tactile ; la classe `clinical-touch` agrandit la hauteur en pointeur tactile.
+- **Boutons** : une seule primitive pour les écrans cliniques, `Pill` (`components/ui/pill.tsx`) : `variant` `primary` / `secondary` / `ghost` / `danger`, `size` `sm` 36 / `md` 40 / `lg` 48, arrondi complet, `clinical-touch` intégré. `Button` (`components/ui/button.tsx`) reste la primitive des surfaces `ui/*` (shadcn) et ne doit plus servir à composer une action clinique : deux langages de bouton dans un même écran étaient le premier défaut constaté. Pour migrer un `<button>` existant sans toucher à sa structure, employer les constantes `PILL_PRIMARY`, `PILL_SECONDARY`, `PILL_GHOST`, `PILL_DANGER` exportées par le même module : `className={PILL_SECONDARY}`. Une action principale disponible s’écrit `PILL_PRIMARY_ON`, la même action indisponible `PILL_PRIMARY_OFF` : elles remplacent la formule recopiée dans six écrans (`bg-navy text-[#f5fdff] hover:brightness-125 active:scale-[0.99]`) et son gris « qui a l’air cliquable ».
+- **Pastilles de densité variable** (tabulateurs, filtres, puces de liste, boutons de barre d'outils) : composer `PILL_BASE` (arrondi, graisse, anneau de focus, survol, désactivation) + `PILL_TONE.<rôle>` + **la géométrie du site** (`px-[9px]`, `py-[5px]`, `text-meta`, `w-full`). Ne jamais recopier un invariant dans un écran : la densité appartient au site, le comportement appartient au système. Les tabulateurs segmentés emploient `PILL_SEGMENT` + `PILL_SEGMENT_ON` / `PILL_SEGMENT_OFF`.
+- États survol, focus visible et désactivé distincts et obligatoires. Cible visée : au moins 40 px au pointeur et 44 × 44 px au tactile.
+- **Tonalités disponibles** : `PILL_TONE.primary` (action principale), `secondary` (annuler/fermer), `ghost` (action tertiaire sur fond clair), `soft` (action tertiaire sur surface déjà teintée : pas de fond, encre douce), `outline` (action bordée sur blanc : le contour porte la forme, anneau unique `#dbe2ec` — dix valeurs d'anneau différentes coexistaient), `danger`. Une pastille sémantique (alerte, danger atténué, information) garde ses jetons de statut et ne se rabat pas sur `outline`.
+- **Une seule action dominante par zone** : le bandeau d’un écran porte exactement une pastille `primary`. Quand une saisie est en attente, **reprendre prime sur créer** : « Reprendre la saisie » prend la tonalité primaire et « Nouvelle consultation » passe en `secondary` — l’ordre des actions ne dépend pas de l’ordre de création des boutons. Une bascule (filtre, méthode de paiement) n’est jamais une action principale : elle garde sa paire ON/OFF.
+- **Bascules** : `PILL_TOGGLE` + `PILL_TOGGLE_ON` / `PILL_TOGGLE_OFF` pour un contrôle à deux états (filtres de barre d'outils, préférences). L'état doit **toujours** être doublé d'un `aria-pressed` ou d'un libellé : la couleur seule ne porte jamais l'information.
+- **Règle tactile globale** : `@media (pointer: coarse), (any-pointer: coarse)` porte tout contrôle sans hauteur explicite (`:not([class*="h-["])`), sans dimension fixe et sans positionnement absolu à 44 px ; `any-pointer` couvre les portables tactiles de cabinet, que `pointer: coarse` seul ignore. `compact-touch` (32 px) est l'échappatoire documentée pour les puces de densité ; ne jamais élargir par `min-height` un élément calé sur une grille au pixel (créneaux d'agenda, pastilles d'icône).
 - **Champs** : `FIELD` et `Field` dans `components/form.ts` et `components/Modal.tsx` ; libellé persistant, exemple non substitut du libellé, erreur associée avec `aria-describedby` et `aria-invalid`. Indiquer les champs obligatoires visuellement et sémantiquement.
 - **Sélections** : Select shadcn/Radix pour une liste de choix simple lorsque pertinent ; pour les choix nécessitant une recherche, utiliser le sélecteur shadcn Popover + Command comme dans Traitement chronique. Préserver la recherche par libellé et identifiant, les choix personnalisés autorisés, les brouillons, les permissions et la navigation au clavier. Les recherches libres et la navigation rapide ne sont pas des sélecteurs. Contrôles segmentés pour peu de choix. Garder les options et leurs états lisibles.
 - **Recherche** : `SearchField`, nom accessible, effacement explicite et résultats annoncés ; aucun accès aux données sans permission.
@@ -54,6 +65,9 @@ Contrôler les contrastes réels selon le contexte (WCAG AA : texte normal 4,5:1
 - Mobile dès 320 px : une colonne lorsque nécessaire, texte réinscriptible, actions tactiles suffisamment grandes, aucun débordement horizontal ; vérifier aussi les écrans peu hauts.
 - Tablette : deux colonnes si le contenu reste lisible (notamment à partir de `sm` 640 px ou `md` 768 px selon la vue).
 - Ordinateur : largeur bornée des dialogues et grilles à plusieurs colonnes ; ne pas étirer les lignes de texte inutilement.
+- **Seuils de mise en page** : `md` 768 = tableau ↔ cartes ; **`lg` 1024 = passage à deux panneaux** pour les vues où la simultanéité est cliniquement utile — Consultation (formulaire + historique) et Agenda (rail de filtres + grille). `xl` 1280 est réservé au **troisième** panneau.
+- **Salle d’attente** : deux couloirs dès `md` 768 (les deux files qui agissent sur la même queue), le panneau « Médecins et salles » en pleine largeur dessous ; **trois couloirs dès `lg` 1024**, largeur à laquelle une ligne de patient tient encore. Une ligne ne porte qu’**une** action pleine : « Arrivée » dans la file des attendus, « Appeler » dans la salle d’attente.
+- **Bruit des créneaux libres** : une suite de créneaux libres contigus chez le même médecin s’affiche en **une plage** (`lib/agenda-free-runs.ts`) — un résumé, puis une pastille par heure. Aucune heure ne disparaît, aucun trou n’est absorbé, et une plage de moins de trois créneaux reste une ligne ordinaire. Un palier qui n'apparaît qu'à `xl` prive la tablette paysage (iPad 1024–1180) et l'ordinateur portable à 125 % de zoom, qui sont des configurations de cabinet réelles.
 - Défilement visible ou découvrable, accessible au clavier ; ne pas multiplier les zones défilantes imbriquées sans nécessité. Tester aussi le zoom réel, qui ne se réduit pas à une simulation de largeur.
 
 ## Clavier et accessibilité

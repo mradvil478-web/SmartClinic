@@ -4,7 +4,7 @@ import Image from "next/image";
 
 /* Navigation principale, notifications et compte connecté. */
 import { useEffect, useRef, useState } from "react";
-import { Bell, CalendarDays, Clock3, Armchair, UserRound, UsersRound, Wallet, Settings2, ChevronRight, UsersRound as SwitchUsers } from "lucide-react";
+import { Bell, CalendarDays, Clock3, ChevronRight, Menu, Settings2, UserRound, UsersRound as SwitchUsers, Wallet } from "lucide-react";
 
 import { m } from "framer-motion";
 import { useSafeReducedMotion } from "@/lib/use-safe-reduced-motion";
@@ -19,9 +19,10 @@ import { Modal } from "./Modal";
 import { HeaderPatientSearch } from "./HeaderPatientSearch";
 import { NotificationsDrawer } from "./NotificationsDrawer";
 import { useDoctorCalledPatient } from "./DoctorCalledPatient";
+import { PILL_BASE, PILL_SECONDARY, PILL_TONE } from "@/components/ui/pill";
 
 /** Barre de navigation adaptée aux différentes tailles d’écran. */
-export function Header() {
+export function Header({ onMenu }: { onMenu: () => void }) {
   const { nav } = dashboard;
   const reduceMotion = useSafeReducedMotion();
   const {
@@ -63,17 +64,7 @@ export function Header() {
      opens their profile */
   const tag = memberDisplayName(me, state.signedInId);
   const settingsIndex = nav.findIndex((item) => item.label === "Settings");
-  const navRef = useRef<HTMLElement>(null);
   const activeIndex = availableNavIndex(state.navIndex, me);
-  const icons: Record<string, typeof CalendarDays> = { Schedule: CalendarDays, Waiting: Armchair, "My patients": UserRound, Team: UsersRound, Finances: Wallet, Settings: Settings2 };
-  useEffect(() => {
-    const bar = navRef.current;
-    const active = bar?.querySelector<HTMLElement>('[aria-current="page"]');
-    if (!bar || !active) return;
-    const a = active.getBoundingClientRect(), b = bar.getBoundingClientRect();
-    if (a.left < b.left) bar.scrollLeft -= b.left - a.left;
-    else if (a.right > b.right) bar.scrollLeft += a.right - b.right;
-  }, [activeIndex]);
   useEffect(() => {
     if (!menuOpen) return;
     menuRef.current?.querySelector<HTMLElement>('[role="menuitem"]')?.focus();
@@ -94,22 +85,19 @@ export function Header() {
   }, [menuOpen]);
 
   return (
-    <header className="flex shrink-0 flex-wrap items-center gap-x-[10px] gap-y-[8px] px-[15px] py-[10px] sm:flex-nowrap sm:px-[20px]">
-      <div className="flex h-[38px] shrink-0 items-center gap-[7px] rounded-full bg-white px-[7px] pr-[13px]" aria-label="SmartClinic">
-        <Image src="/assets/smartclinic-mark.png" alt="" width={28} height={28} priority className="size-[28px] shrink-0 rounded-tile" />
-        <span className="font-display text-body font-semibold leading-none tracking-[-0.02em] text-[#10192b]">{dashboard.brand}</span>
-      </div>
-      <nav ref={navRef} aria-label="Navigation principale" className="touch-navigation subtle-scroll order-last flex w-fit min-w-0 max-w-full items-center gap-[2px] overflow-x-auto rounded-full bg-white p-[3px] sm:order-none sm:w-auto sm:flex-[0_1_auto]">
-        {nav.filter((item) => sections.includes(item)).map((item) => {
-          const active = nav.indexOf(item) === activeIndex;
-          const Icon = icons[item.label];
-          return <Button variant={null} size={null} key={item.label} type="button" aria-current={active ? "page" : undefined} onClick={() => dispatch({type: "nav", index: nav.indexOf(item)})} className={`flex h-[36px] shrink-0 cursor-pointer items-center gap-[6px] rounded-full px-[12px] font-text text-label font-semibold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-navy ${active ? "bg-navy text-white hover:bg-navy hover:text-white" : "text-[#697586] hover:bg-[#f1f4f8] hover:text-navy"}`}>
-            {Icon && <Icon aria-hidden="true" className="size-[16px] shrink-0" strokeWidth={1.75} />}
-            {navLabel(item.label)}
-            {item.label === "Waiting" && waitingCount > 0 && <span aria-label={`${waitingCount} en salle d’attente`} className={`flex min-w-[18px] justify-center rounded-full px-[5px] py-[4px] text-[9px] leading-none tabular-nums ${active ? "bg-lime text-[#315610]" : "bg-[#eef2f6] text-[#556274]"}`}>{waitingCount}</span>}
-          </Button>;
-        })}
-      </nav>
+    <header className="flex h-[52px] shrink-0 items-center gap-x-[10px] border-b border-line bg-white px-[15px] shadow-sm sm:px-[20px]">
+      <button
+        type="button"
+        onClick={onMenu}
+        aria-label="Ouvrir la navigation"
+        className="clinical-touch flex size-[40px] shrink-0 items-center justify-center rounded-field border border-line bg-white text-ink-muted transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:hidden"
+      >
+        <Menu aria-hidden="true" className="size-[18px]" strokeWidth={1.75} />
+      </button>
+      <span className="flex items-center gap-[8px] lg:hidden" aria-hidden="true">
+        <Image src="/assets/smartclinic-mark.png" alt="" width={24} height={24} priority className="size-[24px] shrink-0 rounded-tile" />
+        <span className="font-display text-label font-bold leading-none tracking-[-0.02em] text-ink-strong">{dashboard.brand}</span>
+      </span>
 
       <div className={`ml-auto hidden shrink-0 items-center ${searchOpen && can("records.view") ? "" : "xl:flex"}`}>
         {now && <time dateTime={now.toISOString()} aria-label={`Date et heure locales : ${new Intl.DateTimeFormat("fr-FR", { dateStyle: "full", timeStyle: "short" }).format(now)}`} className="inline-flex h-[36px] items-center gap-[9px] whitespace-nowrap rounded-full border border-[#e8edf3] bg-white px-[12px] font-text text-meta text-[#596579] shadow-[0_1px_2px_rgba(25,38,58,0.03)]">
@@ -145,12 +133,12 @@ export function Header() {
                 setMenuOpen(false);
                 dispatch({ type: "notifications", open: !state.notificationsOpen });
               }}
-              className="clinical-touch header-icon-action relative flex size-[36px] min-w-[36px] cursor-pointer items-center justify-center rounded-full bg-white transition-colors hover:bg-[#f1f4f8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+              className="clinical-touch header-icon-action relative flex size-[36px] min-w-[36px] cursor-pointer items-center justify-center rounded-full bg-white transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               {(unreadCount > 0 || pendingCall) && (
                 <span
                   aria-hidden="true"
-                  className="absolute z-10 right-[7px] top-[7px] size-[6px] rounded-full bg-[#aae009] ring-[1.5px] ring-white"
+                  className="absolute z-10 right-[7px] top-[7px] size-[6px] rounded-full bg-success-ink ring-[1.5px] ring-white"
                 />
               )}
               <Bell aria-hidden="true" strokeWidth={1.75} className="pointer-events-none size-[18px] text-[#1b1f30]" />
@@ -171,7 +159,7 @@ export function Header() {
                 aria-expanded={menuOpen}
                 aria-label={`Profil${me.role === "doctor" ? " et listes du médecin" : ""} de ${memberFullName(me, state.signedInId)}${me.photo ? "" : ` · ${initials(me.name)}`}`}
                 onClick={() => { if (state.notificationsOpen) dispatch({type: "notifications", open: false}); setMenuOpen((open) => !open); }}
-                className="clinical-touch header-icon-action relative flex size-[36px] min-w-[36px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                className="clinical-touch header-icon-action relative flex size-[36px] min-w-[36px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 {me?.photo ? (
                   <img
@@ -203,7 +191,7 @@ export function Header() {
                   items[next]?.focus();
                 }}
                 aria-label={`Connecté en tant que ${tag} · ${ROLE_LABEL[me.role]}`}
-                className="absolute right-0 top-[calc(100%+6px)] z-40 w-[min(280px,calc(100vw-30px))] overflow-hidden rounded-[14px] border border-[#e6eaf0] bg-white shadow-[0_24px_50px_-18px_rgb(16_24_40_/_0.45)]"
+                className="absolute right-0 top-[calc(100%+6px)] z-40 w-[min(280px,calc(100vw-30px))] overflow-hidden rounded-panel border border-[#e6eaf0] bg-white shadow-[0_24px_50px_-18px_rgb(16_24_40_/_0.45)]"
               >
                 <div className="flex items-center gap-[9px] border-b border-[#eef1f5] px-[12px] py-[10px]">
                   {me?.photo ? (
@@ -223,7 +211,7 @@ export function Header() {
                     </span>
                     <span className="mt-[4px] flex flex-wrap items-center gap-[4px] font-text text-meta leading-[1.3] tracking-[-0.01em] text-muted-foreground">
                       {me.principal && (
-                        <span className="rounded-full bg-navy px-[5px] py-[1.5px] font-text text-[10px] font-semibold uppercase leading-none tracking-[0.04em] text-[#e6eff9]">
+                        <span className="rounded-full bg-primary px-[5px] py-[1.5px] font-text text-[10px] font-semibold uppercase leading-none tracking-[0.04em] text-white">
                           Responsable
                         </span>
                       )}
@@ -242,7 +230,7 @@ export function Header() {
                     setMenuOpen(false);
                     dispatch({ type: "profile", id: me.id });
                   }}
-                  className="clinical-touch flex min-h-[48px] w-full cursor-pointer items-center gap-[8px] px-[12px] py-[9px] text-left transition-colors hover:bg-[#f7f9fb] focus-visible:bg-[#f1f4f8] focus-visible:outline-none"
+                  className="clinical-touch flex min-h-[48px] w-full cursor-pointer items-center gap-[8px] px-[12px] py-[9px] text-left transition-colors hover:bg-[#f7f9fb] focus-visible:bg-secondary focus-visible:outline-none"
                 >
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-text text-label font-semibold leading-[1.3] tracking-[-0.02em] text-[#050515]">
@@ -259,7 +247,7 @@ export function Header() {
                   <ChevronRight aria-hidden="true" className="size-[14px] shrink-0 text-[#c3cad4]" />
                 </button>
 
-                <button type="button" role="menuitem" onClick={() => { setMenuOpen(false); setSelectedUser(state.signedInId ?? ""); setSwitchOpen(true); }} className="clinical-touch flex min-h-[48px] w-full items-center gap-2 px-3 py-2 text-left text-label font-semibold text-navy hover:bg-[#f7f9fb] focus-visible:bg-[#f1f4f8] focus-visible:outline-none"><SwitchUsers aria-hidden="true" className="size-4" />Changer de profil de test</button>
+                <button type="button" role="menuitem" onClick={() => { setMenuOpen(false); setSelectedUser(state.signedInId ?? ""); setSwitchOpen(true); }} className="clinical-touch flex min-h-[48px] w-full items-center gap-2 px-3 py-2 text-left text-label font-semibold text-navy hover:bg-[#f7f9fb] focus-visible:bg-secondary focus-visible:outline-none"><SwitchUsers aria-hidden="true" className="size-4" />Changer de profil de test</button>
 
                 {/* Accès aux paramètres du cabinet. */}
                 <div className="mt-[6px] flex items-center gap-[4px] border-t border-[#eef1f5] px-[8px] py-[7px]">
@@ -271,7 +259,7 @@ export function Header() {
                         setMenuOpen(false);
                         dispatch({ type: "nav", index: settingsIndex });
                       }}
-                      className="clinical-touch min-h-[40px] cursor-pointer rounded-full px-[10px] py-[6px] font-text text-label font-semibold leading-none text-navy transition-colors hover:bg-[#f1f4f8] focus-visible:bg-[#f1f4f8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                      className="clinical-touch min-h-[40px] cursor-pointer rounded-full px-[10px] py-[6px] font-text text-label font-semibold leading-none text-navy transition-colors hover:bg-secondary focus-visible:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                     >
                       Paramètres
                     </button>
@@ -282,7 +270,7 @@ export function Header() {
           </div>
         </div>
 
-        <Modal open={switchOpen} onClose={() => setSwitchOpen(false)} labelledBy="switch-demo-user-title" title="Changer de profil de test" subtitle="Démonstration sans authentification" footer={<div className="flex w-full flex-wrap justify-end gap-2"><button type="button" onClick={() => setSwitchOpen(false)} className="clinical-touch min-h-[40px] rounded-full bg-[#f1f4f8] px-4 text-label font-semibold text-navy">Annuler</button><button type="button" disabled={!selectedUser || selectedUser === state.signedInId} onClick={() => { setSwitchOpen(false); dispatch({type: "switchDemoUser", id: selectedUser}); }} className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 text-label font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40">Changer de profil</button></div>}>
+        <Modal open={switchOpen} onClose={() => setSwitchOpen(false)} labelledBy="switch-demo-user-title" title="Changer de profil de test" subtitle="Démonstration sans authentification" footer={<div className="flex w-full flex-wrap justify-end gap-2"><button type="button" onClick={() => setSwitchOpen(false)} className={PILL_SECONDARY}>Annuler</button><button type="button" disabled={!selectedUser || selectedUser === state.signedInId} onClick={() => { setSwitchOpen(false); dispatch({type: "switchDemoUser", id: selectedUser}); }} className={`${PILL_BASE} ${PILL_TONE.primary} min-h-[40px] px-4 text-label disabled:opacity-40`}>Changer de profil</button></div>}>
           <div className="space-y-3 px-5 py-4"><p className="text-label leading-[1.5] text-ink-soft">Aucun mot de passe n’est demandé. Ce sélecteur sert uniquement à tester les rôles et autorisations ; il ne sécurise pas l’accès aux données. La vue ouverte sera fermée et les saisies non enregistrées peuvent être perdues.</p><fieldset><legend className="mb-2 text-label font-semibold text-navy">Choisir un membre actif</legend><div className="max-h-[45vh] space-y-2 overflow-y-auto">{state.members.filter(member => !member.archived).map(member => <label key={member.id} className="flex min-h-[48px] cursor-pointer items-center gap-3 rounded-lg bg-[#f7f9fb] p-3 text-label text-navy ring-1 ring-inset ring-[#e4e9f0]"><input type="radio" name="demo-user" value={member.id} checked={selectedUser===member.id} onChange={()=>setSelectedUser(member.id)} className="size-4 accent-navy" /><span className="min-w-0"><span className="block break-words font-semibold">{memberDisplayName(member, state.signedInId)}{member.id === state.signedInId ? " · actuel" : ""}</span><span className="block text-meta text-ink-soft">{ROLE_LABEL[member.role]} · {member.unit}{member.status === "off" ? " · absent aujourd’hui" : member.status === "leave" ? " · en congé" : ""}</span></span></label>)}</div></fieldset></div>
         </Modal>
 

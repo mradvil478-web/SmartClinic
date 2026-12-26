@@ -123,7 +123,7 @@ export function PatientClinicalContext({
         </div>
       )}
       {(!hideEmptyAllergies || allergies.length > 0) && <div className="flex min-w-0 flex-wrap items-center gap-[5px]">
-        <span className={`${hideLabels ? "sr-only" : "font-text text-meta font-semibold uppercase tracking-[0.05em] text-[#9b1c1c]"}`}>
+        <span className={`${hideLabels ? "sr-only" : "font-text text-meta font-semibold uppercase tracking-[0.05em] text-destructive"}`}>
           Allergies
         </span>
         {allergies.length ? (
@@ -143,12 +143,12 @@ export function PatientClinicalContext({
         )}
       </div>}
       {compactHeader && pathologies.length > 0 && <details className="group relative shrink-0">
-        <summary aria-label={`Afficher les ${pathologies.length} pathologies du dossier`} className="clinical-touch flex min-h-[34px] cursor-pointer list-none items-center gap-[5px] rounded-full bg-[#fff3df] px-[9px] py-[5px] text-[11px] font-semibold text-[#77480a] ring-1 ring-inset ring-[#f0dfc3] marker:hidden hover:bg-[#ffebcf] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy [&::-webkit-details-marker]:hidden">
+        <summary aria-label={`Afficher les ${pathologies.length} pathologies du dossier`} className="clinical-touch flex min-h-[34px] cursor-pointer list-none items-center gap-[5px] rounded-full bg-[#fff3df] px-[9px] py-[5px] text-[11px] font-semibold text-[#77480a] ring-1 ring-inset ring-[#f0dfc3] marker:hidden hover:bg-[#ffebcf] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary [&::-webkit-details-marker]:hidden">
           Pathologies · {pathologies.length}
         </summary>
         <div className="absolute right-0 top-full z-50 mt-2 min-w-[240px] max-w-[min(320px,85vw)] rounded-card border border-[#e4e9f0] bg-white p-3 shadow-[0_8px_24px_rgba(27,39,58,0.16)]">
           <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.05em] text-ink-soft">Contexte clinique</p>
-          <ul className="flex flex-col gap-1.5">{pathologies.map(item => <li key={item.id} className="flex items-center justify-between gap-3 text-meta text-[#344054]"><span className="min-w-0 truncate">{item.name}</span><span className={`shrink-0 rounded-full px-2 py-1 text-[10px] font-semibold ${contextPathologyStatus(item) === "active" ? "bg-lime text-[#315610]" : contextPathologyStatus(item) === "unknown" ? "bg-[#fff1d6] text-[#77480a]" : "bg-[#e6eaf0] text-[#3f4652]"}`}>{contextPathologyStatus(item) === "active" ? "Active" : contextPathologyStatus(item) === "unknown" ? "À vérifier" : "Résolue"}</span></li>)}</ul>
+          <ul className="flex flex-col gap-1.5">{pathologies.map(item => <li key={item.id} className="flex items-center justify-between gap-3 text-meta text-[#344054]"><span className="min-w-0 truncate">{item.name}</span><span className={`shrink-0 rounded-full px-2 py-1 text-[10px] font-semibold ${contextPathologyStatus(item) === "active" ? "bg-success-soft text-success-ink" : contextPathologyStatus(item) === "unknown" ? "bg-[#fff1d6] text-[#77480a]" : "bg-[#e6eaf0] text-[#3f4652]"}`}>{contextPathologyStatus(item) === "active" ? "Active" : contextPathologyStatus(item) === "unknown" ? "À vérifier" : "Résolue"}</span></li>)}</ul>
         </div>
       </details>}
       {!compactHeader && active.length > 0 && <PathologyChips

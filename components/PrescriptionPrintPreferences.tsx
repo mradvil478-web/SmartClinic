@@ -8,7 +8,7 @@ export function PrescriptionPrintPreferences() {
   const { state, can, dispatch } = useDashboard();
   const setup = state.prescription;
   const mayEdit = can("settings.manage");
-  const control = (on: boolean) => `clinical-touch min-h-[40px] rounded-full px-4 text-label font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:cursor-not-allowed ${on ? "bg-navy text-white shadow-sm" : "bg-transparent text-ink-soft hover:bg-[#eef1f5]"}`;
+  const control = (on: boolean) => `clinical-touch min-h-[40px] rounded-full px-4 text-label font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed ${on ? "bg-primary text-white shadow-sm" : "bg-transparent text-ink-soft hover:bg-[#eef1f5]"}`;
   return <section aria-labelledby="print-preferences-title" className="rounded-card bg-[#f7f9fb] p-4">
     <h2 id="print-preferences-title" className="text-body font-semibold text-[#152238]">Format et couleur d’impression</h2>
     <p className="mt-2 text-label leading-[1.5] text-ink-soft">Ces réglages existants sont communs au cabinet dans cette session, pas personnels au médecin. Ils s’appliquent aux impressions concernées, y compris les demandes de bilan pour la couleur. Les numéros et l’en-tête restent dans Paramètres.</p>
