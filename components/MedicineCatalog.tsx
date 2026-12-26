@@ -20,7 +20,7 @@ import { PILL_DANGER } from "@/components/ui/pill";
 
 type Row = {kind:'file'; item:MedicineFileEntry} | {kind:'personal'; item:PersonalMedicine};
 type Source = 'all'|'file'|'personal';
-const BUTTON = "clinical-touch inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full bg-white px-3 text-meta font-semibold text-navy ring-1 ring-inset ring-[#d5dde7] hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
+const BUTTON = "clinical-touch inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full bg-white px-3 text-meta font-semibold text-navy ring-1 ring-inset ring-[#d5dde7] hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 const show = (value:string) => value || "Non renseigné";
 
 export function MedicineCatalog({doctorId}: {doctorId:string}) {

@@ -117,7 +117,7 @@ export function PermissionsDialog() {
               variant="ghost" size={null}
               type="button"
               onClick={close}
-              className="clinical-touch ml-auto min-h-[40px] cursor-pointer rounded-full px-[12px] py-[7px] font-text text-meta font-semibold leading-none text-ink-soft transition-colors hover:bg-secondary hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+              className="clinical-touch ml-auto min-h-[40px] cursor-pointer rounded-full px-[12px] py-[7px] font-text text-meta font-semibold leading-none text-ink-soft transition-colors hover:bg-secondary hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               Annuler
             </Button>
@@ -151,7 +151,7 @@ export function PermissionsDialog() {
             </p>
             <p className="mt-[5px] flex flex-wrap items-center gap-[5px] font-text text-label leading-[1.4] tracking-[-0.01em] text-ink-soft">
               {locked && (
-                <span className="rounded-full bg-navy px-[6px] py-[2px] font-text text-[10px] font-semibold uppercase leading-none tracking-[0.04em] text-[#e6eff9]">
+                <span className="rounded-full bg-primary px-[6px] py-[2px] font-text text-[10px] font-semibold uppercase leading-none tracking-[0.04em] text-white">
                   Responsable
                 </span>
               )}
@@ -228,7 +228,7 @@ export function PermissionsDialog() {
                           checked={on}
                           disabled={locked || restricted}
                           onCheckedChange={() => toggle(permission.id)}
-                          className="mt-[2px] size-[20px] shrink-0 rounded-[4px] border-[#d7dde6] bg-white text-white shadow-none data-[state=checked]:border-navy data-[state=checked]:bg-navy data-[state=checked]:text-white [&_svg]:size-[13px]"
+                          className="mt-[2px] size-[20px] shrink-0 rounded-[4px] border-[#d7dde6] bg-white text-white shadow-none data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=checked]:text-white [&_svg]:size-[13px]"
                         />
                         <span className="min-w-0 flex-1">
                           <span

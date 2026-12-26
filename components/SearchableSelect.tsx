@@ -28,7 +28,7 @@ export function SearchableSelect({ id, label, placeholder, options, onSelect, se
     if (!keepOpen) setOpen(false);
   };
   return <Popover open={open} onOpenChange={(next) => { setOpen(next); if (!next) { setQuery(""); setProtocolMedicine(null); } }}>
-    <PopoverTrigger asChild><Button id={id} type="button" variant="outline" size={null} role="combobox" aria-label={label} aria-expanded={open} disabled={disabled} className="clinical-touch min-h-[40px] w-full justify-between rounded-card border-input bg-white px-[10px] py-2 text-left text-label font-normal text-[#0b1020] shadow-none hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
+    <PopoverTrigger asChild><Button id={id} type="button" variant="outline" size={null} role="combobox" aria-label={label} aria-expanded={open} disabled={disabled} className="clinical-touch min-h-[40px] w-full justify-between rounded-card border-input bg-white px-[10px] py-2 text-left text-label font-normal text-[#0b1020] shadow-none hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
       <span className="min-w-0 whitespace-normal break-words">{valueLabel || placeholder}</span><ChevronsUpDown aria-hidden="true" className="size-4 shrink-0 text-ink-soft" />
     </Button></PopoverTrigger>
     <PopoverContent aria-label={label} align="start" collisionPadding={8} className="w-[var(--radix-popover-trigger-width)] p-0" onEscapeKeyDown={event => event.stopPropagation()} onOpenAutoFocus={event => event.preventDefault()}>

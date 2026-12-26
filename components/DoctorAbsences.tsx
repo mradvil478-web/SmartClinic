@@ -12,7 +12,7 @@ import { Modal } from './Modal';
 import { PILL_BASE, PILL_TONE } from "@/components/ui/pill";
 
 const REASONS: Record<DoctorAbsence['reason'], string> = { unspecified: 'Non renseigné', leave: 'Congé', training: 'Formation médicale', other: 'Autre indisponibilité' };
-const FIELD = 'clinical-touch min-h-[40px] w-full rounded-field border border-input bg-white px-3 py-2 text-[16px] text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy sm:text-body';
+const FIELD = 'clinical-touch min-h-[40px] w-full rounded-field border border-input bg-white px-3 py-2 text-[16px] text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:text-body';
 const displayDate = (value: string) => new Date(`${value}T12:00:00`).toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' });
 
 export function DoctorAbsences({ doctorId }: { doctorId: string }) {
@@ -48,7 +48,7 @@ export function DoctorAbsences({ doctorId }: { doctorId: string }) {
   return <section aria-label="Absences et indisponibilités" className="rounded-card bg-[#f7f9fb] p-3 sm:p-4">
     <div className="flex flex-wrap items-start justify-between gap-2">
       <h3 className="font-text text-body font-semibold text-[#050515]">Absences et indisponibilités</h3>
-      <Button type="button" variant={null} size={null} onClick={() => { setOpen(true); setMessage(''); }} className="clinical-touch min-h-[40px] rounded-full bg-navy px-4 text-label font-semibold text-white hover:bg-[#34425f]">Déclarer une indisponibilité</Button>
+      <Button type="button" variant={null} size={null} onClick={() => { setOpen(true); setMessage(''); }} className="clinical-touch min-h-[40px] rounded-full bg-primary px-4 text-label font-semibold text-white hover:bg-[#34425f]">Déclarer une indisponibilité</Button>
     </div>
     <p className="mt-1 text-label leading-[1.5] text-ink-soft">Congés, formations ou autres indisponibilités. Données de démonstration en session uniquement ; aucune notification n’est envoyée. Les motifs restent dans votre profil et ne sont pas affichés dans l’Agenda ou la salle d’attente.</p>
     {message && <p role="status" className="mt-2 text-label text-[#315610]">{message}</p>}

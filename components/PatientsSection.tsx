@@ -50,7 +50,7 @@ export function PatientsSection() {
       cell: ({ row }) => {
         const patient = row.original;
         return (
-          <button type="button" onClick={() => dispatch({ type: "record", id: patient.id })} className="clinical-touch flex min-h-[44px] items-center gap-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
+          <button type="button" onClick={() => dispatch({ type: "record", id: patient.id })} className="clinical-touch flex min-h-[44px] items-center gap-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
             <PatientAvatar patient={patient} size={34} />
             <span className="font-semibold text-[#172b4d]">{patient.name}</span>
           </button>
@@ -65,13 +65,13 @@ export function PatientsSection() {
       header: "Action",
       enableSorting: false,
       size: 125,
-      cell: ({ row }) => <button type="button" onClick={() => dispatch({ type: "record", id: row.original.id })} aria-label={`Ouvrir le dossier de ${row.original.name}`} className="clinical-touch min-h-[40px] rounded-full bg-accent px-3 text-meta font-semibold text-navy hover:bg-[#e3eaf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Ouvrir le dossier</button>,
+      cell: ({ row }) => <button type="button" onClick={() => dispatch({ type: "record", id: row.original.id })} aria-label={`Ouvrir le dossier de ${row.original.name}`} className="clinical-touch min-h-[40px] rounded-full bg-accent px-3 text-meta font-semibold text-navy hover:bg-[#e3eaf2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Ouvrir le dossier</button>,
     },
   ];
 
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col px-[15px] pb-[15px]">
-      <section role="region" aria-label="Contenu des patients" tabIndex={0} className="scroll-thin flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-navy rounded-surface bg-white px-[22px] py-[20px]">
+      <section role="region" aria-label="Contenu des patients" tabIndex={0} className="scroll-thin flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary rounded-surface bg-white px-[22px] py-[20px]">
         <div className="flex flex-wrap items-center gap-[8px]">
           <h1 className="font-display text-[17px] font-medium leading-none tracking-[-0.004em] text-[#050616]">
             Mes patients
@@ -108,7 +108,7 @@ export function PatientsSection() {
         {!mayRegister && <p className="mt-1 text-meta leading-[1.4] text-muted-foreground">Votre profil ne permet pas de créer un dossier patient.</p>}
 
         <div className="mt-3 flex min-w-0 flex-col gap-[8px] sm:flex-row sm:flex-wrap sm:items-center" aria-label="Recherche et statut des dossiers">
-          <div className="flex w-fit max-w-full flex-wrap gap-2" role="group" aria-label="Statut des dossiers"><Button type="button" variant="outline" size={null} aria-pressed={!showArchived} onClick={() => { setShowArchived(false); dispatch({ type: "patientPage", page: 1 }); }} className={`clinical-touch min-h-[40px] rounded-full px-4 ${!showArchived ? "bg-navy text-white" : "bg-white text-navy"}`}>Actifs</Button><Button type="button" variant="outline" size={null} aria-pressed={showArchived} onClick={() => { setShowArchived(true); dispatch({ type: "patientPage", page: 1 }); }} className={`clinical-touch min-h-[40px] rounded-full px-4 ${showArchived ? "bg-navy text-white" : "bg-white text-navy"}`}>Archivés</Button></div>
+          <div className="flex w-fit max-w-full flex-wrap gap-2" role="group" aria-label="Statut des dossiers"><Button type="button" variant="outline" size={null} aria-pressed={!showArchived} onClick={() => { setShowArchived(false); dispatch({ type: "patientPage", page: 1 }); }} className={`clinical-touch min-h-[40px] rounded-full px-4 ${!showArchived ? "bg-primary text-white" : "bg-white text-navy"}`}>Actifs</Button><Button type="button" variant="outline" size={null} aria-pressed={showArchived} onClick={() => { setShowArchived(true); dispatch({ type: "patientPage", page: 1 }); }} className={`clinical-touch min-h-[40px] rounded-full px-4 ${showArchived ? "bg-primary text-white" : "bg-white text-navy"}`}>Archivés</Button></div>
           <div className="min-w-0 sm:ml-auto sm:max-w-full">
             <SearchField
               value={query}
@@ -141,7 +141,7 @@ export function PatientsSection() {
                       onClick={() =>
                         dispatch({ type: "record", id: patient.id })
                       }
-                      className="clinical-touch flex min-h-[44px] w-full min-w-0 cursor-pointer items-center gap-[10px] rounded-[9px] bg-[#f7f9fb] px-[12px] py-[11px] text-left transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy active:scale-[0.997]"
+                      className="clinical-touch flex min-h-[44px] w-full min-w-0 cursor-pointer items-center gap-[10px] rounded-[9px] bg-[#f7f9fb] px-[12px] py-[11px] text-left transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.997]"
                     >
                       <span className="sr-only">Ouvrir le dossier patient de </span>
                       <PatientAvatar patient={patient} size={36} />

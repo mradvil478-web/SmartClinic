@@ -30,7 +30,7 @@ function Body() {
     <>
       <a
         href="#main-content"
-        className="sr-only left-3 top-3 z-[60] rounded-full bg-navy px-4 py-2 font-text text-label font-semibold text-white focus:not-sr-only focus:absolute focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+        className="sr-only left-3 top-3 z-[60] rounded-full bg-primary px-4 py-2 font-text text-label font-semibold text-white focus:not-sr-only focus:absolute focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
         Aller au contenu principal
       </a>

@@ -15,7 +15,7 @@ import { MemberAvatar } from "./MemberAvatar";
 import { PILL_BASE, PILL_TONE } from "@/components/ui/pill";
 
 const FIELD =
-  "clinical-touch h-[40px] w-full max-w-full sm:w-[180px] sm:max-w-[48%] rounded-[6px] bg-white px-[7px] font-text text-[16px] sm:text-body font-semibold leading-none tracking-[-0.01em] text-navy border border-input transition-colors placeholder:font-normal placeholder:text-muted-foreground hover:border-[#596579] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
+  "clinical-touch h-[40px] w-full max-w-full sm:w-[180px] sm:max-w-[48%] rounded-[6px] bg-white px-[7px] font-text text-[16px] sm:text-body font-semibold leading-none tracking-[-0.01em] text-navy border border-input transition-colors placeholder:font-normal placeholder:text-muted-foreground hover:border-[#596579] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 export function RoomsSetting() {
   const { state, dispatch, can } = useDashboard();

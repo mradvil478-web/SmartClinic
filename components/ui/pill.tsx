@@ -23,11 +23,11 @@ const pillVariants = cva(
   {
     variants: {
       variant: {
-        primary: "bg-navy text-white hover:brightness-125 focus-visible:outline-navy",
+        primary: "bg-primary text-white hover:brightness-125 focus-visible:outline-primary",
         secondary:
-          "bg-secondary text-navy hover:bg-secondary-hover focus-visible:outline-navy",
+          "bg-secondary text-navy hover:bg-secondary-hover focus-visible:outline-primary",
         ghost:
-          "text-[#5c626b] hover:bg-secondary hover:text-navy focus-visible:outline-navy",
+          "text-[#5c626b] hover:bg-secondary hover:text-navy focus-visible:outline-primary",
         danger:
           "bg-destructive text-white hover:bg-destructive-hover focus-visible:outline-destructive",
       },
@@ -81,53 +81,53 @@ export const PILL_BASE =
 
 /** Couleurs par rôle : à combiner avec `PILL_BASE`, puis avec la géométrie du site. */
 export const PILL_TONE = {
-  primary: "bg-navy text-white hover:brightness-125 focus-visible:outline-navy",
+  primary: "bg-primary text-white hover:brightness-125 focus-visible:outline-primary",
   secondary:
-    "bg-secondary text-navy hover:bg-secondary-hover focus-visible:outline-navy",
+    "bg-secondary text-navy hover:bg-secondary-hover focus-visible:outline-primary",
   ghost:
-    "text-[#5c626b] hover:bg-secondary hover:text-navy focus-visible:outline-navy",
+    "text-[#5c626b] hover:bg-secondary hover:text-navy focus-visible:outline-primary",
   /** Action tertiaire posée sur une surface déjà teintée : pas de fond, encre douce. */
   soft:
-    "text-ink-soft hover:bg-white hover:text-navy focus-visible:outline-navy",
+    "text-ink-soft hover:bg-white hover:text-navy focus-visible:outline-primary",
   /** Action bordée sur surface blanche : le contour porte la forme, pas le fond. */
   outline:
-    "bg-white text-navy ring-1 ring-inset ring-[#dbe2ec] hover:bg-secondary focus-visible:outline-navy",
+    "bg-white text-navy ring-1 ring-inset ring-[#dbe2ec] hover:bg-secondary focus-visible:outline-primary",
   danger:
     "bg-destructive text-white hover:bg-destructive-hover focus-visible:outline-destructive",
 } as const;
 
-/** Action principale d'un écran, **disponible** : marine, encre blanche, enfoncement à l'appui.
-    Sept boutons la recopiaient à la main (`bg-navy text-[#f5fdff] … active:scale-[0.99]`), avec
+/** Action principale d'un écran, **disponible** : teal, encre blanche, enfoncement à l'appui.
+    Sept boutons la recopiaient à la main (`bg-primary text-[#f5fdff] … active:scale-[0.99]`), avec
     deux encres de focus différentes ; ils n'en portent plus qu'une. */
 export const PILL_PRIMARY_ON =
-  "cursor-pointer bg-navy text-white hover:brightness-125 active:scale-[0.99] focus-visible:outline-navy";
+  "cursor-pointer bg-primary text-white hover:brightness-125 active:scale-[0.99] focus-visible:outline-primary";
 /** La même action, **indisponible** : gris neutre, jamais un gris qui a l'air cliquable. */
 export const PILL_PRIMARY_OFF =
-  "cursor-default bg-[#eef1f5] text-muted-foreground focus-visible:outline-navy";
+  "cursor-default bg-[#eef1f5] text-muted-foreground focus-visible:outline-primary";
 
 /** Bascule d'état (filtres de barre d'outils, préférences) : une seule variante de
     forme, deux tonalités — la couleur ne porte jamais seule l'état, l'`aria-pressed`
     ou le libellé doivent l'accompagner. */
 export const PILL_TOGGLE =
-  "clinical-touch cursor-pointer rounded-full font-semibold leading-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
-export const PILL_TOGGLE_ON = "bg-navy text-white ring-navy";
+  "clinical-touch cursor-pointer rounded-full font-semibold leading-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+export const PILL_TOGGLE_ON = "bg-primary text-white ring-primary";
 export const PILL_TOGGLE_OFF =
   "bg-white text-[#5c626b] ring-1 ring-inset ring-[#e4e9f0] hover:bg-accent";
 
 /** Tabulateur segmenté (Mon profil, Paramètres, Dossiers, Finances) : l'état actif est
     une bascule de tonalité, la géométrie reste au site. */
 export const PILL_SEGMENT =
-  "clinical-touch cursor-pointer rounded-full font-semibold leading-none tracking-[-0.02em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
-export const PILL_SEGMENT_ON = "bg-navy text-[#e6eff9]";
+  "clinical-touch cursor-pointer rounded-full font-semibold leading-none tracking-[-0.02em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+export const PILL_SEGMENT_ON = "bg-primary text-white";
 export const PILL_SEGMENT_OFF = "text-ink-soft hover:bg-white/70 hover:text-[#2c3037]";
 
-/** Action principale : marine, encre blanche (reprend le style exact des pieds de fenêtre). */
+/** Action principale : teal, encre blanche (reprend le style exact des pieds de fenêtre). */
 export const PILL_PRIMARY =
-  "clinical-touch min-h-[40px] rounded-full bg-navy px-[14px] py-[8px] font-text text-label font-semibold text-white hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
+  "clinical-touch min-h-[40px] rounded-full bg-primary px-[14px] py-[8px] font-text text-label font-semibold text-white hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
-/** Action secondaire : gris doux, encre marine (« Annuler », « Fermer »). */
+/** Action secondaire : gris doux, encre forte (« Annuler », « Fermer »). */
 export const PILL_SECONDARY =
-  "clinical-touch min-h-[40px] rounded-full bg-secondary px-4 text-label font-semibold text-navy hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
+  "clinical-touch min-h-[40px] rounded-full bg-secondary px-4 text-label font-semibold text-navy hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 /** Action destructive nommée (« Abandonner », « Supprimer »). */
 export const PILL_DANGER =
@@ -135,6 +135,6 @@ export const PILL_DANGER =
 
 /** Action tertiaire sans fond, encre douce. */
 export const PILL_GHOST =
-  "clinical-touch min-h-[40px] rounded-full px-[14px] text-label font-semibold leading-none text-[#5c626b] hover:bg-secondary hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
+  "clinical-touch min-h-[40px] rounded-full px-[14px] text-label font-semibold leading-none text-[#5c626b] hover:bg-secondary hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 export { Pill, pillVariants };

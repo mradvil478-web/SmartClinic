@@ -104,7 +104,7 @@ export function Header() {
         {nav.filter((item) => sections.includes(item)).map((item) => {
           const active = nav.indexOf(item) === activeIndex;
           const Icon = icons[item.label];
-          return <Button variant={null} size={null} key={item.label} type="button" aria-current={active ? "page" : undefined} onClick={() => dispatch({type: "nav", index: nav.indexOf(item)})} className={`flex h-[36px] shrink-0 cursor-pointer items-center gap-[6px] rounded-full px-[12px] font-text text-label font-semibold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-navy ${active ? "bg-navy text-white hover:bg-navy hover:text-white" : "text-[#697586] hover:bg-secondary hover:text-navy"}`}>
+          return <Button variant={null} size={null} key={item.label} type="button" aria-current={active ? "page" : undefined} onClick={() => dispatch({type: "nav", index: nav.indexOf(item)})} className={`flex h-[36px] shrink-0 cursor-pointer items-center gap-[6px] rounded-full px-[12px] font-text text-label font-semibold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary ${active ? "bg-primary text-white hover:bg-primary hover:text-white" : "text-[#697586] hover:bg-secondary hover:text-navy"}`}>
             {Icon && <Icon aria-hidden="true" className="size-[16px] shrink-0" strokeWidth={1.75} />}
             {navLabel(item.label)}
             {item.label === "Waiting" && waitingCount > 0 && <span aria-label={`${waitingCount} en salle d’attente`} className={`flex min-w-[18px] justify-center rounded-full px-[5px] py-[4px] text-[9px] leading-none tabular-nums ${active ? "bg-lime text-[#315610]" : "bg-[#eef2f6] text-[#556274]"}`}>{waitingCount}</span>}
@@ -146,7 +146,7 @@ export function Header() {
                 setMenuOpen(false);
                 dispatch({ type: "notifications", open: !state.notificationsOpen });
               }}
-              className="clinical-touch header-icon-action relative flex size-[36px] min-w-[36px] cursor-pointer items-center justify-center rounded-full bg-white transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+              className="clinical-touch header-icon-action relative flex size-[36px] min-w-[36px] cursor-pointer items-center justify-center rounded-full bg-white transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               {(unreadCount > 0 || pendingCall) && (
                 <span
@@ -172,7 +172,7 @@ export function Header() {
                 aria-expanded={menuOpen}
                 aria-label={`Profil${me.role === "doctor" ? " et listes du médecin" : ""} de ${memberFullName(me, state.signedInId)}${me.photo ? "" : ` · ${initials(me.name)}`}`}
                 onClick={() => { if (state.notificationsOpen) dispatch({type: "notifications", open: false}); setMenuOpen((open) => !open); }}
-                className="clinical-touch header-icon-action relative flex size-[36px] min-w-[36px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                className="clinical-touch header-icon-action relative flex size-[36px] min-w-[36px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 {me?.photo ? (
                   <img
@@ -224,7 +224,7 @@ export function Header() {
                     </span>
                     <span className="mt-[4px] flex flex-wrap items-center gap-[4px] font-text text-meta leading-[1.3] tracking-[-0.01em] text-muted-foreground">
                       {me.principal && (
-                        <span className="rounded-full bg-navy px-[5px] py-[1.5px] font-text text-[10px] font-semibold uppercase leading-none tracking-[0.04em] text-[#e6eff9]">
+                        <span className="rounded-full bg-primary px-[5px] py-[1.5px] font-text text-[10px] font-semibold uppercase leading-none tracking-[0.04em] text-white">
                           Responsable
                         </span>
                       )}
@@ -272,7 +272,7 @@ export function Header() {
                         setMenuOpen(false);
                         dispatch({ type: "nav", index: settingsIndex });
                       }}
-                      className="clinical-touch min-h-[40px] cursor-pointer rounded-full px-[10px] py-[6px] font-text text-label font-semibold leading-none text-navy transition-colors hover:bg-secondary focus-visible:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                      className="clinical-touch min-h-[40px] cursor-pointer rounded-full px-[10px] py-[6px] font-text text-label font-semibold leading-none text-navy transition-colors hover:bg-secondary focus-visible:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                     >
                       Paramètres
                     </button>

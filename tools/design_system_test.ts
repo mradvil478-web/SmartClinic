@@ -46,7 +46,7 @@ for (const [path, source] of sources) {
 
 /** 3. Une seule pastille primaire : les chaînes canoniques n'existent que dans pill.tsx. */
 const canonical = [
-  'rounded-full bg-navy px-[14px] py-[8px] font-text text-label font-semibold text-white hover:brightness-125',
+  'rounded-full bg-primary px-[14px] py-[8px] font-text text-label font-semibold text-white hover:brightness-125',
   'rounded-full bg-secondary px-4 text-label font-semibold text-navy hover:bg-secondary-hover',
   'rounded-full bg-destructive px-4 text-label font-semibold text-white',
 ];
@@ -174,7 +174,7 @@ for (const name of ['PILL_PRIMARY_ON', 'PILL_PRIMARY_OFF']) {
 }
 const usesPrimaryOn = [...sources.entries()].filter(([, s]) => s.includes('PILL_PRIMARY_ON'));
 assert.ok(usesPrimaryOn.length >= 4, `action principale composée (${usesPrimaryOn.length} fichiers)`);
-const handWrittenPrimary = 'bg-navy text-[#f5fdff] hover:brightness-125';
+const handWrittenPrimary = 'bg-primary text-[#f5fdff] hover:brightness-125';
 for (const [path, source] of sources) {
   assert.equal(source.includes(handWrittenPrimary), false, `${path} recopie l’action principale marine`);
 }
@@ -188,5 +188,17 @@ assert.ok(/suspendedConsults\.length\s*\?\s*PILL_TONE\.secondary\s*:\s*PILL_TONE
   'Dossier patient : « Nouvelle consultation » s’efface quand une saisie est en attente');
 assert.ok(/PILL_TONE\.primary\} min-h-\[40px\] px-\[14px\] text-label`}>Reprendre la saisie/.test(record),
   'Dossier patient : « Reprendre la saisie » porte la tonalité primaire');
+
+/** 14. La couleur d'action est le teal, pas le navy : un seul jeton, aucune classe d'action marine. */
+const cssTokens = read('app/globals.css');
+assert.ok(cssTokens.includes('--color-primary: #057b86'), 'jeton d’action : teal #057b86');
+assert.ok(cssTokens.includes('--color-navy: #10253b'), 'navy réduit au chrome et à l’encre forte');
+for (const [path, source] of sources) {
+  for (const banned of ['bg-navy', 'ring-navy', 'outline-navy', 'border-navy']) {
+    assert.equal(source.includes(banned), false, `${path} : action marine (${banned})`);
+  }
+}
+const usesPrimaryToken = [...sources.values()].filter((s) => /bg-primary|outline-primary|ring-primary/.test(s)).length;
+assert.ok(usesPrimaryToken >= 40, `teal employé largement (${usesPrimaryToken} fichiers)`);
 
 console.log('OK design system : pastille unique, un seul rouge, jetons, tactile et champ 16 px');

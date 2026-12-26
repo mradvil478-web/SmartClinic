@@ -111,7 +111,12 @@
   --color-popover: #ffffff;
   --color-popover-foreground: #232c44;
   --color-muted-foreground: #5c6571;
-  --color-primary: #232c44;
+  /* Action et état actif : teal de la référence, assombri d'un cran (#06838f → #057b86) pour
+     que l'encre blanche passe AA avec de la marge (4,52:1 → 5,02:1 sur blanc). */
+  --color-primary: #057b86;
+  --color-primary-hover: #056d77;
+  /* Fond d'un état actif discret (onglet, carte, pastille) : jamais l'encre, jamais l'action. */
+  --color-primary-soft: #e6f5f6;
   --color-primary-foreground: #ffffff;
   --color-secondary: #f1f4f8;
   --color-secondary-foreground: #232c44;
@@ -123,10 +128,18 @@
   /* Survol du destructif : #7f1d1d était recopié 10 fois. */
   --color-destructive-hover: #7f1d1d;
   --color-input: #75808f;
-  --color-ring: #232c44;
+  --color-ring: #057b86;
 
   /* palette taken from the reference */
-  --color-navy: #232c44;
+  /* Chrome sombre et encre forte (rail, bandeaux) : le navy n'est plus la couleur d'action. */
+  --color-navy: #10253b;
+  --color-rail: #10253b;
+  --color-ink-strong: #14212c;
+  /* Encre secondaire lisible : #63808f de la référence échouait AA (4,19:1). */
+  --color-ink-muted: #5c6874;
+  /* Frontières mesurées sur la référence. */
+  --color-line: #dbe3e9;
+  --color-line-soft: #ecf1f4;
   /* Texte secondaire des libellés et métadonnées. */
   --color-ink-soft: #59626e;
 
@@ -142,7 +155,7 @@
   --radius-panel: 14px;
   --color-lime: #aae009;
   --color-lime-ink: #042900;
-  --color-window: #edeff3;
+  --color-window: #f3f6f7;
   --color-ink: #000000;
   --color-ink-2: #676a6c;
   --color-ink-3: #7a7c7e;
@@ -162,6 +175,13 @@
   --color-status-danger-ink: #9b1c1c;
   --color-status-success: #aae009;
   --color-status-success-ink: #315610;
+  /* Vert de validation de la référence : #1b8e63 sur #e6f5ee échouait (3,66:1 → 4,72:1). */
+  --color-success-soft: #e6f5ee;
+  --color-success-ink: #1b7a52;
+  /* Ambre d'alerte de la référence : #a66a16 sur #fcf2df échouait (4,03:1 → 5,32:1). */
+  --color-warning-soft: #fcf2df;
+  --color-warning-line: #c59e67;
+  --color-warning-ink: #8a5a12;
 }
 
 @layer base {

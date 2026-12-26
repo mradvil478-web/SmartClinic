@@ -102,7 +102,7 @@ export function LabTestsPanel({
       {/* Recherche, modèles et préparation de la prescription. */}
       <Tabs value={libraryTab} onValueChange={value => { if (value === "catalog" || value === "models") setLibraryTab(value); }} className="min-w-0 gap-[10px]">
         <TabsList unstyled aria-label="Sources des analyses" className="flex w-full gap-1 rounded-full bg-[#eef1f5] p-1">
-          {([{ id: "catalog", label: "Catalogue" }, { id: "models", label: "Modèles" }] as const).map(tab => <TabsTrigger unstyled key={tab.id} value={tab.id} id={`lab-library-tab-${tab.id}`} aria-controls={`lab-library-panel-${tab.id}`} className={`clinical-touch min-h-[40px] min-w-0 flex-1 rounded-full px-3 text-label font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${libraryTab === tab.id ? "bg-white text-[#172b4d] shadow-sm" : "text-ink-soft hover:bg-white/70"}`}>{tab.label}</TabsTrigger>)}
+          {([{ id: "catalog", label: "Catalogue" }, { id: "models", label: "Modèles" }] as const).map(tab => <TabsTrigger unstyled key={tab.id} value={tab.id} id={`lab-library-tab-${tab.id}`} aria-controls={`lab-library-panel-${tab.id}`} className={`clinical-touch min-h-[40px] min-w-0 flex-1 rounded-full px-3 text-label font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${libraryTab === tab.id ? "bg-white text-[#172b4d] shadow-sm" : "text-ink-soft hover:bg-white/70"}`}>{tab.label}</TabsTrigger>)}
         </TabsList>
         <div role="tabpanel" id="lab-library-panel-models" aria-labelledby="lab-library-tab-models" hidden={libraryTab !== "models"} className="min-w-0">
           <div className={CARD}>
@@ -123,9 +123,9 @@ export function LabTestsPanel({
                     type="button"
                     disabled={missing.length > 0}
                     onClick={() => applyBundle(model.tests)}
-                    className={`clinical-touch flex min-h-[40px] w-full cursor-pointer items-center justify-between gap-2 rounded-field px-[10px] py-[7px] text-left font-text text-label font-semibold leading-[1.35] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${
+                    className={`clinical-touch flex min-h-[40px] w-full cursor-pointer items-center justify-between gap-2 rounded-field px-[10px] py-[7px] text-left font-text text-label font-semibold leading-[1.35] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                       allSelected
-                        ? "bg-navy text-white hover:bg-navy hover:text-white"
+                        ? "bg-primary text-white hover:bg-primary hover:text-white"
                         : "bg-white text-navy ring-inset ring-1 ring-[#dbe2ec] hover:bg-accent"
                     } disabled:cursor-not-allowed disabled:opacity-50`}
                   >
@@ -148,12 +148,12 @@ export function LabTestsPanel({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Rechercher une analyse…"
-              className="h-[40px] w-full rounded-tile border border-input bg-white px-[9px] py-0 shadow-none focus-visible:ring-2 focus-visible:ring-navy font-text text-label text-[#050515] placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-navy sm:w-[220px]"
+              className="h-[40px] w-full rounded-tile border border-input bg-white px-[9px] py-0 shadow-none focus-visible:ring-2 focus-visible:ring-primary font-text text-label text-[#050515] placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary sm:w-[220px]"
             />
           </div>
 
           <p aria-live="polite" className="mt-2 text-meta text-ink-soft">{filtered.length} analyse(s) dans le catalogue</p>
-          <ul aria-label="Analyses du catalogue" tabIndex={0} className="scroll-thin mt-[10px] flex max-h-[360px] flex-col gap-[4px] overflow-y-auto overscroll-contain rounded-field focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
+          <ul aria-label="Analyses du catalogue" tabIndex={0} className="scroll-thin mt-[10px] flex max-h-[360px] flex-col gap-[4px] overflow-y-auto overscroll-contain rounded-field focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
             {filtered.map((item) => {
               const on = picked.includes(item.name);
               return (
@@ -161,9 +161,9 @@ export function LabTestsPanel({
                   type="button"
                   aria-pressed={on}
                   onClick={() => onToggle(item.name)}
-                  className={`clinical-touch flex min-h-[40px] w-full cursor-pointer items-center justify-between gap-2 rounded-field px-[10px] py-[6px] text-left font-text text-label font-semibold leading-[1.35] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${
+                  className={`clinical-touch flex min-h-[40px] w-full cursor-pointer items-center justify-between gap-2 rounded-field px-[10px] py-[6px] text-left font-text text-label font-semibold leading-[1.35] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                     on
-                      ? "bg-navy text-[#e6eff9] hover:brightness-125"
+                      ? "bg-primary text-white hover:brightness-125"
                       : "bg-white text-navy ring-inset ring-1 ring-[#e4e9f0] hover:bg-accent"
                   }`}
                 >
@@ -201,7 +201,7 @@ export function LabTestsPanel({
                 type="button"
                 onClick={clearAll}
                 aria-label="Effacer toutes les analyses sélectionnées"
-                className="clinical-touch min-h-[40px] cursor-pointer rounded px-1 font-text text-meta font-semibold text-destructive hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                className="clinical-touch min-h-[40px] cursor-pointer rounded px-1 font-text text-meta font-semibold text-destructive hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 Effacer
               </button>
@@ -272,7 +272,7 @@ export function LabTestsPanel({
                     urgency === level
                       ? level === "urgent"
                         ? "bg-destructive text-white"
-                        : "bg-navy text-white"
+                        : "bg-primary text-white"
                       : "text-[#5c626b] hover:text-navy"
                   }`}
                 >
@@ -300,7 +300,7 @@ export function LabTestsPanel({
               onChange={(e) => setIndication(e.target.value)}
               placeholder="Ex. : suivi du diabète, contrôle de la fonction rénale…"
               rows={2}
-              className="mt-[5px] field-sizing-fixed min-h-0 w-full resize-none rounded-field border border-input bg-white px-[9px] py-[7px] shadow-none focus-visible:ring-2 focus-visible:ring-navy font-text text-label text-[#050515] placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-navy"
+              className="mt-[5px] field-sizing-fixed min-h-0 w-full resize-none rounded-field border border-input bg-white px-[9px] py-[7px] shadow-none focus-visible:ring-2 focus-visible:ring-primary font-text text-label text-[#050515] placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary"
             />
           </label>
         </div>
@@ -370,7 +370,7 @@ export function LabTestsPanel({
               value={modelTitle}
               onChange={(event) => setModelTitle(event.target.value)}
               placeholder="Ex. : bilan de suivi du diabète"
-              className="clinical-touch mt-1 h-[40px] w-full rounded-tile border border-input bg-white px-[9px] py-0 font-text text-[16px] text-[#050515] shadow-none focus-visible:ring-2 focus-visible:ring-navy sm:text-body"
+              className="clinical-touch mt-1 h-[40px] w-full rounded-tile border border-input bg-white px-[9px] py-0 font-text text-[16px] text-[#050515] shadow-none focus-visible:ring-2 focus-visible:ring-primary sm:text-body"
             />
           </label>
           <div>

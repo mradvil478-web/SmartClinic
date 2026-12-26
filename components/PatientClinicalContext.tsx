@@ -143,7 +143,7 @@ export function PatientClinicalContext({
         )}
       </div>}
       {compactHeader && pathologies.length > 0 && <details className="group relative shrink-0">
-        <summary aria-label={`Afficher les ${pathologies.length} pathologies du dossier`} className="clinical-touch flex min-h-[34px] cursor-pointer list-none items-center gap-[5px] rounded-full bg-[#fff3df] px-[9px] py-[5px] text-[11px] font-semibold text-[#77480a] ring-1 ring-inset ring-[#f0dfc3] marker:hidden hover:bg-[#ffebcf] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy [&::-webkit-details-marker]:hidden">
+        <summary aria-label={`Afficher les ${pathologies.length} pathologies du dossier`} className="clinical-touch flex min-h-[34px] cursor-pointer list-none items-center gap-[5px] rounded-full bg-[#fff3df] px-[9px] py-[5px] text-[11px] font-semibold text-[#77480a] ring-1 ring-inset ring-[#f0dfc3] marker:hidden hover:bg-[#ffebcf] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary [&::-webkit-details-marker]:hidden">
           Pathologies · {pathologies.length}
         </summary>
         <div className="absolute right-0 top-full z-50 mt-2 min-w-[240px] max-w-[min(320px,85vw)] rounded-card border border-[#e4e9f0] bg-white p-3 shadow-[0_8px_24px_rgba(27,39,58,0.16)]">

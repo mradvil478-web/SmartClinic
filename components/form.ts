@@ -13,6 +13,6 @@ export const TRACK =
 export const TRACK_ITEM =
   "flex-1 cursor-pointer rounded-full font-text text-[12px] font-semibold leading-none tracking-[-0.02em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#232c44]";
 
-export const TRACK_ON = "bg-navy text-[#e6eff9]";
+export const TRACK_ON = "bg-primary text-white";
 export const TRACK_OFF =
   "text-[#59626e] hover:bg-white/70 hover:text-[#2c3037]";

@@ -101,11 +101,11 @@ function ConsultationTabIcon({ id }: { id: (typeof TABS)[number]["id"] }) {
 const VITALS = VITAL_FIELDS;
 
 const FIELD =
-  "h-[40px] w-full rounded-tile bg-white px-[9px] font-text text-body font-medium leading-none tracking-[-0.01em] text-navy border border-input transition-[border-color,box-shadow] placeholder:text-[#b3b9c2] focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy";
+  "h-[40px] w-full rounded-tile bg-white px-[9px] font-text text-body font-medium leading-none tracking-[-0.01em] text-navy border border-input transition-[border-color,box-shadow] placeholder:text-[#b3b9c2] focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary";
 
 /* the same field with no ink of its own: a vital wears the colour of its reading */
 const VITAL_FIELD =
-  "h-[40px] w-full rounded-tile border border-input px-[9px] font-text text-body font-medium leading-none tracking-[-0.01em] transition-[border-color,box-shadow] placeholder:text-[#b3b9c2] focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy";
+  "h-[40px] w-full rounded-tile border border-input px-[9px] font-text text-body font-medium leading-none tracking-[-0.01em] transition-[border-color,box-shadow] placeholder:text-[#b3b9c2] focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary";
 
 const CARD = "rounded-card bg-[#f7f9fb] px-[14px] py-[12px]";
 
@@ -154,7 +154,7 @@ function Diagnoses({ consult, onToggle }: { consult: Consult; onToggle: (code: s
     <p className="mt-[6px] text-meta leading-[1.45] text-muted-foreground">Catalogue importé : recherchez par libellé ou synonyme et vérifiez le diagnostic avant sélection.</p>
     <ul className="scroll-thin mt-[6px] flex min-h-0 flex-1 flex-col gap-[4px] overflow-y-auto">
       {consult.diagnoses.length === 0 && <li className="rounded-tile bg-white px-[10px] py-[10px] text-meta leading-[1.4] text-muted-foreground ring-1 ring-inset ring-[#e4e9f0]">Aucun diagnostic pour le moment — recherchez un diagnostic ci-dessus.</li>}
-      {consult.diagnoses.map(code => { const item = DIAGNOSES.find(entry => entry.code === code); const label = diagnosisDisplayLabel(code); return <li key={code} className="flex shrink-0 items-center gap-[8px] rounded-tile bg-white px-[9px] py-[6px] ring-1 ring-inset ring-[#dfe6f2]"><span className="min-w-0 flex-1"><span className="block break-words text-label font-semibold leading-[1.35] text-[#050515]">{label}</span>{item?.group && <span className="mt-[3px] block break-words text-meta leading-[1.4] text-muted-foreground">{item.group}</span>}</span><button type="button" onClick={() => onToggle(code)} aria-label={`Retirer le diagnostic ${label}`} className="clinical-touch grid min-h-[40px] min-w-[40px] shrink-0 place-items-center rounded-full text-[18px] text-muted-foreground hover:bg-[#eef1f5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"><X aria-hidden="true" className="size-[14px]" /></button></li>})}
+      {consult.diagnoses.map(code => { const item = DIAGNOSES.find(entry => entry.code === code); const label = diagnosisDisplayLabel(code); return <li key={code} className="flex shrink-0 items-center gap-[8px] rounded-tile bg-white px-[9px] py-[6px] ring-1 ring-inset ring-[#dfe6f2]"><span className="min-w-0 flex-1"><span className="block break-words text-label font-semibold leading-[1.35] text-[#050515]">{label}</span>{item?.group && <span className="mt-[3px] block break-words text-meta leading-[1.4] text-muted-foreground">{item.group}</span>}</span><button type="button" onClick={() => onToggle(code)} aria-label={`Retirer le diagnostic ${label}`} className="clinical-touch grid min-h-[40px] min-w-[40px] shrink-0 place-items-center rounded-full text-[18px] text-muted-foreground hover:bg-[#eef1f5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"><X aria-hidden="true" className="size-[14px]" /></button></li>})}
     </ul>
   </div>;
 }
@@ -248,7 +248,7 @@ function Prescriptions({
               onClick={() => setOpenId(chronicOpen ? null : "chronic")}
               aria-expanded={chronicOpen}
               aria-label={`${chronicOpen ? "Fermer" : "Ouvrir"} le traitement chronique du ${chronic.date}`}
-              className="w-full cursor-pointer rounded-tile bg-[#f7f9ff] px-[9px] py-[7px] text-left ring-inset ring-1 ring-[#d3dcee] transition-colors hover:ring-[#b9c7e0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+              className="w-full cursor-pointer rounded-tile bg-[#f7f9ff] px-[9px] py-[7px] text-left ring-inset ring-1 ring-[#d3dcee] transition-colors hover:ring-[#b9c7e0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <span className="flex items-center gap-[5px]">
                 <span className="flex size-[14px] shrink-0 items-center justify-center rounded-[4px] bg-[#e3ecff] font-text text-[7px] font-bold uppercase leading-none tracking-[0.02em] text-[#1e3d8f]">
@@ -349,7 +349,7 @@ function Prescriptions({
                     type="button"
                     onClick={() => renew(chronic)}
                     aria-label={`Renouveler les ${running.length} médicaments du traitement chronique`}
-                    className="mt-[7px] w-full cursor-pointer rounded-full bg-secondary py-[5px] font-text text-meta font-semibold leading-none text-navy transition-colors hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                    className="mt-[7px] w-full cursor-pointer rounded-full bg-secondary py-[5px] font-text text-meta font-semibold leading-none text-navy transition-colors hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                   >
                     Renouveler les {running.length} médicaments
                   </button>
@@ -372,7 +372,7 @@ function Prescriptions({
                 onClick={() => setOpenId(open ? null : id)}
                 aria-expanded={open}
                 aria-label={`${open ? "Fermer" : "Ouvrir"} l’ordonnance fictive de la consultation du ${item.date}`}
-                className="w-full cursor-pointer rounded-tile bg-white px-[9px] py-[7px] text-left ring-inset ring-1 ring-[#dfe6f2] transition-colors hover:ring-[#c7d3e6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                className="w-full cursor-pointer rounded-tile bg-white px-[9px] py-[7px] text-left ring-inset ring-1 ring-[#dfe6f2] transition-colors hover:ring-[#c7d3e6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 <span className="flex items-center gap-[6px]">
                   <span className="min-w-0 flex-1 truncate font-text text-label font-semibold leading-none tracking-[-0.01em] text-navy">
@@ -401,7 +401,7 @@ function Prescriptions({
                     type="button"
                     onClick={() => renew(item)}
                     aria-label={`Renouveler l’ordonnance du ${item.date}`}
-                    className="mt-[7px] w-full cursor-pointer rounded-full bg-secondary py-[5px] font-text text-meta font-semibold leading-none text-navy transition-colors hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                    className="mt-[7px] w-full cursor-pointer rounded-full bg-secondary py-[5px] font-text text-meta font-semibold leading-none text-navy transition-colors hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                   >
                     Renouveler cette ordonnance
                   </button>
@@ -795,9 +795,9 @@ export function ConsultationWindow() {
   };
 
   const tabClass = (on: boolean) =>
-    `clinical-touch flex min-h-[40px] cursor-pointer items-center gap-[5px] rounded-full px-[12px] font-text text-label font-semibold leading-none tracking-[-0.02em] transition-colors xl:gap-[4px] xl:px-[8px] xl:text-meta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${
+    `clinical-touch flex min-h-[40px] cursor-pointer items-center gap-[5px] rounded-full px-[12px] font-text text-label font-semibold leading-none tracking-[-0.02em] transition-colors xl:gap-[4px] xl:px-[8px] xl:text-meta focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
       on
-        ? "bg-navy text-[#e6eff9]"
+        ? "bg-primary text-white"
         : "text-ink-soft hover:bg-white/70 hover:text-[#2c3037]"
     }`;
 
@@ -906,7 +906,7 @@ export function ConsultationWindow() {
               type="button"
               onClick={back}
               aria-label="Retour au dossier patient"
-              className="clinical-touch flex size-[38px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-secondary text-navy transition-colors hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+              className="clinical-touch flex size-[38px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-secondary text-navy transition-colors hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <ArrowLeft aria-hidden="true" className="size-[16px] shrink-0" strokeWidth={1.75} />
             </button>
@@ -991,7 +991,7 @@ export function ConsultationWindow() {
                   {consult.reason}
                 </p>
               </div>
-              {!consult.finishedAt && can("records.edit") && state.signedInId === consult.doctorId && <button type="button" onClick={() => {  setReasonOpen(true); }} className="rounded-full bg-white px-[10px] py-[6px] font-text text-label font-semibold text-navy ring-1 ring-inset ring-[#dce3eb] hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Modifier le motif</button>}
+              {!consult.finishedAt && can("records.edit") && state.signedInId === consult.doctorId && <button type="button" onClick={() => {  setReasonOpen(true); }} className="rounded-full bg-white px-[10px] py-[6px] font-text text-label font-semibold text-navy ring-1 ring-inset ring-[#dce3eb] hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Modifier le motif</button>}
               <span className="rounded-full bg-white px-[9px] py-[4px] font-text text-meta font-semibold leading-none text-navy ring-inset ring-1 ring-[#e4e9f0]">
                 {doctor ? memberDisplayName(doctor, state.signedInId) : "Médecin non attribué"}
               </span>
@@ -1204,7 +1204,7 @@ export function ConsultationWindow() {
                         }
                       }}
                       placeholder="État général, cœur et poumons, abdomen, membres…"
-                      className="min-h-[96px] w-full flex-1 resize-none rounded-field bg-white px-[10px] py-[9px] font-text text-label leading-[1.55] tracking-[-0.01em] text-navy border border-input transition-[border-color,box-shadow] placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-navy"
+                      className="min-h-[96px] w-full flex-1 resize-none rounded-field bg-white px-[10px] py-[9px] font-text text-label leading-[1.55] tracking-[-0.01em] text-navy border border-input transition-[border-color,box-shadow] placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary"
                     />
                     {examSuggestions.length > 0 && (
                       <ul

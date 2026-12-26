@@ -10,7 +10,7 @@ import { Pagination } from "./Pagination";
 import { useDashboard } from "@/lib/dashboard-context";
 import { PILL_BASE, PILL_TONE } from "@/components/ui/pill";
 
-const control = "clinical-touch min-h-[40px] w-full rounded-lg border border-input bg-white px-3 py-2 text-[16px] text-[#0b1020] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy sm:text-body";
+const control = "clinical-touch min-h-[40px] w-full rounded-lg border border-input bg-white px-3 py-2 text-[16px] text-[#0b1020] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:text-body";
 
 const allEntries = [...REASON_CATALOG.map(item => ({ ...item, kind: "reason" as const })), ...DIAGNOSIS_CATALOG.map(item => ({ ...item, kind: "diagnosis" as const }))];
 const specialties = [...new Set(allEntries.flatMap(item => item.sourceSpecialties.split("|").map(label => label.trim()).filter(Boolean)))].sort((a,b)=>a.localeCompare(b,"fr"));

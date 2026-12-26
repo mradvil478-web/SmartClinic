@@ -153,7 +153,7 @@ export function TeamSection() {
         </article>, document.body
       )}
       {editId && state.members.find(m => m.id === editId) && <EditMemberDialog key={editId} member={state.members.find(m => m.id === editId)!} onClose={() => setEditId(null)} />}
-      <section role="region" aria-label="Contenu de l’équipe" tabIndex={0} className="scroll-thin flex min-h-0 flex-1 flex-col overflow-y-auto focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-navy rounded-surface bg-white px-[22px] py-[20px]">
+      <section role="region" aria-label="Contenu de l’équipe" tabIndex={0} className="scroll-thin flex min-h-0 flex-1 flex-col overflow-y-auto focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary rounded-surface bg-white px-[22px] py-[20px]">
         <div className="flex flex-wrap items-center gap-[8px]">
           <h1 className="font-display text-[17px] font-medium leading-none tracking-[-0.004em] text-[#050616]">
             Équipe
@@ -210,8 +210,8 @@ export function TeamSection() {
                 onClick={() =>
                   (setCurrentPage(1), dispatch({ type: "memberRole", role: filter.id }))
                 }
-                className={`clinical-touch flex min-h-[40px] cursor-pointer items-center gap-[5px] rounded-full px-[11px] font-text text-label font-semibold leading-none tracking-[-0.02em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${active
-                  ? "bg-navy text-[#e6eff9]"
+                className={`clinical-touch flex min-h-[40px] cursor-pointer items-center gap-[5px] rounded-full px-[11px] font-text text-label font-semibold leading-none tracking-[-0.02em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${active
+                  ? "bg-primary text-white"
                   : "text-ink-soft hover:bg-white/70 hover:text-[#2c3037]"
                 }`}
               >
@@ -244,12 +244,12 @@ export function TeamSection() {
                 const status = STATUS[member.status];
                 const allowed = permissionsOf(member);
                 return <m.li key={member.id} initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: reduceMotion ? 0 : 0.14 }} className="flex min-w-0 items-center gap-[6px] rounded-[9px] bg-[#f7f9fb] px-[12px] py-[10px] transition-colors hover:bg-accent">
-                  <button type="button" onClick={() => select(member)} data-member-id={member.id} className="clinical-touch flex min-h-[44px] min-w-0 flex-1 items-center gap-[10px] rounded-[6px] text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
+                  <button type="button" onClick={() => select(member)} data-member-id={member.id} className="clinical-touch flex min-h-[44px] min-w-0 flex-1 items-center gap-[10px] rounded-[6px] text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
                     <MemberAvatar member={member} size={36} />
                     <span className="min-w-0 flex-1"><span className="block break-words font-text text-label font-semibold leading-[1.35] text-[#050515]">{displayName(member, signedInId)}</span><span className="mt-[3px] block break-words font-text text-meta leading-[1.4] text-muted-foreground">{ROLE[member.role].label} · {member.unit}{member.replacementForDoctorId ? ` · remplaçant de ${state.members.find(item => item.id === member.replacementForDoctorId)?.name ?? "médecin archivé"}` : ""}</span>
                     <Badge variant="outline" className={`mt-[6px] inline-flex border-0 rounded-full px-[8px] py-[4px] font-text text-meta font-semibold ${member.archived ? "bg-[#e6eaf0] text-[#3f4652]" : status.className}`}>{member.archived ? "Archivé" : status.label}</Badge></span>
                   </button>
-                  {mayManage && !member.archived && <Tooltip label="Gérer les autorisations"><button type="button" aria-label={`${allowed.length} autorisations de ${memberFullName(member, signedInId)}`} onClick={() => openPermissions(member)} className="clinical-touch header-icon-action flex size-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-white focus-visible:outline-2 focus-visible:outline-navy"><ShieldCheck aria-hidden="true" className="size-[17px]" strokeWidth={1.75} /></button></Tooltip>}
+                  {mayManage && !member.archived && <Tooltip label="Gérer les autorisations"><button type="button" aria-label={`${allowed.length} autorisations de ${memberFullName(member, signedInId)}`} onClick={() => openPermissions(member)} className="clinical-touch header-icon-action flex size-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-white focus-visible:outline-2 focus-visible:outline-primary"><ShieldCheck aria-hidden="true" className="size-[17px]" strokeWidth={1.75} /></button></Tooltip>}
                 </m.li>;
               })}
             </ul>
@@ -294,13 +294,13 @@ export function TeamSection() {
                 <div className="mt-[7px] flex flex-col gap-[5px]">
                   <a
                     href={`mailto:${selected.email}`}
-                    className="clinical-touch block min-h-[40px] py-[9px] break-all font-text text-label leading-[1.4] tracking-[-0.01em] text-navy underline decoration-[#c9d1dc] underline-offset-2 transition-colors hover:decoration-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                    className="clinical-touch block min-h-[40px] py-[9px] break-all font-text text-label leading-[1.4] tracking-[-0.01em] text-navy underline decoration-[#c9d1dc] underline-offset-2 transition-colors hover:decoration-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                   >
                     {selected.email}
                   </a>
                   <a
                     href={`tel:${selected.phone.replace(/\s/g, "")}`}
-                    className="clinical-touch block min-h-[40px] py-[9px] break-all font-text text-label leading-[1.4] tabular-nums tracking-[-0.01em] text-navy underline decoration-[#c9d1dc] underline-offset-2 transition-colors hover:decoration-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                    className="clinical-touch block min-h-[40px] py-[9px] break-all font-text text-label leading-[1.4] tabular-nums tracking-[-0.01em] text-navy underline decoration-[#c9d1dc] underline-offset-2 transition-colors hover:decoration-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                   >
                     {selected.phone}
                   </a>
@@ -383,7 +383,7 @@ export function TeamSection() {
                           className="mt-[4px] h-[3px] overflow-hidden rounded-full bg-[#eef1f5]"
                         >
                           <div
-                            className={`h-full rounded-full ${full ? "bg-lime" : "bg-navy"}`}
+                            className={`h-full rounded-full ${full ? "bg-lime" : "bg-primary"}`}
                             style={{ width: `${(granted / rows.length) * 100}%` }}
                           />
                         </div>
@@ -412,7 +412,7 @@ export function TeamSection() {
                 {selected.role === "doctor" && selected.replacementForDoctorId && <p className="mt-2 rounded-lg bg-[#f7f9fb] p-3 text-label leading-relaxed text-[#5c626b]">Médecin remplacé : {state.members.find(item => item.id === selected.replacementForDoctorId)?.name ?? "médecin archivé"}. Le rattachement ne modifie pas l’attribution clinique des consultations et ne donne aucun droit d’administration.</p>}
                 {state.members.some(item => item.replacementForDoctorId === selected.id) && <p className="mt-2 rounded-lg bg-[#f7f9fb] p-3 text-label leading-relaxed text-[#5c626b]">Médecins remplaçants rattachés : {state.members.filter(item => item.replacementForDoctorId === selected.id).map(item => `${item.name}${item.archived ? " (archivé)" : ""}`).join(", ")}.</p>}
                 {selected.role === "doctor" && <div className="mt-3 rounded-lg bg-[#f7f9fb] p-3 text-label leading-relaxed text-[#5c626b]"><strong>Disponibilités</strong><p>{hoursLabel((state.doctorAvailability[selected.id] ?? {days: state.hours.days}).days)}</p><p>{state.doctorAvailability[selected.id] ? "Horaires personnalisés" : "Horaires du cabinet"} · Salle de consultation : {state.rooms[selected.id] || "Non attribuée"}</p></div>}
-                {mayManage && <details className="mt-3 text-label text-[#5c626b]"><summary className="clinical-touch flex min-h-[40px] cursor-pointer items-center font-semibold focus-visible:outline-2 focus-visible:outline-navy">Historique des autorisations</summary>{state.permissionLog.filter(entry => entry.memberId === selected.id).length === 0 ? <p className="mt-2">Aucun changement pendant cette session.</p> : <ul className="mt-2 space-y-2">{state.permissionLog.filter(entry => entry.memberId === selected.id).map((entry, index) => <li key={index}><span>{new Date(entry.at).toLocaleString("fr-FR")} · {entry.actor}</span>{entry.granted.length > 0 && <p>Accordées : {entry.granted.map(id => PERMISSIONS.find(p => p.id === id)?.label ?? id).join(", ")}</p>}{entry.revoked.length > 0 && <p>Retirées : {entry.revoked.map(id => PERMISSIONS.find(p => p.id === id)?.label ?? id).join(", ")}</p>}</li>)}</ul>}</details>}
+                {mayManage && <details className="mt-3 text-label text-[#5c626b]"><summary className="clinical-touch flex min-h-[40px] cursor-pointer items-center font-semibold focus-visible:outline-2 focus-visible:outline-primary">Historique des autorisations</summary>{state.permissionLog.filter(entry => entry.memberId === selected.id).length === 0 ? <p className="mt-2">Aucun changement pendant cette session.</p> : <ul className="mt-2 space-y-2">{state.permissionLog.filter(entry => entry.memberId === selected.id).map((entry, index) => <li key={index}><span>{new Date(entry.at).toLocaleString("fr-FR")} · {entry.actor}</span>{entry.granted.length > 0 && <p>Accordées : {entry.granted.map(id => PERMISSIONS.find(p => p.id === id)?.label ?? id).join(", ")}</p>}{entry.revoked.length > 0 && <p>Retirées : {entry.revoked.map(id => PERMISSIONS.find(p => p.id === id)?.label ?? id).join(", ")}</p>}</li>)}</ul>}</details>}
 
                 {mayManage && !selected.archived && <button type="button" onClick={() => {  setEditId(selected.id); }} className="clinical-touch min-h-[40px] mt-3 rounded-full bg-[#eef1f5] px-3 py-2 text-label font-semibold">Modifier la fiche</button>}
                 {mayManage && selected.archived && <button type="button" onClick={() => { dispatch({type: "restoreMember", id: selected.id}); setSelectedId(null); }} className={`${PILL_BASE} ${PILL_TONE.primary} min-h-[40px] mt-3 px-3 py-2 text-label`}>Réactiver le membre</button>}

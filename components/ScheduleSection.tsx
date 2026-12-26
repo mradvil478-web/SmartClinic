@@ -378,7 +378,7 @@ export function ScheduleSection() {
                             : "La réservation n’est pas autorisée pour votre profil"
                         }
                         onClick={() => openSlot(slot.id)}
-                        className={`flex w-full cursor-pointer flex-wrap items-center gap-[8px] rounded-card px-[12px] py-[10px] text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy active:scale-[0.997] ${
+                        className={`flex w-full cursor-pointer flex-wrap items-center gap-[8px] rounded-card px-[12px] py-[10px] text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.997] ${
                           patient
                             ? late
                               ? "bg-[#fbf4e6] ring-inset ring-1 ring-[#ecd9b6] hover:bg-[#fdf8ee]"
@@ -509,7 +509,7 @@ export function ScheduleSection() {
           <div role="group" aria-label="Vue de l’agenda" className="flex w-fit max-w-full gap-[2px] rounded-full bg-[#eef1f5] p-[3px]">
             {VIEWS.map((option) => {
               const active = view === option.id;
-              return <Button variant={null} size={null} key={option.id} type="button" aria-pressed={active} onClick={() => setView(option.id)} className={`flex min-h-[40px] shrink-0 cursor-pointer items-center gap-[6px] whitespace-nowrap rounded-full px-[14px] font-text text-label font-semibold leading-none tracking-[-0.02em] transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#62718a] ${active ? "bg-navy text-white shadow-[0_2px_5px_rgba(16,24,40,0.16)] hover:bg-navy hover:text-white" : "text-ink-soft hover:bg-white/70 hover:text-[#2c3037]"}`}>
+              return <Button variant={null} size={null} key={option.id} type="button" aria-pressed={active} onClick={() => setView(option.id)} className={`flex min-h-[40px] shrink-0 cursor-pointer items-center gap-[6px] whitespace-nowrap rounded-full px-[14px] font-text text-label font-semibold leading-none tracking-[-0.02em] transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#62718a] ${active ? "bg-primary text-white shadow-[0_2px_5px_rgba(16,24,40,0.16)] hover:bg-primary hover:text-white" : "text-ink-soft hover:bg-white/70 hover:text-[#2c3037]"}`}>
                 {option.id === "day" ? <CalendarDays aria-hidden="true" className="size-[13px]" strokeWidth={1.75} /> : <CalendarRange aria-hidden="true" className="size-[13px]" strokeWidth={1.75} />}
                 {option.label}
               </Button>;
@@ -537,7 +537,7 @@ export function ScheduleSection() {
               <div role="group" aria-label="Filtrer par médecin" className="flex flex-col gap-1.5">
                 {doctors.map(doctor => {
                   const active = doctorFilter === doctor.id;
-                  return <Button variant={null} size={null} key={doctor.id} type="button" aria-pressed={active} onClick={() => setDoctorSelection({ actor: state.signedInId, id: doctor.id })} className={`flex min-h-[42px] w-full justify-start gap-2 rounded-[9px] px-2.5 text-left font-text text-meta font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${active ? "bg-navy text-white shadow-sm" : "bg-white text-ink-soft ring-1 ring-inset ring-[#e4e9f0] hover:bg-accent"}`}>
+                  return <Button variant={null} size={null} key={doctor.id} type="button" aria-pressed={active} onClick={() => setDoctorSelection({ actor: state.signedInId, id: doctor.id })} className={`flex min-h-[42px] w-full justify-start gap-2 rounded-[9px] px-2.5 text-left font-text text-meta font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${active ? "bg-primary text-white shadow-sm" : "bg-white text-ink-soft ring-1 ring-inset ring-[#e4e9f0] hover:bg-accent"}`}>
                     <span aria-hidden="true"><MemberAvatar member={doctor} size={24} /></span>
                     <span className="min-w-0 truncate">{memberDisplayName(doctor, state.signedInId)}{doctor.archived ? " (archivé)" : ""}</span>
                   </Button>;
@@ -554,7 +554,7 @@ export function ScheduleSection() {
           <div className="mt-[12px] flex min-h-0 flex-1 flex-col">
             {/* today itself: who is in, hour by hour, and the slots still open in it */}
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-[#e8edf3] pb-3">
-              <span className="rounded-full bg-navy px-[10px] py-[5px] font-text text-meta font-semibold uppercase leading-none tracking-[0.06em] text-[#e6eff9]">
+              <span className="rounded-full bg-primary px-[10px] py-[5px] font-text text-meta font-semibold uppercase leading-none tracking-[0.06em] text-white">
                 {dayLabel(todayIso)}
               </span>
               <span className="font-text text-label font-semibold leading-none tracking-[-0.02em] tabular-nums text-navy">
@@ -580,7 +580,7 @@ export function ScheduleSection() {
                       <span className="font-text text-meta text-muted-foreground">{period.range}</span>
                       <span className="ml-auto font-text text-meta font-medium tabular-nums text-muted-foreground">{period.slots.length} {period.slots.length === 1 ? "créneau" : "créneaux"}</span>
                     </div>
-                    <div role="region" aria-label={`Créneaux ${period.label.toLocaleLowerCase("fr")}`} tabIndex={0} className={`min-h-0 rounded-field focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-navy ${period.slots.length === 0 && onePeriodHasAppointments ? "lg:flex-none" : "scroll-thin lg:flex-1 lg:overflow-y-auto lg:overscroll-contain lg:pr-[4px]"}`}>
+                    <div role="region" aria-label={`Créneaux ${period.label.toLocaleLowerCase("fr")}`} tabIndex={0} className={`min-h-0 rounded-field focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary ${period.slots.length === 0 && onePeriodHasAppointments ? "lg:flex-none" : "scroll-thin lg:flex-1 lg:overflow-y-auto lg:overscroll-contain lg:pr-[4px]"}`}>
                     {period.slots.length === 0 ? (
                       <p className={`rounded-card border border-dashed border-[#d9e1eb] bg-[#f8fafc] px-[14px] py-[16px] font-text text-label leading-[1.45] text-muted-foreground ${onePeriodHasAppointments ? "lg:border-0 lg:bg-transparent lg:px-1 lg:py-2 lg:text-meta" : ""}`}>{searchingPatient ? "Aucun rendez-vous correspondant pour cette période." : "Aucun rendez-vous ni créneau disponible pour cette période."}</p>
                     ) : (
@@ -655,7 +655,7 @@ export function ScheduleSection() {
                       className={`flex min-w-0 flex-1 flex-col overflow-hidden rounded-card px-[6px] pb-[6px] ${
                         working
                           ? today
-                            ? "bg-[#eef2f8] ring-1 ring-navy/15"
+                            ? "bg-[#eef2f8] ring-1 ring-primary/15"
                             : "bg-[#f7f9fb]"
                           : "bg-[repeating-linear-gradient(135deg,#eff2f6_0px,#eff2f6_7px,#f7f9fb_7px,#f7f9fb_14px)] ring-inset ring-1 ring-[#dfe4ec]"
                       }`}
@@ -735,7 +735,7 @@ export function ScheduleSection() {
                                 data-late={late ? "true" : undefined}
                                 onClick={() => openSlot(slot.id)}
                                 style={{ top: `${offset(slot.time)}%`, left: `${(column / simultaneous.length) * 100}%`, width: `${100 / simultaneous.length}%` }}
-                                className={`absolute flex h-[28px] flex-col justify-center gap-[2px] overflow-hidden rounded-[5px] px-[5px] text-left transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-navy ${
+                                className={`absolute flex h-[28px] flex-col justify-center gap-[2px] overflow-hidden rounded-[5px] px-[5px] text-left transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary ${
                                   !patient
                                     ? "cursor-pointer border border-dashed border-[#ccd4de] bg-white/40 hover:bg-white"
                                     : late

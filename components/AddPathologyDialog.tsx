@@ -159,7 +159,7 @@ export function AddPathologyDialog({
             value={note}
             onChange={(event) => setNote(event.target.value)}
             placeholder="Préciser les éléments constatés"
-            className="h-[40px] min-h-[40px] w-full resize-y rounded-field border-input bg-white px-[10px] py-2 font-text text-[16px] leading-[1.45] text-[#0b1020] focus-visible:border-navy focus-visible:ring-1 focus-visible:ring-navy sm:text-body"
+            className="h-[40px] min-h-[40px] w-full resize-y rounded-field border-input bg-white px-[10px] py-2 font-text text-[16px] leading-[1.45] text-[#0b1020] focus-visible:border-primary focus-visible:ring-1 focus-visible:ring-primary sm:text-body"
           />
         </Field>
 

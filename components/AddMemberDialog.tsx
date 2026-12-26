@@ -268,7 +268,7 @@ export function AddMemberDialog() {
                     selectRole(next.id);
                     event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="radio"]')[ROLES.indexOf(next)]?.focus();
                   }}
-                  className={`${TRACK_ITEM} clinical-touch min-h-[34px] ${active ? `${TRACK_ON} hover:bg-navy hover:text-[#e6eff9]` : `${TRACK_OFF} !text-[#485261]`}`}
+                  className={`${TRACK_ITEM} clinical-touch min-h-[34px] ${active ? `${TRACK_ON} hover:bg-primary hover:text-white` : `${TRACK_OFF} !text-[#485261]`}`}
                 >
                   {role.label}
                 </Button>

@@ -170,7 +170,7 @@ export function Modal({
             size="icon"
             aria-label="Fermer"
             onClick={requestClose}
-            className={`clinical-touch header-icon-action !size-[40px] min-w-[40px] ml-auto flex shrink-0 cursor-pointer items-center justify-center rounded-full text-ink-soft transition-colors hover:bg-secondary hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy`}
+            className={`clinical-touch header-icon-action !size-[40px] min-w-[40px] ml-auto flex shrink-0 cursor-pointer items-center justify-center rounded-full text-ink-soft transition-colors hover:bg-secondary hover:text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`}
           >
             <X aria-hidden="true" className="size-[13px]" strokeWidth={1.75} />
           </Button>
@@ -183,7 +183,7 @@ export function Modal({
             className={containedScroll ? "flex min-h-0 flex-col" : undefined}
           >
             {containedScroll ? (
-              <div data-modal-body role="region" aria-label="Contenu de la fenêtre" tabIndex={0} className="scroll-thin min-h-0 flex-1 overflow-y-auto overscroll-contain focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-navy">{children}</div>
+              <div data-modal-body role="region" aria-label="Contenu de la fenêtre" tabIndex={0} className="scroll-thin min-h-0 flex-1 overflow-y-auto overscroll-contain focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary">{children}</div>
             ) : (
               children
             )}
@@ -194,7 +194,7 @@ export function Modal({
         ) : (
           <>
             {containedScroll ? (
-              <div data-modal-body role="region" aria-label="Contenu de la fenêtre" tabIndex={0} className="scroll-thin min-h-0 flex-1 overflow-y-auto overscroll-contain focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-navy">{children}</div>
+              <div data-modal-body role="region" aria-label="Contenu de la fenêtre" tabIndex={0} className="scroll-thin min-h-0 flex-1 overflow-y-auto overscroll-contain focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary">{children}</div>
             ) : (
               children
             )}

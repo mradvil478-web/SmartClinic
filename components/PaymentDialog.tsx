@@ -137,7 +137,7 @@ export function PaymentDialog({
             }}
             aria-invalid={error || amountIssue ? true : undefined}
             aria-describedby="payment-error"
-            className={`${FIELD} clinical-touch min-w-0 text-[16px] sm:text-body shadow-none focus-visible:ring-2 focus-visible:ring-navy`}
+            className={`${FIELD} clinical-touch min-w-0 text-[16px] sm:text-body shadow-none focus-visible:ring-2 focus-visible:ring-primary`}
           />
           <p
             id="payment-error"
@@ -168,9 +168,9 @@ export function PaymentDialog({
                   aria-pressed={active}
                   title={option.hint}
                   onClick={() => setMethod(option.id)}
-                  className={`clinical-touch min-h-[40px] cursor-pointer rounded-full px-[11px] py-[6px] font-text text-meta font-semibold leading-none tracking-[-0.02em] ring-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${
+                  className={`clinical-touch min-h-[40px] cursor-pointer rounded-full px-[11px] py-[6px] font-text text-meta font-semibold leading-none tracking-[-0.02em] ring-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                     active
-                      ? "bg-navy text-[#f5fdff] ring-navy"
+                      ? "bg-primary text-[#f5fdff] ring-primary"
                       : "bg-white text-muted-foreground ring-[#e4e9f0] hover:bg-[#f7f9fb] hover:text-[#3a4049]"
                   }`}
                 >

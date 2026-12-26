@@ -105,7 +105,7 @@ export function PatientPhotoDialog({
           <label
             className={
               button +
-              " inline-flex focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-navy"
+              " inline-flex focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary"
             }
           >
             {photo ? "Choisir une autre photo" : "Choisir une photo"}

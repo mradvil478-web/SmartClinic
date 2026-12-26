@@ -507,7 +507,7 @@ export function PatientRecord() {
 
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col px-[15px] pb-[15px]">
-      <section role="region" aria-label="Contenu du dossier patient" tabIndex={0} className="scroll-thin flex min-h-0 flex-1 flex-col overflow-y-auto focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-navy rounded-surface bg-white px-[22px] py-[20px]">
+      <section role="region" aria-label="Contenu du dossier patient" tabIndex={0} className="scroll-thin flex min-h-0 flex-1 flex-col overflow-y-auto focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary rounded-surface bg-white px-[22px] py-[20px]">
         {/* Patient navigation, identity, status and actions share one row on wide screens. */}
         <div className="flex min-w-0 flex-wrap items-center gap-[8px] xl:flex-nowrap">
           <div className="order-1 flex shrink-0 items-center gap-[8px]">
@@ -523,8 +523,8 @@ export function PatientRecord() {
           <div className="order-2 flex min-w-[min(100%,210px)] flex-1 flex-nowrap items-center gap-[12px]">
           <div className="relative h-[46px] w-[46px] shrink-0">
             <PatientAvatar patient={patient} size={46} />
-            {mayConsult && <button type="button" aria-label={`${patient.photo ? "Gérer" : "Ajouter"} la photo de ${patient.name}`} onClick={() => setPhotoOpen(true)} className="absolute inset-0 cursor-pointer rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
-              <span aria-hidden="true" className="absolute bottom-0 right-0 flex size-[20px] items-center justify-center rounded-full border border-white bg-navy text-white"><Camera className="size-[12px]" strokeWidth={2} /></span>
+            {mayConsult && <button type="button" aria-label={`${patient.photo ? "Gérer" : "Ajouter"} la photo de ${patient.name}`} onClick={() => setPhotoOpen(true)} className="absolute inset-0 cursor-pointer rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              <span aria-hidden="true" className="absolute bottom-0 right-0 flex size-[20px] items-center justify-center rounded-full border border-white bg-primary text-white"><Camera className="size-[12px]" strokeWidth={2} /></span>
             </button>}
           </div>
           <div className="min-w-0">
@@ -584,7 +584,7 @@ export function PatientRecord() {
                         expressTriggerRef.current?.focus();
                       }
                     }}
-                    className={`block w-full rounded-field px-[10px] py-[9px] text-left font-text text-meta font-semibold leading-[1.3] focus-visible:outline-2 focus-visible:outline-navy ${treatments.length || mayPrescribe ? "text-navy hover:bg-secondary" : "text-muted-foreground"}`}
+                    className={`block w-full rounded-field px-[10px] py-[9px] text-left font-text text-meta font-semibold leading-[1.3] focus-visible:outline-2 focus-visible:outline-primary ${treatments.length || mayPrescribe ? "text-navy hover:bg-secondary" : "text-muted-foreground"}`}
                   >
                     <span className="block whitespace-nowrap">
                       Traitement chronique
@@ -601,7 +601,7 @@ export function PatientRecord() {
                       setExpressMenuOpen(false);
                       dispatch({ type: "history", patientId: patient.id });
                     }}
-                    className="block w-full rounded-field px-[10px] py-[9px] text-left font-text text-meta font-semibold leading-[1.3] text-navy hover:bg-secondary focus-visible:outline-2 focus-visible:outline-navy"
+                    className="block w-full rounded-field px-[10px] py-[9px] text-left font-text text-meta font-semibold leading-[1.3] text-navy hover:bg-secondary focus-visible:outline-2 focus-visible:outline-primary"
                   >
                     <span className="block">Allergies et antécédents</span>
                     <span className="mt-[3px] block text-meta font-normal text-ink-soft">Allergies, pathologies et antécédents gynéco-obstétricaux</span>
@@ -669,7 +669,7 @@ export function PatientRecord() {
                   <dt className="shrink-0 font-text text-label leading-[1.3] tracking-[-0.01em] text-muted-foreground">
                     {label}
                   </dt>
-                  <dd className="min-w-0 break-all text-right font-text text-label font-semibold leading-[1.4] tracking-[-0.02em] text-navy">{label === "Téléphone" && file.phone ? <a className="rounded-field underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-navy" href={`tel:${file.phone.replace(/[^+\d]/g, "")}`}>{value}</a> : label === "E-mail" && file.email ? <a className="rounded-field underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-navy" href={`mailto:${file.email}`}>{value}</a> : value}</dd>
+                  <dd className="min-w-0 break-all text-right font-text text-label font-semibold leading-[1.4] tracking-[-0.02em] text-navy">{label === "Téléphone" && file.phone ? <a className="rounded-field underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-primary" href={`tel:${file.phone.replace(/[^+\d]/g, "")}`}>{value}</a> : label === "E-mail" && file.email ? <a className="rounded-field underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-primary" href={`mailto:${file.email}`}>{value}</a> : value}</dd>
                 </div>
               ))}
             </dl>
@@ -750,7 +750,7 @@ export function PatientRecord() {
                   }}
                   aria-haspopup="dialog"
                   data-memo-trigger
-                  className="block w-full rounded-field border border-[#dbe2ec] bg-white px-[9px] py-[8px] text-left font-text text-label leading-[1.5] text-navy hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                  className="block w-full rounded-field border border-[#dbe2ec] bg-white px-[9px] py-[8px] text-left font-text text-label leading-[1.5] text-navy hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   <span className="block font-text text-meta font-semibold uppercase leading-none tracking-[0.06em] text-ink-soft">Ma note</span>
                   <span className="mt-[7px] block whitespace-pre-wrap break-words">{savedMemo || "Aucune note pour le moment. Cliquez pour en ajouter une."}</span>
@@ -911,7 +911,7 @@ export function PatientRecord() {
                     </>}
                   </div>;
                   const hasDetail = Boolean((consult && (consult.exam?.trim() || consult.diagnoses.length || vitals.length)) || entry.type === "pastPrescription" || entry.type === "consultArtifact" || (entry.type === "result" && (entry.result.medications?.length || entry.result.labOrder?.tests.length || entry.result.values?.length || entry.result.impression || entry.result.excerpt)));
-                  return <li key={entry.key} className={`min-w-0 ${group.parent && entry.key !== group.parent.key ? "mt-[10px] border-l-2 border-[#dfe6f2] pl-3" : ""}`}>{onOpen ? <button type="button" aria-haspopup={dialog ? "dialog" : undefined} onClick={onOpen} className={`${cls} cursor-pointer hover:text-[#315477] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy`}>{body}</button> : <div className={cls}>{body}</div>}{detail && <p className="mt-[3px] break-words text-meta leading-[1.4] text-muted-foreground">{detail}</p>}{hasDetail && detailContent}{author && <p className="mt-[3px] break-words text-meta leading-[1.4] text-muted-foreground">{author}</p>}</li>;
+                  return <li key={entry.key} className={`min-w-0 ${group.parent && entry.key !== group.parent.key ? "mt-[10px] border-l-2 border-[#dfe6f2] pl-3" : ""}`}>{onOpen ? <button type="button" aria-haspopup={dialog ? "dialog" : undefined} onClick={onOpen} className={`${cls} cursor-pointer hover:text-[#315477] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`}>{body}</button> : <div className={cls}>{body}</div>}{detail && <p className="mt-[3px] break-words text-meta leading-[1.4] text-muted-foreground">{detail}</p>}{hasDetail && detailContent}{author && <p className="mt-[3px] break-words text-meta leading-[1.4] text-muted-foreground">{author}</p>}</li>;
                 })}
                   </ul></li>;
                 })}
@@ -971,7 +971,7 @@ export function PatientRecord() {
                     onClick={() =>
                       dispatch({ type: "nav", index: financesIndex })
                     }
-                    className={`${invoices.length > 0 ? "" : "ml-auto "}clinical-touch min-h-[40px] cursor-pointer rounded-full bg-secondary px-[11px] py-[5px] font-text text-meta font-semibold leading-none text-navy transition-colors hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy`}
+                    className={`${invoices.length > 0 ? "" : "ml-auto "}clinical-touch min-h-[40px] cursor-pointer rounded-full bg-secondary px-[11px] py-[5px] font-text text-meta font-semibold leading-none text-navy transition-colors hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`}
                   >
                     Ouvrir dans Finances
                   </button>
@@ -989,7 +989,7 @@ export function PatientRecord() {
                           <button
                             type="button"
                             onClick={(event) => { invoiceTrigger.current = event.currentTarget; setInvoiceId(invoice.id); }}
-                            className="clinical-touch flex min-h-[40px] w-full flex-wrap cursor-pointer items-center gap-[8px] rounded-tile bg-white px-[10px] py-[8px] text-left ring-inset ring-1 ring-[#dfe6f2] transition-colors hover:ring-[#c7d3e6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                            className="clinical-touch flex min-h-[40px] w-full flex-wrap cursor-pointer items-center gap-[8px] rounded-tile bg-white px-[10px] py-[8px] text-left ring-inset ring-1 ring-[#dfe6f2] transition-colors hover:ring-[#c7d3e6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                           >
                             <span className="sr-only">Afficher les détails de la facture : </span>
                             <StatusBadge tone={pill.tone} className="shrink-0">{pill.label}</StatusBadge>

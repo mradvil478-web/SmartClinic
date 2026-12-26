@@ -24,7 +24,7 @@ const copy = (value: DoctorAvailability): DoctorAvailability => ({
   days: value.days.map((day) => ({ ...day })),
 });
 const FIELD =
-  "h-[24px] cursor-pointer rounded-[6px] bg-white px-[5px] font-text text-meta font-semibold leading-none tabular-nums text-navy border border-input transition-colors hover:border-[#596579] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
+  "h-[24px] cursor-pointer rounded-[6px] bg-white px-[5px] font-text text-meta font-semibold leading-none tabular-nums text-navy border border-input transition-colors hover:border-[#596579] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 const LABEL =
   "font-text text-meta font-semibold uppercase leading-none tracking-[0.06em] text-muted-foreground";
 const TIMES = Array.from({ length: 96 }, (_, index) => clockOf(index * 15));
@@ -153,7 +153,7 @@ export function DoctorAvailability({ doctorId }: { doctorId: string }) {
                         aria-pressed={day.on}
                         aria-label={`${DAY_NAMES[index]} — ${day.on ? "travaillé" : "non travaillé"}`}
                         onClick={() => update({ on: !day.on })}
-                        className={`flex min-h-[40px] w-[104px] shrink-0 cursor-pointer items-center gap-[5px] rounded-full px-[9px] py-[5px] font-text text-meta font-semibold leading-none tracking-[-0.02em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${day.on ? "bg-lime text-[#315610] hover:bg-[#c6f067]" : "bg-[#eef1f5] text-muted-foreground hover:bg-[#e6eaf0]"}`}
+                        className={`flex min-h-[40px] w-[104px] shrink-0 cursor-pointer items-center gap-[5px] rounded-full px-[9px] py-[5px] font-text text-meta font-semibold leading-none tracking-[-0.02em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${day.on ? "bg-lime text-[#315610] hover:bg-[#c6f067]" : "bg-[#eef1f5] text-muted-foreground hover:bg-[#e6eaf0]"}`}
                       >
                         <span
                           aria-hidden="true"
@@ -296,7 +296,7 @@ export function DoctorAvailability({ doctorId }: { doctorId: string }) {
               <Button
                 variant="ghost" size={null}
                 type="submit"
-                className="cursor-pointer rounded-full bg-navy px-[12px] py-[7px] font-text text-label font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                className="cursor-pointer rounded-full bg-primary px-[12px] py-[7px] font-text text-label font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 <Save aria-hidden="true" className="mr-1 inline size-[12px]" /> Enregistrer les horaires
               </Button>

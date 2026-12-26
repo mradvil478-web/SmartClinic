@@ -9,7 +9,7 @@ export const STATUS_TONE_CLASS: Record<StatusTone, string> = {
   warning: "bg-status-warning text-status-warning-ink",
   danger: "bg-status-danger text-status-danger-ink",
   success: "bg-status-success text-status-success-ink",
-  primary: "bg-navy text-white",
+  primary: "bg-primary text-white",
 };
 
 export const DOCUMENT_KIND: Record<ResultKind, { label: string; tone: StatusTone }> = {

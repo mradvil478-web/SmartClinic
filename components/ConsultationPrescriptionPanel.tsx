@@ -45,7 +45,7 @@ import { PILL_BASE, PILL_PRIMARY, PILL_SECONDARY, PILL_TONE } from "@/components
 const CARD =
   "rounded-card bg-[#f7f9fb] px-[14px] py-[12px] ring-inset ring-1 ring-[#eef2f7]";
 const FIELD =
-  "h-[40px] w-full rounded-field border border-input bg-white px-[9px] font-text text-body leading-none text-[#0b1020] outline-none transition-colors focus:border-navy focus:ring-1 focus:ring-navy";
+  "h-[40px] w-full rounded-field border border-input bg-white px-[9px] font-text text-body leading-none text-[#0b1020] outline-none transition-colors focus:border-primary focus:ring-1 focus:ring-primary";
 const HEADING =
   "font-text text-meta font-semibold uppercase leading-none tracking-[0.06em] text-muted-foreground";
 const LABEL =
@@ -615,7 +615,7 @@ export function ConsultationPrescriptionPanel({ consultationId }: { consultation
           role="region"
           aria-label="Contenu de l’ordonnance"
           tabIndex={0}
-          className="scroll-thin min-h-0 flex-1 overflow-y-auto overscroll-contain py-[14px] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-navy md:overflow-hidden"
+          className="scroll-thin min-h-0 flex-1 overflow-y-auto overscroll-contain py-[14px] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary md:overflow-hidden"
         >
           <div className="grid min-h-full gap-[12px] md:h-full md:min-h-0 md:grid-rows-[minmax(0,1fr)] md:grid-cols-[minmax(0,2fr)_minmax(250px,1fr)]">
             {/* the pad */}
@@ -623,7 +623,7 @@ export function ConsultationPrescriptionPanel({ consultationId }: { consultation
               role="region"
               aria-label="Ordonnance et ajout de médicament"
               tabIndex={0}
-              className="subtle-scroll min-w-0 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-navy md:min-h-0 md:overflow-y-auto md:overscroll-contain"
+              className="subtle-scroll min-w-0 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary md:min-h-0 md:overflow-y-auto md:overscroll-contain"
             >
               <div className="flex flex-col gap-[10px]">
                 <div className="rounded-card bg-[#f7f9fb] px-[14px] py-[12px] ring-inset ring-1 ring-[#eef2f7]">
@@ -676,7 +676,7 @@ export function ConsultationPrescriptionPanel({ consultationId }: { consultation
                         aria-expanded={!!modelDraft}
                         aria-controls="consult-prescription-model-form"
                         onClick={openModelDraft}
-                        className={`clinical-touch min-h-[40px] flex cursor-pointer items-center gap-[4px] rounded-full px-[9px] py-[4px] font-text text-meta font-semibold leading-none ring-inset ring-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:cursor-not-allowed disabled:text-[#c3cad4] ${modelDraft ? "bg-navy text-white ring-navy" : "bg-white text-navy ring-[#e4e9f0] hover:bg-accent"}`}
+                        className={`clinical-touch min-h-[40px] flex cursor-pointer items-center gap-[4px] rounded-full px-[9px] py-[4px] font-text text-meta font-semibold leading-none ring-inset ring-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:text-[#c3cad4] ${modelDraft ? "bg-primary text-white ring-primary" : "bg-white text-navy ring-[#e4e9f0] hover:bg-accent"}`}
                       >
                         <Save aria-hidden="true" className="size-[12px] shrink-0" strokeWidth={1.75} />
                         Enregistrer modèle
@@ -686,7 +686,7 @@ export function ConsultationPrescriptionPanel({ consultationId }: { consultation
                         disabled={!canEdit || lines.length === 0}
                         onClick={() => {  setConfirmClear(true); }}
                         aria-label="Effacer l’ordonnance"
-                        className="clinical-touch min-h-[40px] flex cursor-pointer items-center gap-[4px] rounded-full bg-white px-[9px] py-[4px] font-text text-meta font-semibold leading-none text-navy ring-inset ring-1 ring-[#e4e9f0] transition-colors hover:bg-[#fde8e8] hover:text-destructive focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:cursor-not-allowed disabled:text-[#c3cad4] disabled:hover:bg-white disabled:hover:text-[#c3cad4]"
+                        className="clinical-touch min-h-[40px] flex cursor-pointer items-center gap-[4px] rounded-full bg-white px-[9px] py-[4px] font-text text-meta font-semibold leading-none text-navy ring-inset ring-1 ring-[#e4e9f0] transition-colors hover:bg-[#fde8e8] hover:text-destructive focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:text-[#c3cad4] disabled:hover:bg-white disabled:hover:text-[#c3cad4]"
                       >
                         <Trash2 aria-hidden="true" className="size-[12px] shrink-0" strokeWidth={1.75} />
                         Effacer
@@ -758,7 +758,7 @@ export function ConsultationPrescriptionPanel({ consultationId }: { consultation
                       <ol
                         aria-label="Médicaments prescrits"
                         tabIndex={0}
-                        className="subtle-scroll mt-[8px] flex flex-col gap-[4px] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-navy "
+                        className="subtle-scroll mt-[8px] flex flex-col gap-[4px] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary "
                       >
                         {lines.map((line, index) => (
                           <li
@@ -793,7 +793,7 @@ export function ConsultationPrescriptionPanel({ consultationId }: { consultation
                                     held.filter((item) => item.id !== line.id),
                                   );
                                 }}
-                                className="clinical-touch grid min-h-[40px] min-w-[40px] shrink-0 cursor-pointer place-items-center rounded-full text-muted-foreground transition-colors disabled:cursor-not-allowed disabled:opacity-40 hover:bg-[#fde2e1] hover:text-destructive focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                                className="clinical-touch grid min-h-[40px] min-w-[40px] shrink-0 cursor-pointer place-items-center rounded-full text-muted-foreground transition-colors disabled:cursor-not-allowed disabled:opacity-40 hover:bg-[#fde2e1] hover:text-destructive focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                               >
                                 <X aria-hidden="true" className="size-[12px] shrink-0" strokeWidth={1.8} />
                               </button>
@@ -811,7 +811,7 @@ export function ConsultationPrescriptionPanel({ consultationId }: { consultation
               role="region"
               aria-label="Traitement chronique et modèles d’ordonnance"
               tabIndex={0}
-              className="subtle-scroll min-w-0 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-navy md:min-h-0 md:overflow-y-auto md:overscroll-contain"
+              className="subtle-scroll min-w-0 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary md:min-h-0 md:overflow-y-auto md:overscroll-contain"
             >
               <div className="flex flex-col gap-[8px]">
                 {running.length > 0 && (
@@ -894,7 +894,7 @@ export function ConsultationPrescriptionPanel({ consultationId }: { consultation
             const duplicate = selectedRunning.some(id => id !== event.id && running.some(other => other.id === id && other.medicineId === event.medicineId));
             const disabled = !eligible || already || duplicate;
             const selected = selectedRunning.includes(event.id);
-            return <li key={event.id}><label className={`flex items-start gap-3 rounded-[9px] border border-transparent p-3 ring-1 ring-inset ring-[#e4e9f0] transition-colors ${disabled ? "bg-[#f5f6f8] text-ink-soft" : selected ? "cursor-pointer bg-[#f2f5fa] ring-[#8190a5]" : "cursor-pointer bg-white hover:bg-[#f8fafc]"}`}><input type="checkbox" checked={selected} disabled={disabled} onChange={e => setSelectedRunning(current => e.target.checked ? [...current,event.id] : current.filter(id => id !== event.id))} className="mt-1 size-4 shrink-0 accent-[#172b4d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"/><span className="min-w-0 flex-1 break-words"><span className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1"><strong className="min-w-0 break-words">{prescriptionMedicineDisplayName(event.name,event.medicineId)}</strong><strong className="break-words">{prescriptionSupply(event.duration) || "Durée ou quantité non renseignée"}</strong></span><strong className="mt-1 block whitespace-pre-wrap break-words">{event.posology || "Posologie non renseignée"}</strong>{!eligible ? <span className="block mt-1 font-semibold text-[#805827]">Non actif, retiré ou non reconnu : exclu</span> : already ? <span className="block mt-1 font-semibold text-ink-soft">Déjà sur l’ordonnance</span> : duplicate ? <span className="block mt-1 font-semibold text-ink-soft">Ce médicament est déjà sélectionné</span> : event.medicineId.startsWith("personal:") ? <span className="block mt-1 font-semibold text-[#805827]">Ajout personnel · non vérifié</span> : null}</span></label></li>;
+            return <li key={event.id}><label className={`flex items-start gap-3 rounded-[9px] border border-transparent p-3 ring-1 ring-inset ring-[#e4e9f0] transition-colors ${disabled ? "bg-[#f5f6f8] text-ink-soft" : selected ? "cursor-pointer bg-[#f2f5fa] ring-[#8190a5]" : "cursor-pointer bg-white hover:bg-[#f8fafc]"}`}><input type="checkbox" checked={selected} disabled={disabled} onChange={e => setSelectedRunning(current => e.target.checked ? [...current,event.id] : current.filter(id => id !== event.id))} className="mt-1 size-4 shrink-0 accent-[#172b4d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"/><span className="min-w-0 flex-1 break-words"><span className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1"><strong className="min-w-0 break-words">{prescriptionMedicineDisplayName(event.name,event.medicineId)}</strong><strong className="break-words">{prescriptionSupply(event.duration) || "Durée ou quantité non renseignée"}</strong></span><strong className="mt-1 block whitespace-pre-wrap break-words">{event.posology || "Posologie non renseignée"}</strong>{!eligible ? <span className="block mt-1 font-semibold text-[#805827]">Non actif, retiré ou non reconnu : exclu</span> : already ? <span className="block mt-1 font-semibold text-ink-soft">Déjà sur l’ordonnance</span> : duplicate ? <span className="block mt-1 font-semibold text-ink-soft">Ce médicament est déjà sélectionné</span> : event.medicineId.startsWith("personal:") ? <span className="block mt-1 font-semibold text-[#805827]">Ajout personnel · non vérifié</span> : null}</span></label></li>;
           })}</ul></fieldset>
         </div>
       </Modal>

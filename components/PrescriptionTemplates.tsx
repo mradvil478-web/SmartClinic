@@ -107,7 +107,7 @@ export function PrescriptionTemplates({
                     ? `Utiliser le modèle ${template.name} — ${template.lines.length} ${template.lines.length === 1 ? "médicament" : "médicaments"}`
                     : `Utiliser le modèle ${template.name} — ${template.lines.length} médicament${template.lines.length === 1 ? "" : "s"}`
                 }
-                className="flex w-full cursor-pointer items-center gap-[8px] rounded-tile bg-white px-[9px] py-[7px] text-left ring-inset ring-1 ring-[#e4e9f0] transition-colors hover:bg-[#fbfcfe] hover:ring-[#c7d3e6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                className="flex w-full cursor-pointer items-center gap-[8px] rounded-tile bg-white px-[9px] py-[7px] text-left ring-inset ring-1 ring-[#e4e9f0] transition-colors hover:bg-[#fbfcfe] hover:ring-[#c7d3e6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 <span className="flex size-[16px] shrink-0 items-center justify-center rounded-[4px] bg-[#eef1f5] font-text text-meta font-bold uppercase leading-none tracking-[0.02em] text-[#5c626b]">
                   <span aria-hidden="true">℞</span>

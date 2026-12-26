@@ -37,7 +37,7 @@ function clock(time: string) {
 }
 
 const FIELD =
-  "w-full rounded-field border border-[#e0e5ec] bg-white px-[10px] py-[8px] font-text text-label leading-none text-[#050515] outline-none transition-colors hover:border-[#c9d1db] focus-visible:border-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
+  "w-full rounded-field border border-[#e0e5ec] bg-white px-[10px] py-[8px] font-text text-label leading-none text-[#050515] outline-none transition-colors hover:border-[#c9d1db] focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 /**
  * The appointment sheet. With a patient it adjusts an existing appointment; without one it books
@@ -175,7 +175,7 @@ export function ScheduleAppointment({
         ) : (
           <div role="group" aria-labelledby="appointment-doctor-label" className="mt-[7px] flex flex-wrap gap-[6px]">
             {doctors.map((member) => (
-              <button key={member.id} type="button" aria-pressed={member.id === value} onClick={() => onChange(member.id)} className={`min-h-[34px] rounded-full px-[12px] py-[7px] text-left font-text text-label font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${member.id === value ? "bg-navy text-white" : "bg-white text-[#566276] ring-1 ring-inset ring-[#dce3eb] hover:bg-secondary"}`}>
+              <button key={member.id} type="button" aria-pressed={member.id === value} onClick={() => onChange(member.id)} className={`min-h-[34px] rounded-full px-[12px] py-[7px] text-left font-text text-label font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${member.id === value ? "bg-primary text-white" : "bg-white text-[#566276] ring-1 ring-inset ring-[#dce3eb] hover:bg-secondary"}`}>
                 {memberDisplayName(member, state.signedInId)}
               </button>
             ))}
@@ -240,7 +240,7 @@ export function ScheduleAppointment({
               </dl>
             </section>
             {(!editable || (onOpenRecord && can("records.view"))) && <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-              {onOpenRecord && can("records.view") && <button type="button" data-autofocus onClick={() => onOpenRecord(patient.id)} className="clinical-touch inline-flex min-h-[40px] items-center gap-2 rounded-full bg-accent px-[14px] text-label font-semibold text-navy hover:bg-[#e2eaf3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Dossier patient <ArrowUpRight aria-hidden="true" className="size-[14px]" /></button>}
+              {onOpenRecord && can("records.view") && <button type="button" data-autofocus onClick={() => onOpenRecord(patient.id)} className="clinical-touch inline-flex min-h-[40px] items-center gap-2 rounded-full bg-accent px-[14px] text-label font-semibold text-navy hover:bg-[#e2eaf3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Dossier patient <ArrowUpRight aria-hidden="true" className="size-[14px]" /></button>}
               {!editable && <span className="inline-flex items-center gap-[6px] rounded-full bg-secondary px-[10px] py-[6px] text-meta font-medium text-[#596579]"><LockKeyhole aria-hidden="true" className="size-[13px]" />Rendez-vous en lecture seule.</span>}
             </div>}
 
@@ -270,7 +270,7 @@ export function ScheduleAppointment({
                       {!moveDate ? <p className="text-meta text-ink-soft">Choisissez une date pour voir les créneaux disponibles cette semaine.</p> : daySlots.length === 0 ? <p className="text-meta text-ink-soft">Aucun créneau disponible à cette date. Choisissez un autre jour.</p> : <>
                         <p className="text-meta font-semibold uppercase tracking-[0.05em] text-muted-foreground">Créneaux disponibles · {dayLabel(moveDate)}</p>
                         <ul aria-label="Créneaux disponibles" className="mt-[8px] grid grid-cols-3 gap-2 sm:grid-cols-4">
-                          {daySlots.map((free) => <li key={free.id}><button type="button" aria-label={`${dayLabel(free.date)} · ${free.time} — déplacer le rendez-vous`} onClick={() => onMove(free.id)} className="clinical-touch min-h-[40px] w-full cursor-pointer rounded-field bg-white px-[12px] py-[6px] font-text text-meta font-semibold leading-none text-navy ring-inset ring-1 ring-[#e4e9f0] transition-colors hover:bg-[#f7f9fb] hover:ring-navy/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">{free.time}</button></li>)}
+                          {daySlots.map((free) => <li key={free.id}><button type="button" aria-label={`${dayLabel(free.date)} · ${free.time} — déplacer le rendez-vous`} onClick={() => onMove(free.id)} className="clinical-touch min-h-[40px] w-full cursor-pointer rounded-field bg-white px-[12px] py-[6px] font-text text-meta font-semibold leading-none text-navy ring-inset ring-1 ring-[#e4e9f0] transition-colors hover:bg-[#f7f9fb] hover:ring-primary/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{free.time}</button></li>)}
                         </ul>
                       </>}
                     </div>
@@ -345,7 +345,7 @@ export function ScheduleAppointment({
                     hint="Aucune notification ne sera envoyée au patient."
                   />
                   {can("patients.register") && <div className="mt-[12px] flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-[#eef1f5] pt-[10px]">
-                    <button type="button" onClick={startPatientCreation} className="clinical-touch inline-flex min-h-[38px] items-center gap-[7px] rounded-full px-[9px] text-left font-text text-label font-semibold text-[#234c78] hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"><UserPlus aria-hidden="true" className="size-[16px]" />Créer un nouveau patient</button>
+                    <button type="button" onClick={startPatientCreation} className="clinical-touch inline-flex min-h-[38px] items-center gap-[7px] rounded-full px-[9px] text-left font-text text-label font-semibold text-[#234c78] hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"><UserPlus aria-hidden="true" className="size-[16px]" />Créer un nouveau patient</button>
                     <p className="font-text text-[11px] leading-[1.4] text-[#778294]">La création seule ne réserve pas le créneau.</p>
                   </div>}
                 </section>

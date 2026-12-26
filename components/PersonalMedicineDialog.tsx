@@ -7,8 +7,8 @@ import type { MedicineFileEntry } from "@/lib/medicine-file";
 import { Modal } from "./Modal";
 import { PILL_PRIMARY } from "@/components/ui/pill";
 
-const input = "w-full rounded-lg border border-[#c9d3df] bg-white px-3 py-2 text-label text-[#172b4d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
-const button = "clinical-touch min-h-[40px] rounded-full bg-white px-3 text-label font-semibold text-navy ring-1 ring-inset ring-[#d5dde7] hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
+const input = "w-full rounded-lg border border-[#c9d3df] bg-white px-3 py-2 text-label text-[#172b4d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+const button = "clinical-touch min-h-[40px] rounded-full bg-white px-3 text-label font-semibold text-navy ring-1 ring-inset ring-[#d5dde7] hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 type Draft = Pick<PersonalMedicine, "brand" | "dci" | "dosage" | "form" | "packaging">;
 const empty: Draft = {brand:"", dci:"", dosage:"", form:"", packaging:""};
 const normal = (s:string) => s.trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase();

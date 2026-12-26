@@ -46,7 +46,7 @@ const LABEL =
   "font-text text-meta font-semibold uppercase leading-none tracking-[0.05em] text-muted-foreground";
 
 const FIELD =
-  "h-[40px] w-full rounded-tile bg-white px-[9px] font-text text-body font-medium leading-none tabular-nums tracking-[-0.01em] border border-input transition-[border-color,box-shadow] placeholder:text-muted-foreground focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy";
+  "h-[40px] w-full rounded-tile bg-white px-[9px] font-text text-body font-medium leading-none tabular-nums tracking-[-0.01em] border border-input transition-[border-color,box-shadow] placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary";
 
 export function PreConsultationWindow() {
   const {
@@ -210,7 +210,7 @@ export function PreConsultationWindow() {
             <button
               type="button"
               onClick={leave}
-              className="flex cursor-pointer items-center gap-[5px] rounded-full bg-secondary px-[12px] py-[7px] font-text text-label font-semibold leading-none text-navy transition-colors hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+              className="flex cursor-pointer items-center gap-[5px] rounded-full bg-secondary px-[12px] py-[7px] font-text text-label font-semibold leading-none text-navy transition-colors hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <ArrowLeft aria-hidden="true" className="size-[12px] shrink-0" strokeWidth={1.8} />
               {state.recordId ? "Dossier patient" : "Salle d’attente"}
@@ -361,7 +361,7 @@ export function PreConsultationWindow() {
                   disabled={!mayTake}
                   onChange={(event) => setNote(event.target.value)}
                   placeholder="Oppression thoracique, phrases courtes, légère amélioration après nébulisation…"
-                  className="mt-[6px] h-[132px] resize-none rounded-field border border-input bg-white px-[10px] py-[8px] font-text text-label leading-[1.5] tracking-[-0.01em] text-navy transition-[border-color,box-shadow] placeholder:text-muted-foreground focus:outline-none focus:border-navy focus:ring-2 focus:ring-navy disabled:cursor-not-allowed disabled:bg-[#f2f4f7] disabled:text-muted-foreground"
+                  className="mt-[6px] h-[132px] resize-none rounded-field border border-input bg-white px-[10px] py-[8px] font-text text-label leading-[1.5] tracking-[-0.01em] text-navy transition-[border-color,box-shadow] placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary disabled:cursor-not-allowed disabled:bg-[#f2f4f7] disabled:text-muted-foreground"
                 />
               </div>
 
@@ -471,7 +471,7 @@ export function PreConsultationWindow() {
           {/* what the sheet is saying, and the way out of it */}
         </div>
 
-        <div className="mt-[12px] flex shrink-0 flex-wrap items-center gap-[10px] rounded-card bg-navy px-[14px] py-[11px] text-[#f5fdff]">
+        <div className="mt-[12px] flex shrink-0 flex-wrap items-center gap-[10px] rounded-card bg-rail px-[14px] py-[11px] text-white">
           <span className="font-text text-meta font-medium uppercase leading-none tracking-[0.06em] text-[#a8b2c6]">
             Préconsultation
           </span>
@@ -509,7 +509,7 @@ export function PreConsultationWindow() {
                 type="button"
                 ref={clearButton}
                 onClick={() => setConfirmClear(true)}
-                className="cursor-pointer rounded-full bg-white/10 px-[11px] py-[6px] font-text text-meta font-semibold leading-none text-[#e6eff9] transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="cursor-pointer rounded-full bg-white/10 px-[11px] py-[6px] font-text text-meta font-semibold leading-none text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 Effacer les champs
               </button>

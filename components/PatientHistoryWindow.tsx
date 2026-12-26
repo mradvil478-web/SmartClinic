@@ -43,7 +43,7 @@ const CARD =
 const HEADING =
   "font-text text-meta font-semibold uppercase leading-none tracking-[0.06em] text-muted-foreground";
 const SMALL_BUTTON =
-  "clinical-touch min-h-[40px] cursor-pointer rounded-full bg-white px-[8px] py-[4px] font-text text-meta font-semibold leading-none text-navy ring-inset ring-1 ring-[#e4e9f0] transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
+  "clinical-touch min-h-[40px] cursor-pointer rounded-full bg-white px-[8px] py-[4px] font-text text-meta font-semibold leading-none text-navy ring-inset ring-1 ring-[#e4e9f0] transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 /** Formate une date complète selon les usages français. */
 function dayLong(iso: string) {
@@ -219,7 +219,7 @@ export function PatientHistoryWindow() {
             type="button"
             aria-label="Retour au dossier patient"
             onClick={() => { dispatch({ type: "record", id: patient.id }); requestAnimationFrame(() => document.querySelector<HTMLButtonElement>('[aria-label="Actions du patient"]')?.focus({ preventScroll: true })); }}
-            className="clinical-touch flex size-[40px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-secondary text-navy transition-colors hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+            className="clinical-touch flex size-[40px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-secondary text-navy transition-colors hover:bg-secondary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             <ArrowLeft aria-hidden="true" className="size-[16px] shrink-0" strokeWidth={1.75} />
           </button>

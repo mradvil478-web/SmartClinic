@@ -39,7 +39,7 @@ export function SearchField({
   return (
     <div className="flex flex-wrap items-center gap-[10px]">
       <div
-        className={`relative flex h-[32px] ${touchFriendly ? "min-h-[42px] clinical-touch" : ""} ${width} max-w-full items-center rounded-card border border-input bg-white transition-[border-color,box-shadow] focus-within:border-navy focus-within:ring-2 focus-within:ring-navy`}
+        className={`relative flex h-[32px] ${touchFriendly ? "min-h-[42px] clinical-touch" : ""} ${width} max-w-full items-center rounded-card border border-input bg-white transition-[border-color,box-shadow] focus-within:border-primary focus-within:ring-2 focus-within:ring-primary`}
       >
         <Search aria-hidden="true" strokeWidth={1.75} className="ml-[10px] size-[12px] shrink-0 text-muted-foreground" />
         <Input
@@ -70,7 +70,7 @@ export function SearchField({
               onChange("");
               input.current?.focus();
             }}
-            className={`${touchFriendly ? "clinical-touch header-icon-action !size-[36px] min-w-[36px]" : "size-[16px]"} mr-[7px] flex shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#e6ebf2] font-text text-label leading-none text-[#5c626b] transition-colors hover:bg-[#d9e0ea] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy`}
+            className={`${touchFriendly ? "clinical-touch header-icon-action !size-[36px] min-w-[36px]" : "size-[16px]"} mr-[7px] flex shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#e6ebf2] font-text text-label leading-none text-[#5c626b] transition-colors hover:bg-[#d9e0ea] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`}
           >
             <X aria-hidden="true" className="size-[10px]" strokeWidth={1.75} />
           </Button>

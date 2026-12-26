@@ -26,7 +26,7 @@ function pageList(page: number, pages: number): (number | "gap")[] {
 }
 
 const CONTROL =
-  "flex size-[24px] cursor-pointer items-center justify-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
+  "flex size-[24px] cursor-pointer items-center justify-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 /**
  * Page browser: a summary on the left, a segmented control on the right. Numbered pages carry
@@ -95,7 +95,7 @@ export function Pagination({
                 onClick={() => onChange(item)}
                 className={`${control} font-text text-meta font-semibold leading-none ${
                   item === page
-                    ? "bg-navy text-[#e6eff9] shadow-[0_1px_2px_rgba(11,16,32,0.25)]"
+                    ? "bg-primary text-white shadow-[0_1px_2px_rgba(11,16,32,0.25)]"
                     : "text-[#5c626b] hover:bg-white hover:text-navy"
                 }`}
               >
