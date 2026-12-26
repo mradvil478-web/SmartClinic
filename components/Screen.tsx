@@ -4,7 +4,9 @@
    ledger, settings. */
 import { availableNavIndex, dashboard } from "@/lib/mock-data";
 import { useDashboard } from "@/lib/dashboard-context";
+import { ListsSection } from "./ListsSection";
 import { PatientsSection } from "./PatientsSection";
+import { WorkspaceSection } from "./WorkspaceSection";
 import { ScheduleSection } from "./ScheduleSection";
 import { PatientRecord } from "./PatientRecord";
 import { PreConsultationWindow } from "./PreConsultationWindow";
@@ -41,6 +43,8 @@ export function Screen() {
   if (can("records.view") && state.recordId) return <PatientRecord />;
   if (label === "My patients" && can("records.view"))
     return <PatientsSection />;
+  if (label === "Lists" && can("records.view")) return <ListsSection />;
+  if (label === "Workspace") return <WorkspaceSection />;
   if (label === "Team") return me.principal ? <TeamSection /> : null;
   if (label === "Waiting") return <WaitingSection />;
   if (label === "Schedule") return <ScheduleSection />;

@@ -1018,3 +1018,58 @@ npm test                         → 95/95
 tools/design_system_test.ts      → OK (15 garde-fous)
 npm run build                    → ✓ 11,2 s · / 482 kB · First Load 584 kB
 ```
+
+## 21. Lot P8-b — les deux pages manquantes de la référence (livré, non poussé)
+
+Le routeur de la source (`doctor/src/app/renderPage.jsx`) sert sept routes : `Patients`, `Dossier`,
+`Visite`, `Utilisateurs`, `Parametres`, `MonEspace`, `ListesConsultation`. Le dépôt couvrait
+`My patients`, `PatientRecord`, `ConsultationWindow`, `Team` et `Settings` — **deux pages
+n’existaient pas** : « Mes listes de consultation » et « Mon espace ».
+
+| Route de la source | Écran du dépôt | État |
+|---|---|---|
+| `Patients` | `PatientsSection` | couvert (P5, P7) |
+| `Dossier` | `PatientRecord` | couvert |
+| `Visite` | `ConsultationWindow` | couvert |
+| `Utilisateurs` | `TeamSection` | couvert |
+| `Parametres` | `SettingsSection` | couvert |
+| `ListesConsultation` | **`ListsSection`** | **ajouté** |
+| `MonEspace` | **`WorkspaceSection`** | **ajouté** |
+
+### « Mes listes de consultation » (`components/ListsSection.tsx`)
+
+Onglets dossier Motifs (1 046) / Diagnostics (979) sur le catalogue clinique **déjà importé**
+(`REASON_CATALOG`, `DIAGNOSIS_CATALOG`) : quatre cartes de chiffres, recherche insensible aux
+accents sur libellé, synonymes et code, filtres par groupe avec comptes, liste de lignes
+(libellé 13/600, code en mono 10,5, pastille de groupe) et pagination par « Afficher 25 de plus ».
+
+Écart assumé : la source permet de cocher ses entrées et les enregistre par API ; le dépôt n’a
+pas d’action de réglage pour ce catalogue, donc **aucune case qui ne mènerait nulle part** — la
+page est un explorateur, et le dit.
+
+### « Mon espace » (`components/WorkspaceSection.tsx`)
+
+Identité du compte connecté (initiales, nom complet, rôle, unité, n° d’ordre, courriel,
+téléphone), autorisations **effectives** groupe par groupe (pastilles des permissions accordées,
+compte `accordées/total`), raccourcis « Mon dossier » et « Paramètres du cabinet » selon les
+droits. Les chiffres viennent de `PERMISSIONS` et de `can()` : aucune donnée inventée.
+
+Écart assumé : la source y range « vos actes à facturer » et des préférences personnelles
+enregistrées par API ; le dépôt n’a pas d’état de préférences, la page s’en tient à l’existant.
+
+### Navigation
+
+`dashboard.nav` passe de six à **huit** entrées, dans l’ordre de la référence : Agenda, Salle
+d’attente, Mes patients, **Mes listes**, **Mon espace**, Équipe, Finances, Paramètres.
+`NAV_LABELS` gagne les deux libellés, `SECTION_PERMISSION` ouvre « Mes listes » à `records.view`
+et laisse « Mon espace » à tout compte connecté (comme la source), le rail porte leurs icônes.
+Le test d’audit métier est aligné : huit sections, et un membre sans aucune permission atterrit
+sur son espace personnel plutôt que sur l’écran vide.
+
+```
+npx tsc --noEmit                 → 0
+npx tsc -p tsconfig.tools.json   → 0
+npm test                         → 95/95
+tools/design_system_test.ts      → OK (15 garde-fous)
+npm run build                    → ✓ 12,0 s · / 484 kB · First Load 587 kB
+```

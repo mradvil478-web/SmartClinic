@@ -268,6 +268,7 @@ export const SECTION_PERMISSION: Record<string, PermissionId> = {
   Schedule: "schedule.view",
   Waiting: "waiting.call",
   "My patients": "records.view",
+  Lists: "records.view",
   Team: "team.view",
   Finances: "billing.view",
   Settings: "settings.manage",

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { Armchair, CalendarDays, ChevronLeft, ChevronRight, Settings2, UserRound, UsersRound, Wallet } from "lucide-react";
+import { Armchair, CalendarDays, ChevronLeft, ChevronRight, ListFilter, Settings2, UserRound, UsersRound, Wallet } from "lucide-react";
 
 import { availableNavIndex, dashboard, navLabel, ROLE_LABEL } from "@/lib/mock-data";
 import { useDashboard } from "@/lib/dashboard-context";
@@ -14,6 +14,8 @@ const NAV_ICONS: Record<string, typeof CalendarDays> = {
   Schedule: CalendarDays,
   Waiting: Armchair,
   "My patients": UserRound,
+  Lists: ListFilter,
+  Workspace: UserRound,
   Team: UsersRound,
   Finances: Wallet,
   Settings: Settings2,
