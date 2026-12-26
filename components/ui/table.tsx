@@ -6,7 +6,7 @@ function Table({className, ...props}: React.ComponentProps<"table">) {
 }
 function TableHeader({className,...props}: React.ComponentProps<"thead">) {return <thead data-slot="table-header" className={cn("[&_tr]:border-b",className)} {...props} />;}
 function TableBody({className,...props}: React.ComponentProps<"tbody">) {return <tbody data-slot="table-body" className={cn("[&_tr:last-child]:border-0",className)} {...props} />;}
-function TableRow({className,...props}: React.ComponentProps<"tr">) {return <tr data-slot="table-row" className={cn("border-b border-[#eef1f4] transition-colors hover:bg-[#f7f9fb]",className)} {...props} />;}
-function TableHead({className,...props}: React.ComponentProps<"th">) {return <th data-slot="table-head" className={cn("h-[38px] px-3 text-left align-middle text-xs font-semibold text-[#5c6874]",className)} {...props} />;}
-function TableCell({className,...props}: React.ComponentProps<"td">) {return <td data-slot="table-cell" className={cn("px-3 py-[14px] align-middle text-label text-navy",className)} {...props} />;}
+function TableRow({className,...props}: React.ComponentProps<"tr">) {return <tr data-slot="table-row" className={cn("border-b border-line-soft transition-colors hover:bg-surface-raised",className)} {...props} />;}
+function TableHead({className,...props}: React.ComponentProps<"th">) {return <th data-slot="table-head" className={cn("h-[38px] px-[14px] text-left align-middle text-[10.5px] font-extrabold uppercase tracking-[0.07em] text-ink-muted",className)} {...props} />;}
+function TableCell({className,...props}: React.ComponentProps<"td">) {return <td data-slot="table-cell" className={cn("px-[14px] py-[11px] align-middle text-label text-navy",className)} {...props} />;}
 export {Table,TableHeader,TableBody,TableRow,TableHead,TableCell};

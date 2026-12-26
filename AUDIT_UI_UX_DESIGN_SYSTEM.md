@@ -893,3 +893,88 @@ npm run build                    → ✓ 10,8 s · / 480 kB · First Load 582 kB
 CSS livré                        → .bg-success-soft 1 · .bg-success-ink 1 · .bg-status-success 1 ·
                                    .bg-lime 0
 ```
+
+## 19. Lot P7 — la source de la référence est arrivée (livré, non poussé)
+
+`doctor-source.zip` a été récupéré par `git` depuis `origin/main` du dépôt GitHub
+(`ab8ce52`, blob `9eb9e5ef…`, 924 535 octets) — le bac à sable n’a aucune sortie réseau hors
+`github.com`, mais `git fetch` suffit. Archive extraite **hors du dépôt**, dans
+`/home/user/doctor-source/` : 155 fichiers, application Vite/React, un seul fichier de style
+`src/index.css` (2 067 lignes) contenant le `@theme` et la couche `components` en BEM.
+
+### Ce que la source dit vraiment
+
+| Famille | Valeurs de la source |
+|---|---|
+| Encre | texte `#14212c` · secondaire `#47606f` · atténuée `#63808f` · effacée `#8ca3ae` · désactivée `#c6d3da` |
+| Teal | primaire `#06838f` · foncé `#056774` · clair `#e7f5f6` · vif `#0aa3ae` · très clair `#cdebee` |
+| Surfaces | fenêtre `#f4f7f8` · relevée `#f9fafb` · survol `#eef3f5` · carte `#fff` |
+| Filets | `#dbe3e9` · doux `#ecf1f4` · fort `#c3d0d7` |
+| Chrome | rail `#0b1d2e` · rail clair `#122840` · onglet actif `#0aa3ae` · textes blancs 85 %/64 %/55 % |
+| Rayons | xs 4 · sm 6 · md 8 · lg 12 · xl 16 · 2xl 20 · full |
+| Typo | xs 10,5 · sm 11,5 · base 12,5 · md 13,5 · lg 15 · xl 17 · 2xl 19 · 4xl 26 ; titres **Manrope 800**, corps Inter |
+| Tailles de contrôle | bouton 28/34/40 · champ 36 · cible tactile 44 |
+| Espacements | 4 8 12 16 20 24 28 32 40 48 ; gouttière et marge de page 16 ; rail 260/68 |
+| Ombres | `0 1px 3px #0b1d2e0f, 0 1px 2px #0b1d2e0a` (sm) · focus `0 0 0 3px #06838f38` |
+
+Blocs clés : `.page-card` (rayon 16, filet `#ecf1f4`, `shadow-sm`), `.page-header__icon`
+(36 px, rayon 12, dégradé blanc → `#e7f5f6`, cerclage `#cdebee`), `.page-header__title`
+(Manrope 26/800, `-0.03em`), `.tab-bar--folder` (coins hauts 12, filet `#dbe3e9`, badge 16 px
+qui passe en teal plein), `StatCard` (rayon 12, libellé capitales 10,5/700 `0.06em`, valeur 24/800),
+`DataTable` (en-tête `#f9fafb` 10,5/800 `0.07em`, cellules `11px 14px`, conteneur rayon 12,
+pagination 30 px rayon 8).
+
+### Ce qui a changé dans le dépôt
+
+- **Jetons** : `--color-navy` et `--color-rail` → `#0b1d2e` (rail de la source), plus
+  `rail-light #122840`, `rail-active #0aa3ae`, `text-secondary #47606f`, `surface #f4f7f8`,
+  `surface-raised #f9fafb`, `surface-hover #eef3f5`, `border-strong #c3d0d7`,
+  `primary-light #e7f5f6`, `primary-xl #cdebee`, `primary-mid #0aa3ae`, `primary-dark #056774`.
+  `--color-window` passe à `#f4f7f8` (la surface de la source).
+- **Échelle des rayons alignée sur la source** : tuile 7 → **6**, carte 10 → **12**,
+  surface d’écran 12 → **16**, fenêtre 14 → **20**. La règle de hiérarchie tient toujours
+  (champ 8 < carte 12 < écran 16 < fenêtre 20).
+- **Trois primitives portées** : `components/ui/page-header.tsx`, `components/ui/stat-card.tsx`,
+  `components/ui/folder-tabs.tsx`.
+- **Écran Patients** : en-tête `.page-header` (pastille 36, titre Manrope 26/800, sous-titre 12,5),
+  quatre cartes de chiffres dans l’ordre de la source (Total teal, Actifs vert, Mineurs ambre en
+  alerte, Inactifs atténué à 75 %), onglets dossier Actifs/Archivés avec badge de compte,
+  barre d’outils de 34/40 px avec recherche plafonnée à 300 px puis « Rafraîchir » et
+  « Nouveau patient », carte d’écran rayon 16 + `shadow-sm` + filet doux.
+- **Colonnes alignées** : Patient (avatar 32, nom 13,5/700, dossier en mono + âge + sexe) ·
+  Statut (pastille verte/neutre) · Téléphone (mono 11,5) · Naissance (11,5 secondaire) ·
+  Prochain rendez-vous (11,5 atténué). Le numéro de dossier remonte sous le nom, comme la source.
+- **Tableau** : en-tête `#f9fafb`, capitales 10,5/800, chasse 0,07 em, `12/14` de marge ;
+  cellules `11px 14px` ; filets doux `#ecf1f4`.
+
+### Écarts assumés et documentés
+
+1. **AA d’abord.** `#06838f` (action de la source) mesure 4,52 sur blanc mais **4,16** sur la
+   surface `#f4f7f8` : le dépôt garde `#057b86` (5,02 / 4,62). Le teal vif `#0aa3ae` n’est
+   employé que comme chrome, jamais comme encre.
+2. **Encres non portées** : `#63808f` (4,19) et `#8ca3ae` (2,24) — remplacées par `#5c6874`
+   (5,70). Le sous-titre des cartes de chiffres, écrit en `text-faint` par la source, prend
+   l’encre atténuée.
+3. **Cibles tactiles** : la source descend à 34 px (boutons), 30 px (pagination) et 16 px
+   (badges). Ici les contrôles restent à 40 px minimum ; les onglets gagnent 40 px de haut
+   au lieu de 34.
+4. **Pas de « nouveaux ce mois »** : la source tire ses chiffres de `date_creation` ; le modèle
+   `Patient` du dépôt n’en a pas. Les quatre cartes restent dérivées du registre (total, actifs,
+   mineurs, archivés).
+5. **Ligne cliquable** : la source ouvre l’aperçu au clic sur la ligne ; ici l’ouverture reste un
+   **bouton nommé dans la cellule Patient**, accessible au clavier et au lecteur d’écran, plutôt
+   qu’une ligne `onClick` sans rôle.
+6. **Échelle typographique du corps** : la source écrit en 12,5/13,5 px ; le dépôt garde
+   `text-meta` 12 / `text-label` 13 / `text-body` 14 pour ses écrans, et n’emprunte les tailles
+   exactes (10,5 · 13,5 · 24 · 26) qu’aux primitives portées.
+
+```
+npx tsc --noEmit                 → 0
+npx tsc -p tsconfig.tools.json   → 0
+npm test                         → 95/95 (garde-fou 14 aligné sur le rail #0b1d2e)
+tools/design_system_test.ts      → OK (15 garde-fous)
+npm run build                    → ✓ 10,7 s · / 480 kB · First Load 583 kB
+CSS livré                        → .rounded-card · .rounded-surface · .rounded-t-card ·
+                                   .hover\:bg-surface-raised · .text-text-secondary ·
+                                   .to-primary-light · primary-xl (cerclage) · rail-active 0 (jeton)
+```

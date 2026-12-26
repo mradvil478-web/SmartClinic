@@ -192,7 +192,8 @@ assert.ok(/PILL_TONE\.primary\} min-h-\[40px\] px-\[14px\] text-label`}>Reprendr
 /** 14. La couleur d'action est le teal, pas le navy : un seul jeton, aucune classe d'action marine. */
 const cssTokens = read('app/globals.css');
 assert.ok(cssTokens.includes('--color-primary: #057b86'), 'jeton d’action : teal #057b86');
-assert.ok(cssTokens.includes('--color-navy: #10253b'), 'navy réduit au chrome et à l’encre forte');
+assert.ok(cssTokens.includes('--color-navy: #0b1d2e'), 'navy aligné sur le rail de la référence (#0b1d2e)');
+assert.ok(cssTokens.includes('--color-rail-active: #0aa3ae'), 'onglet actif du rail en teal vif');
 for (const [path, source] of sources) {
   for (const banned of ['bg-navy', 'ring-navy', 'outline-navy', 'border-navy']) {
     assert.equal(source.includes(banned), false, `${path} : action marine (${banned})`);

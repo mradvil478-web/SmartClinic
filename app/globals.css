@@ -132,8 +132,11 @@
 
   /* palette taken from the reference */
   /* Chrome sombre et encre forte (rail, bandeaux) : le navy n'est plus la couleur d'action. */
-  --color-navy: #10253b;
-  --color-rail: #10253b;
+  --color-navy: #0b1d2e;
+  --color-rail: #0b1d2e;
+  /* Chrome : le rail de la référence (#0b1d2e) et son onglet actif teal vif. */
+  --color-rail-light: #122840;
+  --color-rail-active: #0aa3ae;
   --color-ink-strong: #14212c;
   /* Encre secondaire lisible : #63808f de la référence échouait AA (4,19:1). */
   --color-ink-muted: #5c6874;
@@ -142,18 +145,30 @@
   --color-line-soft: #ecf1f4;
   /* Texte secondaire des libellés et métadonnées. */
   --color-ink-soft: #59626e;
+  /* Encre secondaire de la référence (#47606f, 6,4:1), et surfaces de la source. */
+  --color-text-secondary: #47606f;
+  --color-surface: #f4f7f8;
+  --color-surface-raised: #f9fafb;
+  --color-surface-hover: #eef3f5;
+  --color-border-strong: #c3d0d7;
+  /* Teal de la référence : dégradé d'en-tête et cerclage de la pastille d'icône. */
+  --color-primary-light: #e7f5f6;
+  --color-primary-xl: #cdebee;
+  --color-primary-mid: #0aa3ae;
+  --color-primary-dark: #056774;
 
   /* Échelle typographique et rayons réellement utilisés par les écrans. */
   --text-meta: 12px;
   --text-label: 13px;
   --text-body: 14px;
-  --radius-tile: 7px;
+  /* Échelle alignée sur la source : sm 6 · md 8 · lg 12 · xl 16 · 2xl 20. */
+  --radius-tile: 6px;
   --radius-field: 8px;
-  --radius-card: 10px;
-  /* Surfaces : sections d'écran (12 px) et fenêtres/popovers (14 px), valeurs déjà rendues. */
-  --radius-surface: 12px;
-  --radius-panel: 14px;
-  --color-window: #f3f6f7;
+  --radius-card: 12px;
+  /* Surfaces : cartes d'écran (16 px, `.page-card` de la source) et fenêtres/popovers (20 px). */
+  --radius-surface: 16px;
+  --radius-panel: 20px;
+  --color-window: #f4f7f8;
   --color-ink: #000000;
   --color-ink-2: #676a6c;
   --color-ink-3: #7a7c7e;
